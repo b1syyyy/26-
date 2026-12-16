@@ -139,12 +139,60 @@
   /* ---------- 7. 给没包容器的表格补一层横滑外壳 ---------- */
   function wrapTables() {
     document.querySelectorAll("main table").forEach(function (t) {
-      if (t.closest(".tablewrap")) return;
-      var d = document.createElement("div");
-      d.className = "tablewrap";
-      t.parentNode.insertBefore(d, t);
-      d.appendChild(t);
+      if (!t.closest(".tablewrap")) {
+        var d = document.createElement("div");
+        d.className = "tablewrap";
+        t.parentNode.insertBefore(d, t);
+        d.appendChild(t);
+      }
+      classifyTable(t);
     });
+  }
+
+  /* ---------- 7b. 手机端表格分类：窄表均分列宽，宽表变卡片 ----------
+     病根：表头写死 width:150px/200px，手机上把中间那列挤成一字宽，
+           汉字只能一个字一行竖着排。
+     对策：2~3 列 → tb-narrow（列宽均分）；4 列以上 → tb-stack（每行一张卡片，
+           表头变成字段标签），配套样式在 style.css 的 780px 断点里。 */
+  function classifyTable(t) {
+    if (t.getAttribute("data-tbfix") === "1") return;
+    t.setAttribute("data-tbfix", "1");
+
+    var headRow = null;
+    if (t.tHead && t.tHead.rows && t.tHead.rows.length) {
+      headRow = t.tHead.rows[0];
+    }
+
+    var labels = [];
+    if (headRow) {
+      for (var c = 0; c < headRow.cells.length; c++) {
+        labels.push((headRow.cells[c].textContent || "").replace(/[ \t\r\n]+/g, " ").trim());
+      }
+    }
+
+    var rows = t.rows || [];
+    var maxCols = 0;
+    for (var r = 0; r < rows.length; r++) {
+      if (rows[r].cells.length > maxCols) maxCols = rows[r].cells.length;
+    }
+    var n = labels.length || maxCols;
+    var stacked = n >= 4;
+
+    if (t.className.indexOf("tb-stack") < 0 && t.className.indexOf("tb-narrow") < 0) {
+      t.className = (t.className ? t.className + " " : "") + (stacked ? "tb-stack" : "tb-narrow");
+    }
+
+    if (stacked) {
+      for (var r2 = 0; r2 < rows.length; r2++) {
+        var row = rows[r2];
+        var par = row.parentNode;
+        if (par && par.tagName === "THEAD") continue;
+        for (var c2 = 0; c2 < row.cells.length; c2++) {
+          var lb = labels[c2] || "";
+          if (lb) row.cells[c2].setAttribute("data-label", lb);
+        }
+      }
+    }
   }
 
   /* ---------- 8. 手机端抽屉导航（把 nav + 目录 + 工具全塞进去） ---------- */

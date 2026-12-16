@@ -315,10 +315,54 @@ footer{border-top:1px solid var(--line);padding:26px 22px;color:var(--ink-3);fon
   pre{font-size:12.1px;line-height:1.58;padding:11px 11px;border-radius:10px;-webkit-overflow-scrolling:touch}
   pre code{font-size:12.1px}
 
-  /* 表格：压缩+折行，宽了就在 .tablewrap 里横滑 */
+  /* ============ 手机端表格修复（桌面版+手机版共用）============
+     病根：表格里写死了 <th style="width:150px"> 这类列宽，
+           150+200=350px 在 394px 的屏幕里把中间那列挤到 25~66px，
+           一个汉字 13px → 整列变成「一个字一行」的竖排。
+     对策：① 手机上作废所有写死列宽
+           ② 2~3 列窄表 → 列宽均分（fixed），不再互相挤
+           ③ 4 列以上宽表 → 每一行变成一张卡片（表头变字段标签），不用横滑
+  ========================================================== */
   table{font-size:12.9px;margin:10px 0}
   th,td{padding:6px 8px;word-break:break-word}
   .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+
+  /* ① 作废写死的列宽（内联 style 必须 !important 才盖得住） */
+  table th[style],table td[style]{width:auto !important;min-width:0 !important}
+
+  /* ② 窄表：列宽均分，谁也别想把别的列挤扁 */
+  table.tb-narrow{width:100% !important;table-layout:fixed}
+  table.tb-narrow th,table.tb-narrow td{
+    white-space:normal;word-break:normal;overflow-wrap:break-word;
+    padding:7px 6px;font-size:13px;line-height:1.5;
+  }
+  table.tb-narrow th:first-child,table.tb-narrow td:first-child{width:38%}
+
+  /* ③ 宽表：整行变卡片 */
+  table.tb-stack{display:block;width:100% !important;margin:10px 0;font-size:13.5px;border:0}
+  table.tb-stack thead{display:none}
+  table.tb-stack tbody{display:block}
+  table.tb-stack tr{
+    display:block;margin:0 0 10px;padding:9px 11px;
+    border:1px solid var(--line);border-radius:11px;background:var(--bg-soft);
+  }
+  table.tb-stack td{
+    display:block;width:auto !important;max-width:none;
+    border:0;border-bottom:1px dashed var(--line);
+    padding:5px 0;white-space:normal;word-break:normal;overflow-wrap:break-word;line-height:1.55;
+  }
+  table.tb-stack tr td:last-child{border-bottom:0;padding-bottom:2px}
+  table.tb-stack td::before{
+    content:attr(data-label);display:block;
+    font-size:11px;font-weight:700;color:var(--ink-3);
+    letter-spacing:.3px;margin-bottom:2px;
+  }
+  table.tb-stack td:first-child{
+    font-weight:700;color:var(--ink);font-size:14px;
+    padding-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  table.tb-stack td:first-child::before{display:none}
+  table.tb-stack td:empty{display:none}
 
   details.qa>summary{font-size:14.4px;padding:10px 12px}
   details.qa .a{padding:10px 12px}
@@ -376,54 +420,6 @@ h1.part{scroll-margin-top:56px}
 @media (max-width:780px){
   .partabs a{font-size:13px;padding:8px 12px}
   h1.part{scroll-margin-top:52px}
-
-  /* ============ 手机端表格修复 ============
-     病根：表格里写死了 <th style="width:150px"> 这类列宽，
-           150+200=350px 在 394px 的屏幕里把中间那列挤到 25~66px，
-           一个汉字 13px → 整列变成「一个字一行」的竖排。
-     对策：① 手机上作废所有写死列宽
-           ② 2~3 列窄表 → 正常表格铺满屏宽
-           ③ 4 列以上宽表 → 每一行变成一张卡片（表头变标签），不用横滑
-  ========================================== */
-
-  /* ① 作废写死的列宽（内联 style 必须 !important 才盖得住） */
-  table th[style], table td[style]{width:auto !important;min-width:0 !important}
-
-  /* ② 窄表：列宽均分（table-layout:fixed），谁也别想把别的列挤扁 */
-  table.tb-narrow{width:100% !important;table-layout:fixed}
-  table.tb-narrow th,table.tb-narrow td{
-    white-space:normal;word-break:normal;overflow-wrap:break-word;
-    padding:7px 6px;font-size:13px;line-height:1.5;
-  }
-  /* 2 列时给第一列稍窄一点，正文列更宽 */
-  table.tb-narrow:not(.tb-stack) th:first-child,table.tb-narrow:not(.tb-stack) td:first-child{width:38%}
-
-  /* ③ 宽表：整行变卡片 */
-  table.tb-stack{display:block;width:100% !important;margin:10px 0;font-size:13.5px;border:0}
-  table.tb-stack thead{display:none}
-  table.tb-stack tbody{display:block}
-  table.tb-stack tr{
-    display:block;margin:0 0 10px;padding:9px 11px;
-    border:1px solid var(--line);border-radius:11px;background:var(--bg-soft);
-  }
-  table.tb-stack td{
-    display:block;width:auto !important;max-width:none;
-    border:0;border-bottom:1px dashed var(--line);
-    padding:5px 0;white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.55;
-  }
-  table.tb-stack tr td:last-child{border-bottom:0;padding-bottom:2px}
-  table.tb-stack td::before{
-    content:attr(data-label);display:block;
-    font-size:11px;font-weight:700;color:var(--ink-3);
-    letter-spacing:.3px;margin-bottom:2px;
-  }
-  /* 首列当卡片标题：加粗、不要重复标签 */
-  table.tb-stack td:first-child{
-    font-weight:700;color:var(--ink);font-size:14px;
-    padding-bottom:6px;border-bottom:1px solid var(--line);
-  }
-  table.tb-stack td:first-child::before{display:none}
-  table.tb-stack td:empty{display:none}
 }
 @media print{
   .partabs{display:none}
@@ -8499,12 +8495,60 @@ li.done span { text-decoration: line-through; color: #98a2b3; }
   /* ---------- 7. 给没包容器的表格补一层横滑外壳 ---------- */
   function wrapTables() {
     document.querySelectorAll("main table").forEach(function (t) {
-      if (t.closest(".tablewrap")) return;
-      var d = document.createElement("div");
-      d.className = "tablewrap";
-      t.parentNode.insertBefore(d, t);
-      d.appendChild(t);
+      if (!t.closest(".tablewrap")) {
+        var d = document.createElement("div");
+        d.className = "tablewrap";
+        t.parentNode.insertBefore(d, t);
+        d.appendChild(t);
+      }
+      classifyTable(t);
     });
+  }
+
+  /* ---------- 7b. 手机端表格分类：窄表均分列宽，宽表变卡片 ----------
+     病根：表头写死 width:150px/200px，手机上把中间那列挤成一字宽，
+           汉字只能一个字一行竖着排。
+     对策：2~3 列 → tb-narrow（列宽均分）；4 列以上 → tb-stack（每行一张卡片，
+           表头变成字段标签），配套样式在 style.css 的 780px 断点里。 */
+  function classifyTable(t) {
+    if (t.getAttribute("data-tbfix") === "1") return;
+    t.setAttribute("data-tbfix", "1");
+
+    var headRow = null;
+    if (t.tHead && t.tHead.rows && t.tHead.rows.length) {
+      headRow = t.tHead.rows[0];
+    }
+
+    var labels = [];
+    if (headRow) {
+      for (var c = 0; c < headRow.cells.length; c++) {
+        labels.push((headRow.cells[c].textContent || "").replace(/[ \t\r\n]+/g, " ").trim());
+      }
+    }
+
+    var rows = t.rows || [];
+    var maxCols = 0;
+    for (var r = 0; r < rows.length; r++) {
+      if (rows[r].cells.length > maxCols) maxCols = rows[r].cells.length;
+    }
+    var n = labels.length || maxCols;
+    var stacked = n >= 4;
+
+    if (t.className.indexOf("tb-stack") < 0 && t.className.indexOf("tb-narrow") < 0) {
+      t.className = (t.className ? t.className + " " : "") + (stacked ? "tb-stack" : "tb-narrow");
+    }
+
+    if (stacked) {
+      for (var r2 = 0; r2 < rows.length; r2++) {
+        var row = rows[r2];
+        var par = row.parentNode;
+        if (par && par.tagName === "THEAD") continue;
+        for (var c2 = 0; c2 < row.cells.length; c2++) {
+          var lb = labels[c2] || "";
+          if (lb) row.cells[c2].setAttribute("data-label", lb);
+        }
+      }
+    }
   }
 
   /* ---------- 8. 手机端抽屉导航（把 nav + 目录 + 工具全塞进去） ---------- */

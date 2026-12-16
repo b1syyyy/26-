@@ -143,54 +143,6 @@ h1.part{scroll-margin-top:56px}
 @media (max-width:780px){
   .partabs a{font-size:13px;padding:8px 12px}
   h1.part{scroll-margin-top:52px}
-
-  /* ============ 手机端表格修复 ============
-     病根：表格里写死了 <th style="width:150px"> 这类列宽，
-           150+200=350px 在 394px 的屏幕里把中间那列挤到 25~66px，
-           一个汉字 13px → 整列变成「一个字一行」的竖排。
-     对策：① 手机上作废所有写死列宽
-           ② 2~3 列窄表 → 正常表格铺满屏宽
-           ③ 4 列以上宽表 → 每一行变成一张卡片（表头变标签），不用横滑
-  ========================================== */
-
-  /* ① 作废写死的列宽（内联 style 必须 !important 才盖得住） */
-  table th[style], table td[style]{width:auto !important;min-width:0 !important}
-
-  /* ② 窄表：列宽均分（table-layout:fixed），谁也别想把别的列挤扁 */
-  table.tb-narrow{width:100% !important;table-layout:fixed}
-  table.tb-narrow th,table.tb-narrow td{
-    white-space:normal;word-break:normal;overflow-wrap:break-word;
-    padding:7px 6px;font-size:13px;line-height:1.5;
-  }
-  /* 2 列时给第一列稍窄一点，正文列更宽 */
-  table.tb-narrow:not(.tb-stack) th:first-child,table.tb-narrow:not(.tb-stack) td:first-child{width:38%}
-
-  /* ③ 宽表：整行变卡片 */
-  table.tb-stack{display:block;width:100% !important;margin:10px 0;font-size:13.5px;border:0}
-  table.tb-stack thead{display:none}
-  table.tb-stack tbody{display:block}
-  table.tb-stack tr{
-    display:block;margin:0 0 10px;padding:9px 11px;
-    border:1px solid var(--line);border-radius:11px;background:var(--bg-soft);
-  }
-  table.tb-stack td{
-    display:block;width:auto !important;max-width:none;
-    border:0;border-bottom:1px dashed var(--line);
-    padding:5px 0;white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.55;
-  }
-  table.tb-stack tr td:last-child{border-bottom:0;padding-bottom:2px}
-  table.tb-stack td::before{
-    content:attr(data-label);display:block;
-    font-size:11px;font-weight:700;color:var(--ink-3);
-    letter-spacing:.3px;margin-bottom:2px;
-  }
-  /* 首列当卡片标题：加粗、不要重复标签 */
-  table.tb-stack td:first-child{
-    font-weight:700;color:var(--ink);font-size:14px;
-    padding-bottom:6px;border-bottom:1px solid var(--line);
-  }
-  table.tb-stack td:first-child::before{display:none}
-  table.tb-stack td:empty{display:none}
 }
 @media print{
   .partabs{display:none}
