@@ -49,8 +49,10 @@ jobs:
           echo "---- 发布内容 ----"
           ls -la _site | head -30
 
-      - name: 配置 Pages
+      - name: 配置 Pages（不存在则自动创建）
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: 上传产物
         uses: actions/upload-pages-artifact@v3
