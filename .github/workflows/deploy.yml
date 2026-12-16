@@ -43,6 +43,7 @@ jobs:
           mkdir -p _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='_mob' \
                     --exclude='_site' --exclude='build_mobile.py' \
+                    --exclude='build_phone.py' \
                     --exclude='*.bat' --exclude='*.zip' ./ _site/
           touch _site/.nojekyll
           echo "---- 发布内容 ----"
