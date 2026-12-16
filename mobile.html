@@ -8494,15 +8494,16 @@ li.done span { text-decoration: line-through; color: #98a2b3; }
 
   /* ---------- 7. 给没包容器的表格补一层横滑外壳 ---------- */
   function wrapTables() {
-    document.querySelectorAll("main table").forEach(function (t) {
-      if (!t.closest(".tablewrap")) {
-        var d = document.createElement("div");
-        d.className = "tablewrap";
-        t.parentNode.insertBefore(d, t);
-        d.appendChild(t);
-      }
-      classifyTable(t);
+    /* 包裹：只管正文容器里的表（首页用 .homewrap，其他页用 main/.wrap） */
+    document.querySelectorAll("main table, .homewrap table, .wrap table").forEach(function (t) {
+      if (t.closest(".tablewrap")) return;
+      var d = document.createElement("div");
+      d.className = "tablewrap";
+      t.parentNode.insertBefore(d, t);
+      d.appendChild(t);
     });
+    /* 分类：全站所有表格都要分类，不管它在哪个容器里 */
+    document.querySelectorAll("table").forEach(classifyTable);
   }
 
   /* ---------- 7b. 手机端表格分类：窄表均分列宽，宽表变卡片 ----------
