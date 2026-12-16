@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五科速查卡 · 考前 1 小时只看这几页</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">期末救急<span>·速查卡</span></div>
+  <nav>
+    <a href="index.html">🏠 总览</a>
+    <a href="probability.html">概率论</a>
+    <a href="datastructure.html">数据结构</a>
+    <a href="database.html">数据库</a>
+    <a href="javaweb.html">JavaWeb</a>
+    <a href="vue.html">Vue3</a>
+    <a href="labs.html">实验作业</a>
+    <a href="cheatsheet.html">速查卡</a>
+    <a href="quiz.html">模拟卷</a>
+  </nav>
+  <div class="tools">
+    <input id="q" placeholder="页内搜索…" style="width:100px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink);font-size:13px">
+    <button class="btn" onclick="pageSearch()">搜索</button>
+    <button class="btn" id="btn-ans" onclick="toggleAllAnswers()">👀 展开答案</button>
+    <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc" id="toc"></aside>
+  <main>
+
+    <h1>五科速查卡</h1>
+    <p class="lead">这些是"进考场前 1 小时"该看的东西：<b>只要还记着这页上的内容，选择题和填空题就能拿住</b>。每科分两块——<b>必背公式/表</b> + <b>最后一分钟清单</b>。</p>
+
+    <div class="box info">
+      <span class="t">💡 怎么用这一页</span>
+      考前 1 小时：按顺序扫一遍（约 25 分钟）→ 合上，用"最后一分钟清单"自问自答 → 想不起来的点回去看对应章节。<b>不要在这时候学新东西。</b>
+    </div>
+
+    <h2>一、概率论与数理统计</h2>
+
+    <h3>必背公式（一张图全在这）</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">事件与概率</h4>
+        <div class="fml sm">P(A∪B) = P(A) + P(B) − P(AB)</div>
+        <div class="fml sm">P(A∪B∪C) = ΣP − ΣP(两两) + P(ABC)</div>
+        <div class="fml sm">P(Ā) = 1 − P(A)</div>
+        <div class="fml sm">P(A−B) = P(A) − P(AB)</div>
+        <div class="fml sm">P(B|A) = P(AB) / P(A)</div>
+        <div class="fml sm">P(AB) = P(A)P(B|A)</div>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">全概率与贝叶斯</h4>
+        <div class="fml sm">P(B) = Σ P(Aᵢ)P(B|Aᵢ)</div>
+        <div class="fml sm">P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ) / Σ P(Aⱼ)P(B|Aⱼ)</div>
+        <p class="sub" style="margin:8px 0 0">口诀：<b>全概率是"由因求果"，贝叶斯是"由果溯因"</b>。分母就是全概率。</p>
+      </div>
+    </div>
+
+    <h3>八大分布表（必考填空）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">分布</th><th>参数</th><th>E(X)</th><th>D(X)</th><th>概率/密度</th></tr></thead>
+      <tbody>
+        <tr><td>两点 B(1,p)</td><td>p</td><td>p</td><td>p(1−p)</td><td>P(X=1)=p</td></tr>
+        <tr><td>二项 B(n,p)</td><td>n, p</td><td>np</td><td>np(1−p)</td><td>C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</td></tr>
+        <tr><td>泊松 P(λ)</td><td>λ</td><td>λ</td><td>λ</td><td>λᵏe^(−λ)/k!</td></tr>
+        <tr><td>几何 G(p)</td><td>p</td><td>1/p</td><td>(1−p)/p²</td><td>(1−p)ᵏ⁻¹p</td></tr>
+        <tr><td>均匀 U(a,b)</td><td>a, b</td><td>(a+b)/2</td><td>(b−a)²/12</td><td>f = 1/(b−a)</td></tr>
+        <tr><td>指数 E(λ)</td><td>λ</td><td>1/λ</td><td>1/λ²</td><td>f = λe^(−λx)，F = 1−e^(−λx)</td></tr>
+        <tr><td>正态 N(μ,σ²)</td><td>μ, σ²</td><td>μ</td><td>σ²</td><td>标准化的 Z=(X−μ)/σ</td></tr>
+        <tr><td>χ²(n) / t(n) / F</td><td>自由度</td><td>n</td><td>2n（χ²）</td><td>用于区间估计与检验</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>期望方差性质</h3>
+    <div class="fml sm">E(aX + bY + c) = aE(X) + bE(Y) + c　（无需独立）</div>
+    <div class="fml sm">D(aX + b) = a²D(X)</div>
+    <div class="fml sm">X、Y 独立 ⇒ D(X±Y) = D(X) + D(Y)</div>
+    <div class="fml sm">D(X) = E(X²) − [E(X)]²</div>
+    <div class="fml sm">Cov(X,Y) = E(XY) − E(X)E(Y)　　ρ = Cov / (σₓσᵧ)</div>
+    <div class="box warn">
+      <span class="t">⚠️ 三个最容易错的地方</span>
+      ① <b>不相关 ⇏ 独立</b>（只有二维正态下才等价）；独立 ⇒ 不相关 ✓。<br>
+      ② <b>独立才可加方差</b>，期望可加无需独立。<br>
+      ③ 切比雪夫：<b>P(|X−μ| ≥ ε) ≤ σ²/ε²</b>，方向别写反。
+    </div>
+
+    <h3>最后 1 分钟清单</h3>
+    <div class="card">
+      <div class="check"><input type="checkbox" data-id="pm1"><label>古典概型：先数总样本数，再数有利样本数</label></div>
+      <div class="check"><input type="checkbox" data-id="pm2"><label>看到"已知…求…"→ 条件概率 / 贝叶斯</label></div>
+      <div class="check"><input type="checkbox" data-id="pm3"><label>看到"至少有一个"→ 用 1 − P(一个都没有)</label></div>
+      <div class="check"><input type="checkbox" data-id="pm4"><label>正态求概率 → 先标准化 Z，再查 Φ 表</label></div>
+      <div class="check"><input type="checkbox" data-id="pm5"><label>Φ(−z) = 1 − Φ(z)，P(|Z|&lt;z) = 2Φ(z) − 1</label></div>
+      <div class="check"><input type="checkbox" data-id="pm6"><label>矩估计：E(X) 用样本均值代替；MLE：写似然 → ln → 求导 = 0</label></div>
+      <div class="check"><input type="checkbox" data-id="pm7"><label>U(0,θ) 的 MLE 是 <b>max(Xᵢ)</b>，不是 2X̄</label></div>
+      <div class="check"><input type="checkbox" data-id="pm8"><label>假设检验六步：① 提 H₀/H₁ ② 选统计量 ③ 定 α ④ 查临界值 ⑤ 比较 ⑥ 下结论</label></div>
+      <div class="progress-line"><span id="pbar-text"></span><span class="pbar"><i id="pbar-fill"></i></span></div>
+    </div>
+
+    <h2>二、数据结构（Java）</h2>
+
+    <h3>必背结论表</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:230px">结论</th><th>公式</th></tr></thead>
+      <tbody>
+        <tr><td>二叉树叶子与度为 2 的结点</td><td><b>n₀ = n₂ + 1</b></td></tr>
+        <tr><td>深度 k 的二叉树最多结点</td><td>2ᵏ − 1</td></tr>
+        <tr><td>第 i 层最多结点</td><td>2^(i−1)</td></tr>
+        <tr><td>n 个结点的完全二叉树深度</td><td>⌈log₂(n+1)⌉</td></tr>
+        <tr><td>完全二叉树编号关系</td><td>左 2i，右 2i+1，父 ⌊i/2⌋</td></tr>
+        <tr><td>n 个结点的二叉链表空指针</td><td><b>n + 1</b></td></tr>
+        <tr><td>n 个结点的 m 次树，孩子链空指针</td><td>n(m−1) + 1</td></tr>
+        <tr><td>哈夫曼树结点数（n 个权值）</td><td><b>2n − 1</b></td></tr>
+        <tr><td>汉诺塔移动次数</td><td>2ⁿ − 1</td></tr>
+        <tr><td>顺序表插入/删除平均移动</td><td>n/2 　/　(n−1)/2</td></tr>
+        <tr><td>循环队列</td><td>空 front==rear；满 (rear+1)%MAX==front；个数 (rear−front+MAX)%MAX</td></tr>
+        <tr><td>n 个顶点的无向连通图边数</td><td>最少 n−1，最多 n(n−1)/2</td></tr>
+        <tr><td>无向图邻接矩阵</td><td>第 i 行非零数 = 顶点 i 的度</td></tr>
+        <tr><td>有向图邻接矩阵</td><td>行 = 出度，列 = 入度</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>八大排序（这张表值 10 分）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>排序</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定</th></tr></thead>
+      <tbody>
+        <tr><td>直接插入</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✔</td></tr>
+        <tr><td>希尔</td><td>O(n^1.3)</td><td>O(n²)</td><td>O(1)</td><td>✘</td></tr>
+        <tr><td>冒泡</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✔</td></tr>
+        <tr><td>快速</td><td>O(n log n)</td><td><b>O(n²)</b></td><td>O(log n)</td><td>✘</td></tr>
+        <tr><td>直接选择</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✘</td></tr>
+        <tr><td>堆排序</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>✘</td></tr>
+        <tr><td>归并</td><td>O(n log n)</td><td>O(n log n)</td><td><b>O(n)</b></td><td>✔</td></tr>
+        <tr><td>基数</td><td>O(d(n+r))</td><td>—</td><td>O(n+r)</td><td>✔</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box tip">
+      <span class="t">✅ 三句口诀</span>
+      <b>不稳定只有四个：希、快、选、堆</b>；<br>
+      <b>最坏 O(n²) 的 n log n 算法只有快排</b>；<br>
+      <b>要额外 O(n) 空间的只有归并</b>。
+    </div>
+
+    <h3>最后 1 分钟清单</h3>
+    <div class="card">
+      <div class="check"><input type="checkbox" data-id="dsm1"><label>先序+中序 / 后序+中序 能唯一还原；先序+后序 不能</label></div>
+      <div class="check"><input type="checkbox" data-id="dsm2"><label>树转二叉树：左孩子右兄弟；树的先序 = 二叉树先序；树的后序 = 二叉树中序</label></div>
+      <div class="check"><input type="checkbox" data-id="dsm3"><label>哈夫曼 WPL 可用"内部结点权值和"验算</label></div>
+      <div class="check"><input type="checkbox" data-id="dsm4"><label>Dijkstra 要求权值非负；Floyd 是 O(n³)</label></div>
+      <div class="check"><input type="checkbox" data-id="dsm5"><label>Prim 适合稠密图 O(n²)；Kruskal 适合稀疏图 O(e log e)</label></div>
+      <div class="check"><input type="checkbox" data-id="dsm6"><label>折半查找前提：有序 + 顺序存储</label></div>
+      <div class="check"><input type="checkbox" data-id="dsm7"><label>BST 中序遍历 = 升序；插入有序序列会退化成链表</label></div>
+      <div class="check"><input type="checkbox" data-id="dsm8"><label>哈希装填因子 α = n/m，α 越大冲突越多</label></div>
+      <div class="progress-line"><span id="pbar-text2"></span><span class="pbar"><i id="pbar-fill2"></i></span></div>
+    </div>
+
+    <h2>三、数据库</h2>
+
+    <h3>SQL 执行顺序（理解一切的钥匙）</h3>
+    <div class="fml sm">FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</div>
+    <p class="sub">由此推出三条铁律：WHERE 不能写聚合、WHERE 不能用 SELECT 别名、ORDER BY 可以用别名。</p>
+
+    <h3>完整性约束与键</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:170px">概念</th><th>一句话</th></tr></thead>
+      <tbody>
+        <tr><td>实体完整性</td><td>主键非空且唯一</td></tr>
+        <tr><td>参照完整性</td><td>外键为空或等于被参照表某个主键值</td></tr>
+        <tr><td>用户定义完整性</td><td>CHECK / NOT NULL / DEFAULT / UNIQUE</td></tr>
+        <tr><td>候选键</td><td>能唯一标识元组的<b>最小</b>属性组</td></tr>
+        <tr><td>主键</td><td>从候选键中选一个</td></tr>
+        <tr><td>外键</td><td>引用另一关系主键的属性</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>范式判据</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:80px">范式</th><th>一句话判据</th><th>怎么破</th></tr></thead>
+      <tbody>
+        <tr><td>1NF</td><td>属性都是原子值</td><td>拆成多行/多列</td></tr>
+        <tr><td>2NF</td><td>非主属性完全依赖候选码（无部分依赖）</td><td>把部分依赖的属性单独成表</td></tr>
+        <tr><td>3NF</td><td>非主属性不传递依赖候选码</td><td>把传递依赖的中间属性单独成表</td></tr>
+        <tr><td>BCNF</td><td>所有函数依赖的左边都含候选码</td><td>把违反的决定因素单独成表</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub">关系：BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF（越往右越严格）。求候选码：<b>只出现在左边的属性和不出现的属性一定在码里</b>，再求闭包验证。</p>
+
+    <h3>事务与隔离级别</h3>
+    <div class="fml sm">ACID：原子性 · 一致性 · 隔离性 · 持久性</div>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>隔离级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th></tr></thead>
+      <tbody>
+        <tr><td>读未提交</td><td>会</td><td>会</td><td>会</td></tr>
+        <tr><td>读已提交</td><td>不会</td><td>会</td><td>会</td></tr>
+        <tr><td>可重复读（MySQL 默认）</td><td>不会</td><td>不会</td><td>基本不会</td></tr>
+        <tr><td>串行化</td><td>不会</td><td>不会</td><td>不会</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>最后 1 分钟清单</h3>
+    <div class="card">
+      <div class="check"><input type="checkbox" data-id="dbm1"><label>"每个/各" → GROUP BY；"超过/至少" → HAVING 或子查询</label></div>
+      <div class="check"><input type="checkbox" data-id="dbm2"><label>"包括没选课的" → LEFT JOIN 以主表为左</label></div>
+      <div class="check"><input type="checkbox" data-id="dbm3"><label>"同一个" → 自连接，两个别名 + 排除自己</label></div>
+      <div class="check"><input type="checkbox" data-id="dbm4"><label>"全部课程" → 双重 NOT EXISTS（全称量词变换）或计数法</label></div>
+      <div class="check"><input type="checkbox" data-id="dbm5"><label>"人数" 用 COUNT(DISTINCT 列)，去重不能忘</label></div>
+      <div class="check"><input type="checkbox" data-id="dbm6"><label>交集 INTERSECT / 差集 EXCEPT；MySQL 低于 8.0.31 用 IN + NOT IN 代替</label></div>
+      <div class="check"><input type="checkbox" data-id="dbm7"><label>窗口函数：ROW_NUMBER / RANK / SUM() OVER / 滑动 5 日 = ROWS 4 PRECEDING</label></div>
+      <div class="check"><input type="checkbox" data-id="dbm8"><label>ER 转换：1:n 加外键，m:n 建新表，联系属性别丢</label></div>
+      <div class="progress-line"><span id="pbar-text3"></span><span class="pbar"><i id="pbar-fill3"></i></span></div>
+    </div>
+
+    <h2>四、JavaWeb</h2>
+
+    <h3>转发 vs 重定向（必考）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">项</th><th>转发 forward</th><th>重定向 redirect</th></tr></thead>
+      <tbody>
+        <tr><td>请求次数</td><td>1</td><td>2</td></tr>
+        <tr><td>地址栏</td><td>不变</td><td>变</td></tr>
+        <tr><td>request 域</td><td>共享</td><td>丢失</td></tr>
+        <tr><td>WEB-INF</td><td>可访问</td><td>不可</td></tr>
+        <tr><td>跨站</td><td>不可</td><td>可</td></tr>
+        <tr><td>代码</td><td>getRequestDispatcher(x).forward(req,resp)</td><td>sendRedirect(x)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>四大作用域 / 九大隐式对象</h3>
+    <div class="fml sm">作用域：page &lt; request &lt; session &lt; application</div>
+    <p class="sub"><b>九大隐式对象</b>：request、response、session、application、out、pageContext、page、config、exception。</p>
+
+    <h3>Servlet 生命周期</h3>
+    <div class="fml sm">构造(1次) → init(1次) → service(每次) → destroy(1次)</div>
+    <p class="sub">默认单实例多线程 → 不要用实例变量存请求数据。</p>
+
+    <h3>JDBC 六步</h3>
+    <div class="fml sm">加载驱动 → 建连接 → 建 Statement → 执行 → 处理结果 → 关闭</div>
+    <p class="sub"><code>setXxx</code> 下标从 <b>1</b> 开始；用 PreparedStatement 防注入；关闭顺序 ResultSet → Statement → Connection。</p>
+
+    <h3>最后 1 分钟清单</h3>
+    <div class="card">
+      <div class="check"><input type="checkbox" data-id="jwm1"><label>只写 doPost → 用 GET 访问报 <b>405</b></label></div>
+      <div class="check"><input type="checkbox" data-id="jwm2"><label>@WebServlet 与 web.xml 二选一，都配会冲突</label></div>
+      <div class="check"><input type="checkbox" data-id="jwm3"><label>中文乱码三处：request.setCharacterEncoding、resp.setContentType、page 指令</label></div>
+      <div class="check"><input type="checkbox" data-id="jwm4"><label>MVC：Servlet 控制 / JSP 显示 / JavaBean+DAO 数据</label></div>
+      <div class="check"><input type="checkbox" data-id="jwm5"><label>Filter 不调 chain.doFilter 就是拦截</label></div>
+      <div class="check"><input type="checkbox" data-id="jwm6"><label>Session 靠 JSESSIONID（Cookie）关联，默认 30 分钟</label></div>
+      <div class="check"><input type="checkbox" data-id="jwm7"><label>jar 必须放 WEB-INF/lib，否则 ClassNotFoundException</label></div>
+      <div class="progress-line"><span id="pbar-text4"></span><span class="pbar"><i id="pbar-fill4"></i></span></div>
+    </div>
+
+    <h2>五、Vue 3</h2>
+
+    <h3>指令总表</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:120px">指令</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>v-bind (:)</td><td>绑定属性</td></tr>
+        <tr><td>v-on (@)</td><td>绑定事件</td></tr>
+        <tr><td>v-model</td><td>双向绑定</td></tr>
+        <tr><td>v-if / v-show</td><td>销毁重建 / 只切 display</td></tr>
+        <tr><td>v-for</td><td>列表（必须 :key）</td></tr>
+        <tr><td>v-html / v-text</td><td>HTML / 纯文本</td></tr>
+        <tr><td>v-slot (#)</td><td>插槽</td></tr>
+        <tr><td>v-once / v-pre / v-cloak</td><td>只渲染一次 / 跳过编译 / 防闪烁</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>修饰符</h3>
+    <div class="fml sm">.prevent（阻止默认） .stop（阻止冒泡） .self（只认自己） .once（一次） .passive .capture</div>
+    <p class="sub">按键：<code>@keydown.enter</code>、<code>@keydown.esc</code>。Vue3 <b>移除</b>了 <code>.native</code>。</p>
+
+    <h3>通信四件套</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:140px">关系</th><th>方式</th><th>关键 API</th></tr></thead>
+      <tbody>
+        <tr><td>父 → 子</td><td>props</td><td>defineProps，只读</td></tr>
+        <tr><td>子 → 父</td><td>自定义事件</td><td>defineEmits + emit('名', 载荷)</td></tr>
+        <tr><td>跨层级</td><td>provide / inject</td><td>provide('k', ref)，inject('k', 默认值)</td></tr>
+        <tr><td>父调子方法</td><td>模板 ref</td><td>defineExpose</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>最后 1 分钟清单</h3>
+    <div class="card">
+      <div class="check"><input type="checkbox" data-id="vum1"><label>ref 在脚本里必须 .value，模板里自动解包</label></div>
+      <div class="check"><input type="checkbox" data-id="vum2"><label>props 单向数据流，子组件不能改</label></div>
+      <div class="check"><input type="checkbox" data-id="vum3"><label>v-if 切换销毁重建；v-show 只切 display</label></div>
+      <div class="check"><input type="checkbox" data-id="vum4"><label>自定义指令钩子：mounted 绑事件、beforeUnmount 清理</label></div>
+      <div class="check"><input type="checkbox" data-id="vum5"><label>binding.value = 值；binding.arg = 参数；binding.modifiers = 修饰符</label></div>
+      <div class="check"><input type="checkbox" data-id="vum6"><label>computed 有缓存；watch 做副作用</label></div>
+      <div class="check"><input type="checkbox" data-id="vum7"><label>事件名用 kebab-case，defineEmits 与 emit 必须一致</label></div>
+      <div class="check"><input type="checkbox" data-id="vum8"><label>Vue3 移除了 $on/$off/$once、.native、过滤器、beforeDestroy（改 beforeUnmount）</label></div>
+      <div class="progress-line"><span id="pbar-text5"></span><span class="pbar"><i id="pbar-fill5"></i></span></div>
+    </div>
+
+    <div class="box exam">
+      <span class="t">🎯 进场前最后三句话</span>
+      ① 看到不会的题<b>先写公式/先画表</b>，过程分比答案分多；<br>
+      ② 每个大题<b>不要留空</b>，把相关概念写上去就有分；<br>
+      ③ 会做的先做完再回头，别在一道题上耗超过 10 分钟。
+    </div>
+
+  </main>
+</div>
+
+<div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>
+<footer>五科速查卡 · 考前 1 小时</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+name: Build and Deploy
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 重建手机版单文件
+        run: python build_mobile.py
+
+      - name: 校验产物
+        run: |
+          test -f mobile.html
+          SIZE=$(stat -c%s mobile.html)
+          echo "mobile.html = $SIZE 字节"
+          if [ "$SIZE" -lt 1000000 ]; then echo "体积异常，中止"; exit 1; fi
+
+      - name: 组装发布目录
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_mob' \
+                    --exclude='_site' --exclude='build_mobile.py' \
+                    --exclude='*.bat' --exclude='*.zip' ./ _site/
+          touch _site/.nojekyll
+          echo "---- 发布内容 ----"
+          ls -la _site | head -30
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 部署
+        id: deployment
+        uses: actions/deploy-pages@v4

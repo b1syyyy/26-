@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概率论与数理统计 · 从零到过线</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">期末救急<span>·概率论</span></div>
+  <nav>
+    <a href="index.html">🏠 总览</a>
+    <a href="probability.html">概率论</a>
+    <a href="datastructure.html">数据结构</a>
+    <a href="database.html">数据库</a>
+    <a href="javaweb.html">JavaWeb</a>
+    <a href="vue.html">Vue3</a>
+    <a href="labs.html">实验作业</a>
+    <a href="cheatsheet.html">速查卡</a>
+    <a href="quiz.html">模拟卷</a>
+  </nav>
+  <div class="tools">
+    <input id="q" placeholder="页内搜索…" style="width:100px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink);font-size:13px">
+    <button class="btn" onclick="pageSearch()">搜索</button>
+    <button class="btn" id="btn-ans" onclick="toggleAllAnswers()">👀 展开答案</button>
+    <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc" id="toc"></aside>
+  <main>
+
+    <h1>概率论与数理统计</h1>
+    <p class="lead">这门课的特点是：<b>概念不难，但每个概念都配一堆公式；公式不难，但要求你会"先判断题型再选公式"</b>。所以本站的写法是——每个知识点给一句"人话解释"，再给公式，再给一道能对上号的例题。</p>
+    <p class="sub">本页约 90 分钟读完（不含做题）。建议分三次读：概率基础 / 随机变量 / 统计部分。</p>
+
+    <div class="box exam">
+      <span class="t">🎯 期末卷面结构（通用版，按你学校常见的 100 分制）</span>
+      <b>一、填空/选择</b>（约 30 分）：事件关系、概率性质、常见分布识别、期望方差计算、统计量性质<br>
+      <b>二、计算题</b>（约 50 分，5 题）：① 全概率 + 贝叶斯　② 一维随机变量求分布/概率　③ 二维独立性 + 协方差　④ 矩估计 / 最大似然估计　⑤ 区间估计或假设检验<br>
+      <b>三、证明/综合</b>（约 20 分）：切比雪夫不等式、无偏性证明、中心极限定理应用
+    </div>
+
+    <div id="q-res" class="sub"></div>
+
+    <h2>0. 人话术语表（先背这 20 个词，否则后面每行都卡）</h2>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">术语</th><th>人话解释</th><th style="width:200px">符号</th></tr></thead>
+      <tbody>
+        <tr><td>随机试验</td><td>结果事先不知道、但所有可能结果都清楚的试验（掷骰子、抽牌、测身高）</td><td>E</td></tr>
+        <tr><td>样本空间</td><td>所有可能结果的集合，一个都不能漏</td><td>Ω</td></tr>
+        <tr><td>事件</td><td>样本空间的子集。说"事件 A 发生"= 试验结果落在 A 里</td><td>A, B, C</td></tr>
+        <tr><td>互斥（互不相容）</td><td>两个事件不可能同时发生，A∩B=∅</td><td>AB=∅</td></tr>
+        <tr><td>对立（逆事件）</td><td>互斥且必有一个发生，A∪Ā=Ω</td><td>Ā</td></tr>
+        <tr><td>独立</td><td>"A 发不发生不影响 B 的概率"，用公式判定：P(AB)=P(A)P(B)</td><td>A⊥B</td></tr>
+        <tr><td>条件概率</td><td>已知 B 已经发生，在这个前提下 A 的概率</td><td>P(A|B)</td></tr>
+        <tr><td>随机变量</td><td>把试验结果映射成一个数（掷骰子点数→1..6；灯泡寿命→一个实数）</td><td>X, Y</td></tr>
+        <tr><td>分布函数</td><td>F(x)=P(X≤x)，"X 不超过 x"的累计概率，单调不减、右连续</td><td>F(x)</td></tr>
+        <tr><td>概率密度</td><td>连续型专属，f(x)=F′(x)，它本身不是概率，<b>积分才是概率</b></td><td>f(x)</td></tr>
+        <tr><td>数学期望</td><td>加权平均 / 长期平均值，"重心"</td><td>E(X)</td></tr>
+        <tr><td>方差</td><td>偏离平均值的程度，"离散程度"</td><td>D(X)=Var(X)</td></tr>
+        <tr><td>协方差</td><td>两个变量一起变化的趋势</td><td>Cov(X,Y)</td></tr>
+        <tr><td>相关系数</td><td>标准化后的协方差，落在 [−1,1]，衡量线性相关强度</td><td>ρ<sub>XY</sub></td></tr>
+        <tr><td>总体 / 样本</td><td>研究对象的全体 / 从中抽出的 n 个观测值</td><td>X / X₁…Xₙ</td></tr>
+        <tr><td>统计量</td><td>只由样本构成、不含未知参数的量（样本均值、样本方差）</td><td>X̄, S²</td></tr>
+        <tr><td>估计量</td><td>用来猜参数的统计量。矩估计、最大似然是两种"造"估计量的方法</td><td>θ̂</td></tr>
+        <tr><td>无偏</td><td>估计量的期望等于真参数，E(θ̂)=θ，"平均来说不偏不倚"</td><td>—</td></tr>
+        <tr><td>置信区间</td><td>用一个区间去框参数，1−α 的概率框住</td><td>[θ̂₁, θ̂₂]</td></tr>
+        <tr><td>假设检验</td><td>先假定 H₀ 成立，看样本是否"太离谱"，离谱就拒绝 H₀</td><td>H₀ / H₁</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="box tip">
+      <span class="t">✅ 一句话抓住整门课的骨架</span>
+      <b>概率部分</b>回答"已知模型，算概率"；<b>统计部分</b>回答"已知数据，猜模型"。中间靠<b>随机变量的分布</b>连接。所以顺序永远是：事件 → 随机变量 → 分布 → 数字特征 → 大样本近似 → 用样本反推参数。
+    </div>
+
+<h2 id="kira">K. Kira「4 小时速通课」浓缩版（按题型打，附原讲义截图）</h2>
+
+    <div class="box info">
+      <span class="t">📌 这一节是什么</span>
+      这一节是把《一高数·概率统计 4 小时速通课》那份 98 页讲义<b>浓缩成"按题型"的路线</b>，并把讲义里最有用的图（韦恩图、思维导图、分布函数性质表）原样贴进来。<br>
+      前面的 §1~§9 是<b>按知识点</b>排的，这一节是<b>按题型</b>排的 —— <b>同一套内容，两种走法</b>。你要是时间只剩一两天，就跟这一节走；要是还有三四天，先看 §1~§9 打地基，再用这一节押题。
+    </div>
+
+    <h3>K.1 先看全课地图：一门课其实只有 4 个题型</h3>
+
+    <p>讲义第 1 页就把整门课的骨架画出来了。看到这张图你就明白：概率论不是"几百个公式"，而是<b>四类题</b>反复变。</p>
+
+    <figure class="fig">
+      <img src="assets/kira/k01.jpg" alt="全课地图：随机事件与概率的四大题型思维导图" loading="lazy">
+      <figcaption><b>原讲义第 1 页</b>｜"随机事件与概率"的四大题型思维导图。第 4 个题型旁边老师自己写了"<b>不用背!!!</b>"</figcaption>
+    </figure>
+
+    <p>图上还有一句很关键的注：</p>
+
+    <div class="box warn">
+      <span class="t">⚠️ 讲义第 1 页的原注，直接决定你怎么分配时间</span>
+      「<b>古典概型与离散型随机变量一起讲</b>；<b>几何概型与均匀分布一起讲</b>」<br>
+      意思是：<b>古典概型不用单独啃</b>，它跟离散型随机变量是一回事（都是"数个数"）；<b>几何概型也不用单独啃</b>，它跟均匀分布是一回事（都是"算长度/面积比"）。<br>
+      所以你要背的"模型"比教材目录少一半。
+    </div>
+
+    <table>
+      <thead>
+      <tr><th>题型</th><th>考什么</th><th>本讲义对应</th><th>我的评估</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><b>题型 1</b><br>概率计算综合题</td><td>事件关系与运算律、概率性质、条件概率与乘法公式</td><td>§1、§2 前半</td><td><span class="tag must">小题必考</span> 选择填空全靠它，且它贯穿后面所有大题</td></tr>
+      <tr><td><b>题型 2</b><br>概率不等式</td><td>比较两个概率谁大谁小</td><td>§1 的性质部分</td><td><span class="tag core">性价比高</span> 记住 6 条不等式就够</td></tr>
+      <tr><td><b>题型 3</b><br>事件独立性</td><td>互斥与独立的关系、独立性的判定</td><td>§2 末尾</td><td><span class="tag easy">必拿分</span> 判断题最爱考"互斥≠独立"</td></tr>
+      <tr><td><b>题型 4</b><br>全概率 &amp; 贝叶斯</td><td>先设事件、再套公式</td><td>§2 后半</td><td><span class="tag hard">大题</span> 老师说"不用背"，但要会设事件</td></tr>
+      </tbody>
+    </table>
+
+    <h3>K.2 题型 1：概率计算综合题</h3>
+
+    <p class="sub">这是地基。做不对这类题，后面的分布、期望、估计全是空的。</p>
+
+    <h4>K.2.1 六种事件关系：看韦恩图比背文字快十倍</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k03.jpg" alt="事件关系与运算律：包含、并、交、差、互斥、对立的韦恩图" loading="lazy">
+      <figcaption><b>原讲义第 3 页</b>｜六种事件关系，每个概念右边都配了韦恩图（红色区域就是该事件）</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+      <tr><th>关系</th><th>记号</th><th>人话</th><th>韦恩图怎么看</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>包含</td><td>A ⊂ B</td><td>A 发生必然导致 B 发生</td><td>A 整个圈在 B 里面</td></tr>
+      <tr><td>和事件（并）</td><td>A ∪ B（也写 A+B）</td><td>A、B <b>至少有一个</b>发生</td><td>两个圈涂满</td></tr>
+      <tr><td>积事件（交）</td><td>A ∩ B（也写 AB）</td><td>A、B <b>同时</b>发生</td><td>只涂重叠的那块</td></tr>
+      <tr><td>差事件</td><td>A − B = A B̄</td><td>A 发生且 B 不发生</td><td>A 圈里挖掉 B 那块</td></tr>
+      <tr><td>互斥（互不相容）</td><td>AB = ∅</td><td>不可能同时发生</td><td>两个圈<b>不重叠</b></td></tr>
+      <tr><td>对立（逆）</td><td>Ā</td><td>A 不发生</td><td>整个方块除 A 以外的部分</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box tip">
+      <span class="t">💡 最容易混的两个</span>
+      <b>互斥</b>：两个圈不重叠，<b>不能同时发生</b>。<br>
+      <b>对立</b>：不仅不能同时发生，还<b>必须有一个发生</b>（A ∪ Ā = 全集）。<br>
+      所以"对立"一定"互斥"，但"互斥"不一定"对立"。<b>互斥是"你不挨我"，对立是"你不挨我还要把地盘占满"。</b>
+    </div>
+
+    <h4>K.2.2 四大运算律：对偶律（德摩根）是重中之重</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k04.jpg" alt="事件运算的四大定律：交换律、结合律、分配律、对偶律" loading="lazy">
+      <figcaption><b>原讲义第 4 页</b>｜四大运算律。右下角是老师的记忆口诀：<b>「交 ↔ 并，长横 ↔ 短横」</b></figcaption>
+    </figure>
+
+    <p>前三条（交换、结合、分配）跟小学算术一样，不用背。真正要背的是<b>对偶律</b>：</p>
+
+        <div class="fml sm">A ∪ B 的补 = Ā ∩ B̄　　　　A ∩ B 的补 = Ā ∪ B̄</div>
+    <p class="sub">口诀：<b>长横断开，符号翻转</b>。横线（补）盖住整个括号时要"散开"，同时把 ∪ 变 ∩、∩ 变 ∪。</p>
+
+    <p>这个口诀在三种地方反复救你：</p>
+    <ol>
+      <li><b>"至少有一个发生"求补</b>：P(至少一个) = 1 − P(一个都不) = 1 − P(Ā₁Ā₂…Āₙ)</li>
+      <li><b>三个事件的并</b>展开：P(A∪B∪C) 用容斥，但对偶律能帮你把"都不发生"写成"并的补"</li>
+      <li><b>贝叶斯公式分母</b>：全概率那一步经常要写成补事件形式</li>
+    </ol>
+
+    <h4>K.2.3 概率的四条基本性质</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k05.jpg" alt="概率计算性质：有界性、规范性、单调性、有限可加性" loading="lazy">
+      <figcaption><b>原讲义第 5 页</b>｜"必背版"的四条性质</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+      <tr><th>性质</th><th>公式</th><th>怎么用</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><b>有界性</b></td><td>0 ≤ P(A) ≤ 1</td><td>算出 −0.3 或 1.2 说明你算错了，立刻回头查</td></tr>
+      <tr><td><b>规范性</b></td><td>P(Ω) = 1，P(∅) = 0</td><td>所有情况加起来必须是 1，用来<b>反求未知参数</b></td></tr>
+      <tr><td><b>单调性</b></td><td>A ⊂ B ⇒ P(A) ≤ P(B)</td><td>判断"谁大谁小"的不等式题直接用</td></tr>
+      <tr><td><b>有限可加性</b></td><td>A、B 互斥 ⇒ P(A∪B) = P(A) + P(B)</td><td>不互斥时<b>多减一次</b>：P(A∪B) = P(A)+P(B)−P(AB)</td></tr>
+      </tbody>
+    </table>
+
+    <p>由这四条还能立刻推出两个每天都在用的公式：</p>
+
+        <div class="fml sm">P(Ā) = 1 − P(A)　　　　P(A − B) = P(A) − P(AB)</div>
+    <p class="sub">第二条叫<b>减法公式</b>。注意是减 P(AB) 不是减 P(B) —— 这是最常见的错。</p>
+
+    <h4>K.2.4 讲义例 1-1：三道小题，把上面的公式全用了一遍</h4>
+
+    <p>讲义第 2 页给了三道小题，我把它连同解法写全（原卷是空的，就是要你自己填）：</p>
+
+    <details class="qa">
+      <summary>例 1-1（1）设 P(A) = 0.7，P(A − B) = 0.3，则 P(<span style="text-decoration:overline">AB</span>) = ______</summary>
+      <div class="a">
+        <p><b>第一步</b>，用减法公式把 P(AB) 挖出来：</p>
+        <div class="fml sm">P(A − B) = P(A) − P(AB) ⇒ 0.3 = 0.7 − P(AB) ⇒ P(AB) = 0.4</div>
+        <p><b>第二步</b>，求的是 AB 的<b>对立事件</b>：</p>
+        <div class="fml sm">P(<span style="text-decoration:overline">AB</span>) = 1 − P(AB) = 1 − 0.4 = <b>0.6</b></div>
+        <p class="sub">这题的考点就两句话：<b>减法公式减的是 P(AB)</b>、<b>长横 = 1 −</b>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 1-1（2）设 A、B 同时发生的概率等于 A、B 都不发生的概率，P(A) = p，则 P(B) = ______</summary>
+      <div class="a">
+        <p>把条件翻译成式子：<b>P(AB) = P(ĀB̄)</b>。</p>
+        <p>而对偶律告诉我们 ĀB̄ = <span style="text-decoration:overline">A∪B</span>，所以 P(ĀB̄) = 1 − P(A∪B)。</p>
+        <div class="fml sm">P(AB) = 1 − [P(A) + P(B) − P(AB)]</div>
+        <p class="sub">左边右边都有 P(AB)，代入整理得 0 = 1 − P(A) − P(B)，所以 P(B) = 1 − p。</p>
+        <p><b>答案：1 − p。</b></p>
+        <p class="sub">套路：看到"都不发生"就立刻换成"并的补"，再套加法公式，P(AB) 会自己消掉。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 1-1（3）设 A、B、C 是随机事件，A 与 C 互不相容，P(AB) = ½，P(C) = ⅓，则 P(AB | C̄) = ______</summary>
+      <div class="a">
+        <p>按条件概率定义展开：</p>
+        <div class="fml sm">P(AB | C̄) = P(AB C̄) / P(C̄)</div>
+        <p><b>关键一步</b>：A 与 C 互不相容 ⇒ AC = ∅ ⇒ ABC = ∅ ⇒ 所以 <b>ABC̄ = AB</b>（C̄ 那道限制其实是白给的）。</p>
+        <div class="fml sm">P(AB C̄) = P(AB) = ½　；　P(C̄) = 1 − ⅓ = ⅔</div>
+        <div class="fml sm">P(AB | C̄) = ½ ÷ ⅔ = <b>¾</b></div>
+        <p class="sub">这题的设计意图：先判断"互不相容能不能简化分子"，再去算。千万别一上来就硬套公式。</p>
+      </div>
+    </details>
+
+    <h4>K.2.5 条件概率与乘法公式</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k07.jpg" alt="条件概率与乘法公式：定义、乘法公式、性质、加法公式" loading="lazy">
+      <figcaption><b>原讲义第 7 页</b>｜条件概率的定义、乘法公式、以及"条件概率本身也是概率"的三条性质</figcaption>
+    </figure>
+
+        <div class="fml sm">P(B | A) = P(AB) / P(A)　（P(A) &gt; 0）</div>
+    <div class="fml sm">P(AB) = P(A) · P(B | A) = P(B) · P(A | B)</div>
+    <div class="fml sm">P(ABC) = P(A) · P(B | A) · P(C | AB)</div>
+    <p class="sub">第三条叫<b>乘法公式的链式</b>，三事件以上就这么拆。做题时从"最后发生的那个"往回剥。</p>
+
+    <p>还要记住一句：<b>条件概率 P(·|A) 本身就是一个概率</b>，所以 §K.2.3 那四条性质对它全部适用，加法公式也照样成立：</p>
+
+        <div class="fml sm">P(B ∪ C | A) = P(B | A) + P(C | A) − P(BC | A)</div>
+
+    <h3>K.3 题型 2：概率不等式（比大小）</h3>
+
+    <p class="sub">讲义把这一类单列成一个题型，说明选择题里一定会出现"下列哪个一定成立"。这类题不用算，靠下面 6 条"关系"直接判断。</p>
+
+    <table>
+      <thead>
+      <tr><th>不等式</th><th>什么时候立刻想到它</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>0 ≤ P(A) ≤ 1</td><td>选项里出现负数或大于 1 的数，直接划掉</td></tr>
+      <tr><td>P(A ∪ B) ≤ P(A) + P(B)</td><td>"并的概率不会超过各自之和"（互斥时取等号）</td></tr>
+      <tr><td>P(A ∪ B ∪ C) ≤ P(A) + P(B) + P(C)</td><td>三个事件同理</td></tr>
+      <tr><td>P(AB) ≤ min{P(A), P(B)}</td><td>"同时发生"比"单独发生"更难，所以更小</td></tr>
+      <tr><td>P(A ∪ B) ≥ max{P(A), P(B)}</td><td>"至少一个发生"更容易，所以更大</td></tr>
+      <tr><td>A ⊂ B ⇒ P(B − A) = P(B) − P(A)</td><td>有包含关系时，减法公式里的 P(AB) 直接换成 P(A)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box tip">
+      <span class="t">💡 判断"一定成立"的三个动作</span>
+      ① 先看有没有超出 [0,1]；② 再看能不能用"更大/更小"的直觉排除；③ 最后拿极端情况试：<b>令 A、B 互斥</b>、或<b>令 A ⊂ B</b>、或<b>令 A = B</b>，代进去看等式成不成立。这三个极端能干掉 80% 的干扰项。
+    </div>
+
+    <h3>K.4 题型 3：互斥 vs 独立（概念题的重灾区）</h3>
+
+    <p>讲义把"事件独立性"单列，重点就是<b>互斥与独立的关系</b>。这两个词长得不像，但学生天天混。</p>
+
+    <table>
+      <thead>
+      <tr><th></th><th>互斥（互不相容）</th><th>相互独立</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><b>式子</b></td><td>AB = ∅，即 P(AB) = 0</td><td>P(AB) = P(A)·P(B)</td></tr>
+      <tr><td><b>人话</b></td><td>两个事件<b>不能同时发生</b></td><td>一个发生<b>不影响</b>另一个的概率</td></tr>
+      <tr><td><b>关系</b></td><td colspan="2"><b>两者毫无关系，甚至互相排斥：</b>若 P(A) &gt; 0 且 P(B) &gt; 0，则 A、B 互斥 ⇒ 一定<b>不</b>独立；A、B 独立 ⇒ 一定<b>不</b>互斥</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box warn">
+      <span class="t">⚠️ 为什么"互斥就不独立"</span>
+      互斥意味着 P(AB) = 0。而独立要求 P(AB) = P(A)P(B)。若 P(A)、P(B) 都大于 0，那 P(A)P(B) &gt; 0，跟 P(AB) = 0 打架。<br>
+      <b>直觉版</b>：互斥是"A 一发生 B 就彻底没戏了"——这明明是<b>强烈影响</b>，怎么可能独立。
+    </div>
+
+    <p>另外三条必须会：</p>
+    <ol>
+      <li><b>独立可以传递到补事件</b>：A 与 B 独立 ⇒ A 与 B̄、Ā 与 B、Ā 与 B̄ 全都独立。</li>
+      <li><b>两两独立 ≠ 相互独立</b>：三个事件要"任意两个独立"且"三个同时满足 P(ABC)=P(A)P(B)P(C)"才算相互独立。选择题常给一个反例让你判断。</li>
+      <li><b>n 个事件相互独立</b>：任意挑 k 个出来，积的概率都等于概率的积。</li>
+    </ol>
+
+    <p>独立最大的用处是<b>把"至少一个"变简单</b>：</p>
+        <div class="fml sm">P(A₁ ∪ A₂ ∪ … ∪ Aₙ) = 1 − P(Ā₁)P(Ā₂)…P(Āₙ)　（各事件相互独立时）</div>
+    <p class="sub">这就是"n 门炮至少一门命中"的标准做法，比容斥公式快得多。</p>
+
+    <h3>K.5 题型 4：全概率公式与贝叶斯公式</h3>
+
+    <figure class="fig">
+      <img src="assets/kira/k13.jpg" alt="通关题型4：全概率公式与贝叶斯公式" loading="lazy">
+      <figcaption><b>原讲义第 13 页</b>｜通关题型 4 的封面，配了一张"分情况加权"的示意图</figcaption>
+    </figure>
+
+    <div class="box err">
+      <span class="t">🚫 讲义第 1 页老师亲笔写的："不用背!!!"</span>
+      这不是说不考，而是说<b>不用死背公式符号</b> —— 因为全概率公式的本质就是一句人话：<br>
+      <b>「结果 B 可能由好几种原因造成，那 B 的总概率 = 每种原因的概率 × 该原因下出现 B 的概率，全部加起来。」</b><br>
+      你把这句人话记住，公式现场就能写出来。
+    </div>
+
+    <figure class="fig">
+      <img src="assets/kira/k14.jpg" alt="全概率公式与贝叶斯公式的定义" loading="lazy">
+      <figcaption><b>原讲义第 14 页</b>｜完备事件组（划分）的韦恩图 + 全概率公式与贝叶斯公式的正式写法</figcaption>
+    </figure>
+
+    <p>正式写法（考试要写这个，不能只写人话）：设 A₁, A₂, …, Aₙ 是<b>完备事件组</b>（两两互斥、并起来是全集），且 P(Aᵢ) &gt; 0：</p>
+
+        <div class="fml sm">全概率：P(B) = Σ P(Aᵢ) · P(B | Aᵢ)</div>
+    <div class="fml sm">贝叶斯：P(Aᵢ | B) = P(Aᵢ)P(B | Aᵢ) / Σ P(Aⱼ)P(B | Aⱼ)</div>
+    <p class="sub">两个公式<b>分母完全一样</b>。所以考试时先算分母（全概率），后面每个贝叶斯就是"分子 ÷ 分母"，一次算完全部小问。</p>
+
+    <h4>真正难的不是公式，是"设事件"</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k15.jpg" alt="全概率公式解题关键：如何设事件" loading="lazy">
+      <figcaption><b>原讲义第 15 页</b>｜"关键问题"：全概率题的解题策略与设事件方法</figcaption>
+    </figure>
+
+    <p>全概率/贝叶斯题丢分，99% 丢在<b>第一步没设对事件</b>。按这个顺序走，不会错：</p>
+
+    <ol>
+      <li><b>先找"结果"</b>：题目最后问的那个现象（"抽到次品"、"机器故障"、"检测阳性"）就是 B。</li>
+      <li><b>再找"原因"</b>：造成这个结果的那些<b>来源/批次/机器/类别</b>，就是 A₁, A₂, …, Aₙ。它们必须互斥且完备（"这批或那批，必居其一"）。</li>
+      <li><b>把题目的数字翻译成两类</b>：P(Aᵢ) 是"各来源占多少"（先验），P(B|Aᵢ) 是"该来源下结果出现的概率"。</li>
+      <li><b>问"结果的总概率"→ 全概率；问"已知结果，反推是哪个原因"→ 贝叶斯。</b></li>
+    </ol>
+
+    <div class="box tip">
+      <span class="t">💡 一秒分辨该用哪个公式</span>
+      看题目问的方向：<br>
+      <b>原因 → 结果</b>（已知各批次次品率，问总体次品率）＝ <b>全概率</b><br>
+      <b>结果 → 原因</b>（已知抽到次品，问它来自哪条生产线）＝ <b>贝叶斯</b><br>
+      题面出现"<b>已知……求它来自……的概率</b>"这种句式，一定是贝叶斯。
+    </div>
+
+    <h4>抽签原理：白送的分</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k16.jpg" alt="抽签原理：不放回抽样中概率与次序无关" loading="lazy">
+      <figcaption><b>原讲义第 16 页</b>｜"抽签原理"：不放回抽样时，第几次抽中，概率都一样</figcaption>
+    </figure>
+
+        <div class="fml sm">n 个签里有 m 个"中"，不放回地一个个抽：第 k 个人抽中的概率 = m / n（与 k 无关）</div>
+
+    <p>例：10 个签 3 个有奖，<b>第 5 个人</b>抽中的概率还是 3/10；<b>最后一个人</b>也是 3/10。</p>
+
+    <p class="sub">考场上遇到"第几个人抽到"的题，直接用这个结论，别去算那串吓人的条件概率连乘。要写过程就用全概率：把"前面的人抽走了什么"当完备事件组。</p>
+
+    <h3>K.6 随机变量与分布函数</h3>
+
+    <figure class="fig">
+      <img src="assets/kira/k17.jpg" alt="随机变量的分类与分布题型" loading="lazy">
+      <figcaption><b>原讲义第 17 页</b>｜随机变量的分类（离散型 / 连续型）以及"分布函数充要条件"这一题型</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+      <tr><th></th><th>离散型</th><th>连续型</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><b>描述工具</b></td><td>分布律 pₖ = P{X = xₖ}</td><td>概率密度 f(x)</td></tr>
+      <tr><td><b>必须满足</b></td><td>pₖ ≥ 0 且 Σpₖ = 1</td><td>f(x) ≥ 0 且 ∫f(x)dx = 1</td></tr>
+      <tr><td><b>求概率</b></td><td>把符合条件的 pₖ 加起来</td><td>对 f 在区间上积分</td></tr>
+      <tr><td><b>单点概率</b></td><td>P{X = a} = pₐ，一般 &gt; 0</td><td>P{X = a} = <b>0</b>（永远）</td></tr>
+      <tr><td><b>典型</b></td><td>二项、泊松、几何、超几何</td><td>均匀、指数、正态</td></tr>
+      </tbody>
+    </table>
+
+    <h4>分布函数 F(x)：一个函数统一两种类型</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k20.jpg" alt="分布函数的定义与性质" loading="lazy">
+      <figcaption><b>原讲义第 20 页</b>｜分布函数 F(x) = P{X ≤ x} 的定义与四条性质</figcaption>
+    </figure>
+
+        <div class="fml sm">F(x) = P{X ≤ x}，定义域是整个实数轴</div>
+    <p class="sub">它是"到 x 为止累积了多少概率"，所以又叫<b>累积分布函数</b>。</p>
+
+    <p><b>四条性质（选择题直接考）</b>：</p>
+    <ol>
+      <li><b>单调不减</b>：x₁ &lt; x₂ ⇒ F(x₁) ≤ F(x₂)</li>
+      <li><b>右连续</b>：F(x₀ + 0) = F(x₀)</li>
+      <li><b>两端极限</b>：F(−∞) = 0，F(+∞) = 1</li>
+      <li><b>取值范围</b>：0 ≤ F(x) ≤ 1</li>
+    </ol>
+
+    <p class="sub">这四条合起来是"一个函数能不能当分布函数"的<b>充要条件</b>。题目给你一个分段函数问你"能否作为分布函数"，就按这四条逐条检查：单调？右连续？两端极限对不对？</p>
+
+    <p>用 F 求区间概率（年年考）：</p>
+
+        <div class="fml sm">P{a &lt; X ≤ b} = F(b) − F(a)</div>
+    <div class="fml sm">P{X &gt; a} = 1 − F(a)</div>
+    <p class="sub">注意左端是<b>开</b>区间、右端是<b>闭</b>区间，因为 F 的定义里是"≤"。</p>
+
+    <h4>P{X ≤ a} 和 P{X &lt; a} 到底差在哪</h4>
+
+    <figure class="fig">
+      <img src="assets/kira/k18.jpg" alt="分布函数求概率：P{X≤a} 与 P{X<a} 的区别" loading="lazy">
+      <figcaption><b>原讲义第 18 页</b>｜专讲 P{X ≤ a} 与 P{X &lt; a} 的区别 —— 这是踩坑率最高的一处</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+      <tr><th></th><th>P{X ≤ a}</th><th>P{X &lt; a}</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><b>连续型</b></td><td colspan="2"><b>两者相等</b>。因为 P{X = a} = 0，加不加那个点不影响</td></tr>
+      <tr><td><b>离散型</b></td><td>F(a)，<b>包含</b> x = a 这一点的概率</td><td>F(a) − P{X = a}，<b>不包含</b> a 点</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box warn">
+      <span class="t">⚠️ 一句话记死</span>
+      <b>连续型随便加不加等号，离散型一定要看清有没有等号。</b><br>
+      离散型差的那一点点正好是 P{X = a}，而它一般<b>不是 0</b> —— 这就是出题人埋的坑。
+    </div>
+
+    <h3>K.7 二维随机变量（讲义 p46~p58）</h3>
+
+    <p>二维是"两个随机变量一起看"。考试只考四件事，讲义也是这么排的。</p>
+
+    <h4>题型 1：二维离散型（X, Y）</h4>
+    <div class="box tip">
+      <p><b>讲义 p48 的口诀</b>：<b>"已知边缘求联合分布律：画表格，把边缘写边上"</b>。</p>
+      <p>做法：画一张行列都是 X、Y 取值的表，把 <b>P(X=x<sub>i</sub>) 竖着写在右边、P(Y=y<sub>j</sub>) 横着写在下面</b>，中间格子用乘法补，最后每行每列加起来必须等于边上那个数——<b>对不上就是算错了，这一步自带验算</b>。</p>
+    </div>
+    <div class="fml sm">独立性判定：X 与 Y 独立 ⟺ 对所有 i, j 都有 p<sub>ij</sub> = p<sub>i·</sub> × p<sub>·j</sub></div>
+    <p class="sub">判断独立性不用算全部格子，<b>找一个格子对不上就能否定</b>；要肯定则必须每格都对上。</p>
+
+    <figure class="fig"><img src="assets/kira/k46.jpg" alt="二维离散型随机变量"><figcaption><b>原讲义第 46 页</b>｜通关题型 1：二维离散型 (X,Y) 的联合分布律与边缘分布</figcaption></figure>
+
+    <h4>题型 2：二维连续型（求概率 / 边缘密度 / 条件密度 / 独立性）</h4>
+    <div class="fml sm">P((X, Y) ∈ G) = ∬<sub>G</sub> f(x, y) dx dy</div>
+    <div class="fml sm">边缘密度：f<sub>X</sub>(x) = ∫<sub>−∞</sub><sup>+∞</sup> f(x, y) dy　；　f<sub>Y</sub>(y) = ∫<sub>−∞</sub><sup>+∞</sup> f(x, y) dx</div>
+    <div class="fml sm">条件密度：f<sub>Y|X</sub>(y | x) = f(x, y) / f<sub>X</sub>(x)　（f<sub>X</sub>(x) &gt; 0）</div>
+    <div class="fml sm">独立 ⟺ f(x, y) = f<sub>X</sub>(x) · f<sub>Y</sub>(y)　（几乎处处）</div>
+    <p class="sub">求边缘密度的关键：<b>把另一个变量从 −∞ 积到 +∞，积分限由 f(x,y) 的非零区域决定</b>。这一步 90% 的分都丢在积分限写错上，所以先把非零区域画出来。</p>
+
+    <h4>题型 3：二维均匀分布（用面积之比求概率）</h4>
+    <div class="fml sm">(X, Y) ~ U(G)：f(x, y) = 1 / S<sub>G</sub>（(x,y) ∈ G），否则 0</div>
+    <div class="fml sm">P((X, Y) ∈ D) = S<sub>D</sub> / S<sub>G</sub>　← 直接量面积，不用积分</div>
+    <p class="sub">看到"在区域 G 上服从均匀分布"就<b>立刻停止想积分，改画图数面积</b>。这是整本书最省时间的一类题。</p>
+
+    <h4>题型 4：最大值、最小值分布</h4>
+    <p>设 X<sub>1</sub>, …, X<sub>n</sub> 独立同分布，分布函数为 F(x)，记 M = max、m = min：</p>
+    <div class="fml sm">F<sub>M</sub>(z) = P(M ≤ z) = [F(z)]<sup>n</sup></div>
+    <div class="fml sm">F<sub>m</sub>(z) = P(m ≤ z) = 1 − [1 − F(z)]<sup>n</sup></div>
+    <p class="sub">记法："<b>最大值的分布函数直接 n 次方；最小值用 1 减、里面再 1 减</b>"。两者都是"所有都 ≤ z"或"所有都 &gt; z"的翻译，不是背公式。</p>
+
+    <h3>K.8 数字特征：期望、方差、协方差（讲义 p59~p70）</h3>
+
+    <h4>期望与方差的定义</h4>
+    <div class="fml sm">离散型：E(X) = Σ x<sub>k</sub> p<sub>k</sub>　；　连续型：E(X) = ∫<sub>−∞</sub><sup>+∞</sup> x f(x) dx</div>
+    <div class="fml sm">函数的期望：E[g(X)] = Σ g(x<sub>k</sub>) p<sub>k</sub>　或　∫ g(x) f(x) dx</div>
+    <div class="box exam">
+      <p><b>讲义 p60 的金句</b>：<b>"求谁的期望，把谁乘密度前面积分！"</b></p>
+      <p>要 E(X²) 就把 x² 乘 f(x) 积分，要 E(e<sup>X</sup>) 就把 e<sup>x</sup> 乘 f(x) 积分。<b>不用先求 X² 的分布</b>——这是新手最容易绕远路的地方。</p>
+    </div>
+    <div class="fml sm">方差：D(X) = E[(X − E(X))<sup>2</sup>] = E(X<sup>2</sup>) − [E(X)]<sup>2</sup></div>
+    <p class="sub">√D(X) 叫<b>标准差</b>。用第二个式子算最快：<b>先算 EX 和 EX²，再一减</b>。</p>
+
+    <h4>常见分布的期望与方差（必背表）</h4>
+    <table>
+      <thead><tr><th>分布</th><th>记号</th><th>分布律 / 概率密度</th><th>E(X)</th><th>D(X)</th></tr></thead>
+      <tbody>
+        <tr><td>0-1 分布</td><td>B(1, p)</td><td>P(X=1) = p，P(X=0) = q</td><td>p</td><td>pq</td></tr>
+        <tr><td>二项分布</td><td>B(n, p)</td><td>C<sub>n</sub><sup>k</sup> p<sup>k</sup> q<sup>n−k</sup></td><td>np</td><td>npq</td></tr>
+        <tr><td>泊松分布</td><td>P(λ)</td><td>λ<sup>k</sup> e<sup>−λ</sup> / k!</td><td>λ</td><td>λ</td></tr>
+        <tr><td>几何分布</td><td>G(p)</td><td>(1−p)<sup>k−1</sup> p</td><td>1/p</td><td>q/p<sup>2</sup></td></tr>
+        <tr><td>均匀分布</td><td>U(a, b)</td><td>1/(b−a)，a&lt;x&lt;b</td><td>(a+b)/2</td><td>(b−a)<sup>2</sup>/12</td></tr>
+        <tr><td>指数分布</td><td>E(λ)</td><td>λ e<sup>−λx</sup>，x&gt;0</td><td>1/λ</td><td>1/λ<sup>2</sup></td></tr>
+        <tr><td>正态分布</td><td>N(μ, σ<sup>2</sup>)</td><td>—</td><td>μ</td><td>σ<sup>2</sup></td></tr>
+      </tbody>
+    </table>
+    <p class="sub">记忆要点：<b>泊松的期望方差都是 λ</b>（最好记）；<b>指数的期望方差都是 1/λ 的幂</b>；<b>二项 = np 和 npq</b>；<b>正态的期望方差就是那两个参数本身</b>。</p>
+
+    <figure class="fig"><img src="assets/kira/k61.jpg" alt="常见分布的期望方差"><figcaption><b>原讲义第 61 页</b>｜常见分布的期望与方差总表，附例 4-3 两道反解题（已知 EX、DX 反求参数）</figcaption></figure>
+
+    <div class="box warn">
+      <p><b>例 4-3 这类"反求参数"必考</b>（讲义 p61）：</p>
+      <p>（Ⅰ）X ~ B(n, p)，已知 E(X) = 0.8、D(X) = 0.48，求 n、p。<br>
+      解：np = 0.8，npq = 0.48 ⇒ 两式相除得 q = 0.6 ⇒ p = 0.4 ⇒ n = 0.8 / 0.4 = <b>2</b>。</p>
+      <p>（Ⅱ）X 服从参数为 λ 的泊松分布，且 E(X²) = 6，求 λ。<br>
+      解：泊松 E(X) = D(X) = λ，所以 E(X²) = D(X) + [E(X)]² = λ + λ² = 6 ⇒ λ² + λ − 6 = 0 ⇒ (λ+3)(λ−2) = 0 ⇒ λ = <b>2</b>（λ &gt; 0）。</p>
+    </div>
+    <p class="sub">套路总结：<b>见"已知 E、D 反求参数"就先写出该分布的 E、D 表达式，列两个方程一除</b>。别急着代数变形，先除。</p>
+
+    <h4>协方差与相关系数</h4>
+    <div class="fml sm">Cov(X, Y) = E(XY) − E(X)E(Y)</div>
+    <div class="fml sm">ρ<sub>XY</sub> = Cov(X, Y) / √(D(X) · D(Y))　，　|ρ| ≤ 1</div>
+    <div class="fml sm">D(X ± Y) = D(X) + D(Y) ± 2Cov(X, Y)</div>
+    <p class="sub">注意：<b>D(X±Y) 只有在 X、Y 独立（或不相关）时才能直接相加</b>。不独立时必须带 2Cov 那一项，这是送分/送命的分界线。</p>
+
+    <h4>不相关与独立（概念题最爱考）</h4>
+    <figure class="fig"><img src="assets/kira/k67.jpg" alt="不相关与独立"><figcaption><b>原讲义第 67 页</b>｜X、Y 不相关的四个等价命题；例 4-9 用 D(X−Y)=D(X)+D(Y) 反推</figcaption></figure>
+    <p><b>X 与 Y 不相关，等价于下面四句话（讲义 p67 原文）</b>：</p>
+    <div class="fml sm">Cov(X, Y) = 0　⟺　ρ<sub>XY</sub> = 0　⟺　E(XY) = E(X)E(Y)　⟺　D(X ± Y) = D(X) + D(Y)</div>
+    <div class="box err">
+      <p><b>但不能推出"独立"</b>。正确的包含关系是：</p>
+      <div class="fml sm">X、Y 独立 ⟹ X、Y 不相关（反之不成立）</div>
+      <p><b>例 4-9</b>（讲义 p67）：设 D(X−Y) = D(X) + D(Y)，则下列说法<b>不正确</b>的是：<br>
+      (A) D(X+Y) = D(X)+D(Y)　(B) E(XY) = E(X)E(Y)　(C) X 与 Y 不相关　(D) X 与 Y 独立</p>
+      <p>答案 <b>(D)</b>。因为 D(X−Y) = DX+DY 说明 Cov = 0 即不相关，(A)(B)(C) 都由四个等价命题推得，<b>只有"独立"推不出来</b>。</p>
+    </div>
+    <p class="sub">唯一能"不相关 ⇒ 独立"的情况是<b>二维正态分布</b>。<b>只有这一种</b>，别推广。</p>
+
+    <h3>K.9 大数定律与中心极限定理（讲义 p71~p72）</h3>
+
+    <p>这一块只考两个公式，但每年必有一道大题或填空。</p>
+
+    <h4>切比雪夫不等式</h4>
+    <div class="fml sm">P(|X − E(X)| ≥ ε) ≤ D(X) / ε<sup>2</sup>　，　等价写法 P(|X − E(X)| &lt; ε) ≥ 1 − D(X) / ε<sup>2</sup></div>
+    <p class="sub">用法极其固定：题目给 E、D 和一个 ε，让你<b>估计</b>某个概率的上下界。<b>它给的是界，不是准确值</b>——题目里出现"估计""至少""不超过"就是它。</p>
+
+    <h4>中心极限定理（标准化模板）</h4>
+    <p>X<sub>1</sub>, …, X<sub>n</sub> 独立同分布，E(X<sub>i</sub>) = μ、D(X<sub>i</sub>) = σ<sup>2</sup>，n 充分大时：</p>
+    <div class="fml sm">Σ<sub>i=1</sub><sup>n</sup> X<sub>i</sub> 近似 ~ N(nμ, nσ<sup>2</sup>)　⇒　(ΣX<sub>i</sub> − nμ) / (σ√n) 近似 ~ N(0, 1)</div>
+    <div class="fml sm">样本均值：P(X̄ ≤ a) = Φ( (a − μ) / (σ/√n) )</div>
+    <p><b>二项分布的正态近似</b>：X ~ B(n, p)，n 很大时 X 近似 ~ N(np, npq)，标准化后查 Φ 表。</p>
+    <div class="box tip">
+      <p><b>唯一要小心的</b>：用正态近似二项分布时，别忘<b>连续性修正</b>——P(X ≤ k) 写成 P(X &lt; k + 0.5)。讲义没强调这一步，但考试写不写都能得分，写了更稳。</p>
+    </div>
+
+    <figure class="fig"><img src="assets/kira/k71.jpg" alt="中心极限定理"><figcaption><b>原讲义第 71 页</b>｜通关题型 7：中心极限定理的标准化与查表</figcaption></figure>
+
+    <h3>K.10 数理统计基础：三大抽样分布（讲义 p73~p81）</h3>
+
+    <h4>基本概念</h4>
+    <p><b>总体</b>（研究对象的全体）→ <b>样本</b> X<sub>1</sub>, …, X<sub>n</sub>（独立同分布，与总体同分布）→ <b>统计量</b>（不含未知参数的样本函数）。</p>
+    <div class="fml sm">样本均值 X̄ = (1/n) Σ X<sub>i</sub>　；　样本方差 S<sup>2</sup> = (1/(n−1)) Σ (X<sub>i</sub> − X̄)<sup>2</sup></div>
+    <p class="sub"><b>分母是 n − 1 不是 n</b>，这是为了无偏。<b>E(X̄) = μ，D(X̄) = σ<sup>2</sup>/n，E(S<sup>2</sup>) = σ<sup>2</sup></b>——这三条要背到条件反射。</p>
+
+    <h4>三大分布</h4>
+    <table>
+      <thead><tr><th>分布</th><th>构造</th><th>主要用途</th></tr></thead>
+      <tbody>
+        <tr><td>χ<sup>2</sup>(n)</td><td>n 个标准正态的平方和：Z<sub>1</sub><sup>2</sup> + … + Z<sub>n</sub><sup>2</sup></td><td>方差的区间估计与检验</td></tr>
+        <tr><td>t(n)</td><td>Z / √(χ<sup>2</sup>(n) / n)，Z 与 χ<sup>2</sup> 独立</td><td>σ 未知时均值的估计与检验</td></tr>
+        <tr><td>F(n<sub>1</sub>, n<sub>2</sub>)</td><td>(χ<sup>2</sup>(n<sub>1</sub>)/n<sub>1</sub>) / (χ<sup>2</sup>(n<sub>2</sub>)/n<sub>2</sub>)</td><td>两个方差之比的检验</td></tr>
+      </tbody>
+    </table>
+
+    <h4>正态总体的三条必背结论</h4>
+    <div class="fml sm">X̄ ~ N(μ, σ<sup>2</sup>/n)　⇒　(X̄ − μ) / (σ/√n) ~ N(0, 1)</div>
+    <div class="fml sm">(n − 1) S<sup>2</sup> / σ<sup>2</sup> ~ χ<sup>2</sup>(n − 1)</div>
+    <div class="fml sm">(X̄ − μ) / (S/√n) ~ t(n − 1)</div>
+    <p class="sub">这三条就是后面<b>区间估计和假设检验的全部弹药</b>：σ 已知用第一条（u 检验），σ 未知用第三条（t 检验），碰方差用第二条（χ<sup>2</sup>）。</p>
+
+    <h3>K.11 参数估计：矩估计·最大似然·区间估计（讲义 p82~p93）</h3>
+
+    <h4>矩估计（三步，机械执行）</h4>
+    <ol>
+      <li>算总体的 <b>E(X)</b>（含未知参数 θ 的表达式）；</li>
+      <li>令 <b>样本一阶矩 = 总体一阶矩</b>，即 <b>X̄ = E(X)</b>；</li>
+      <li>解这个方程，得到 <b>θ̂</b>。</li>
+    </ol>
+    <p class="sub">有两个未知参数时，加一条二阶矩：<b>E(X²) 对应 (1/n)ΣX<sub>i</sub><sup>2</sup></b>，联立解。</p>
+
+    <div class="box exam">
+      <p><b>例 6-1</b>（讲义 p82）：设总体 X 的分布律含未知参数 θ（0 &lt; θ &lt; 1），样本值为 <b>3, 1, 3, 0, 3, 1, 2, 3</b>，求 θ 的矩估计值。</p>
+      <p><b>第一步</b>，先算样本均值：X̄ = (3+1+3+0+3+1+2+3) / 8 = 16 / 8 = <b>2</b>。</p>
+      <p><b>第二步</b>，按该分布律算出 E(X) 关于 θ 的表达式（见配图／教材该表）。</p>
+      <p><b>第三步</b>，令 E(X) = 2，解出 θ̂。</p>
+      <p class="sub">这题的分布律具体数字以讲义 p82 原表为准（表里是 θ²、2θ(1−θ)、(1−2θ) 三档）。<b>你只需要记住"先算 X̄，再令 E(X) = X̄"这个动作</b>，参数表照抄就行。</p>
+    </div>
+
+    <h4>最大似然估计（四步，也是最机械的）</h4>
+    <ol>
+      <li>写出似然函数 <b>L(θ) = ∏ f(x<sub>i</sub>; θ)</b>（离散型用 ∏ P(X = x<sub>i</sub>)）；</li>
+      <li>取对数 <b>ln L(θ)</b>（把乘积变成求和，这一步不能省）；</li>
+      <li>对 θ 求导，令 <b>d ln L / dθ = 0</b>；</li>
+      <li>解出 <b>θ̂</b>。</li>
+    </ol>
+    <p class="sub">如果 L(θ) 是单调的（比如均匀分布），求导无解，就<b>看 L 什么时候最大</b>——通常是取到观测值的最小值或最大值，这就是 U(a,b) 的 â = min(X<sub>i</sub>)、b̂ = max(X<sub>i</sub>) 的来历。</p>
+
+    <figure class="fig"><img src="assets/kira/k87.jpg" alt="矩估计与最大似然估计附表"><figcaption><b>原讲义第 87 页</b>｜附表：常见分布的矩估计量与最大似然估计量对照（0-1、B(n,p)、P(λ)、U(a,b)、E(λ) 全在里面）</figcaption></figure>
+
+    <table>
+      <thead><tr><th>X 服从</th><th>矩估计量</th><th>最大似然估计量</th></tr></thead>
+      <tbody>
+        <tr><td>0-1 分布（参数 p）</td><td>p̂ = X̄</td><td>p̂ = X̄</td></tr>
+        <tr><td>B(n, p)</td><td>p̂ = X̄ / n</td><td>p̂ = X̄ / n</td></tr>
+        <tr><td>P(λ)</td><td>λ̂ = X̄</td><td>λ̂ = X̄</td></tr>
+        <tr><td>E(λ)</td><td>λ̂ = 1 / X̄</td><td>λ̂ = 1 / X̄</td></tr>
+        <tr><td>U(a, b)</td><td>联立 E(X)=(a+b)/2、D(X)=(b−a)<sup>2</sup>/12 解出 a、b</td><td>â = min(X<sub>1</sub>,…,X<sub>n</sub>)，b̂ = max(X<sub>1</sub>,…,X<sub>n</sub>)</td></tr>
+      </tbody>
+    </table>
+    <p class="sub"><b>规律看这里就够</b>：凡是"参数等于期望"的（0-1、泊松、指数），矩估计和最大似然<b>答案一模一样</b>；只有均匀分布两者不同——矩估计用均值和方差反解，最大似然直接取最小/最大值。</p>
+
+    <h4>评价标准：无偏性与有效性</h4>
+    <div class="fml sm">无偏：E(θ̂) = θ　；　有效：两个无偏估计里 D(θ̂) 更小的那个更有效</div>
+    <p class="sub">考法就一句：<b>让你验证 E(θ̂) 是否等于 θ</b>。把 θ̂ 的表达式代入求期望，等于 θ 就无偏。</p>
+
+    <h4>区间估计（一个正态总体）</h4>
+    <div class="fml sm">σ 已知：X̄ ± u<sub>α/2</sub> · σ/√n</div>
+    <div class="fml sm">σ 未知：X̄ ± t<sub>α/2</sub>(n − 1) · S/√n</div>
+    <p class="sub">置信水平 1 − α，所以 <b>α = 0.05 时查 u<sub>0.025</sub> = 1.96</b>（双侧）。<b>先把类型判死（σ 知不知），再套对应公式</b>，这是唯一的分水岭。</p>
+
+    <figure class="fig"><img src="assets/kira/k90.jpg" alt="区间估计公式"><figcaption><b>原讲义第 90 页</b>｜通关题型 Ⅳ：区间估计（一个正态总体）——"判类型+套公式"，含 σ 已知/未知两套公式与上分位点定义</figcaption></figure>
+
+    <div class="box warn">
+      <p><b>例 6-8</b>（讲义 p90）：某零件长度 X ~ N(μ, 0.06)，抽 6 只测得 <b>14.6, 15.1, 14.9, 14.8, 15.2, 15.1</b>，求置信度 0.95 的置信区间（已知 u<sub>0.025</sub> = 1.96）。</p>
+      <p><b>判类型</b>：σ<sup>2</sup> = 0.06 <b>已知</b> ⇒ 用 u 公式。</p>
+      <p><b>算 X̄</b>：(14.6+15.1+14.9+14.8+15.2+15.1) / 6 = 89.7 / 6 = <b>14.95</b>。</p>
+      <p><b>算半宽</b>：σ = √0.06 ≈ 0.245，σ/√n = 0.245/√6 ≈ 0.1，<b>1.96 × 0.1 = 0.196</b>。</p>
+      <p><b>结论</b>：置信区间 = [14.95 − 0.196, 14.95 + 0.196] = <b>[14.754, 15.146]</b>。</p>
+    </div>
+
+    <h3>K.12 假设检验：判类型 + 套公式（讲义 p94~p98）</h3>
+
+    <h4>核心思想：小概率事件原理</h4>
+    <p><b>在一次试验中，小概率事件几乎不会发生</b>（讲义 p94）。所以：如果原假设 H<sub>0</sub> 成立时，"观测到的结果"是个小概率事件，那我们就<b>怀疑 H<sub>0</sub> 不成立</b>——这就是拒绝。</p>
+    <p class="sub">两类错误：<b>第一类错误</b>（H<sub>0</sub> 真却被拒绝）= α，叫"弃真"；<b>第二类错误</b>（H<sub>0</sub> 假却没拒绝）= β，叫"取伪"。<b>α 就是显著性水平</b>，由你事先定，通常是 0.05。</p>
+
+    <h4>四个步骤（背下来照抄）</h4>
+    <ol>
+      <li><b>设假设</b>：写出 H<sub>0</sub> 与 H<sub>1</sub>（注意等号永远在 H<sub>0</sub> 里）；</li>
+      <li><b>选统计量</b>：看题目给什么——σ 已知用 u，σ 未知用 t，问方差用 χ<sup>2</sup>；</li>
+      <li><b>定拒绝域</b>：按 H<sub>1</sub> 的方向（双侧 / 右侧 / 左侧）查分位点；</li>
+      <li><b>算并判断</b>：把样本值代进去，落在拒绝域就拒绝 H<sub>0</sub>，否则不拒绝。</li>
+    </ol>
+
+    <h4>均值 μ 的检验</h4>
+    <table>
+      <thead><tr><th>情形</th><th>检验统计量</th><th>H<sub>1</sub>: μ ≠ μ<sub>0</sub>（双侧）</th><th>H<sub>1</sub>: μ &gt; μ<sub>0</sub>（右侧）</th></tr></thead>
+      <tbody>
+        <tr><td>σ<sup>2</sup> 已知</td><td>u = (X̄ − μ<sub>0</sub>) / (σ/√n) ~ N(0,1)</td><td>|u| &gt; u<sub>α/2</sub></td><td>u &gt; u<sub>α</sub></td></tr>
+        <tr><td>σ<sup>2</sup> 未知</td><td>t = (X̄ − μ<sub>0</sub>) / (S/√n) ~ t(n−1)</td><td>|t| &gt; t<sub>α/2</sub>(n−1)</td><td>t &gt; t<sub>α</sub>(n−1)</td></tr>
+      </tbody>
+    </table>
+
+    <h4>方差 σ<sup>2</sup> 的检验（χ<sup>2</sup> 检验）</h4>
+    <div class="fml sm">H<sub>0</sub>: σ<sup>2</sup> = σ<sub>0</sub><sup>2</sup>　⇒　χ<sup>2</sup> = (n − 1) S<sup>2</sup> / σ<sub>0</sub><sup>2</sup> ~ χ<sup>2</sup>(n − 1)　（μ 未知时）</div>
+    <div class="fml sm">μ 已知时直接用 χ<sup>2</sup> = Σ (X<sub>i</sub> − μ)<sup>2</sup> / σ<sub>0</sub><sup>2</sup> ~ χ<sup>2</sup>(n)</div>
+    <p class="sub"><b>关键区别</b>：μ 未知分母用 S<sup>2</sup>、自由度 n − 1；μ 已知分母用 σ<sub>0</sub><sup>2</sup> 配 (X<sub>i</sub> − μ)<sup>2</sup>、自由度 n。<b>自由度比公式更容易错，特别注意</b>。</p>
+
+    <figure class="fig"><img src="assets/kira/k98.jpg" alt="方差检验"><figcaption><b>原讲义第 98 页</b>｜通关题型 3：方差的检验（三种 H<sub>1</sub> 方向对应的拒绝域），附例 7-5 概念题</figcaption></figure>
+
+    <div class="box warn">
+      <p><b>例 7-4</b>（讲义 p98）：总体 X ~ N(μ, σ<sup>2</sup>)，μ 未知，X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub> 为样本，检验 H<sub>0</sub>: σ<sup>2</sup> = 1，H<sub>1</sub>: σ<sup>2</sup> ≠ 1，采用的检验统计量是？</p>
+      <p>答：μ 未知 ⇒ <b>χ<sup>2</sup> = (n − 1) S<sup>2</sup> / σ<sub>0</sub><sup>2</sup> = 2S<sup>2</sup> / 1</b>（n = 3），拒绝域 |χ<sup>2</sup>| 落在 χ<sup>2</sup><sub>α/2</sub>(2) 两侧之外。</p>
+    </div>
+    <div class="box exam">
+      <p><b>例 7-5 概念题</b>（讲义 p98）：在一个确定的假设检验中，与判断结果相关的因素有（　）<br>
+      (A) 样本值与样本容量　(B) 显著性水平 α　(C) 检验统计量　(D) A、B、C 同时成立</p>
+      <p>答案 <b>(D)</b>。<b>样本值</b>决定统计量的计算值、<b>样本容量</b>决定自由度、<b>α</b> 决定临界值、<b>检验统计量</b>决定比较的对象——缺一个都判不出来。</p>
+    </div>
+
+    <h4>一整章的收尾：判类型 + 套公式</h4>
+    <p>讲义最后一页的标题就是这四个字。整章假设检验<b>只需要一张判断表</b>（下图 p95 的小概率事件与检验流程）：</p>
+    <figure class="fig"><img src="assets/kira/k95.jpg" alt="均值双侧检验"><figcaption><b>原讲义第 95 页</b>｜通关题型 1：均值 μ 的双侧检验完整流程（设假设 → 选统计量 → 定拒绝域 → 判断）</figcaption></figure>
+
+    <h3>K.13 这条线怎么用：只剩一两天就这么排</h3>
+
+    <table>
+      <thead>
+      <tr><th>时间</th><th>做什么</th><th>对应</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><b>第 1 小时</b></td><td>六种事件关系 + 四大运算律 + 概率四条性质 + 减法公式。<b>动手抄一遍例 1-1 三道题</b></td><td>§K.2</td></tr>
+      <tr><td><b>第 2 小时</b></td><td>条件概率 + 乘法公式 + 全概率 + 贝叶斯。<b>重点练"设事件"</b>，把讲义里每道全概率题的 A₁A₂ 和 B 写出来</td><td>§K.2.5、§K.5</td></tr>
+      <tr><td><b>第 3 小时</b></td><td>互斥 vs 独立 + 概率不等式 6 条 + 抽签原理。这三块全是<b>选择判断题</b>，背完就能拿分</td><td>§K.3、§K.4、§K.5 末</td></tr>
+      <tr><td><b>第 4 小时</b></td><td>随机变量分类 + 分布函数四性质 + P{X≤a} 与 P{X&lt;a} 的区别</td><td>§K.6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box info">
+      <span class="t">📎 关于原讲义</span>
+      上面每张图都来自《一高数·概率统计 4 小时速通课》讲义（Kira 老师，98 页）。<b>空白截图版</b>的意思是：幻灯片上那些例题的手写解答部分是空着的，留给听课的人自己填 —— 所以你要看解答，就用本页 §K.2.4 我补的那三道，以及 §2、§3 里的完整解法。<br>
+      原始 PDF 在 <code>E:\BaiduNetdiskDownload\</code> 下，想对照就直接打开看。
+    </div>
+
+<h3>K.14 全 98 页题型总索引（对回原讲义页码）</h3>
+
+    <p>下面这张表把整本讲义按模块切开，<b>你做题卡住时先查表定位到页码，再翻 PDF 看原图</b>，比从头翻快得多。</p>
+
+    <table>
+      <thead><tr><th>模块</th><th>讲义页</th><th>内容</th><th>本站对应</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>一、随机事件与概率</b></td>
+          <td>p1 ~ p16</td>
+          <td>事件关系与运算律（韦恩图）、概率四条性质、条件概率与乘法公式、概率不等式、事件独立性、互斥 vs 独立、全概率与贝叶斯、设事件、抽签原理</td>
+          <td><a href="#kira">K.1 ~ K.5</a>；知识点详解见 <a href="#s1">§1 ~ §2</a></td>
+        </tr>
+        <tr>
+          <td><b>二、一维随机变量</b></td>
+          <td>p17 ~ p45</td>
+          <td>分布函数 F(x) 四种求法、离散型（古典概型·二项·几何·0-1·泊松）、连续型（均匀·指数·正态）、随机变量函数 Y=g(X) 的分布</td>
+          <td><a href="#kira">K.6</a> + <a href="#s3">§3</a></td>
+        </tr>
+        <tr>
+          <td><b>三、二维随机变量</b></td>
+          <td>p46 ~ p58</td>
+          <td>二维离散型（画表格求联合）、二维连续型（二重积分·边缘密度·条件密度）、二维均匀分布（面积之比）、最大最小值分布</td>
+          <td><a href="#kira">K.7</a> + <a href="#s4">§4</a></td>
+        </tr>
+        <tr>
+          <td><b>四、数字特征</b></td>
+          <td>p59 ~ p70</td>
+          <td>期望与方差的定义和公式、常见分布期望方差总表、协方差与相关系数、不相关与独立的四个等价命题</td>
+          <td><a href="#kira">K.8</a> + <a href="#s5">§5</a></td>
+        </tr>
+        <tr>
+          <td><b>五、极限定理</b></td>
+          <td>p71 ~ p72</td>
+          <td>切比雪夫不等式、中心极限定理、二项分布的正态近似</td>
+          <td><a href="#kira">K.9</a> + <a href="#s6">§6</a></td>
+        </tr>
+        <tr>
+          <td><b>六、数理统计基础</b></td>
+          <td>p73 ~ p81</td>
+          <td>总体·样本·统计量、样本均值与样本方差、三大抽样分布（χ²、t、F）、正态总体的三条必背结论</td>
+          <td><a href="#kira">K.10</a> + <a href="#s7">§7</a></td>
+        </tr>
+        <tr>
+          <td><b>七、参数估计</b></td>
+          <td>p82 ~ p93</td>
+          <td>矩估计三步、最大似然四步、常见分布两种估计附表、无偏性与有效性、一个正态总体的区间估计</td>
+          <td><a href="#kira">K.11</a> + <a href="#s8">§8</a></td>
+        </tr>
+        <tr>
+          <td><b>八、假设检验</b></td>
+          <td>p94 ~ p98</td>
+          <td>小概率事件原理、两类错误、均值 μ 的双侧/单侧检验（u / t）、方差 σ² 的 χ² 检验、概念题</td>
+          <td><a href="#kira">K.12</a> + <a href="#s9">§9</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="box info">
+      <p><b>这张表的用法</b>：考前只剩几小时的时候，<b>别按页码顺序翻</b>。先看第三列——哪个模块的词你不认识，就去那个模块；能说出"这题是哪个题型"的，直接跳到对应 K 小节看模板，不用回 PDF。</p>
+      <p class="sub">整本讲义里<b>真正需要动手算的只有 8 个模块、约 30 个题型</b>，剩下的页都是同一题型的例题和变式。数清了这一点，98 页就不可怕了。</p>
+    </div>
+
+                <h2 id="s1">1. 事件的运算与概率的性质 <span class="tag must">必考</span></h2>
+
+    <h3>1.1 三个运算，背下来就能做选择题</h3>
+    <p>A∪B（和事件）＝ A 或 B 至少一个发生；A∩B 或 AB（积事件）＝ 同时发生；A−B ＝ A 发生且 B 不发生 ＝ A∩B̄。</p>
+    <p>德摩根律（考试爱考，因为容易记反）：</p>
+    <div class="fml">A∪B 的逆 = Ā ∩ B̄　　A∩B 的逆 = Ā ∪ B̄</div>
+    <p class="sub">口诀：<b>"并的逆变交，交的逆变并，每一块都加杠"</b>。</p>
+
+    <h3>1.2 概率的四条基本性质</h3>
+    <div class="fml sm">0 ≤ P(A) ≤ 1　；　P(Ω)=1，P(∅)=0</div>
+    <div class="fml sm">P(Ā) = 1 − P(A)</div>
+    <div class="fml sm">P(A∪B) = P(A) + P(B) − P(AB)（加法公式）</div>
+    <div class="fml sm">A⊂B ⇒ P(B−A) = P(B) − P(A)</div>
+    <p>三事件的加法公式（考过就送分）：</p>
+    <div class="fml sm">P(A∪B∪C) = P(A)+P(B)+P(C) − P(AB) − P(AC) − P(BC) + P(ABC)</div>
+    <p class="sub">规律：单个加、两两减、三个加。符号按"+" "−" "+" 交替。</p>
+
+    <h3>1.3 古典概型：数数就能算</h3>
+    <p><b>适用条件</b>：样本空间有限 + 每个基本事件等可能。<b>公式</b>：</p>
+    <div class="fml">P(A) = A 包含的基本事件数 ÷ 基本事件总数 = m / n</div>
+    <p>难点从来不是公式，是<b>数数</b>。所以排列组合必须会：</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>情形</th><th>问法关键词</th><th>公式</th></tr></thead>
+      <tbody>
+        <tr><td>排列（有序，不放回）</td><td>"排列""顺序不同算不同"</td><td>A(n,m) = n!/(n−m)!</td></tr>
+        <tr><td>组合（无序，不放回）</td><td>"任取 m 个""选出"</td><td>C(n,m) = n!/[m!(n−m)!]</td></tr>
+        <tr><td>可重复排列</td><td>"有放回""可重复"</td><td>n<sup>m</sup></td></tr>
+        <tr><td>全排列</td><td>n 个不同元素排成一列</td><td>n!</td></tr>
+        <tr><td>分组（平均分组）</td><td>"分成 k 组每组 m 个"</td><td>C(n,m)·C(n−m,m)…÷ k!</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box tip">
+      <span class="t">✅ 三种"抽球"模型，见到就套</span>
+      <b>① 有放回</b>：每次独立，用二项分布思想。<b>② 不放回有序</b>：用排列算。<b>③ 不放回无序</b>：用组合算。<br>
+      典型题："袋中 3 红 2 白，任取 2 个，求恰有 1 红的概率" → 分母 C(5,2)=10，分子 C(3,1)C(2,1)=6，答案 0.6。
+    </div>
+
+    <details class="qa">
+      <summary>例题 1-1（古典概型）：10 件产品中有 3 件次品，任取 4 件，求恰好 2 件次品的概率。</summary>
+      <div class="a">
+        <p>总数：从 10 件取 4 件，C(10,4) = 210。</p>
+        <p>有利：3 件次品取 2 件 C(3,2)=3；7 件正品取 2 件 C(7,2)=21。乘起来 3×21 = 63。</p>
+        <div class="fml sm">P = 63/210 = 0.3</div>
+        <p class="sub">写成 C(3,2)C(7,2)/C(10,4) 就是满分写法。注意"恰好"和"至少"不一样，至少 2 件要算 2 件 + 3 件 + 4 件。</p>
+      </div>
+    </details>
+
+    <h2 id="s2">2. 条件概率 · 乘法 · 全概率 · 贝叶斯 <span class="tag must">必考，几乎年年一道大题</span></h2>
+
+    <h3>2.1 条件概率的定义</h3>
+    <div class="fml">P(A|B) = P(AB) / P(B)，要求 P(B) &gt; 0</div>
+    <p class="sub">人话：把"B 已经发生"当成新的世界，在这个新世界里重新算比例。所以分母从 1 变成 P(B)。</p>
+
+    <h3>2.2 乘法公式（把"且"拆成"先…再…"）</h3>
+    <div class="fml sm">P(AB) = P(B)·P(A|B) = P(A)·P(B|A)</div>
+    <div class="fml sm">P(ABC) = P(A)·P(B|A)·P(C|AB)</div>
+    <p class="sub">用途：题目说"依次""连续""第一步成功后再…"的时候，一路乘下去。</p>
+
+    <h3>2.3 全概率公式（分情况讨论）</h3>
+    <p>如果 B₁, B₂, …, Bₙ 是一组<b>互斥且穷尽</b>的情况（称为完备事件组 / 划分），那么：</p>
+    <div class="fml">P(A) = Σᵢ P(Bᵢ)·P(A|Bᵢ)</div>
+    <div class="box info">
+      <span class="t">💡 怎么识别"该用全概率"</span>
+      题目里有<b>两个阶段的动作</b>：先是"从某个来源/工厂/箱子里取"，再是"取出后判断结果"。你手上只有"每个来源内部的结果概率"，想求"总体结果概率"，就用全概率。<br>
+      <b>画树状图</b>最快：第一层是来源 Bᵢ，第二层是结果 A，每条路径的概率 = 分支概率相乘，最后把所有到 A 的路径加起来。
+    </div>
+
+    <h3>2.4 贝叶斯公式（倒推：结果已知，问来源）</h3>
+    <div class="fml">P(Bⱼ|A) = P(Bⱼ)P(A|Bⱼ) ÷ Σᵢ P(Bᵢ)P(A|Bᵢ)</div>
+    <p class="sub">人话：<b>全概率是"由因求果"，贝叶斯是"由果溯因"</b>。分母就是你刚用全概率算出来的 P(A)，分子是"这一条路径"的概率。所以做贝叶斯题，<b>先算全概率，再取其中一项</b>，绝不会错。</p>
+
+    <details class="qa">
+      <summary>例题 2-1（经典工厂题）：某厂三台机器生产同种零件，产量占比 25%、35%、40%，次品率分别为 5%、4%、2%。(1) 任取一件是次品的概率；(2) 已知是次品，它来自第一台机器的概率。</summary>
+      <div class="a">
+        <p>设 Bᵢ = "来自第 i 台"，A = "是次品"。已知 P(B₁)=0.25, P(B₂)=0.35, P(B₃)=0.40；P(A|B₁)=0.05, P(A|B₂)=0.04, P(A|B₃)=0.02。</p>
+        <p><b>(1) 全概率：</b></p>
+        <div class="fml sm">P(A) = 0.25×0.05 + 0.35×0.04 + 0.40×0.02 = 0.0125+0.014+0.008 = 0.0345</div>
+        <p><b>(2) 贝叶斯：</b></p>
+        <div class="fml sm">P(B₁|A) = 0.0125 / 0.0345 ≈ 0.3623</div>
+        <p class="sub">书写规范：必须写出"设…为…"和四个已知概率，这是评分点。分母千万别自己重新算，直接用 (1) 的结果。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例题 2-2（连续抽取，考乘法公式）：一批产品次品率 10%，不放回地连取 3 件，求 3 件全是正品的概率。</summary>
+      <div class="a">
+        <p>设 Aᵢ = 第 i 件是正品，i=1,2,3。P(A₁)=0.9，P(A₂|A₁)=89/99，P(A₃|A₁A₂)=88/98。</p>
+        <div class="fml sm">P(A₁A₂A₃) = 0.9 × 89/99 × 88/98 ≈ 0.7265</div>
+        <p class="sub">如果改成"有放回"，就是 0.9³ = 0.729。两次结果接近但不等 —— 这个对比常被出成判断题。</p>
+      </div>
+    </details>
+
+    <h3>2.5 独立性与伯努利概型</h3>
+    <div class="fml sm">A、B 独立 ⇔ P(AB) = P(A)P(B) ⇔ P(A|B) = P(A)</div>
+    <p>三个事件相互独立要满足<b>四个等式</b>（两两独立 + 三个同时），只满足两两不算相互独立。这是经典判断题。</p>
+    <p><b>n 重伯努利概型</b>：每次试验只有成功/失败，成功概率 p，独立重复 n 次，则恰好成功 k 次的概率：</p>
+    <div class="fml">P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</div>
+    <p class="sub">"至少成功一次" = 1 − (1−p)ⁿ，这个技巧能省一半计算。</p>
+
+    <h2 id="s3">3. 一维随机变量及其分布 <span class="tag must">必考</span></h2>
+
+    <h3>3.1 离散型：分布律</h3>
+    <p>把每个取值和它的概率列成表，两个要求：<b>每个 pᵢ ≥ 0，且 Σpᵢ = 1</b>。求未知常数几乎必考：令总和 = 1 解方程。</p>
+    <p>求 P(X 落在某区间) = 把落在里面的 pᵢ 加起来。</p>
+
+    <h3>3.2 连续型：密度函数 f(x)</h3>
+    <p>三条性质，考试用来求未知参数：</p>
+    <div class="fml sm">① f(x) ≥ 0　② ∫<sub>−∞</sub><sup>+∞</sup> f(x)dx = 1　③ P(a&lt;X≤b) = ∫<sub>a</sub><sup>b</sup> f(x)dx</div>
+    <p>分布函数与密度的关系：</p>
+    <div class="fml sm">F(x) = ∫<sub>−∞</sub><sup>x</sup> f(t)dt　，　f(x) = F′(x)</div>
+    <div class="box err">
+      <span class="t">❌ 三个高频错误</span>
+      ① 连续型 P(X=a)=0，所以 P(a&lt;X&lt;b) 和 P(a≤X≤b) 一样 —— 但离散型不能这样。<br>
+      ② f(x) 可以大于 1（比如均匀分布 U(0,0.5) 的密度是 2），<b>密度不是概率</b>。<br>
+      ③ 求 F(x) 必须<b>分段写</b>：x 小于左端点时为 0，中间为积分，超过右端点时为 1。只写中间那段要扣分。
+    </div>
+
+    <details class="qa">
+      <summary>例题 3-1（求参数 + 求概率 + 求分布函数）：f(x) = c·x，当 0&lt;x&lt;2；其他为 0。求 c、P(0.5&lt;X&lt;1)、F(x)。</summary>
+      <div class="a">
+        <p><b>求 c：</b>∫₀² cx dx = c·[x²/2]₀² = 2c = 1 ⇒ c = 1/2。</p>
+        <p><b>求概率：</b>P(0.5&lt;X&lt;1) = ∫<sub>0.5</sub><sup>1</sup> (x/2)dx = [x²/4]<sub>0.5</sub><sup>1</sup> = 1/4 − 1/16 = 3/16 = 0.1875。</p>
+        <p><b>求 F(x) 分段：</b></p>
+        <div class="fml sm">F(x) = 0　(x ≤ 0)；　F(x) = x²/4　(0 &lt; x &lt; 2)；　F(x) = 1　(x ≥ 2)</div>
+        <p class="sub">验证：F 在 x=2 处连续且等于 1，说明算对了。养成"代入端点验证"的习惯。</p>
+      </div>
+    </details>
+
+    <h3>3.3 常见分布表 —— 这张表<b>必须默写</b></h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:120px">分布</th><th>记号</th><th>分布律 / 密度</th><th>E(X)</th><th>D(X)</th><th>什么场景</th></tr></thead>
+      <tbody>
+        <tr><td>0-1 分布</td><td>B(1,p)</td><td>P(X=1)=p, P(X=0)=1−p</td><td>p</td><td>p(1−p)</td><td>一次试验成功/失败</td></tr>
+        <tr><td>二项分布</td><td>B(n,p)</td><td>C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</td><td>np</td><td>np(1−p)</td><td>n 次独立重复，数成功次数</td></tr>
+        <tr><td>泊松分布</td><td>P(λ)</td><td>λᵏe<sup>−λ</sup>/k!</td><td>λ</td><td>λ</td><td>单位时间到达数、稀有事件计数</td></tr>
+        <tr><td>几何分布</td><td>G(p)</td><td>(1−p)ᵏ⁻¹p</td><td>1/p</td><td>(1−p)/p²</td><td>首次成功所需次数（无记忆性）</td></tr>
+        <tr><td>超几何</td><td>H(N,M,n)</td><td>C(M,k)C(N−M,n−k)/C(N,n)</td><td>nM/N</td><td>—</td><td>不放回抽样中的次品数</td></tr>
+        <tr><td>均匀分布</td><td>U(a,b)</td><td>f=1/(b−a)，a&lt;x&lt;b</td><td>(a+b)/2</td><td>(b−a)²/12</td><td>"等可能落在区间内"</td></tr>
+        <tr><td>指数分布</td><td>E(λ)</td><td>f=λe<sup>−λx</sup>，x&gt;0</td><td>1/λ</td><td>1/λ²</td><td>寿命、等待时间（无记忆性）</td></tr>
+        <tr><td>正态分布</td><td>N(μ,σ²)</td><td>f=(1/(√(2π)σ))e<sup>−(x−μ)²/(2σ²)</sup></td><td>μ</td><td>σ²</td><td>测量误差、大量独立因素叠加</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box tip">
+      <span class="t">✅ 记忆钩子</span>
+      <b>二项</b>：期望 np，方差 np(1−p)（"期望乘上失败率"）。<br>
+      <b>泊松</b>：期望 = 方差 = λ（唯一一个"两个数字一样"的）。<br>
+      <b>指数</b>：期望 1/λ，方差 1/λ²（方差是期望的平方）。<br>
+      <b>均匀</b>：期望取中点，方差 (b−a)²/12（12 = 一年 12 个月，好记）。<br>
+      <b>二项 → 泊松</b>：n 大 p 小，np=λ 时用泊松近似。<b>二项 → 正态</b>：np 和 n(1−p) 都大于 5 时用正态近似（要连续修正 ±0.5）。
+    </div>
+<h3>3.4 正态分布的标准化 —— 计算题的核心工具</h3>
+    <p>若 X ~ N(μ, σ²)，则 Z = (X−μ)/σ ~ N(0,1)，并且：</p>
+    <div class="fml">P(X ≤ a) = Φ((a−μ)/σ)　；　P(a &lt; X &lt; b) = Φ((b−μ)/σ) − Φ((a−μ)/σ)</div>
+    <div class="fml sm">对称性：Φ(−z) = 1 − Φ(z)　；　P(|X−μ| &lt; c) = 2Φ(c/σ) − 1</div>
+    <p class="sub">Φ 的值考试会给表（或用 Φ(1)=0.8413, Φ(2)=0.9772, Φ(3)=0.9987 这几个常见值）。<b>必须画一条钟形曲线标出所求区域</b>，比纯代数不容易错。</p>
+
+    <details class="qa">
+      <summary>例题 3-2（正态应用题）：某次考试成绩 X~N(70, 10²)。(1) 求及格率（≥60）；(2) 求前 15% 的分数线。</summary>
+      <div class="a">
+        <p><b>(1)</b> P(X≥60) = 1 − Φ((60−70)/10) = 1 − Φ(−1) = Φ(1) = 0.8413，即 84.13%。</p>
+        <p><b>(2)</b> 要求 P(X ≥ a) = 0.15，即 Φ((a−70)/10) = 0.85。查表 Φ(1.04) ≈ 0.8508，取 z ≈ 1.04。</p>
+        <div class="fml sm">a = 70 + 1.04×10 = 80.4 分</div>
+        <p class="sub">"求分位数"这类题永远反向查表：把概率转成 z，再用 x = μ + zσ 还原。</p>
+      </div>
+    </details>
+
+    <h2 id="s4">4. 二维随机变量 <span class="tag core">常考</span></h2>
+
+    <h3>4.1 联合分布、边缘分布</h3>
+    <p><b>离散型</b>：给一张二维表，行、列分别求和就是边缘分布（叫"边际分布"）。</p>
+    <p><b>连续型</b>：给 f(x,y)，边缘密度就是"把另一个变量积掉"：</p>
+    <div class="fml sm">f<sub>X</sub>(x) = ∫<sub>−∞</sub><sup>+∞</sup> f(x,y)dy　；　f<sub>Y</sub>(y) = ∫<sub>−∞</sub><sup>+∞</sup> f(x,y)dx</div>
+
+    <h3>4.2 独立性判定（几乎必考）</h3>
+    <div class="fml sm">X、Y 独立 ⇔ f(x,y) = f<sub>X</sub>(x)·f<sub>Y</sub>(y)（连续）　或　p<sub>ij</sub> = p<sub>i·</sub>·p<sub>·j</sub>（离散）</div>
+    <div class="box warn">
+      <span class="t">⚠️ 判独立最快的办法</span>
+      看联合密度的<b>定义域形状</b>：如果定义域是"矩形"（如 0&lt;x&lt;1, 0&lt;y&lt;2）且 f 能拆成"只含 x 的式子 × 只含 y 的式子"，就独立；<br>
+      如果是"三角形"或带 x、y 交叉项（如 0&lt;y&lt;x&lt;1），<b>一定不独立</b>。这一步不用算就能判，能省很多时间。
+    </div>
+
+    <details class="qa">
+      <summary>例题 4-1（判独立 + 求边缘）：f(x,y) = 2，0&lt;x&lt;1 且 0&lt;y&lt;x；其他为 0。求边缘密度并判断独立性。</summary>
+      <div class="a">
+        <p>定义域是三角形 0&lt;y&lt;x&lt;1，所以 <b>不独立</b>（直接判）。</p>
+        <p>f<sub>X</sub>(x) = ∫₀ˣ 2 dy = 2x，0&lt;x&lt;1；</p>
+        <p>f<sub>Y</sub>(y) = ∫<sub>y</sub>¹ 2 dx = 2(1−y)，0&lt;y&lt;1。</p>
+        <p>检验：f<sub>X</sub>(x)f<sub>Y</sub>(y) = 4x(1−y) ≠ 2，确实不独立。</p>
+        <p class="sub">注意积分限必须跟着定义域走，这是这题唯一的坑。</p>
+      </div>
+    </details>
+
+    <h3>4.3 协方差与相关系数</h3>
+    <div class="fml sm">Cov(X,Y) = E(XY) − E(X)E(Y)</div>
+    <div class="fml sm">D(X±Y) = D(X) + D(Y) ± 2Cov(X,Y)　；独立时 Cov=0，则 D(X±Y)=D(X)+D(Y)</div>
+    <div class="fml sm">ρ = Cov(X,Y) / (√D(X)·√D(Y))　，|ρ| ≤ 1</div>
+    <div class="box err">
+      <span class="t">❌ 一定要分清的两个结论</span>
+      <b>独立 ⇒ 不相关</b>（Cov=0），但<b>不相关 ⇏ 独立</b>（正态分布是例外：正态情况下两者等价）。<br>
+      这几乎是每张卷子都有的判断题，答案就这两句。
+    </div>
+
+    <h2 id="s5">5. 数字特征：期望、方差 <span class="tag must">必考，且是后面统计部分的地基</span></h2>
+
+    <h3>5.1 定义与计算</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:110px">类型</th><th>期望 E(X)</th><th>方差 D(X)</th></tr></thead>
+      <tbody>
+        <tr><td>离散型</td><td>Σ xᵢpᵢ</td><td>Σ (xᵢ−E(X))²pᵢ = Σxᵢ²pᵢ − [E(X)]²</td></tr>
+        <tr><td>连续型</td><td>∫ x·f(x)dx</td><td>∫ x²f(x)dx − [E(X)]²</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub"><b>手算永远用"平方的期望减期望的平方"</b>，比按定义减均值再平方快得多，也不容易算术出错。</p>
+
+    <h3>5.2 性质（考试最爱在这里出陷阱）</h3>
+    <div class="fml sm">E(aX+b) = aE(X) + b　；　E(X±Y) = E(X) ± E(Y)（<b>不需要独立</b>）</div>
+    <div class="fml sm">D(aX+b) = a²D(X)（<b>b 不影响方差</b>，a 要平方）</div>
+    <div class="fml sm">D(X) = E(X²) − [E(X)]²</div>
+    <div class="fml sm">独立时：E(XY) = E(X)E(Y)，D(X±Y) = D(X)+D(Y)</div>
+    <div class="box err">
+      <span class="t">❌ 最常见的丢分点</span>
+      D(X−Y) = D(X) + D(Y)（独立时），<b>不是</b> D(X) − D(Y)。因为方差永远是正的，减号消失。<br>
+      E(X²) ≠ [E(X)]²，两者差一个 D(X)。
+    </div>
+
+    <details class="qa">
+      <summary>例题 5-1（期望方差综合）：X 的分布律为 P(X=−1)=0.2, P(X=0)=0.3, P(X=1)=0.4, P(X=2)=0.1。求 E(X)、D(X)、E(2X+3)、D(2X+3)。</summary>
+      <div class="a">
+        <p>E(X) = (−1)(0.2)+0(0.3)+1(0.4)+2(0.1) = −0.2+0+0.4+0.2 = 0.4</p>
+        <p>E(X²) = 1(0.2)+0+1(0.4)+4(0.1) = 0.2+0.4+0.4 = 1.0</p>
+        <p>D(X) = 1.0 − 0.4² = 1.0 − 0.16 = 0.84</p>
+        <p>E(2X+3) = 2(0.4)+3 = 3.8；　D(2X+3) = 4×0.84 = 3.36</p>
+        <p class="sub">检查 Σpᵢ = 0.2+0.3+0.4+0.1 = 1 ✓。这一步一定要做，题目有时故意让概率和不为 1 好让你求未知数。</p>
+      </div>
+    </details>
+
+    <h3>5.3 切比雪夫不等式 <span class="tag hard">证明题常客</span></h3>
+    <p>对任意 ε &gt; 0：</p>
+    <div class="fml">P(|X − E(X)| ≥ ε) ≤ D(X)/ε²　，等价地　P(|X−E(X)| &lt; ε) ≥ 1 − D(X)/ε²</div>
+    <p class="sub">用途：只知道期望和方差、不知道分布时，估计概率的上下界。题目一般直接问"用切比雪夫不等式估计 P(|X−E(X)|&lt;ε) 的下界"。<b>证明题的写法</b>：从定义出发 → 用积分区域缩小 → 得不等式，三步。</p>
+
+    <h2 id="s6">6. 大数定律与中心极限定理 <span class="tag core">常考</span></h2>
+
+    <h3>6.1 切比雪夫大数定律（人话版）</h3>
+    <p>独立同分布、方差有限的随机变量，样本均值 X̄ 会"稳定地"靠近 μ。也就是：<b>样本量越大，平均值越准</b>。这就是"用样本估计总体"的理论依据。</p>
+
+    <h3>6.2 中心极限定理（列维-林德伯格）</h3>
+    <p>独立同分布，E(Xᵢ)=μ，D(Xᵢ)=σ²，则 n 充分大时：</p>
+    <div class="fml">ΣᵢXᵢ ≈ N(nμ, nσ²)　，　X̄ ≈ N(μ, σ²/n)</div>
+    <div class="box info">
+      <span class="t">💡 这类题固定三步</span>
+      ① 判断"求和"还是"平均" → 选对应的正态参数；<br>
+      ② 标准化 Z = (总和 − nμ)/(√n σ)；<br>
+      ③ 查 Φ 表，注意连续性修正（如果 X 是离散计数，边界要 ±0.5）。
+    </div>
+
+    <details class="qa">
+      <summary>例题 6-1（CLT 应用）：某零件重量独立同分布，μ=100g，σ=10g。求 100 个零件总重量超过 10200g 的概率。</summary>
+      <div class="a">
+        <p>设总和 T = ΣXᵢ，则 T ≈ N(100×100, 100×100) = N(10000, 100²)，即标准差 100。</p>
+        <div class="fml sm">P(T &gt; 10200) = 1 − Φ((10200−10000)/100) = 1 − Φ(2) = 1 − 0.9772 = 0.0228</div>
+        <p class="sub">注意这里导出的标准差是 √(nσ²) = √10000 = 100，不是 10。这是最常见的错。</p>
+      </div>
+    </details>
+
+    <h2 id="s7">7. 数理统计基础：三大抽样分布 <span class="tag core">常考</span></h2>
+
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">分布</th><th>构造</th><th>什么时候用</th></tr></thead>
+      <tbody>
+        <tr><td>χ²(n) 卡方</td><td>n 个标准正态的平方和</td><td>估计/检验<b>方差</b></td></tr>
+        <tr><td>t(n)</td><td>标准正态 ÷ √(χ²(n)/n)</td><td>σ 未知，估计/检验<b>均值</b>（小样本）</td></tr>
+        <tr><td>F(n₁,n₂)</td><td>两个 χ² 各除自由度再相除</td><td>比较<b>两个方差</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>常用结论（背下来，推导题会用到）：</p>
+    <div class="fml sm">X̄ ~ N(μ, σ²/n)　；(n−1)S²/σ² ~ χ²(n−1)　；(X̄−μ)/(S/√n) ~ t(n−1)</div>
+    <p class="sub">记法：<b>"均值的方差要除以 n，方差的自由度是 n−1"</b>。</p>
+
+    <h2 id="s8">8. 参数估计 <span class="tag must">必考一道大题</span></h2>
+
+    <h3>8.1 矩估计法（最简单，先做这个）</h3>
+    <p>步骤：① 用样本均值 <b>X̄ = (1/n)ΣXᵢ</b> 去等于理论期望 E(X)；② 如果两个参数，再加"样本二阶矩 = E(X²)"；③ 解方程组。</p>
+
+    <h3>8.2 最大似然估计（MLE，考得最多）</h3>
+    <p>四步法，务必按顺序写，每一步都是分：</p>
+    <ol>
+      <li><b>写似然函数</b> L(θ) = ∏ᵢ f(xᵢ;θ)（离散型就是 ∏P(X=xᵢ)）</li>
+      <li><b>取对数</b> lnL(θ) = Σ ln f(xᵢ;θ) —— 把乘积变加法，这是关键一步</li>
+      <li><b>对 θ 求导，令导数为 0</b>，解出 θ̂</li>
+      <li><b>验二阶导小于 0</b>（说明是极大值），写出结论</li>
+    </ol>
+
+    <details class="qa">
+      <summary>例题 8-1（MLE 标准题）：总体 X 服从参数为 λ 的指数分布，密度 f(x)=λe<sup>−λx</sup>(x&gt;0)。样本 x₁,…,xₙ，求 λ 的最大似然估计。</summary>
+      <div class="a">
+        <p><b>① 似然：</b>L(λ) = ∏ λe<sup>−λxᵢ</sup> = λⁿ e<sup>−λΣxᵢ</sup></p>
+        <p><b>② 取对数：</b>lnL = n lnλ − λΣxᵢ</p>
+        <p><b>③ 求导令零：</b>dlnL/dλ = n/λ − Σxᵢ = 0 ⇒ λ̂ = n / Σxᵢ = 1/X̄</p>
+        <p><b>④ 二阶导</b> = −n/λ² &lt; 0，故为极大值点。</p>
+        <div class="fml sm">结论：λ̂ = 1/X̄</div>
+        <p class="sub">规律：指数分布 λ̂ = 1/X̄；泊松分布 λ̂ = X̄；正态 μ̂ = X̄，σ̂² = (1/n)Σ(xᵢ−X̄)²（注意 MLE 的方差分母是 n，不是 n−1）。</p>
+      </div>
+    </details>
+
+    <h3>8.3 无偏性（证明题）</h3>
+    <div class="fml sm">θ̂ 无偏 ⇔ E(θ̂) = θ</div>
+    <p>重要结论（直接背）：<b>X̄ 是 μ 的无偏估计；S² = (1/(n−1))Σ(Xᵢ−X̄)² 是 σ² 的无偏估计</b>。而 (1/n)Σ(Xᵢ−X̄)² 是有偏的（偏小），这就是为什么样本方差要除以 n−1。</p>
+    <p class="sub">证明模板：E(S²) = (1/(n−1))E[Σ(Xᵢ−X̄)²] = (1/(n−1))[ΣE(Xᵢ²) − nE(X̄²)] = … = σ²。考场上写出前两步就能拿大半分。</p>
+
+    <h3>8.4 区间估计（正态总体，σ 已知/未知两种）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:170px">估计对象</th><th>条件</th><th>置信区间（置信度 1−α）</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2">均值 μ</td><td>σ 已知</td><td>X̄ ± z<sub>α/2</sub> · σ/√n</td></tr>
+        <tr><td>σ 未知</td><td>X̄ ± t<sub>α/2</sub>(n−1) · S/√n</td></tr>
+        <tr><td>方差 σ²</td><td>μ 未知</td><td>[ (n−1)S²/χ²<sub>α/2</sub>(n−1) , (n−1)S²/χ²<sub>1−α/2</sub>(n−1) ]</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub">常用分位数：z<sub>0.025</sub>=1.96，z<sub>0.05</sub>=1.645，z<sub>0.005</sub>=2.58。这三个数值背下来能省大量查表时间。</p>
+
+    <h2 id="s9">9. 假设检验 <span class="tag must">必考一道大题</span></h2>
+
+    <h3>9.1 固定六步（照抄格式就是分）</h3>
+    <ol>
+      <li><b>提出假设</b>：H₀: μ = μ₀；H₁: μ ≠ μ₀（双侧）或 μ &gt; μ₀ / μ &lt; μ₀（单侧）</li>
+      <li><b>选统计量</b>：σ 已知用 Z=(X̄−μ₀)/(σ/√n)；σ 未知用 t=(X̄−μ₀)/(S/√n) ~ t(n−1)</li>
+      <li><b>给定显著性水平 α</b>（常见 0.05），查临界值（双侧取 α/2）</li>
+      <li><b>计算统计量的实测值</b></li>
+      <li><b>比较并下结论</b>：|实测值| &gt; 临界值 → 拒绝 H₀</li>
+      <li><b>写成人话结论</b>："在 α=0.05 下，认为该批产品平均重量与标准值有显著差异"</li>
+    </ol>
+
+    <div class="box warn">
+      <span class="t">⚠️ 两类错误（必出选择/填空）</span>
+      <b>第一类错误（弃真）</b>：H₀ 为真却拒绝了，概率 = α。<br>
+      <b>第二类错误（取伪）</b>：H₀ 为假却接受了，概率 = β。<br>
+      样本量 n 增大，α、β 可以同时减小 —— 这句话几乎每年考。
+    </div>
+
+    <details class="qa">
+      <summary>例题 9-1（t 检验完整写法）：某厂袋装糖标准净重 500g，抽查 9 袋得 X̄=498g，S=6g。设重量服从正态，α=0.05，检验净重是否达标（t<sub>0.025</sub>(8)=2.306）。</summary>
+      <div class="a">
+        <p><b>①</b> H₀: μ=500；H₁: μ≠500</p>
+        <p><b>②</b> σ 未知、n=9 小样本 ⇒ 用 t 统计量：t = (X̄−μ₀)/(S/√n)</p>
+        <p><b>③</b> α=0.05，双侧，自由度 8，临界值 t<sub>0.025</sub>(8)=2.306</p>
+        <p><b>④</b> t = (498−500)/(6/3) = −2/2 = −1</p>
+        <p><b>⑤</b> |−1| = 1 &lt; 2.306，<b>不拒绝 H₀</b></p>
+        <p><b>⑥</b> 结论：在显著性水平 0.05 下，没有充分证据认为平均净重偏离 500g。</p>
+        <p class="sub">注意 S/√n 里的 n 要开根号：√9=3。这一步错的人最多。</p>
+      </div>
+    </details>
+
+    <h2>10. 五类计算题的"抄写模板"</h2>
+
+    <div class="card">
+      <h4 style="margin-top:0">模板 A：全概率 + 贝叶斯</h4>
+      <p class="sub">设 B₁…Bₙ 为完备事件组 → 写出 P(Bᵢ) 和 P(A|Bᵢ) → P(A)=ΣP(Bᵢ)P(A|Bᵢ) → P(Bⱼ|A)=分子/分母。</p>
+      <h4>模板 B：随机变量求分布</h4>
+      <p class="sub">先定 X 的所有可能取值 → 逐个算概率 → 验证 Σ=1 → 若求 F(x)，分三段写。</p>
+      <h4>模板 C：二维求边缘 + 判独立</h4>
+      <p class="sub">先画定义域 → 积掉另一个变量（注意积分限）→ 相乘比较 → 说明是否独立。</p>
+      <h4>模板 D：矩估计 / 最大似然</h4>
+      <p class="sub">矩估计：E(X) = X̄，解方程。MLE：似然 → 取对数 → 求导令零 → 验二阶导。</p>
+      <h4>模板 E：假设检验</h4>
+      <p class="sub">六步：H₀/H₁ → 选统计量 → 查临界值 → 算实测值 → 比较 → 人话结论。</p>
+    </div>
+
+    <h2>11. 自测（先自己写，再点开）</h2>
+
+    <details class="qa">
+      <summary>测 1：已知 P(A)=0.5，P(B)=0.4，P(A∪B)=0.7，求 P(AB)、P(A|B)、P(Ā B̄)。</summary>
+      <div class="a">
+        <p>P(AB) = P(A)+P(B)−P(A∪B) = 0.5+0.4−0.7 = 0.2</p>
+        <p>P(A|B) = P(AB)/P(B) = 0.2/0.4 = 0.5</p>
+        <p>P(ĀB̄) = P((A∪B)的逆) = 1 − 0.7 = 0.3</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 2：X~B(10, 0.3)，求 E(X)、D(X)、P(X=0)、P(X≥1)。</summary>
+      <div class="a">
+        <p>E = np = 3；D = np(1−p) = 10×0.3×0.7 = 2.1</p>
+        <p>P(X=0) = 0.7¹⁰ ≈ 0.0282</p>
+        <p>P(X≥1) = 1 − P(X=0) ≈ 0.9718</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 3：X 的密度 f(x)=ax（0&lt;x&lt;1），求 a 与 D(X)。</summary>
+      <div class="a">
+        <p>∫₀¹ ax dx = a/2 = 1 ⇒ a = 2。</p>
+        <p>E(X) = ∫₀¹ 2x²dx = 2/3；E(X²) = ∫₀¹ 2x³dx = 1/2。</p>
+        <p>D(X) = 1/2 − 4/9 = 1/18。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 4：总体服从 U(0,θ)，样本 x₁…xₙ，求 θ 的矩估计与最大似然估计。</summary>
+      <div class="a">
+        <p><b>矩估计：</b>E(X)=θ/2 = X̄ ⇒ θ̂ = 2X̄。</p>
+        <p><b>MLE：</b>L(θ) = (1/θ)ⁿ（要求所有 xᵢ ≤ θ）。L 关于 θ 单调递减，所以 θ 取最小值 max(xᵢ) 时 L 最大 ⇒ θ̂ = max(Xᵢ)。</p>
+        <p class="sub">这题是检验你有没有背公式的"反套路题"：不能求导（导数不为零），要看单调性。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 5：判断题 —— 若 X、Y 不相关，则 X、Y 一定独立。（ ）</summary>
+      <div class="a">
+        <p><b>错。</b>不相关只说明没有<b>线性</b>关系（Cov=0），仍可能有非线性关系。反例：X~U(−1,1)，Y=X²，此时 Cov(X,Y)=0 但显然不独立。只有当 (X,Y) 服从二维正态时，不相关才等价于独立。</p>
+      </div>
+    </details>
+
+    <div class="box tip">
+      <span class="t">✅ 考前 30 分钟只看这三样</span>
+      ① 常见分布表（期望方差）　② 六个模板的书写步骤　③ 三大抽样分布的构造结论。
+    </div>
+
+  <h2 id="lianxi">L. 《概率论与数理统计B》练习卷 1~3（原卷 + 答案 + 解析）</h2>
+
+    <p>这三套是老师给的练习卷，<b>结构完全一样，考点高度重复</b>。这页的用法：<b>先看原卷图自己做，做完点开下面折起来的答案对</b>。答案我全部重算过，步骤写在里面。</p>
+
+    <div class="box tip">
+      <p><b>先说结论：三套卷加起来只有 13 类题在反复出现</b>——互相独立/互不相容、古典概型、分布函数跳跃点、期望方差性质、边缘密度、联合分布律算 Cov、矩估计、最大似然、区间估计、中心极限定理、贝叶斯、χ²/t 分布辨析、统计量定义。<b>把这 13 类吃透，三套卷就是同一套卷。</b></p>
+    </div>
+
+    <h3>L.0 三套卷的骨架（一模一样，先记住这个）</h3>
+
+    <table>
+      <thead><tr><th>题型</th><th>题量 × 分值</th><th>卷1 考点</th><th>卷2 考点</th><th>卷3 考点</th></tr></thead>
+      <tbody>
+        <tr><td>一、填空</td><td>5 × 3 = 15</td><td>互不相容求概率、不放回抽糖、F(x) 跳跃点、D(2X−3Y)、样本方差</td><td>条件概率求 P(AB)、钥匙配对、二次方程有实根、泊松和方差、ρ(X,X+5)</td><td>互不相容、P(X=k)=k/6 求 F(2)、D(−2X+3)、二重积分求概率、泊松 P(X=1)=P(X=2)</td></tr>
+        <tr><td>二、选择</td><td>5 × 3 = 15</td><td>三事件独立、二维均匀面积、边缘密度、最大似然、t 分布</td><td>P(A−B)、分布律求 a b、二维均匀与 R 无关、统计量定义、χ² 构造</td><td>密度函数判定、切比雪夫、随机变量函数密度、统计量、由分布律求边缘</td></tr>
+        <tr><td>三、计算</td><td>5 × 10 = 50</td><td>加法公式、串联系统分布律、密度求概率+二项、联合分布律算 Cov、矩估计</td><td>故障数分布律、2x 密度+二项、表格算 Cov、边缘密度判独立、矩估计+最大似然</td><td>（卷3 改成 7 道综合题，见下）</td></tr>
+        <tr><td>四、应用</td><td>2 × 10 = 20</td><td>贝叶斯（二进信道）、泊松+中心极限</td><td>全概率（股票）、中心极限（蛋糕）</td><td>贝叶斯（次品）、密度求常数+二项、中心极限（炮击）</td></tr>
+      </tbody>
+    </table>
+
+    <p class="sub">看出来了吗：<b>填空第 1 题三套都在考"互不相容"</b>；<b>计算必有一道"联合分布律算 Cov 并判独立"</b>；<b>应用必有一道中心极限定理</b>。这就是送分点。</p>
+
+    <h3>L.1 练习卷 1</h3>
+
+    <figure class="fig"><img src="assets/lianxi/L01.jpg" alt="练习卷1 第1页"><figcaption><b>卷 1 · 第 1 页</b>｜填空题 1~5、选择题 1~3（顶部给出 Φ(1)=0.8413、Φ(2)=0.9772）</figcaption></figure>
+    <figure class="fig"><img src="assets/lianxi/L02.jpg" alt="练习卷1 第2页"><figcaption><b>卷 1 · 第 2 页</b>｜选择题 3~5、计算题 1~2</figcaption></figure>
+    <figure class="fig"><img src="assets/lianxi/L03.jpg" alt="练习卷1 第3页"><figcaption><b>卷 1 · 第 3 页</b>｜计算题 3~5（联合分布律表、矩估计）</figcaption></figure>
+    <figure class="fig"><img src="assets/lianxi/L04.jpg" alt="练习卷1 第4页"><figcaption><b>卷 1 · 第 4 页</b>｜应用题 1~2（贝叶斯二进信道、泊松+中心极限）</figcaption></figure>
+
+    <h4>卷 1 答案 · 一、填空题</h4>
+    <details class="qa"><summary>1、P(B) = ？</summary><div class="a">
+      <p><b>答案：1/12</b></p>
+      <p>题给 P(A) = 1/4，P(A∪B) = 1/3，且 <b>A 与 B 互不相容</b>（即 AB = Φ，P(AB) = 0）。</p>
+      <div class="fml sm">P(A∪B) = P(A) + P(B) − P(AB) = P(A) + P(B)</div>
+      <p>所以 P(B) = 1/3 − 1/4 = <b>1/12</b>。</p>
+      <p class="sub"><b>考点就是一句话</b>：互不相容 ⇒ 加法公式后面那一项直接没了。<b>看到"互不相容"四个字，就把 −P(AB) 划掉</b>。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、不放回取两颗糖，至少一颗牛奶糖的概率</summary><div class="a">
+      <p><b>答案：2/3</b></p>
+      <p>10 颗里 4 颗牛奶、6 颗巧克力，不放回取 2 颗。</p>
+      <p><b>正着算太麻烦，用对立事件</b>："至少一颗牛奶" 的反面是 "两颗都是巧克力"：</p>
+      <div class="fml sm">P = 1 − C(6,2)/C(10,2) = 1 − 15/45 = 30/45 = 2/3</div>
+      <p class="sub"><b>"至少"两个字 = 用对立事件</b>。这是概率里最省时间的一个动作，务必练成本能。</p>
+    </div></details>
+
+    <details class="qa"><summary>3、由分布函数求 P(X = −1)</summary><div class="a">
+      <p><b>答案：0.7</b></p>
+      <p>F(x) 在 x = −1 处从 0 跳到 0.7，所以这一点的概率等于<b>跳跃高度</b>：</p>
+      <div class="fml sm">P(X = −1) = F(−1) − F(−1⁻) = 0.7 − 0 = 0.7</div>
+      <p class="sub"><b>规律</b>：分布函数是阶梯的，<b>每个跳跃点就是一个可能的取值，跳跃多高概率就多大</b>。同理 P(X=0)=0.9−0.7=0.2，P(X=1)=1−0.9=0.1。三者相加 = 1，正好验算。</p>
+    </div></details>
+
+    <details class="qa"><summary>4、X~N(1,4)，Y~U[0,4]，独立，求 D(2X−3Y)</summary><div class="a">
+      <p><b>答案：28</b></p>
+      <p>先取方差：X~N(1,4) ⇒ D(X) = 4；Y~U[0,4] ⇒ D(Y) = (4−0)²/12 = 16/12 = 4/3。</p>
+      <p>因为 X、Y 独立，协方差项为 0，方差可以按系数平方分配：</p>
+      <div class="fml sm">D(2X − 3Y) = 2²·D(X) + 3²·D(Y) = 4×4 + 9×(4/3) = 16 + 12 = 28</div>
+      <p class="sub"><b>两个坑</b>：① 系数要<b>平方</b>，2X 贡献 4 倍不是 2 倍；② 常数项不影响方差。<b>如果题目没说独立，就必须带 2ab·Cov 那一项</b>。</p>
+    </div></details>
+
+    <details class="qa"><summary>5、6 个直径数据，求样本方差 s²</summary><div class="a">
+      <p><b>答案：5.6</b></p>
+      <p>数据：147, 153, 149, 152, 151, 148，先算均值：</p>
+      <div class="fml sm">X̄ = (147+153+149+152+151+148)/6 = 900/6 = 150</div>
+      <p>偏差：−3, 3, −1, 2, 1, −2，平方和 = 9+9+1+4+1+4 = 28</p>
+      <div class="fml sm">s² = 28/(6−1) = 28/5 = 5.6</div>
+      <p class="sub"><b>分母是 n−1 = 5，不是 6</b>。题目特意括了一句"此处为已修正过的样本方差"，就是提醒你用无偏的那个。<b>用 6 会算成 4.67，白丢 3 分。</b></p>
+    </div></details>
+
+    <h4>卷 1 答案 · 二、选择题</h4>
+    <details class="qa"><summary>1、A、B、C 相互独立，哪个不正确</summary><div class="a">
+      <p><b>答案：D（ABC = Φ）</b></p>
+      <p>A、B、C 相互独立能推出：两两独立（A 对）、补事件也相互独立（B 对）、A 与 B−C 独立（C 对）。</p>
+      <p>但<b>独立和互斥是两个完全相反的概念</b>：独立是"互不影响"，互斥是"不能同时发生"。三个事件独立跟它们能不能同时发生毫无关系，ABC 完全可能非空。</p>
+      <p class="sub"><b>记住这条对立关系</b>：P(AB)=P(A)P(B) 是独立；P(AB)=0 是互斥。<b>两个式子不可能同时成立（除非某个概率为 0）</b>。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、(X,Y) 在单位正方形均匀，P(X+Y ≤ 1)</summary><div class="a">
+      <p><b>答案：C（1/2）</b></p>
+      <p>单位正方形面积 1，均匀分布 ⇒ <b>概率 = 面积之比</b>。区域 x+y ≤ 1 是正方形左下那个三角形，面积 1/2。</p>
+      <div class="fml sm">P(X+Y ≤ 1) = (1/2) / 1 = 1/2</div>
+      <p class="sub"><b>看到"均匀分布"就别积分，直接量面积</b>——这是二维均匀分布的固定套路。</p>
+    </div></details>
+
+    <details class="qa"><summary>3、f(x,y)=3x (0&lt;y&lt;x&lt;1)，求 X 的边缘密度</summary><div class="a">
+      <p><b>答案：B（f<sub>X</sub>(x) = 3x²，0&lt;x&lt;1）</b></p>
+      <p>求 X 的边缘密度，就是把 y 从 −∞ 积到 +∞。由 0 &lt; y &lt; x 知 y 的积分限是 0 到 x：</p>
+      <div class="fml sm">f<sub>X</sub>(x) = ∫<sub>0</sub><sup>x</sup> 3x dy = 3x · x = 3x²，0 &lt; x &lt; 1</div>
+      <p>验算：∫<sub>0</sub><sup>1</sup> 3x² dx = 1 ✓</p>
+      <p class="sub"><b>这里最容易错的是把 3x 当常数提到外面后忘了乘积分区间的长度 x</b>。另一个错法是积分限写成 0 到 1——那就变成 ∫<sub>0</sub><sup>1</sup>3x dy = 3x，总量变 3/2，不归一，一眼就知道错了。</p>
+    </div></details>
+
+    <details class="qa"><summary>4、分布律含 θ，样本 1,0,2,2,1，求 θ 的最大似然估计</summary><div class="a">
+      <p><b>答案：A（1/5）</b></p>
+      <p>该分布为 P(X=0) = (1+θ)/4，P(X=1) = (1−θ)/2，P(X=2) = (1+θ)/4（三者相加 = 1 ✓）。</p>
+      <p>样本 1,0,2,2,1 中：X=0 出现 1 次，X=1 出现 2 次，X=2 出现 2 次。</p>
+      <div class="fml sm">L(θ) = [(1+θ)/4]<sup>1</sup> · [(1−θ)/2]<sup>2</sup> · [(1+θ)/4]<sup>2</sup> ∝ (1+θ)<sup>3</sup>(1−θ)<sup>2</sup></div>
+      <p>取对数求导：</p>
+      <div class="fml sm">ln L = 3ln(1+θ) + 2ln(1−θ) + 常数</div>
+      <div class="fml sm">d ln L/dθ = 3/(1+θ) − 2/(1−θ) = 0　⇒　3(1−θ) = 2(1+θ)　⇒　θ̂ = 1/5</div>
+      <p class="sub"><b>最省事的做法</b>：不用管分母的常数，<b>只看指数的 (1+θ)<sup>a</sup>(1−θ)<sup>b</sup> 形式</b>，令 a/(1+θ) = b/(1−θ)，交叉相乘解出 θ。这类题 30 秒能出答案。</p>
+    </div></details>
+
+    <details class="qa"><summary>5、关于 t 分布，哪个说法不正确</summary><div class="a">
+      <p><b>答案：D</b></p>
+      <p>A 对：t 分布密度关于 y 轴对称（和标准正态一样对称）。<br>
+      B 对：n 小时 t 分布尾巴比正态厚，n→∞ 时趋于标准正态。<br>
+      C 对：X~t(n) ⇒ X² ~ F(1,n)，这是 t 与 F 的定义关系。<br>
+      <b>D 错</b>：T = (X̄−μ)/(S/√n) 服从的是 <b>t(n−1)</b>，<b>自由度要减 1</b>，不是 t(n)。</p>
+      <p class="sub"><b>整本书只要看到 S（样本标准差）在分母，自由度就是 n−1</b>；看到 σ（总体标准差），才是 n。这一个字差别，选择题必考。</p>
+    </div></details>
+
+    <h4>卷 1 答案 · 三、计算题</h4>
+    <details class="qa"><summary>1、残翅 W 与退化眼 E 的三问</summary><div class="a">
+      <p>已知 P(W) = 0.125，P(E) = 0.075，P(WE) = 0.025。</p>
+      <p><b>（1）残翅或退化眼</b>（加法公式）：</p>
+      <div class="fml sm">P(W∪E) = 0.125 + 0.075 − 0.025 = <b>0.175</b></div>
+      <p><b>（2）残翅但没有退化眼</b>（差事件）：</p>
+      <div class="fml sm">P(WĒ) = P(W) − P(WE) = 0.125 − 0.025 = <b>0.1</b></div>
+      <p><b>（3）已知残翅，求有退化眼</b>（条件概率）：</p>
+      <div class="fml sm">P(E|W) = P(WE)/P(W) = 0.025/0.125 = <b>0.2</b></div>
+      <p class="sub"><b>三问三个公式，别混</b>："或"用加法、"……但没有……"用减法、"已知……求……"用除法。这三个词就是三把钥匙。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、串联系统，X 为失灵部分数</summary><div class="a">
+      <p>甲失灵 0.2、乙失灵 0.25，相互独立。X 可能取 0、1、2。</p>
+      <div class="fml sm">P(X=0) = 0.8 × 0.75 = <b>0.60</b>　（都没失灵）</div>
+      <div class="fml sm">P(X=1) = 0.2×0.75 + 0.8×0.25 = 0.15 + 0.20 = <b>0.35</b>　（恰好一个失灵，两种情形）</div>
+      <div class="fml sm">P(X=2) = 0.2 × 0.25 = <b>0.05</b>　（都失灵）</div>
+      <p>验算：0.60 + 0.35 + 0.05 = 1 ✓</p>
+      <p><b>（2）串联系统不失灵</b> = 两个都不失灵 = P(X=0) = <b>0.6</b></p>
+      <p class="sub"><b>串联的物理意义</b>：任何一个坏，整条就断。所以"不失灵"必须两个都好。<b>X=1 那一项是两个互斥情形相加，漏掉一半是最常见的失分点。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>3、f(x)=(1/2)sin(x/2)，4 次观察，求 P(X&gt;2π/3) 与 E(Y²)</summary><div class="a">
+      <p>先算单次观察的概率 p = P(X &gt; 2π/3)：</p>
+      <div class="fml sm">p = ∫<sub>2π/3</sub><sup>π</sup> (1/2)sin(x/2) dx = ∫<sub>π/3</sub><sup>π/2</sup> sin u du = −cos(π/2) + cos(π/3) = <b>1/2</b></div>
+      <p><b>（1）答案 1/2</b></p>
+      <p><b>（2）</b>Y = 4 次独立观察中"大于 2π/3"出现的次数 ⇒ <b>Y ~ B(4, 1/2)</b>。</p>
+      <div class="fml sm">E(Y) = np = 2，D(Y) = npq = 1</div>
+      <div class="fml sm">E(Y²) = D(Y) + [E(Y)]² = 1 + 4 = <b>5</b></div>
+      <p class="sub"><b>关键词识别</b>："n 次独立观察 + 数出现次数" ⇒ 二项分布，直接 B(n,p)。而 <b>E(Y²) 永远走 D+(EY)² 这条路</b>，别想别的。</p>
+    </div></details>
+
+    <details class="qa"><summary>4、联合分布律，求 E、D、Cov、判相关与独立（重点题）</summary><div class="a">
+      <p>原卷表（Y 为行、X 为列）：</p>
+      <table>
+        <thead><tr><th>Y \ X</th><th>0</th><th>1</th><th>2</th></tr></thead>
+        <tbody>
+          <tr><td>−1</td><td>1/8</td><td>1/8</td><td>1/8</td></tr>
+          <tr><td>0</td><td>1/8</td><td>0</td><td>1/8</td></tr>
+          <tr><td>1</td><td>1/8</td><td>1/8</td><td>1/8</td></tr>
+        </tbody>
+      </table>
+      <p><b>先求边缘</b>（行、列分别加）：</p>
+      <div class="fml sm">P(X=0)=3/8，P(X=1)=2/8，P(X=2)=3/8</div>
+      <div class="fml sm">P(Y=−1)=3/8，P(Y=0)=1/4，P(Y=1)=3/8</div>
+      <p><b>（1）期望与方差</b>：</p>
+      <div class="fml sm">E(X) = 0·(3/8) + 1·(2/8) + 2·(3/8) = 1</div>
+      <div class="fml sm">E(X²) = 0 + 1·(2/8) + 4·(3/8) = 14/8 = 7/4　⇒　D(X) = 7/4 − 1 = <b>3/4</b></div>
+      <div class="fml sm">E(Y) = −1·(3/8) + 0 + 1·(3/8) = 0</div>
+      <div class="fml sm">E(Y²) = 1·(3/8) + 1·(3/8) = 6/8 = 3/4　⇒　D(Y) = <b>3/4</b></div>
+      <p><b>（2）协方差与相关系数</b>：E(XY) 只需算 X≠0 的格子：</p>
+      <div class="fml sm">E(XY) = (1)(−1)(1/8) + (1)(1)(1/8) + (2)(−1)(1/8) + (2)(1)(1/8) = −1/8 + 1/8 − 2/8 + 2/8 = 0</div>
+      <div class="fml sm">Cov(X,Y) = E(XY) − E(X)E(Y) = 0 − 1×0 = <b>0</b>　⇒　ρ<sub>XY</sub> = <b>0</b></div>
+      <p><b>结论：X 与 Y 不相关</b>（ρ=0）。</p>
+      <p><b>但是不独立！</b>找一格反例即可：</p>
+      <div class="fml sm">P(X=0, Y=0) = 1/8　而　P(X=0)P(Y=0) = (3/8)(1/4) = 3/32</div>
+      <p>1/8 = 4/32 ≠ 3/32，<b>所以不独立</b>。</p>
+      <p class="sub"><b>这题是整本书最经典的陷阱</b>：不相关 ≠ 独立。<b>判独立只认一条：所有格子都满足 p<sub>ij</sub> = p<sub>i·</sub>p<sub>·j</sub>，只要有一格不等就不独立</b>。而判不相关只要 Cov = 0 一件事。</p>
+    </div></details>
+
+    <details class="qa"><summary>5、f(x)=6x(θ−x)/θ³，求 θ 的矩估计</summary><div class="a">
+      <p>先求总体的 E(X)：</p>
+      <div class="fml sm">E(X) = ∫<sub>0</sub><sup>θ</sup> x·6x(θ−x)/θ³ dx = (6/θ³)[θ·θ³/3 − θ⁴/4] = (6/θ³)(θ⁴/12) = <b>θ/2</b></div>
+      <p>令样本均值 = 总体均值：X̄ = θ/2 ⇒ <b>θ̂ = 2X̄</b>。</p>
+      <p>代数据 x = 1/2, 1, 3/2, 2, 1：</p>
+      <div class="fml sm">X̄ = (1/2 + 1 + 3/2 + 2 + 1)/5 = 6/5　⇒　θ̂ = 2 × 6/5 = <b>12/5 = 2.4</b></div>
+      <p class="sub"><b>矩估计永远是这两步</b>：① 把 E(X) 算成含 θ 的式子；② 令它等于 X̄，解出 θ̂。<b>积分过程中 θ 当常数处理</b>，这是唯一的技术点。</p>
+    </div></details>
+
+    <h4>卷 1 答案 · 四、应用题</h4>
+    <details class="qa"><summary>1、二进信道：收到 0 时发的是 0 的概率（贝叶斯）</summary><div class="a">
+      <p>记 A<sub>0</sub>=发 0，A<sub>1</sub>=发 1，B<sub>0</sub>=收 0，B<sub>1</sub>=收 1。</p>
+      <p>已知：P(A<sub>0</sub>)=0.7，P(A<sub>1</sub>)=0.3；P(B<sub>0</sub>|A<sub>0</sub>)=0.8，P(B<sub>1</sub>|A<sub>0</sub>)=0.2；P(B<sub>1</sub>|A<sub>1</sub>)=0.9，P(B<sub>0</sub>|A<sub>1</sub>)=0.1。</p>
+      <p><b>第一步，全概率求 P(收 0)</b>：</p>
+      <div class="fml sm">P(B<sub>0</sub>) = 0.7×0.8 + 0.3×0.1 = 0.56 + 0.03 = 0.59</div>
+      <p><b>第二步，贝叶斯反推</b>：</p>
+      <div class="fml sm">P(A<sub>0</sub>|B<sub>0</sub>) = 0.56 / 0.59 = 56/59 ≈ <b>0.949</b></div>
+      <p class="sub"><b>两步结构固定</b>：先算分母（收到的总概率），再取分子（发 0 且收 0）。<b>画一棵两层树，把四个联合概率都标上，这题不可能错。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>2、180 天订单数，至少 3540 个的概率（中心极限）</summary><div class="a">
+      <p>每天订单 X<sub>i</sub> ~ P(20)，所以 E(X<sub>i</sub>) = D(X<sub>i</sub>) = 20。</p>
+      <p>180 天的总量 S = ΣX<sub>i</sub>，由中心极限定理：</p>
+      <div class="fml sm">S 近似 ~ N(180×20, 180×20) = N(3600, 3600)　⇒　σ = √3600 = 60</div>
+      <p>标准化：</p>
+      <div class="fml sm">P(S ≥ 3540) = 1 − Φ((3540−3600)/60) = 1 − Φ(−1) = Φ(1) = <b>0.8413</b></div>
+      <p class="sub"><b>必背</b>：泊松分布的期望和方差<b>都是 λ</b>，所以 n 天总量的均值方差都是 nλ。<b>Φ(−1) = 1 − Φ(1)</b> 这个对称性题目已经查表给出 Φ(1)=0.8413，别忘了翻过来。</p>
+    </div></details>
+
+    
+  <h3>L.2 练习卷 2</h3>
+
+    <figure class="fig"><img src="assets/lianxi/L05.jpg" alt="练习卷2 第1页"><figcaption><b>卷 2 · 第 1 页</b>｜填空题 1~5、选择题 1~2</figcaption></figure>
+    <figure class="fig"><img src="assets/lianxi/L06.jpg" alt="练习卷2 第2页"><figcaption><b>卷 2 · 第 2 页</b>｜选择题 2~5、计算题 1~3</figcaption></figure>
+    <figure class="fig"><img src="assets/lianxi/L07.jpg" alt="练习卷2 第3页"><figcaption><b>卷 2 · 第 3 页</b>｜计算题 3~5、应用题 1~2</figcaption></figure>
+
+    <h4>卷 2 答案 · 一、填空题</h4>
+    <details class="qa"><summary>1、P(A)=0.5，P(B|A)=0.8，求 P(AB)</summary><div class="a">
+      <p><b>答案：0.4</b></p>
+      <p>条件概率公式反过来用（乘法公式）：</p>
+      <div class="fml sm">P(AB) = P(A) · P(B|A) = 0.5 × 0.8 = <b>0.4</b></div>
+      <p class="sub"><b>看到 P(B|A) 给出来求 P(AB)，一句话：乘回去。</b>这是条件概率定义式的直接变形，属于必拿分。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、8 把钥匙中 3 把能开，任取 2 把打不开的概率</summary><div class="a">
+      <p><b>答案：5/14</b></p>
+      <p>"打不开" = 取到的 2 把都来自那 5 把不能开的：</p>
+      <div class="fml sm">P = C(5,2)/C(8,2) = 10/28 = <b>5/14</b></div>
+      <p class="sub"><b>古典概型三步</b>：① 数总的取法 C(8,2)=28；② 数符合条件的 C(5,2)=10；③ 相除。<b>组合数不用算开，写成 C 的形式再约分更快。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>3、Y~U(1,6)，方程 x²+Yx+1=0 有实根的概率</summary><div class="a">
+      <p><b>答案：4/5</b></p>
+      <p>二次方程有实根 ⟺ 判别式 ≥ 0：</p>
+      <div class="fml sm">Δ = Y² − 4 ≥ 0　⇒　|Y| ≥ 2</div>
+      <p>因为 Y ∈ (1,6)，所以条件变成 Y ≥ 2。区间长度比：</p>
+      <div class="fml sm">P(Y ≥ 2) = (6−2)/(6−1) = <b>4/5</b></div>
+      <p class="sub"><b>这类题两步</b>：① 把"方程有实根"翻译成对参数的取值范围；② 均匀分布直接量长度之比。<b>千万别去解方程求根</b>。</p>
+    </div></details>
+
+    <details class="qa"><summary>4、三个独立泊松 P(3)，Y=(X₁+X₂+X₃)/3，求 D(Y)</summary><div class="a">
+      <p><b>答案：1</b></p>
+      <p>泊松分布 P(λ) 的期望和方差都等于 λ，所以 D(X<sub>i</sub>) = 3。独立 ⇒ 方差可加：</p>
+      <div class="fml sm">D(X₁+X₂+X₃) = 3 + 3 + 3 = 9</div>
+      <p>乘常数 1/3，方差要乘 (1/3)²：</p>
+      <div class="fml sm">D(Y) = (1/3)² × 9 = <b>1</b></div>
+      <p class="sub"><b>系数平方陷阱</b>：除以 3 方差变 1/9，不是 1/3。<b>这题就是专门考你有没有平方。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>5、Y = X+5，求 X 与 Y 的相关系数</summary><div class="a">
+      <p><b>答案：1</b></p>
+      <p>Y = X+5 是<b>正的线性变换</b>（斜率 1 &gt; 0），相关系数取 1。</p>
+      <div class="fml sm">ρ = Cov(X, X+5) / (σ<sub>X</sub>σ<sub>Y</sub>) = D(X) / (σ<sub>X</sub>·σ<sub>X</sub>) = 1</div>
+      <p class="sub"><b>结论记牢</b>：ρ 只反映线性关系的方向和强度，<b>平移不改变 ρ</b>，放大缩小也不改变（只看正负号：斜率为正 ρ=1，为负 ρ=−1）。</p>
+    </div></details>
+
+    <h4>卷 2 答案 · 二、选择题</h4>
+    <details class="qa"><summary>1、P(A−B) = ？</summary><div class="a">
+      <p><b>答案：C（P(A) − P(AB)）</b></p>
+      <p>A−B 表示"A 发生但 B 不发生"，就是从 A 里把 AB 那块挖掉：</p>
+      <div class="fml sm">P(A−B) = P(A) − P(AB)</div>
+      <p class="sub"><b>和 P(A)−P(B) 的区别</b>：只有当 B ⊂ A 时两者才相等。<b>通用式永远减 P(AB)</b>，画个韦恩图就记住了。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、分布律 1,2,3,4 对应 1/4, 1/6, a, b，F(2)=1/2，求 a、b</summary><div class="a">
+      <p><b>答案：B（a = 1/12，b = 5/12）</b></p>
+      <p>两个条件列两个方程：</p>
+      <div class="fml sm">① F(2) = P(X=1) + P(X=2) = 1/2</div>
+      <div class="fml sm">② 所有概率和为 1　⇒　a + b = 1 − 1/2 = 1/2</div>
+      <p>四个选项里只有 B 满足 a+b = 1/2（1/12 + 5/12 = 6/12）。</p>
+      <p class="sub"><b>选择题技巧</b>：不用两个方程都解，<b>直接用"概率和等于 1"这一条去筛选项</b>，只有一项能过。考场上一分钟能省 40 秒。</p>
+    </div></details>
+
+    <details class="qa"><summary>3、(X,Y) 在 [−R,R]×[−R,R] 上均匀，P(X²+Y² ≤ R²) 与 R 的关系</summary><div class="a">
+      <p><b>答案：D（与 R 无关）</b></p>
+      <p>这是正方形里内切一个圆。<b>概率 = 面积之比</b>：</p>
+      <div class="fml sm">P = πR² / (2R)² = πR²/4R² = <b>π/4</b></div>
+      <p>R² 上下约掉了，所以结果与 R 无关，恒为 π/4 ≈ 0.785。</p>
+      <p class="sub"><b>二维均匀分布的精髓</b>：分子分母同阶时，尺度参数会被约掉。<b>看到"均匀分布 + 求区域概率"，一律先写"面积之比"，不要动积分。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>4、哪个不是统计量</summary><div class="a">
+      <p><b>答案：B（T₂ = X₁ − λ）</b></p>
+      <p><b>统计量的定义</b>：只由样本决定、<b>不含任何未知参数</b>的函数。</p>
+      <p>本题 λ 是未知参数，所以凡是含 λ 的都不是统计量：</p>
+      <p>A. T₁ = (X₁+…+X₆)/6 —— 只有样本，是统计量<br>
+      <b>B. T₂ = X₁ − λ —— 含未知参数 λ，不是统计量</b><br>
+      C. T₃ = (1/5)Σ(X<sub>i</sub>−X̄)² —— 样本方差，是统计量<br>
+      D. T₄ = max{X₁,…,X₆} —— 样本最大值，是统计量</p>
+      <p class="sub"><b>判据就一条：把未知参数代进去能不能算出一个数。</b>能算就是统计量。这题换个马甲（含 μ、含 σ）年年考。</p>
+    </div></details>
+
+    <details class="qa"><summary>5、X~N(0,1)，Y~N(0,2)，独立，哪个服从 χ² 分布</summary><div class="a">
+      <p><b>答案：X²/1 + Y²/2 ~ χ²(2)</b></p>
+      <p>χ² 分布的构造：<b>n 个独立标准正态的平方和 ~ χ²(n)</b>。</p>
+      <p>X ~ N(0,1) 已经是标准正态 ⇒ X² ~ χ²(1)。<br>
+      Y ~ N(0,2)（2 指方差）⇒ Y/√2 ~ N(0,1) ⇒ Y²/2 ~ χ²(1)。</p>
+      <p>两者独立，相加：</p>
+      <div class="fml sm">X² + Y²/2 ~ χ²(1+1) = <b>χ²(2)</b></div>
+      <p class="sub"><b>关键动作：先把每个变量标准化（除以自己的标准差），再平方</b>。Y 的方差是 2，标准差是 √2，所以除的是 2 不是 4。<b>若卷面上 Y~N(0,2) 的 2 指的是标准差，则改成 X²+Y²/4 ~ χ²(2)</b>——按 (μ, σ²) 的惯例本题取前者。</p>
+    </div></details>
+
+    <h4>卷 2 答案 · 三、计算题</h4>
+    <details class="qa"><summary>1、两台机器故障数 X 的分布律</summary><div class="a">
+      <p>第一台故障 0.1、第二台 0.2，相互独立，X 取 0、1、2。</p>
+      <div class="fml sm">P(X=0) = 0.9 × 0.8 = <b>0.72</b></div>
+      <div class="fml sm">P(X=1) = 0.1×0.8 + 0.9×0.2 = 0.08 + 0.18 = <b>0.26</b></div>
+      <div class="fml sm">P(X=2) = 0.1 × 0.2 = <b>0.02</b></div>
+      <p>验算：0.72 + 0.26 + 0.02 = 1 ✓</p>
+      <p class="sub">和卷 1 计算 2 是<b>同一个模型</b>，只换了数字。<b>这种"两台设备各自独立故障、数坏了几台"的题，答案永远是 (1−p₁)(1−p₂)、p₁(1−p₂)+(1−p₁)p₂、p₁p₂ 三格。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>2、f(x)=2x (0≤x≤1)，三次观察，求 p、P(Y=2)、E(Y)</summary><div class="a">
+      <p>先算单次概率 p = P(X ≤ 1/2)：</p>
+      <div class="fml sm">p = ∫<sub>0</sub><sup>1/2</sup> 2x dx = [x²]<sub>0</sub><sup>1/2</sup> = <b>1/4</b></div>
+      <p><b>（1）答案 1/4</b></p>
+      <p>Y 是 3 次独立观察中该事件出现的次数 ⇒ Y ~ B(3, 1/4)。</p>
+      <p><b>（2）</b></p>
+      <div class="fml sm">P(Y=2) = C(3,2)(1/4)²(3/4) = 3 × (1/16) × (3/4) = <b>9/64</b></div>
+      <p><b>（3）</b></p>
+      <div class="fml sm">E(Y) = np = 3 × 1/4 = <b>3/4</b></div>
+      <p class="sub"><b>二项分布的期望直接用 np，不用求和</b>。而 P(Y=2) 要老老实实套 C(n,k)p<sup>k</sup>q<sup>n−k</sup>。</p>
+    </div></details>
+
+    <details class="qa"><summary>3、表格求 P(X≤0,Y≤0) 与 cov(X,Y)</summary><div class="a">
+      <p>原卷表（X 为行、Y 为列）：</p>
+      <table>
+        <thead><tr><th>X \ Y</th><th>−1</th><th>0</th><th>1</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0.07</td><td>0.18</td><td>0.15</td></tr>
+          <tr><td>1</td><td>0.08</td><td>0.32</td><td>0.20</td></tr>
+        </tbody>
+      </table>
+      <p>六格相加 = 0.07+0.18+0.15+0.08+0.32+0.20 = 1.00 ✓（<b>先验算总和，这是免费的自检</b>）</p>
+      <p><b>（1）</b>X ≤ 0 且 Y ≤ 0，即左上角两格：</p>
+      <div class="fml sm">P(X≤0, Y≤0) = 0.07 + 0.18 = <b>0.25</b></div>
+      <p><b>（2）</b>先求边缘与期望：</p>
+      <div class="fml sm">P(X=0)=0.40，P(X=1)=0.60　⇒　E(X) = 0.6</div>
+      <div class="fml sm">P(Y=−1)=0.15，P(Y=0)=0.50，P(Y=1)=0.35　⇒　E(Y) = −0.15 + 0.35 = 0.20</div>
+      <p>E(XY) 只需算 X=1 那一行：</p>
+      <div class="fml sm">E(XY) = 1×(−1)×0.08 + 1×0×0.32 + 1×1×0.20 = −0.08 + 0 + 0.20 = 0.12</div>
+      <div class="fml sm">cov(X,Y) = 0.12 − 0.6×0.20 = 0.12 − 0.12 = <b>0</b></div>
+      <p>即 X 与 Y 不相关。</p>
+      <p class="sub"><b>表格题标准流程</b>：① 总和验算；② 行和求 X 的边缘、列和求 Y 的边缘；③ 算 EX、EY；④ E(XY) 只扫非零格；⑤ 套 Cov 公式。<b>X=0 那一整行的 XY 都是 0，可以整行跳过——这是提速点。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>4、f(x,y)=(3/2)x²y，求边缘密度并判独立</summary><div class="a">
+      <p>定义域 0 ≤ x ≤ 1，0 ≤ y ≤ 2。先验证归一性：</p>
+      <div class="fml sm">∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>2</sup> (3/2)x²y dy dx = (3/2)(1/3)(2) = 1 ✓</div>
+      <p><b>（1）求边缘</b>：求 f<sub>X</sub> 就把 y 积掉（0 到 2）：</p>
+      <div class="fml sm">f<sub>X</sub>(x) = ∫<sub>0</sub><sup>2</sup> (3/2)x²y dy = (3/2)x² · 2 = <b>3x²</b>，0 ≤ x ≤ 1</div>
+      <p>求 f<sub>Y</sub> 就把 x 积掉（0 到 1）：</p>
+      <div class="fml sm">f<sub>Y</sub>(y) = ∫<sub>0</sub><sup>1</sup> (3/2)x²y dx = (3/2)y · (1/3) = <b>y/2</b>，0 ≤ y ≤ 2</div>
+      <p>各自验算都为 1 ✓</p>
+      <p><b>（2）判独立</b>：相乘看是否等于联合密度</p>
+      <div class="fml sm">f<sub>X</sub>(x)·f<sub>Y</sub>(y) = 3x² · y/2 = (3/2)x²y = f(x,y) ✓</div>
+      <p><b>所以 X 与 Y 相互独立。</b></p>
+      <p class="sub"><b>判独立的两种方法</b>：① 看联合密度能不能拆成"只含 x 的 × 只含 y 的"（且定义域是矩形）；② 算出边缘再相乘对比。<b>这题能直接拆，10 秒出结论。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>5、分布律含 θ，样本 1,1,3,2,2,3，求矩估计与最大似然（重点题）</summary><div class="a">
+      <p>原卷分布律：P(X=1) = (1−θ)/2，P(X=2) = (1+θ)/4，P(X=3) = (1+θ)/4，θ ∈ (−1,1)。</p>
+      <p>验算：三者相加 = (2−2θ+1+θ+1+θ)/4 = 1 ✓</p>
+      <p><b>（1）矩估计</b>：先求 E(X)</p>
+      <div class="fml sm">E(X) = 1·(1−θ)/2 + 2·(1+θ)/4 + 3·(1+θ)/4 = (7+3θ)/4</div>
+      <p>样本均值：</p>
+      <div class="fml sm">X̄ = (1+1+3+2+2+3)/6 = 12/6 = 2</div>
+      <p>令 E(X) = X̄：</p>
+      <div class="fml sm">(7+3θ)/4 = 2　⇒　7 + 3θ = 8　⇒　θ̂ = <b>1/3</b></div>
+      <p><b>（2）最大似然</b>：样本里 X=1、X=2、X=3 各出现 2 次。</p>
+      <div class="fml sm">L(θ) ∝ (1−θ)² · (1+θ)² · (1+θ)² = (1−θ)²(1+θ)⁴</div>
+      <div class="fml sm">ln L = 2ln(1−θ) + 4ln(1+θ) + 常数</div>
+      <div class="fml sm">d ln L/dθ = −2/(1−θ) + 4/(1+θ) = 0　⇒　4(1−θ) = 2(1+θ)　⇒　θ̂ = <b>1/3</b></div>
+      <p><b>两种估计法结果相同（都是 1/3）。</b></p>
+      <p class="sub"><b>速算法</b>：L 里 (1−θ) 的指数是"X=1 出现的次数"，(1+θ) 的指数是"X=2、X=3 出现次数之和"。<b>令 a/(1−θ) = b/(1+θ) 直接解</b>，不用真的求导展开。本题 a=2、b=4 ⇒ 4−4θ = 2+2θ ⇒ θ=1/3。</p>
+    </div></details>
+
+    <h4>卷 2 答案 · 四、应用题</h4>
+    <details class="qa"><summary>1、利率下调/不变，股票上涨的概率（全概率）</summary><div class="a">
+      <p>记 A<sub>1</sub>=利率下调，A<sub>2</sub>=利率不变，B=股票上涨。</p>
+      <p>已知 P(A<sub>1</sub>)=0.6，P(A<sub>2</sub>)=0.4；P(B|A<sub>1</sub>)=0.8，P(B|A<sub>2</sub>)=0.4。</p>
+      <p>只有这两种情形，构成完备事件组，用全概率公式：</p>
+      <div class="fml sm">P(B) = 0.6×0.8 + 0.4×0.4 = 0.48 + 0.16 = <b>0.64</b></div>
+      <p class="sub"><b>全概率就是"分情况加权平均"</b>：每种原因的概率 × 该原因下结果的概率，全部加起来。<b>题目里出现"只有……两种/几种情形"就是在提示你用全概率。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>2、700 块蛋糕收入超过 3430 元的概率（中心极限）</summary><div class="a">
+      <p>单块蛋糕价格 X 取 3、5、10，概率 0.5、0.3、0.2。</p>
+      <div class="fml sm">E(X) = 3×0.5 + 5×0.3 + 10×0.2 = 1.5 + 1.5 + 2 = 5</div>
+      <div class="fml sm">E(X²) = 9×0.5 + 25×0.3 + 100×0.2 = 4.5 + 7.5 + 20 = 32</div>
+      <div class="fml sm">D(X) = 32 − 5² = <b>7</b></div>
+      <p>700 块的总收入 S：</p>
+      <div class="fml sm">E(S) = 700×5 = 3500，D(S) = 700×7 = 4900　⇒　σ<sub>S</sub> = 70</div>
+      <p>由中心极限定理 S 近似正态，标准化：</p>
+      <div class="fml sm">P(S &gt; 3430) = 1 − Φ((3430−3500)/70) = 1 − Φ(−1) = Φ(1) = <b>0.8413</b></div>
+      <p class="sub"><b>和卷 1 应用 2 一个模子</b>：算出单个的 E 和 D → 乘 n 得总和的 E、D → 开根号得 σ → 标准化查表。<b>题目给 Φ(1)=0.8413 就是在告诉你答案会是它。</b></p>
+    </div></details>
+
+    <h3>L.3 练习卷 3</h3>
+
+    <figure class="fig"><img src="assets/lianxi/L08.jpg" alt="练习卷3 第1页"><figcaption><b>卷 3 · 第 1 页</b>｜填空题 1~5、选择题 1~3（顶部给出 Φ(1.0)=0.8413、Φ(1.33)=0.9082、Φ(2.33)=0.9901）</figcaption></figure>
+    <figure class="fig"><img src="assets/lianxi/L09.jpg" alt="练习卷3 第2页"><figcaption><b>卷 3 · 第 2 页</b>｜选择题 4~5、综合应用题 1~2</figcaption></figure>
+    <figure class="fig"><img src="assets/lianxi/L10.jpg" alt="练习卷3 第3页"><figcaption><b>卷 3 · 第 3 页</b>｜综合应用题 3~7（边缘密度、相关系数、中心极限、F 分布、矩估计与最大似然）</figcaption></figure>
+
+    <div class="box warn">
+      <p><b>卷 3 和卷 1、卷 2 不一样</b>：它没有"计算题 5 道"，而是<b>7 道综合应用题</b>，每题 10 分左右，难度更高、跨度更大。做这套要留足时间。</p>
+    </div>
+
+    <h4>卷 3 答案 · 一、填空题</h4>
+    <details class="qa"><summary>1、P(B)=0.5，P(A∪B)=0.8，A 与 B 互不相容，求 P(A)</summary><div class="a">
+      <p><b>答案：0.3</b></p>
+      <p>互不相容 ⇒ P(AB)=0 ⇒ P(A∪B) = P(A) + P(B)：</p>
+      <div class="fml sm">P(A) = 0.8 − 0.5 = <b>0.3</b></div>
+      <p class="sub">和卷 1 填空 1 <b>完全同一个考点，只是把要求的未知数换了个位置</b>。三套卷的填空第 1 题都在考这个公式。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、P(X=k)=k/6 (k=1,2,3)，求 F(2)</summary><div class="a">
+      <p><b>答案：1/2</b></p>
+      <p>先确认这是合法的分布律：Σk/6 = (1+2+3)/6 = 6/6 = 1 ✓</p>
+      <p>F(2) = P(X ≤ 2) 是把 k=1、2 的概率加起来：</p>
+      <div class="fml sm">F(2) = 1/6 + 2/6 = <b>3/6 = 1/2</b></div>
+      <p class="sub"><b>注意 F(2) 求的是"≤2"而不是"=2"</b>。要写 P(X=2) 才是 2/6。<b>分布函数永远带等号、永远累加</b>，这是最容易手滑的地方。</p>
+    </div></details>
+
+    <details class="qa"><summary>3、X~E(1/2)，求 D(−2X+3)</summary><div class="a">
+      <p><b>答案：16</b></p>
+      <p>指数分布 E(λ) 的方差是 1/λ²，这里 λ = 1/2：</p>
+      <div class="fml sm">D(X) = 1/(1/2)² = 4</div>
+      <p>线性变换的方差：系数平方、常数不管：</p>
+      <div class="fml sm">D(−2X+3) = (−2)² × D(X) = 4 × 4 = <b>16</b></div>
+      <p class="sub"><b>两个易错点</b>：① 负号进平方就没了，方差永远是正的；② E(1/2) 的参数是 1/2，方差是 4 不是 1/4，别把 λ 和 1/λ² 记反。<b>指数分布 E(λ)：E(X)=1/λ，D(X)=1/λ²。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>4、f(x,y)=(6−x−y)/8，求 P(X+Y&lt;4)（重点题）</summary><div class="a">
+      <p><b>答案：2/3</b></p>
+      <p>定义域 0 &lt; x &lt; 2，2 &lt; y &lt; 4。先验归一性（这一步能救你）：</p>
+      <div class="fml sm">∫<sub>0</sub><sup>2</sup>∫<sub>2</sub><sup>4</sup> (6−x−y)/8 dy dx = 8/8 = 1 ✓</div>
+      <p>条件 X+Y &lt; 4 即 y &lt; 4−x，所以内层积分上限从 4 改成 4−x：</p>
+      <div class="fml sm">P = ∫<sub>0</sub><sup>2</sup> dx ∫<sub>2</sub><sup>4−x</sup> (6−x−y)/8 dy</div>
+      <p>先算内层：</p>
+      <div class="fml sm">∫(6−x−y)dy = (6−x)y − y²/2</div>
+      <div class="fml sm">上限 4−x：(6−x)(4−x) − (4−x)²/2 = 16 − 6x + x²/2</div>
+      <div class="fml sm">下限 2：(6−x)·2 − 2 = 10 − 2x</div>
+      <div class="fml sm">相减：6 − 4x + x²/2</div>
+      <p>再算外层：</p>
+      <div class="fml sm">∫<sub>0</sub><sup>2</sup> (6 − 4x + x²/2) dx = 12 − 8 + 4/3 = 16/3</div>
+      <div class="fml sm">P = (1/8) × (16/3) = <b>2/3</b></div>
+      <p class="sub"><b>二重积分求概率的固定三步</b>：① 画出定义域；② 把概率不等式翻译成积分限（<b>通常改内层的上限</b>）；③ 先内后外。忘写 1/8 这个系数是最常见的丢分点。</p>
+    </div></details>
+
+    <details class="qa"><summary>5、X~P(λ)，P(X=1)=P(X=2)，求 λ</summary><div class="a">
+      <p><b>答案：2</b></p>
+      <p>泊松分布 P(X=k) = λ<sup>k</sup>e<sup>−λ</sup>/k!，写出两个式子令其相等：</p>
+      <div class="fml sm">λe<sup>−λ</sup> = λ²e<sup>−λ</sup>/2</div>
+      <p>两边约掉 λe<sup>−λ</sup>（λ&gt;0 非零，可以约）：</p>
+      <div class="fml sm">1 = λ/2　⇒　λ = <b>2</b></div>
+      <p class="sub"><b>技巧</b>：泊松相邻两项的比值是 P(X=k+1)/P(X=k) = λ/(k+1)。<b>令比值等于 1，立刻得 λ = k+1</b>。所以 P(X=1)=P(X=2) ⇒ λ=2；P(X=2)=P(X=3) ⇒ λ=3。这个规律能省一半时间。</p>
+    </div></details>
+
+    <h4>卷 3 答案 · 二、单项选择题</h4>
+    <details class="qa"><summary>1、哪个可以作为概率密度函数</summary><div class="a">
+      <p><b>答案：B（sinx，0 &lt; x &lt; π/2）</b></p>
+      <p>密度函数要同时满足两条：<b>① 非负；② 积分为 1</b>。逐个验：</p>
+      <p>A. 0 &lt; x &lt; 3π/2：在 (π, 3π/2) 上 sinx &lt; 0，<b>违反非负性</b> ✗<br>
+      <b>B. 0 &lt; x &lt; π/2：∫<sub>0</sub><sup>π/2</sup> sinx dx = 1，且全程为正 ✓</b><br>
+      C. 0 &lt; x &lt; π：∫<sub>0</sub><sup>π</sup> sinx dx = 2 ≠ 1 ✗<br>
+      D. 0 &lt; x &lt; 2π：积分 = 0，且有负段，双重不合格 ✗</p>
+      <p class="sub"><b>秒判技巧</b>：先看区间——<b>只要区间里有 sinx 为负的段（超过 π）就直接排除</b>；剩下的算积分，等于 1 的那个就是答案。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、D(X)=2.5，用切比雪夫不等式估计 P(|X−E(X)| ≥ 7.5)</summary><div class="a">
+      <p><b>答案：2/45</b></p>
+      <p>切比雪夫不等式：</p>
+      <div class="fml sm">P(|X − E(X)| ≥ ε) ≤ D(X)/ε²</div>
+      <p>代入 ε = 7.5：</p>
+      <div class="fml sm">P ≤ 2.5 / 7.5² = 2.5/56.25 = <b>2/45</b>（≈0.044）</div>
+      <p class="sub"><b>算这个的一个小技巧</b>：2.5/56.25，上下同乘 4 → 10/225 → 再约 5 → 2/45。<b>切比雪夫给的是"上界"，不是精确值</b>，题目问"估计"就是在提示用不等式。</p>
+    </div></details>
+
+    <details class="qa"><summary>3、X~N(0,1)，φ(x) 是其密度，Y=−X/2，求 Y 的密度</summary><div class="a">
+      <p><b>答案：B（f(y) = 2φ(−2y)）</b></p>
+      <p>用分布函数法（最稳，不会错符号）。先求 F<sub>Y</sub>：</p>
+      <div class="fml sm">F<sub>Y</sub>(y) = P(Y ≤ y) = P(−X/2 ≤ y) = P(X ≥ −2y) = 1 − Φ(−2y)</div>
+      <p>求导得密度：</p>
+      <div class="fml sm">f<sub>Y</sub>(y) = F'<sub>Y</sub>(y) = 2φ(−2y)</div>
+      <p class="sub"><b>公式法对照</b>：Y = g(X) 单调时 f<sub>Y</sub>(y) = f<sub>X</sub>(g<sup>−1</sup>(y))·|d/dy g<sup>−1</sup>(y)|。这里 g(X)=−X/2 ⇒ 反函数 x=−2y ⇒ 导数绝对值 = 2 ⇒ 2φ(−2y)。<b>那个倍数 2 就是反函数的导数，绝不能漏。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>4、哪个样本函数是统计量</summary><div class="a">
+      <p><b>答案：C（(1/n)Σ(X<sub>i</sub>−X̄)²）</b></p>
+      <p>统计量<b>不能含未知参数</b>。本题 μ 和 σ² 都未知：</p>
+      <p>A. Σ(X<sub>i</sub>−μ)/(n−1) —— 含 μ ✗<br>
+      B. (X<sub>i</sub>−μ)/(σ/√n) —— 含 μ 和 σ ✗<br>
+      <b>C. (1/n)Σ(X<sub>i</sub>−X̄)² —— 只含样本，✓</b><br>
+      D. (1/n)Σ(X<sub>i</sub>−μ)² —— 含 μ ✗</p>
+      <p class="sub"><b>和卷 2 选 4 是同一道题的两个版本</b>（一个问"不是"、一个问"是"）。<b>判据永远是：能不能只靠样本算出来。</b>X̄ 和 S² 之所以重要，正因为它们是"能算"的统计量。</p>
+    </div></details>
+
+    <details class="qa"><summary>5、由分布律表求 P(X=2)</summary><div class="a">
+      <p><b>答案：B（0.75）</b></p>
+      <p>表是 2 行（X 取 1、2）× 3 列（Y 取 0、1、2），六格中有五格给出：0.15、0.25、0.35、0.05、0.02。<b>六格总和必须为 1</b>，所以缺的那一格：</p>
+      <div class="fml sm">缺格 = 1 − (0.15+0.25+0.35+0.05+0.02) = 1 − 0.82 = 0.18</div>
+      <p>补齐后按行求和（X=2 那一行是 0.15、0.25、0.35）：</p>
+      <div class="fml sm">P(X=2) = 0.15 + 0.25 + 0.35 = <b>0.75</b></div>
+      <p>另一行 0.05 + 0.02 + 0.18 = 0.25，两行相加 = 1 ✓ 交叉验证通过。</p>
+      <p class="sub"><b>这题的钥匙是"总和等于 1"</b>——先把缺的格子补出来，再按行（或按列）加。<b>补完一定要回头验算行列和，这一步能立刻发现加错了行还是列。</b></p>
+    </div></details>
+
+    <h4>卷 3 答案 · 三、综合应用题</h4>
+    <details class="qa"><summary>1、甲是乙的 2 倍，求正品率与"正品来自甲"的概率</summary><div class="a">
+      <p>甲加工的零件数是乙的 2 倍 ⇒ 任取一个，来自甲的概率 2/3，来自乙的 1/3。</p>
+      <p>已知：甲次品 0.05 ⇒ 甲正品 0.95；乙正品 0.9 ⇒ 乙次品 0.1。</p>
+      <p><b>（1）任取一个是正品</b>（全概率）：</p>
+      <div class="fml sm">P(正品) = (2/3)(0.95) + (1/3)(0.9) = 19/30 + 9/30 = 28/30 = <b>14/15</b> ≈ 0.933</div>
+      <p><b>（2）已知是正品，来自甲</b>（贝叶斯）：</p>
+      <div class="fml sm">P(甲|正品) = (19/30) / (28/30) = <b>19/28</b> ≈ 0.679</div>
+      <p class="sub"><b>这题的关键在第一句</b>："甲是乙的 2 倍"<b>不是概率，是数量比</b>，要先翻译成先验概率 2/3 和 1/3。<b>很多人直接拿 1/2、1/2 去算，整题就废了。</b>另外注意题目给的是乙的"正品率"，甲的"次品率"，<b>要自己换算成同一口径</b>。</p>
+    </div></details>
+
+    <details class="qa"><summary>2、晶体管寿命 f(x)=A/x²，求 A、F(x)、4 个中恰有 2 个损坏</summary><div class="a">
+      <p><b>（1）求 A</b>（用归一性）：</p>
+      <div class="fml sm">∫<sub>1000</sub><sup>+∞</sup> A/x² dx = A/1000 = 1　⇒　<b>A = 1000</b></div>
+      <p><b>（2）分布函数</b>：</p>
+      <div class="fml sm">F(x) = ∫<sub>1000</sub><sup>x</sup> 1000/t² dt = 1 − 1000/x，x &gt; 1000；x ≤ 1000 时 F(x)=0</div>
+      <p><b>（3）</b>用了 1500 小时后"损坏"就是寿命小于 1500：</p>
+      <div class="fml sm">p = P(X &lt; 1500) = F(1500) = 1 − 1000/1500 = <b>1/3</b></div>
+      <p>4 个独立工作，恰有 2 个损坏（二项分布）：</p>
+      <div class="fml sm">P = C(4,2)(1/3)²(2/3)² = 6 × (1/9) × (4/9) = 24/81 = <b>8/27</b> ≈ 0.296</div>
+      <p class="sub"><b>这题串了三个考点</b>：归一性求常数 → 积分求分布函数 → 二项分布。这是卷 3 的风格，<b>一道题里跨好几章</b>。<b>"恰有 k 个"四个字 = 二项分布</b>，抓住它第（3）问就稳了。</p>
+    </div></details>
+
+    <details class="qa"><summary>3、f(x,y)=e<sup>−(x+y)</sup>，求边缘并判独立</summary><div class="a">
+      <p>定义域 x &gt; 0，y &gt; 0。</p>
+      <p><b>（1）边缘密度</b>：</p>
+      <div class="fml sm">f<sub>X</sub>(x) = ∫<sub>0</sub><sup>+∞</sup> e<sup>−(x+y)</sup> dy = e<sup>−x</sup>∫<sub>0</sub><sup>+∞</sup>e<sup>−y</sup>dy = <b>e<sup>−x</sup></b>，x &gt; 0</div>
+      <div class="fml sm">f<sub>Y</sub>(y) = ∫<sub>0</sub><sup>+∞</sup> e<sup>−(x+y)</sup> dx = <b>e<sup>−y</sup></b>，y &gt; 0</div>
+      <p>两者都是参数为 1 的指数分布。</p>
+      <p><b>（2）判独立</b>：</p>
+      <div class="fml sm">f<sub>X</sub>(x)·f<sub>Y</sub>(y) = e<sup>−x</sup>·e<sup>−y</sup> = e<sup>−(x+y)</sup> = f(x,y) ✓</div>
+      <p><b>所以 X 与 Y 相互独立。</b></p>
+      <p class="sub"><b>理由要写清</b>：联合密度能写成"只含 x 的函数 × 只含 y 的函数"，且定义域是矩形（x&gt;0, y&gt;0），所以独立。<b>如果定义域不是矩形（比如 0&lt;y&lt;x），就算能拆也不独立</b>——这是评分点。</p>
+    </div></details>
+
+    <details class="qa"><summary>4、X~N(1,9)，Y~N(0,16)，求 Z 的期望方差与 ρ<sub>XZ</sub></summary><div class="a">
+      <p>已知 D(X) = 3² = 9，D(Y) = 4² = 16，σ<sub>X</sub>=3，σ<sub>Y</sub>=4。设 ρ<sub>XY</sub> = ρ（卷面给出）。</p>
+      <p><b>核心两个公式</b>（Z = aX + bY + c 型）：</p>
+      <div class="fml sm">E(Z) = a·E(X) + b·E(Y) + c</div>
+      <div class="fml sm">D(Z) = a²D(X) + b²D(Y) + 2ab·Cov(X,Y)</div>
+      <p>其中协方差要自己算：</p>
+      <div class="fml sm">Cov(X,Y) = ρ·σ<sub>X</sub>σ<sub>Y</sub> = ρ × 3 × 4 = <b>12ρ</b></div>
+      <p><b>（2）求 ρ<sub>XZ</sub></b>：先算 Cov(X,Z)</p>
+      <div class="fml sm">Cov(X,Z) = Cov(X, aX+bY+c) = a·D(X) + b·Cov(X,Y) = 9a + 12ρb</div>
+      <div class="fml sm">ρ<sub>XZ</sub> = (9a + 12ρb) / (3 · σ<sub>Z</sub>)</div>
+      <p>把卷面上 Z 的具体表达式里的 a、b、c 和 ρ 的值代进去即可。</p>
+      <p class="sub"><b>这题给的是模板不是死答案</b>——因为 Z 的表达式要照原卷（第 3 页第 4 题）抄下来。你只要记住两件事：<b>① 方差展开时交叉项是 2ab·Cov，别丢；② Cov(X, aX+bY) = aD(X) + bCov(X,Y)，把 Z 拆开逐项算。</b>会这两个公式，这类题就是套数字。</p>
+    </div></details>
+
+    <details class="qa"><summary>5、100 次炮击命中 380~420 颗的概率（中心极限）</summary><div class="a">
+      <p><b>答案：0.8164</b></p>
+      <p>每次命中的炮弹数 X<sub>i</sub>：E(X<sub>i</sub>)=4，σ<sub>i</sub>=1.5 ⇒ D(X<sub>i</sub>)=2.25。</p>
+      <p>100 次的总命中数 S：</p>
+      <div class="fml sm">E(S) = 100×4 = 400，D(S) = 100×2.25 = 225　⇒　σ<sub>S</sub> = <b>15</b></div>
+      <p>中心极限定理 + 标准化（上下限都要化）：</p>
+      <div class="fml sm">P(380 ≤ S ≤ 420) = Φ((420−400)/15) − Φ((380−400)/15)</div>
+      <div class="fml sm">= Φ(4/3) − Φ(−4/3) = 2Φ(1.33) − 1</div>
+      <div class="fml sm">= 2 × 0.9082 − 1 = <b>0.8164</b></div>
+      <p class="sub"><b>题目顶部专门给了 Φ(1.33)=0.9082，就是在提示你用 4/3≈1.33</b>。<b>对称性 2Φ(a)−1 是"区间型"概率的标准收尾</b>，比算两次查表快。看到"至多/至少"是单侧（用 1−Φ），看到"在……之间"是双侧（用 2Φ−1）。</p>
+    </div></details>
+
+    <details class="qa"><summary>6、X~N(0,1)，构造 F 分布与 χ² 分布</summary><div class="a">
+      <p><b>（1）Y = [Σ<sub>i=1..5</sub>X<sub>i</sub>²/5] / [Σ<sub>i=6..n</sub>X<sub>i</sub>²/(n−5)] 服从 F(5, n−5)</b></p>
+      <p>理由：分子是 5 个标准正态平方和除以 5 ⇒ χ²(5)/5；分母是 (n−5) 个标准正态平方和除以 (n−5) ⇒ χ²(n−5)/(n−5)。两个独立的 χ² 各自除以自由度再相除，正是 F 分布的定义：</p>
+      <div class="fml sm">F = [χ²(m)/m] / [χ²(k)/k] ~ F(m, k)</div>
+      <p>所以 Y ~ <b>F(5, n−5)</b>。</p>
+      <p><b>（2）Y = (X₁+X₂+X₃)² + (X₄+X₅+X₆)²，求 C 使 CY ~ χ²(2)</b></p>
+      <p>X₁+X₂+X₃ ~ N(0,3) ⇒ (X₁+X₂+X₃)/√3 ~ N(0,1) ⇒ (X₁+X₂+X₃)²/3 ~ χ²(1)。同理第二项除以 3 也是 χ²(1)。两项独立相加 ⇒ χ²(2)。</p>
+      <div class="fml sm">Y/3 = (X₁+X₂+X₃)²/3 + (X₄+X₅+X₆)²/3 ~ χ²(2)　⇒　<b>C = 1/3</b></div>
+      <p class="sub"><b>这一族题的万能钥匙</b>：<b>不管题目怎么包装，都是"先标准化、再平方、再相加"</b>。和是 3 个标准正态 ⇒ 方差 3 ⇒ 除以 3 才变标准正态。<b>χ² 的自由度就是"加了几个平方项"。</b></p>
+    </div></details>
+
+    <details class="qa"><summary>7、f(x)=θx<sup>θ−1</sup> (0&lt;x&lt;1)，求矩估计量与最大似然估计量</summary><div class="a">
+      <p><b>（1）矩估计</b>：先求 E(X)</p>
+      <div class="fml sm">E(X) = ∫<sub>0</sub><sup>1</sup> x·θx<sup>θ−1</sup> dx = θ∫<sub>0</sub><sup>1</sup>x<sup>θ</sup>dx = θ/(θ+1)</div>
+      <p>令其等于样本均值：</p>
+      <div class="fml sm">θ/(θ+1) = X̄　⇒　θ = X̄(θ+1)　⇒　θ(1−X̄) = X̄</div>
+      <div class="fml sm"><b>θ̂ = X̄/(1−X̄)</b></div>
+      <p><b>（2）最大似然</b>：</p>
+      <div class="fml sm">L(θ) = ∏θx<sub>i</sub><sup>θ−1</sup> = θ<sup>n</sup>(∏x<sub>i</sub>)<sup>θ−1</sup></div>
+      <div class="fml sm">ln L = n·lnθ + (θ−1)Σlnx<sub>i</sub></div>
+      <div class="fml sm">d ln L/dθ = n/θ + Σlnx<sub>i</sub> = 0</div>
+      <div class="fml sm"><b>θ̂ = −n / Σlnx<sub>i</sub></b></div>
+      <p class="sub"><b>这题值得背下来</b>：θx<sup>θ−1</sup> 是最常见的"幂函数型"总体，<b>矩估计 = X̄/(1−X̄)，最大似然 = −n/Σlnx<sub>i</sub></b>，考试出现率极高。<b>注意最大似然这里的导数没有 θ 在分母以外，直接移项就出来了，比一般的题简单。</b></p>
+    </div></details>
+
+    <h3>L.4 三套卷的重复考点：这就是考试范围</h3>
+
+    <p>把三套卷摊开对一遍，<b>重复出现的就这些</b>。按这个表复习，性价比最高：</p>
+
+    <table>
+      <thead><tr><th>考点</th><th>出现在</th><th>一句话做法</th></tr></thead>
+      <tbody>
+        <tr><td><b>互不相容 ⇒ P(A∪B)=P(A)+P(B)</b></td><td>卷1填1、卷3填1</td><td>看到"互不相容"就把加法公式的 −P(AB) 划掉</td></tr>
+        <tr><td><b>古典概型 + 对立事件</b></td><td>卷1填2、卷2填2</td><td>"至少"→ 1 − 反面；组合数写成 C 再约分</td></tr>
+        <tr><td><b>分布函数跳跃点 = 该点概率</b></td><td>卷1填3、卷3填2</td><td>P(X=a) = 跳跃高度；F(a) 是累加带等号</td></tr>
+        <tr><td><b>D(aX+bY)：系数平方</b></td><td>卷1填4、卷2填4、卷3填3</td><td>独立才可加；常数项不管；负号进平方</td></tr>
+        <tr><td><b>样本方差分母 n−1</b></td><td>卷1填5</td><td>题里写"修正过的"就是提醒用 n−1</td></tr>
+        <tr><td><b>二维均匀 = 面积之比</b></td><td>卷1选2、卷2选3</td><td>别积分，量面积；尺度参数会约掉</td></tr>
+        <tr><td><b>边缘密度：把另一个变量积掉</b></td><td>卷1选3、卷2计4、卷3应3</td><td>积分限由定义域定；积完验算是否为 1</td></tr>
+        <tr><td><b>判独立：f = f<sub>X</sub>·f<sub>Y</sub></b></td><td>卷1计4、卷2计4、卷3应3</td><td>能拆成"只含x × 只含y"且定义域是矩形才独立</td></tr>
+        <tr><td><b>表格算 Cov，判相关/独立</b></td><td>卷1计4、卷2计3、卷3选5</td><td>先验总和=1 → 行列和求边缘 → E(XY) 只扫非零格</td></tr>
+        <tr><td><b>矩估计：E(X)=X̄</b></td><td>卷1计5、卷2计5、卷3应7</td><td>积分求 E(X)（θ 当常数）→ 令等于 X̄ → 解出 θ̂</td></tr>
+        <tr><td><b>最大似然</b></td><td>卷1选4、卷2计5、卷3应7</td><td>lnL 求导=0；若形如 (1−θ)<sup>a</sup>(1+θ)<sup>b</sup> 直接 a/(1−θ)=b/(1+θ)</td></tr>
+        <tr><td><b>统计量定义（不含未知参数）</b></td><td>卷2选4、卷3选4</td><td>能不能只靠样本算出数？含 μ、σ、λ 都不是</td></tr>
+        <tr><td><b>中心极限定理 + 标准化</b></td><td>卷1应2、卷2应2、卷3应5</td><td>单个的 E、D × n → 开根号 → 标准化；双侧用 2Φ−1</td></tr>
+        <tr><td><b>全概率 + 贝叶斯</b></td><td>卷1应1、卷2应1、卷3应1</td><td>先算分母（总概率），再取分子（某个原因下的联合）</td></tr>
+        <tr><td><b>χ²/t/F 的构造</b></td><td>卷1选5、卷2选5、卷3应6</td><td>先标准化、再平方、再相加；χ² 自由度=平方项个数</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box exam">
+      <p><b>如果只剩一天，就按这个顺序做</b>：</p>
+      <p><b>第 1 遍（60 分钟）</b>：只看上面这张表的第三列，把 14 句话读三遍，确保每句都能自己复述出来。<b>不碰具体题目。</b></p>
+      <p><b>第 2 遍（90 分钟）</b>：卷 1 整份做完（不看答案）。做完对答案，<b>把错的题在表上对应的行画个圈</b>。</p>
+      <p><b>第 3 遍（60 分钟）</b>：只做卷 2、卷 3 里"卷 1 画过圈"的那几类题。<b>同类题连做两遍，比把三套卷都做一遍有效得多。</b></p>
+      <p><b>考前 20 分钟</b>：只看这张表和 §K.1 的四题型地图，<b>不再做新题</b>。</p>
+      <p class="sub">三套卷加起来 100 分里的 70 分是表上这 14 行给出来的。<b>把这 14 行练到不用想，及格线就过了；剩下的 30 分靠细节和细心。</b></p>
+    </div>
+
+    
+  </main>
+</div>
+
+<div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>
+<footer>概率论与数理统计 · 期末救急讲义</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

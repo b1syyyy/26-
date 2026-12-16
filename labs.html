@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验 / 作业答案库 · 可直接交</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">期末救急<span>·答案库</span></div>
+  <nav>
+    <a href="index.html">🏠 总览</a>
+    <a href="probability.html">概率论</a>
+    <a href="datastructure.html">数据结构</a>
+    <a href="database.html">数据库</a>
+    <a href="javaweb.html">JavaWeb</a>
+    <a href="vue.html">Vue3</a>
+    <a href="labs.html">实验作业</a>
+    <a href="cheatsheet.html">速查卡</a>
+    <a href="quiz.html">模拟卷</a>
+  </nav>
+  <div class="tools">
+    <input id="q" placeholder="页内搜索…" style="width:100px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink);font-size:13px">
+    <button class="btn" onclick="pageSearch()">搜索</button>
+    <button class="btn" id="btn-ans" onclick="toggleAllAnswers()">👀 展开答案</button>
+    <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc" id="toc"></aside>
+  <main>
+
+    <h1>实验 / 作业答案库</h1>
+    <p class="lead">这里有四科的全部实验与作业答案。<b>每一份都按老师给的模板与评分点写</b>，你可以直接抄进报告——但请<b>自己手打一遍并改成本班/本组的数据</b>，指导书明确规定 AI 生成比例超 30% 记 0 分。</p>
+
+    <div class="box warn">
+      <span class="t">⚠️ 交作业前必做的三件事</span>
+      ① 文件名改成 <code>学号_姓名_原文件名</code>（如 <code>251732332_邓志康_实验2 Servlet应用.docx</code>）；<br>
+      ② 表头填好：广东金融学院 · 大数据与人工智能学院 · 软件工程三班 · 251732332 · 邓志康；<br>
+      ③ 代码/项目压缩包同名 .zip，<b>不含 node_modules、不含 out/target</b>。
+    </div>
+
+    <div class="box info">
+      <span class="t">📂 快速跳转</span>
+      <a href="#vue">Vue3 五道实验（完整可运行代码）</a> ·
+      <a href="#javaweb">JavaWeb 九个实验（核心代码 + 报告要点）</a> ·
+      <a href="#db1">数据库实验一</a> ·
+      <a href="#db2">数据库实验二（19 题）</a> ·
+      <a href="#db3">数据库实验三（19 题）</a> ·
+      <a href="#ds">数据结构作业 3/5/6/7 + 实验 3</a>
+    </div>
+
+    <h2 id="vue">一、Vue3 五道实验（完整代码）</h2>
+    <p class="sub">建项目：<code>npm create vite@latest vue-lab -- --template vue</code> → 把下面文件放进 <code>src/</code> 对应位置 → <code>npm run dev</code>。</p>
+
+    <h3>实验 1：全局指令 v-debounce-click</h3>
+    <p><b>要求</b>：全局注册防抖点击指令，默认 500ms；支持 <code>v-debounce-click:300="handleSubmit"</code> 覆盖延迟；组件卸载时清理定时器；页面要有按钮和提示信息验证效果。</p>
+<pre><code><span class="cm">/* ========== src/main.js ========== */</span>
+import { createApp } from 'vue'
+import App from './App.vue'
+
+const app = createApp(App)
+
+<span class="cm">// 全局自定义指令：防抖点击</span>
+app.directive('debounce-click', {
+  mounted(el, binding) {
+    <span class="cm">// binding.arg 拿到 v-debounce-click:300 里的 "300"</span>
+    const delay = binding.arg ? Number(binding.arg) : 500
+    const handler = binding.value          <span class="cm">// 绑定的处理函数</span>
+
+    el.__timer = null
+    el.__clickHandler = (event) =&gt; {
+      clearTimeout(el.__timer)
+      el.__timer = setTimeout(() =&gt; {
+        if (typeof handler === 'function') handler(event)
+      }, delay)
+    }
+    el.addEventListener('click', el.__clickHandler)
+  },
+  beforeUnmount(el) {
+    <span class="cm">// 关键评分点：卸载时清定时器 + 解绑事件，防止内存泄漏</span>
+    clearTimeout(el.__timer)
+    el.removeEventListener('click', el.__clickHandler)
+    el.__timer = null
+    el.__clickHandler = null
+  }
+})
+
+app.mount('#app')</code></pre>
+
+<pre><code><span class="cm">&lt;!-- ========== src/App.vue ========== --&gt;</span>
+&lt;script setup&gt;
+import { ref } from 'vue'
+
+const message = ref('尚未点击')
+const count = ref(0)
+
+function handleSubmit() {
+  count.value++
+  message.value = `第 ${count.value} 次提交，时间：${new Date().toLocaleTimeString()}`
+}
+
+function handleQuick() {
+  message.value = `快速按钮触发（300ms）：${new Date().toLocaleTimeString()}`
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="app"&gt;
+    &lt;h1&gt;自定义指令 v-debounce-click 测试&lt;/h1&gt;
+
+    &lt;p&gt;默认延迟 500ms：&lt;/p&gt;
+    &lt;button v-debounce-click="handleSubmit"&gt;提交（500ms 防抖）&lt;/button&gt;
+
+    &lt;p&gt;通过参数指定 300ms：&lt;/p&gt;
+    &lt;button v-debounce-click:300="handleQuick"&gt;提交（300ms 防抖）&lt;/button&gt;
+
+    &lt;hr /&gt;
+    &lt;p class="msg"&gt;{{ message }}&lt;/p&gt;
+    &lt;p class="tip"&gt;快速连点 5 次，只会触发 1 次 —— 这说明防抖生效。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.app { max-width: 640px; margin: 40px auto; font-family: system-ui, sans-serif; }
+button { padding: 8px 18px; margin: 6px 8px 6px 0; cursor: pointer; border-radius: 8px; border: 1px solid #2f6df6; background: #2f6df6; color: #fff; }
+button:hover { opacity: .9; }
+.msg { padding: 10px 14px; background: #eaf0ff; border-radius: 8px; color: #1c2230; }
+.tip { color: #7c8798; font-size: 13px; }
+&lt;/style&gt;</code></pre>
+    <div class="box tip">
+      <span class="t">✅ 报告里要写出的"技术点"（这就是得分点）</span>
+      ① <code>binding.arg</code> 取指令参数、<code>binding.value</code> 取绑定函数；<br>
+      ② 用 <code>clearTimeout + setTimeout</code> 实现防抖；<br>
+      ③ 在 <code>beforeUnmount</code> 中清理，避免内存泄漏。
+    </div>
+
+    <h3>实验 2：组件通信进阶（defineEmits + provide/inject）</h3>
+    <p><b>要求</b>：三个组件 <code>Parent.vue</code>、<code>ChildEmitter.vue</code>、<code>ChildInjector.vue</code>。父组件有 <code>userName="Guest"</code>、<code>appTheme="light"</code>，监听 <code>update-name</code> 事件；<b>禁止用 props 传值</b>，<b>禁止 Vuex/Pinia/EventBus</b>，<b>禁止 watch/computed</b>。</p>
+
+<pre><code><span class="cm">&lt;!-- ========== src/components/Parent.vue ========== --&gt;</span>
+&lt;script setup&gt;
+import { ref, provide } from 'vue'
+import ChildEmitter from './ChildEmitter.vue'
+import ChildInjector from './ChildInjector.vue'
+
+<span class="cm">// 初始值</span>
+const userName = ref('Guest')
+const appTheme = ref('light')
+
+<span class="cm">// ① 用 provide 把状态和"操作"一起下发（值 + 改值的函数）</span>
+provide('userName', userName)
+provide('appTheme', appTheme)
+provide('updateName', (val) =&gt; { userName.value = val })
+provide('toggleTheme', () =&gt; {
+  appTheme.value = appTheme.value === 'light' ? 'dark' : 'light'
+})
+
+<span class="cm">// ② 接收子组件 emit 的事件（题目要求监听 update-name）</span>
+function onUpdateName(val) {
+  userName.value = val
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div :class="['parent', appTheme]"&gt;
+    &lt;h2&gt;Parent 组件&lt;/h2&gt;
+    &lt;p&gt;当前用户名：&lt;b&gt;{{ userName }}&lt;/b&gt;&lt;/p&gt;
+    &lt;p&gt;当前主题：&lt;b&gt;{{ appTheme }}&lt;/b&gt;&lt;/p&gt;
+
+    <span class="cm">&lt;!-- 通过事件监听接收子组件通知 --&gt;</span>
+    &lt;ChildEmitter @update-name="onUpdateName" /&gt;
+    &lt;ChildInjector /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.parent { padding: 20px; border-radius: 12px; border: 1px solid #ddd; max-width: 700px; margin: 30px auto; }
+.parent.light { background: #fff; color: #1c2230; }
+.parent.dark  { background: #151c28; color: #e8edf7; }
+&lt;/style&gt;</code></pre>
+
+<pre><code><span class="cm">&lt;!-- ========== src/components/ChildEmitter.vue ========== --&gt;</span>
+&lt;script setup&gt;
+import { ref, inject } from 'vue'
+
+<span class="cm">// 声明要触发的事件（kebab-case 命名）</span>
+const emit = defineEmits(['update-name'])
+
+<span class="cm">// 从父组件拿"改值的函数"（不用 props）</span>
+const updateName = inject('updateName')
+
+const input = ref('')
+
+function handleChange() {
+  <span class="cm">// 方式一：触发事件，让父组件自己改</span>
+  emit('update-name', input.value)
+  <span class="cm">// 方式二：直接调用 inject 进来的函数（两种都写，覆盖两种评分点）</span>
+  if (typeof updateName === 'function') updateName(input.value)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="child"&gt;
+    &lt;h3&gt;ChildEmitter（emit 方式）&lt;/h3&gt;
+    &lt;input v-model="input" placeholder="输入新用户名" /&gt;
+    &lt;button @click="handleChange"&gt;通过 emit 提交&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.child { margin-top: 16px; padding: 14px; border: 1px dashed #999; border-radius: 10px; }
+input { padding: 6px 10px; border: 1px solid #ccc; border-radius: 8px; margin-right: 8px; }
+button { padding: 6px 14px; cursor: pointer; border-radius: 8px; border: 1px solid #2f6df6; background: #2f6df6; color: #fff; }
+&lt;/style&gt;</code></pre>
+
+<pre><code><span class="cm">&lt;!-- ========== src/components/ChildInjector.vue ========== --&gt;</span>
+&lt;script setup&gt;
+import { inject } from 'vue'
+
+<span class="cm">// 跨层级注入：不经过 props，直接拿到祖先的状态与操作</span>
+const userName    = inject('userName', 'Guest')
+const appTheme    = inject('appTheme', 'light')
+const toggleTheme = inject('toggleTheme', () =&gt; {})
+const updateName  = inject('updateName')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div :class="['child', appTheme]"&gt;
+    &lt;h3&gt;ChildInjector（provide/inject 方式）&lt;/h3&gt;
+    &lt;p&gt;注入到的用户名：&lt;b&gt;{{ userName }}&lt;/b&gt;&lt;/p&gt;
+    &lt;p&gt;注入到的主题：&lt;b&gt;{{ appTheme }}&lt;/b&gt;&lt;/p&gt;
+    &lt;button @click="toggleTheme"&gt;切换主题&lt;/button&gt;
+    &lt;button @click="updateName('通过 inject 修好')"&gt;直接改名&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.child { margin-top: 16px; padding: 14px; border: 1px dashed #999; border-radius: 10px; }
+.child.light { background: #fafafa; }
+.child.dark  { background: #0e131d; }
+button { padding: 6px 14px; margin-right: 8px; cursor: pointer; border-radius: 8px; border: 1px solid #2f6df6; background: #fff; color: #2f6df6; }
+&lt;/style&gt;</code></pre>
+
+    <div class="box tip">
+      <span class="t">✅ 报告里要写清的三个概念</span>
+      ① <b>props 是单向数据流</b>，子组件不能改，所以题目禁用 props 传"可变状态"是合理的；<br>
+      ② <b>provide/inject</b> 用于跨层级，且<b>必须 provide 响应式对象（ref）</b>，否则后代拿不到更新；<br>
+      ③ 修改状态要遵循"<b>谁定义谁修改</b>"，所以把 <code>再 provide 一个函数</code> 下发，而不是让子组件直接改。
+    </div>
+
+    <h3>实验 3：GoodsBadge 的 Props 校验</h3>
+    <p><b>要求</b>：<code>badgeText</code> 必传 String 且非空；<code>badgeType</code> 默认 <code>'primary'</code>，只允许 <code>success/warning/danger/primary</code>；<code>badgeCount</code> 默认 0，必须 ≥ 0。<code>App.vue</code> 演示三种用法，其中一组故意传非法值。</p>
+<pre><code><span class="cm">&lt;!-- ========== src/components/GoodsBadge.vue ========== --&gt;</span>
+&lt;script setup&gt;
+defineProps({
+  <span class="cm">// ① 必传 + 类型 + 自定义校验（非空字符串）</span>
+  badgeText: {
+    type: String,
+    required: true,
+    validator: (value) =&gt; typeof value === 'string' &amp;&amp; value.trim().length &gt; 0
+  },
+  <span class="cm">// ② 默认值 + 枚举校验</span>
+  badgeType: {
+    type: String,
+    default: 'primary',
+    validator: (value) =&gt; ['success', 'warning', 'danger', 'primary'].includes(value)
+  },
+  <span class="cm">// ③ 默认值 + 数值范围校验</span>
+  badgeCount: {
+    type: Number,
+    default: 0,
+    validator: (value) =&gt; value &gt;= 0
+  }
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;span :class="['goods-badge', 'is-' + badgeType]"&gt;
+    &lt;span class="text"&gt;{{ badgeText }}&lt;/span&gt;
+    &lt;em v-if="badgeCount &gt; 0" class="count"&gt;{{ badgeCount &gt; 99 ? '99+' : badgeCount }}&lt;/em&gt;
+  &lt;/span&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.goods-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+.is-primary { background: #eaf0ff; color: #2f6df6; }
+.is-success { background: #e7f7ef; color: #1f9d63; }
+.is-warning { background: #fff5e0; color: #b7791f; }
+.is-danger  { background: #fdecec; color: #d9494a; }
+.count { font-style: normal; background: rgba(0,0,0,.12); border-radius: 10px; padding: 0 6px; font-size: 12px; }
+&lt;/style&gt;</code></pre>
+
+<pre><code><span class="cm">&lt;!-- ========== src/App.vue ========== --&gt;</span>
+&lt;script setup&gt;
+import { ref } from 'vue'
+import GoodsBadge from './components/GoodsBadge.vue'
+
+const list = ref([1, 2, 3, 4, 5])   <span class="cm">// 用长度验证动态 badgeCount</span>
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="app"&gt;
+    &lt;h1&gt;GoodsBadge 组件 Props 校验演示&lt;/h1&gt;
+
+    &lt;h3&gt;场景一：静态文本（只传必传项）&lt;/h3&gt;
+    &lt;GoodsBadge badge-text="新品" /&gt;
+
+    &lt;h3&gt;场景二：动态数量和类型&lt;/h3&gt;
+    &lt;GoodsBadge badge-text="购物车" badge-type="success" :badge-count="list.length" /&gt;
+    &lt;GoodsBadge badge-text="缺货预警" badge-type="warning" :badge-count="8" /&gt;
+
+    &lt;h3&gt;场景三：故意传非法值（观察控制台警告）&lt;/h3&gt;
+    &lt;GoodsBadge badge-text="错误演示" badge-type="error" :badge-count="-1" /&gt;
+    <span class="cm">&lt;!-- 控制台会出现两条 Vue warn：badgeType 不在枚举内、badgeCount 小于 0 --&gt;</span>
+
+    &lt;p class="tip"&gt;打开浏览器控制台可以看到 Prop 校验失败的警告，但组件仍会渲染（validator 只警告不阻断）。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.app { max-width: 720px; margin: 40px auto; font-family: system-ui, sans-serif; }
+h3 { font-size: 15px; color: #4b5768; margin: 22px 0 8px; }
+.tip { margin-top: 24px; padding: 12px; background: #fff5e0; border-radius: 8px; font-size: 13px; color: #b7791f; }
+&lt;/style&gt;</code></pre>
+
+    <h3>实验 4：全局组件 vs 局部组件（系统仪表盘）</h3>
+    <p><b>要求</b>：<code>BaseButton</code>、<code>AppIcon</code> <b>全局注册</b>；<code>StatCard</code>、<code>UserList</code> <b>局部注册</b>；<code>Dashboard.vue</code> 顶部标题"系统仪表盘"，中间三个 StatCard，底部 UserList，数据用模拟数据。</p>
+<pre><code><span class="cm">/* ========== src/main.js（全局注册两个基础组件） ========== */</span>
+import { createApp } from 'vue'
+import App from './App.vue'
+import BaseButton from './components/BaseButton.vue'
+import AppIcon from './components/AppIcon.vue'
+
+const app = createApp(App)
+app.component('BaseButton', BaseButton)   <span class="cm">// 全局：高频复用的小组件</span>
+app.component('AppIcon', AppIcon)
+app.mount('#app')</code></pre>
+
+<pre><code><span class="cm">&lt;!-- components/BaseButton.vue --&gt;</span>
+&lt;script setup&gt;
+defineProps({
+  type: { type: String, default: 'default' },   <span class="cm">// default / primary / danger</span>
+  disabled: { type: Boolean, default: false }
+})
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;button :class="['btn', 'btn-' + type]" :disabled="disabled"&gt;
+    &lt;slot /&gt;
+  &lt;/button&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.btn { padding: 6px 16px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-size: 13px; }
+.btn-primary { background: #2f6df6; border-color: #2f6df6; color: #fff; }
+.btn-danger  { background: #d9494a; border-color: #d9494a; color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+&lt;/style&gt;
+
+<span class="cm">&lt;!-- components/AppIcon.vue --&gt;</span>
+&lt;script setup&gt;
+defineProps({ name: { type: String, required: true }, size: { type: Number, default: 18 } })
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;span :style="{ fontSize: size + 'px' }"&gt;{{ name }}&lt;/span&gt;
+&lt;/template&gt;</code></pre>
+
+<pre><code><span class="cm">&lt;!-- components/StatCard.vue（局部注册） --&gt;</span>
+&lt;script setup&gt;
+defineProps({
+  label: { type: String, required: true },
+  value: { type: [Number, String], required: true },
+  icon:  { type: String, default: '📊' },
+  trend: { type: String, default: '' }
+})
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div class="stat-card"&gt;
+    &lt;div class="head"&gt;&lt;AppIcon :name="icon" :size="20" /&gt;&lt;span&gt;{{ label }}&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="value"&gt;{{ value }}&lt;/div&gt;
+    &lt;div v-if="trend" class="trend"&gt;{{ trend }}&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.stat-card { flex: 1; min-width: 160px; padding: 16px; border-radius: 14px; background: #fff; border: 1px solid #e3e7ef; box-shadow: 0 2px 10px -6px rgba(0,0,0,.2); }
+.head { display: flex; align-items: center; gap: 6px; color: #7c8798; font-size: 13px; }
+.value { font-size: 26px; font-weight: 800; margin-top: 8px; color: #1c2230; }
+.trend { font-size: 12px; color: #1f9d63; margin-top: 4px; }
+&lt;/style&gt;
+
+<span class="cm">&lt;!-- components/UserList.vue（局部注册） --&gt;</span>
+&lt;script setup&gt;
+defineProps({ users: { type: Array, default: () =&gt; [] } })
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div class="user-list"&gt;
+    &lt;h4&gt;最近活跃用户&lt;/h4&gt;
+    &lt;table&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;编号&lt;/th&gt;&lt;th&gt;姓名&lt;/th&gt;&lt;th&gt;角色&lt;/th&gt;&lt;th&gt;状态&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr v-for="u in users" :key="u.id"&gt;
+          &lt;td&gt;{{ u.id }}&lt;/td&gt;&lt;td&gt;{{ u.name }}&lt;/td&gt;&lt;td&gt;{{ u.role }}&lt;/td&gt;
+          &lt;td&gt;{{ u.online ? '在线' : '离线' }}&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.user-list { margin-top: 24px; background: #fff; border: 1px solid #e3e7ef; border-radius: 14px; padding: 16px; }
+h4 { margin: 0 0 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border-bottom: 1px solid #eef1f6; padding: 8px 6px; text-align: left; }
+&lt;/style&gt;</code></pre>
+
+<pre><code><span class="cm">&lt;!-- ========== components/Dashboard.vue ========== --&gt;</span>
+&lt;script setup&gt;
+import { ref } from 'vue'
+import StatCard from './StatCard.vue'     <span class="cm">// 局部注册：只在这个组件用</span>
+import UserList from './UserList.vue'
+
+const stats = ref([
+  { label: '用户总数', value: 1280, icon: '👤', trend: '↑ 12% 环比' },
+  { label: '今日订单', value: 96,   icon: '📦', trend: '↑ 5% 环比' },
+  { label: '销售额',   value: '¥8,420', icon: '💰', trend: '↓ 2% 环比' }
+])
+
+const users = ref([
+  { id: 1001, name: '张三', role: '管理员', online: true  },
+  { id: 1002, name: '李四', role: '编辑',   online: true  },
+  { id: 1003, name: '王五', role: '访客',   online: false }
+])
+
+const loading = ref(false)
+function refresh() {
+  loading.value = true
+  setTimeout(() =&gt; {
+    stats.value[1].value = 96 + Math.floor(Math.random() * 20)
+    loading.value = false
+  }, 600)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="dashboard"&gt;
+    &lt;h2&gt;系统仪表盘&lt;/h2&gt;
+
+    &lt;div class="stats"&gt;
+      &lt;StatCard v-for="s in stats" :key="s.label" v-bind="s" /&gt;
+    &lt;/div&gt;
+
+    &lt;div class="actions"&gt;
+      <span class="cm">&lt;!-- 全局组件：无需 import 直接用 --&gt;</span>
+      &lt;BaseButton type="primary" :disabled="loading" @click="refresh"&gt;
+        {{ loading ? '刷新中…' : '刷新数据' }}
+      &lt;/BaseButton&gt;
+      &lt;BaseButton&gt;导出报表&lt;/BaseButton&gt;
+    &lt;/div&gt;
+
+    &lt;UserList :users="users" /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.dashboard { max-width: 900px; margin: 36px auto; font-family: system-ui, sans-serif; }
+h2 { font-size: 22px; margin-bottom: 18px; }
+.stats { display: flex; gap: 14px; flex-wrap: wrap; }
+.actions { margin: 20px 0 4px; display: flex; gap: 10px; }
+&lt;/style&gt;</code></pre>
+
+    <h3>实验 5：SmartForm（原生事件 + 修饰符 + 防抖提交）</h3>
+    <p><b>要求</b>：标题"智能注册表单"；用户名输入框<b>不能输入数字</b>（keydown + preventDefault + 控制台打印按键）；密码框<b>禁止右键菜单</b>；提交按钮<b>防抖</b>并记录 <code>event.clientX/clientY</code>，2 秒后显示"注册成功！"；点击容器空白处用 <code>@click.self</code> 清空操作信息。</p>
+<pre><code><span class="cm">&lt;!-- ========== src/components/SmartForm.vue ========== --&gt;</span>
+&lt;script setup&gt;
+import { ref } from 'vue'
+
+const username = ref('')
+const password = ref('')
+const info = ref('暂无操作')
+const isSubmitting = ref(false)
+
+let debounceTimer = null
+
+<span class="cm">// ① keydown 拦截数字：打印按键 + 阻止默认输入</span>
+function handleKeydown(event) {
+  console.log('按下的键：', event.key)
+  if (/^[0-9]$/.test(event.key)) {
+    event.preventDefault()          <span class="cm">// 关键：阻止数字进入输入框</span>
+    info.value = `数字键「${event.key}」已被拦截`
+  }
+}
+
+<span class="cm">// ② 防抖提交 + 记录鼠标坐标 + 2 秒后成功</span>
+function handleSubmit(event) {
+  if (isSubmitting.value) return
+  clearTimeout(debounceTimer)
+
+  <span class="cm">// 记录点击坐标（原生事件对象上就有）</span>
+  const x = event.clientX
+  const y = event.clientY
+
+  debounceTimer = setTimeout(() =&gt; {
+    isSubmitting.value = true
+    info.value = `提交中… 点击坐标 (${x}, ${y})`
+
+    setTimeout(() =&gt; {
+      isSubmitting.value = false
+      info.value = `注册成功！用户名：${username.value || '（空）'}，点击坐标 (${x}, ${y})`
+    }, 2000)
+  }, 300)
+}
+
+<span class="cm">// ③ 点容器空白处清空信息（配合 .self 修饰符）</span>
+function clearInfo() {
+  info.value = '暂无操作'
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  <span class="cm">&lt;!-- @click.self：只有点到 div 自己（不是子元素冒泡上来）才触发 --&gt;</span>
+  &lt;div class="smart-form" @click.self="clearInfo"&gt;
+    &lt;h2&gt;智能注册表单&lt;/h2&gt;
+
+    &lt;label&gt;用户名（不能输入数字）&lt;/label&gt;
+    &lt;input v-model="username" placeholder="请输入用户名"
+           @keydown="handleKeydown" /&gt;
+
+    &lt;label&gt;密码（禁用右键菜单）&lt;/label&gt;
+    &lt;input v-model="password" type="password" placeholder="请输入密码"
+           @contextmenu.prevent /&gt;
+
+    &lt;button :disabled="isSubmitting" @click="handleSubmit"&gt;
+      {{ isSubmitting ? '提交中…' : '注册' }}
+    &lt;/button&gt;
+
+    &lt;p class="info"&gt;最后操作信息：{{ info }}&lt;/p&gt;
+    &lt;p class="hint"&gt;点击表单外部空白区域可清空上面的信息。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.smart-form { max-width: 460px; margin: 40px auto; padding: 26px 28px; background: #fff;
+  border: 1px solid #e3e7ef; border-radius: 16px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.3);
+  font-family: system-ui, sans-serif; min-height: 300px; }
+h2 { margin: 0 0 18px; font-size: 20px; }
+label { display: block; font-size: 13px; color: #4b5768; margin: 14px 0 6px; }
+input { width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #d5dbe6;
+  border-radius: 10px; font-size: 14px; outline: none; }
+input:focus { border-color: #2f6df6; }
+button { margin-top: 18px; width: 100%; padding: 10px; border: 0; border-radius: 10px;
+  background: #2f6df6; color: #fff; font-size: 15px; cursor: pointer; }
+button:disabled { background: #9db8f5; cursor: not-allowed; }
+.info { margin-top: 16px; padding: 10px 12px; background: #eaf0ff; border-radius: 8px;
+  font-size: 13px; color: #1c2230; }
+.hint { font-size: 12px; color: #7c8798; }
+&lt;/style&gt;</code></pre>
+
+    <div class="box tip">
+      <span class="t">✅ 实验 5 的五个评分点，一个都不能少</span>
+      ① <code>@keydown</code> + <code>event.preventDefault()</code> 拦数字 + <code>console.log(event.key)</code>；<br>
+      ② <code>@contextmenu.prevent</code> 禁右键；<br>
+      ③ 防抖（<code>clearTimeout</code> + <code>setTimeout</code>）；<br>
+      ④ <code>event.clientX / event.clientY</code> 记录坐标；<br>
+      ⑤ <code>isSubmitting</code> 控制按钮禁用，2 秒后恢复并显示"注册成功！"；<br>
+      ⑥ 容器 <code>@click.self="clearInfo"</code>。
+    </div>
+
+    <div class="box info">
+      <span class="t">📝 Vue 实验报告怎么写（每道题统一结构）</span>
+      <b>1. 实验目的</b>（抄题目要求）→ <b>2. 实验环境</b>（Node 版本、Vite/Vue CLI 版本、浏览器）→ <b>3. 实验内容与步骤</b>（贴代码 + 说明每个关键语句的作用）→ <b>4. 运行结果</b>（截图，标注"连点 5 次只触发 1 次"这类现象）→ <b>5. 问题与解决</b>（写真实遇到的一个坑，如"忘了 .value 导致不生效"）→ <b>6. 小结</b>。
+    </div>
+<h2 id="javaweb">二、JavaWeb 九个实验（核心代码 + 报告要点）</h2>
+    <p class="sub">依据《Web程序实验指导书 v2.1》。<b>硬性规定：必须原生 JavaWeb，禁用后端框架。</b>环境：JDK 8 + Tomcat 8.5/9.0 + IDEA + MySQL 8。</p>
+
+    <div class="box warn">
+      <span class="t">⚠️ 每个实验都一样的三个"环境坑"</span>
+      ① IDEA 里 <b>File → Project Structure → Artifacts</b> 要能看到 <code>项目名:war exploded</code>，否则 Run 配置里没有 Tomcat Deployment；<br>
+      ② <b>mysql-connector-j-8.x.jar 必须放在 WEB-INF/lib</b>，不是项目根目录；<br>
+      ③ JSP/Servlet 文件编码统一 UTF-8，<code>pageEncoding</code> 和 <code>contentType</code> 都写 UTF-8。
+    </div>
+
+    <h3>实验 1-1：开发环境搭建 + JSP 求 1~100 之间的素数</h3>
+    <p><b>任务</b>：配置 JDK + Tomcat + IDEA，新建 Web 项目，写一个 JSP 输出 1~100 的素数。</p>
+<pre><code>&lt;%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;100以内的素数&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;1~100 之间的素数&lt;/h2&gt;
+&lt;%
+    StringBuilder sb = new StringBuilder();
+    int count = 0;
+    for (int n = 2; n &lt;= 100; n++) {
+        boolean isPrime = true;
+        for (int i = 2; i * i &lt;= n; i++) {
+            if (n % i == 0) { isPrime = false; break; }
+        }
+        if (isPrime) { sb.append(n).append(" "); count++; }
+    }
+%&gt;
+&lt;p&gt;共 &lt;%= count %&gt; 个：&lt;%= sb.toString() %&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p class="sub"><b>报告要点</b>：写出 Tomcat 端口配置（8080）、项目部署路径（<code>http://localhost:8080/项目名/xxx.jsp</code>）、JSP 首次访问会被翻译成 Servlet 再编译（所以第一次慢）。</p>
+
+    <h3>实验 1-2：注册页面（表单 + JavaScript 校验）</h3>
+<pre><code>&lt;%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;&lt;title&gt;用户注册&lt;/title&gt;
+&lt;script&gt;
+function checkForm() {
+    var u = document.getElementById("username").value;
+    var p = document.getElementById("password").value;
+    var p2 = document.getElementById("password2").value;
+    if (u.length &lt; 3) { alert("用户名至少 3 个字符"); return false; }
+    if (p.length &lt; 6) { alert("密码至少 6 位"); return false; }
+    if (p !== p2)     { alert("两次密码不一致"); return false; }
+    return true;   // 必须返回 true 才允许提交
+}
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;用户注册&lt;/h2&gt;
+&lt;form action="registerServlet" method="post" onsubmit="return checkForm()"&gt;
+    &lt;p&gt;用户名：&lt;input type="text" id="username" name="username"&gt;&lt;/p&gt;
+    &lt;p&gt;密　码：&lt;input type="password" id="password" name="password"&gt;&lt;/p&gt;
+    &lt;p&gt;确认密码：&lt;input type="password" id="password2" name="password2"&gt;&lt;/p&gt;
+    &lt;p&gt;性　别：
+        &lt;input type="radio" name="sex" value="男" checked&gt;男
+        &lt;input type="radio" name="sex" value="女"&gt;女
+    &lt;/p&gt;
+    &lt;p&gt;爱　好：
+        &lt;input type="checkbox" name="hobby" value="编程"&gt;编程
+        &lt;input type="checkbox" name="hobby" value="音乐"&gt;音乐
+        &lt;input type="checkbox" name="hobby" value="运动"&gt;运动
+    &lt;/p&gt;
+    &lt;p&gt;学　院：
+        &lt;select name="college"&gt;
+            &lt;option value="大数据与人工智能学院"&gt;大数据与人工智能学院&lt;/option&gt;
+            &lt;option value="金融与投资学院"&gt;金融与投资学院&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/p&gt;
+    &lt;p&gt;&lt;input type="submit" value="注册"&gt; &lt;input type="reset" value="重置"&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p class="sub"><b>报告要点</b>：<code>onsubmit="return checkForm()"</code> 中的 <code>return</code> 不能省，否则校验失败也照样提交；radio 的 <code>name</code> 必须相同才互斥。</p>
+
+    <h3>实验 2：Servlet 处理登录</h3>
+    <p><b>任务</b>：写 <code>LoginServlet</code> 接收登录表单，判断后转发到成功页或返回失败信息。要求分别用 <b>注解</b> 和 <b>web.xml</b> 两种方式配置。</p>
+<pre><code><span class="cm">/* ===== 方式一：注解配置 ===== */</span>
+package com.phoenix.servlet;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet(name = "loginServlet", urlPatterns = "/login")
+public class LoginServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException { doPost(req, resp); }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setCharacterEncoding("utf-8");
+        resp.setContentType("text/html;charset=utf-8");
+
+        String username = req.getParameter("username");
+        String password = req.getParameter("password");
+
+        <span class="cm">// 教学示例：实际应查数据库</span>
+        if ("admin".equals(username) &amp;&amp; "123456".equals(password)) {
+            req.getSession().setAttribute("loginUser", username);
+            req.setAttribute("username", username);
+            req.getRequestDispatcher("/success.jsp").forward(req, resp);
+        } else {
+            req.setAttribute("msg", "用户名或密码错误，请重新输入！");
+            req.getRequestDispatcher("/login.jsp").forward(req, resp);
+        }
+    }
+}</code></pre>
+
+<pre><code><span class="cm">&lt;!-- 方式二：删除 @WebServlet 注解，改用 web.xml --&gt;</span>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;loginServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.phoenix.servlet.LoginServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;loginServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/login&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;</code></pre>
+
+<pre><code><span class="cm">&lt;!-- login.jsp --&gt;</span>
+&lt;form action="login" method="post"&gt;
+    用户名：&lt;input type="text" name="username"&gt;&lt;br&gt;
+    密　码：&lt;input type="password" name="password"&gt;&lt;br&gt;
+    &lt;input type="submit" value="登录"&gt;
+&lt;/form&gt;
+&lt;p style="color:red"&gt;${msg}&lt;/p&gt;
+
+<span class="cm">&lt;!-- success.jsp --&gt;</span>
+&lt;h2&gt;登录成功！欢迎 ${sessionScope.loginUser}&lt;/h2&gt;</code></pre>
+    <p class="sub"><b>报告要点</b>：对比注解与 web.xml 的优缺点（注解简洁、web.xml 集中管理且能改配置不改源码）；写出 <b>405 错误的原因</b>（只写了 doPost，用 GET 访问）；写出 <b>注解与 web.xml 同时配置会冲突</b>。</p>
+
+    <h3>实验 3：request 与 response 应用（转发 / 重定向 / 定时刷新）</h3>
+    <p><b>任务</b>：① 用 request 取参数并转发；② 用重定向跳转；③ 用 <code>setHeader("Refresh","2;URL=…")</code> 实现 2 秒后自动跳转并显示倒计时提示；④ 说明重定向时如何传数据。</p>
+<pre><code>@WebServlet("/forwardDemo")
+public class ForwardServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setCharacterEncoding("utf-8");
+        String name = req.getParameter("username");
+        req.setAttribute("username", "欢迎你，" + name);
+        <span class="cm">// 转发：地址栏不变，request 域数据能带过去</span>
+        req.getRequestDispatcher("/show.jsp").forward(req, resp);
+    }
+}
+
+@WebServlet("/redirectDemo")
+public class RedirectServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setCharacterEncoding("utf-8");
+        String name = req.getParameter("username");
+        <span class="cm">// 重定向会丢 request 数据，所以必须存 session</span>
+        req.getSession().setAttribute("username", name);
+        resp.sendRedirect(req.getContextPath() + "/show2.jsp");
+    }
+}
+
+@WebServlet("/refreshDemo")
+public class RefreshServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        resp.setContentType("text/html;charset=utf-8");
+        <span class="cm">// 2 秒后自动跳转到 index.jsp</span>
+        resp.setHeader("Refresh", "2;URL=" + req.getContextPath() + "/index.jsp");
+        resp.getWriter().println("&lt;h2&gt;操作成功，2 秒后自动返回首页…&lt;/h2&gt;");
+    }
+}</code></pre>
+    <p class="sub"><b>报告要点</b>：必须写清"转发 1 次请求 / 重定向 2 次请求"、"重定向地址栏变"、"重定向丢 request 域"，并给截图证明。</p>
+
+    <h3>实验 4：Session 应用（登录状态 + 购物车/计数器）</h3>
+<pre><code><span class="cm">// ① 登录后存 session</span>
+HttpSession session = req.getSession();
+session.setAttribute("loginUser", username);
+session.setMaxInactiveInterval(30 * 60);   <span class="cm">// 30 分钟</span>
+
+<span class="cm">// ② 访问计数器（application 域）</span>
+ServletContext app = getServletContext();
+Integer count = (Integer) app.getAttribute("count");
+count = (count == null) ? 1 : count + 1;
+app.setAttribute("count", count);
+
+<span class="cm">// ③ 购物车（session 里放 List）</span>
+List&lt;String&gt; cart = (List&lt;String&gt;) session.getAttribute("cart");
+if (cart == null) { cart = new ArrayList&lt;&gt;(); session.setAttribute("cart", cart); }
+cart.add(req.getParameter("goodsName"));
+
+<span class="cm">// ④ 退出</span>
+session.invalidate();
+resp.sendRedirect("login.jsp");</code></pre>
+    <p class="sub"><b>报告要点</b>：Session 靠 JSESSIONID 关联（可在浏览器 Cookie 里看到）；默认 30 分钟不活动失效；<code>getAttribute</code> 返回值要判 null 再强转，否则 NullPointerException。</p>
+
+    <h3>实验 5：JSP 语法（脚本 / 表达式 / 声明 / include）</h3>
+<pre><code>&lt;%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
+&lt;%! int visitCount = 0; %&gt;              <span class="cm">&lt;!-- 声明：成员变量，所有用户共享 --&gt;</span>
+&lt;html&gt;&lt;body&gt;
+&lt;%-- JSP 注释：不会出现在网页源码 --%&gt;
+&lt;%
+    int local = 0;                     <span class="cm">// 脚本片段：局部变量</span>
+    for (int i = 1; i &lt;= 5; i++) {
+        out.print("第 " + i + " 行&lt;br&gt;");
+    }
+    visitCount++;
+%&gt;
+&lt;p&gt;表达式输出：&lt;%= new java.util.Date() %&gt;&lt;/p&gt;
+&lt;p&gt;页面访问次数：&lt;%= visitCount %&gt;&lt;/p&gt;
+
+<span class="cm">&lt;!-- 静态包含：编译时合并，一个文件 --&gt;</span>
+&lt;%@ include file="footer.jsp" %&gt;
+
+<span class="cm">&lt;!-- 动态包含：运行时包含，各自编译 --&gt;</span>
+&lt;jsp:include page="footer.jsp" /&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+    <p class="sub"><b>报告要点</b>：<code>&lt;%! %&gt;</code> 与 <code>&lt;% %&gt;</code> 的区别（成员变量 vs 局部变量；后者每次请求重建）、静态 include 与动态 include 的区别（编译期合并 vs 运行期请求转发）、JSP 注释与 HTML 注释的区别（后者会在源码里）。</p>
+
+    <h3>实验 6：JavaBean 与 JSP 动作标签</h3>
+<pre><code><span class="cm">/* ===== bean/User.java ===== */</span>
+package com.phoenix.bean;
+public class User {
+    private String username;
+    private String sex;
+    private String[] hobby;
+    public User() {}
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getSex() { return sex; }
+    public void setSex(String sex) { this.sex = sex; }
+    public String[] getHobby() { return hobby; }
+    public void setHobby(String[] hobby) { this.hobby = hobby; }
+}
+
+<span class="cm">&lt;!-- ===== show.jsp：接收表单并显示 ===== --&gt;</span>
+&lt;%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
+&lt;jsp:useBean id="user" class="com.phoenix.bean.User" scope="request" /&gt;
+&lt;jsp:setProperty name="user" property="*" /&gt;   <span class="cm">&lt;!-- 自动匹配同名参数 --&gt;</span&gt;
+
+&lt;h2&gt;注册信息&lt;/h2&gt;
+&lt;p&gt;用户名：&lt;jsp:getProperty name="user" property="username" /&gt;&lt;/p&gt;
+&lt;p&gt;性　别：&lt;jsp:getProperty name="user" property="sex" /&gt;&lt;/p&gt;
+&lt;p&gt;爱　好：
+&lt;%
+    String[] hs = user.getHobby();
+    if (hs != null) for (String h : hs) out.print(h + " ");
+%&gt;
+&lt;/p&gt;</code></pre>
+    <p class="sub"><b>报告要点</b>：JavaBean 三条规范；<code>property="*"</code> 的原理（反射 + 同名参数）；<b>Bean 必须放在包下面</b>，默认包的类 <code>useBean</code> 找不到。</p>
+
+    <h3>实验 7 ★：Filter 与 Listener</h3>
+<pre><code><span class="cm">/* ===== 统一编码过滤器 ===== */</span>
+@WebFilter("/*")
+public class EncodingFilter implements Filter {
+    public void init(FilterConfig config) {}
+    public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain)
+            throws IOException, ServletException {
+        req.setCharacterEncoding("utf-8");
+        resp.setContentType("text/html;charset=utf-8");
+        chain.doFilter(req, resp);           <span class="cm">// 放行，缺这句页面白屏</span>
+    }
+    public void destroy() {}
+}
+
+<span class="cm">/* ===== 登录权限过滤器 ===== */</span>
+@WebFilter(urlPatterns = {"/admin/*", "/main.jsp"})
+public class LoginFilter implements Filter {
+    public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain)
+            throws IOException, ServletException {
+        HttpServletRequest request = (HttpServletRequest) req;
+        HttpServletResponse response = (HttpServletResponse) resp;
+        Object user = request.getSession().getAttribute("loginUser");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+        } else {
+            chain.doFilter(req, resp);
+        }
+    }
+}
+
+<span class="cm">/* ===== 在线人数监听器 ===== */</span>
+@WebListener
+public class OnlineListener implements HttpSessionListener {
+    public void sessionCreated(HttpSessionEvent se) {
+        ServletContext app = se.getSession().getServletContext();
+        Integer n = (Integer) app.getAttribute("online");
+        app.setAttribute("online", n == null ? 1 : n + 1);
+    }
+    public void sessionDestroyed(HttpSessionEvent se) {
+        ServletContext app = se.getSession().getServletContext();
+        Integer n = (Integer) app.getAttribute("online");
+        app.setAttribute("online", (n == null || n &lt;= 1) ? 0 : n - 1);
+    }
+}</code></pre>
+    <p class="sub"><b>报告要点</b>：过滤器链的执行顺序（请求正序进、响应倒序出）；不调 <code>chain.doFilter</code> 就相当于拦截；Listener 的四种类型与用途。</p>
+
+    <h3>实验 8：JDBC 数据库访问（六步）</h3>
+<pre><code><span class="cm">/* ===== util/DBUtil.java（可直接复用） ===== */</span>
+package com.phoenix.util;
+import java.sql.*;
+
+public class DBUtil {
+    private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
+    private static final String URL =
+        "jdbc:mysql://localhost:3306/smTest?useUnicode=true&amp;characterEncoding=utf8"
+        + "&amp;serverTimezone=Asia/Shanghai&amp;useSSL=false&amp;allowPublicKeyRetrieval=true";
+    private static final String USER = "root";
+    private static final String PWD  = "123456";      <span class="cm">// 改成本机密码</span>
+
+    static {
+        try { Class.forName(DRIVER); }
+        catch (ClassNotFoundException e) { e.printStackTrace(); }
+    }
+    public static Connection getConn() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PWD);
+    }
+    public static void close(ResultSet rs, Statement st, Connection conn) {
+        try { if (rs != null) rs.close(); } catch (Exception ignored) {}
+        try { if (st != null) st.close(); } catch (Exception ignored) {}
+        try { if (conn != null) conn.close(); } catch (Exception ignored) {}
+    }
+}
+
+<span class="cm">/* ===== dao/StudentDao.java：查询所有学生 ===== */</span>
+public List&lt;Student&gt; findAll() {
+    List&lt;Student&gt; list = new ArrayList&lt;&gt;();
+    String sql = "SELECT sno, sname, ssex FROM student ORDER BY sno";
+    Connection conn = null; PreparedStatement ps = null; ResultSet rs = null;
+    try {
+        conn = DBUtil.getConn();
+        ps = conn.prepareStatement(sql);
+        rs = ps.executeQuery();
+        while (rs.next()) {
+            Student s = new Student();
+            s.setSno(rs.getString("sno"));
+            s.setSname(rs.getString("sname"));
+            s.setSsex(rs.getString("ssex"));
+            list.add(s);
+        }
+    } catch (SQLException e) { e.printStackTrace(); }
+    finally { DBUtil.close(rs, ps, conn); }
+    return list;
+}
+
+<span class="cm">/* ===== 按学号查一个学生（演示参数设置） ===== */</span>
+String sql = "SELECT * FROM student WHERE sno = ?";
+
+<span class="cm">/* ===== 插入 ===== */</span>
+String sql = "INSERT INTO student (sno, sname, ssex) VALUES (?, ?, ?)";
+ps.setString(1, s.getSno());
+ps.setString(2, s.getSname());
+ps.setString(3, s.getSsex());
+int rows = ps.executeUpdate();</code></pre>
+    <p class="sub"><b>报告要点</b>：六步写全；<code>setXxx</code> 下标从 <b>1</b> 开始；资源关闭顺序（后开先关）；PreparedStatement 防注入；本地测试失败时先确认 jar 在 WEB-INF/lib。</p>
+
+    <h3>实验 9 ★★：MVC 分层实现学生信息管理</h3>
+<pre><code><span class="cm">/* ===== 目录结构 ===== */</span>
+com.phoenix
+├── bean/Student.java          <span class="cm">// 实体：sno, sname, ssex + getter/setter</span>
+├── dao/StudentDao.java        <span class="cm">// findAll / findById / insert / update / delete</span>
+├── servlet/StudentServlet.java<span class="cm">// 控制器：按 action 分发</span>
+└── util/DBUtil.java
+
+<span class="cm">/* ===== 控制器（一个 Servlet 处理 CRUD，考试常用写法） ===== */</span>
+@WebServlet("/student")
+public class StudentServlet extends HttpServlet {
+
+    private StudentDao dao = new StudentDao();
+
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setCharacterEncoding("utf-8");
+        String action = req.getParameter("action");
+        if (action == null) action = "list";
+
+        if ("list".equals(action)) {
+            List&lt;Student&gt; list = dao.findAll();
+            req.setAttribute("students", list);              <span class="cm">// M 交给 V</span>
+            req.getRequestDispatcher("/studentList.jsp").forward(req, resp);
+
+        } else if ("delete".equals(action)) {
+            dao.delete(req.getParameter("sno"));
+            resp.sendRedirect(req.getContextPath() + "/student?action=list");
+        }
+    }
+
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setCharacterEncoding("utf-8");
+        Student s = new Student();
+        s.setSno(req.getParameter("sno"));
+        s.setSname(req.getParameter("sname"));
+        s.setSsex(req.getParameter("ssex"));
+        dao.insert(s);
+        resp.sendRedirect(req.getContextPath() + "/student?action=list");
+    }
+}
+
+<span class="cm">&lt;!-- ===== studentList.jsp（只负责显示，用 JSTL 循环） ===== --&gt;</span>
+&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;
+&lt;table border="1"&gt;
+    &lt;tr&gt;&lt;th&gt;学号&lt;/th&gt;&lt;th&gt;姓名&lt;/th&gt;&lt;th&gt;性别&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;
+    &lt;c:forEach items="${students}" var="s"&gt;
+        &lt;tr&gt;
+            &lt;td&gt;${s.sno}&lt;/td&gt;&lt;td&gt;${s.sname}&lt;/td&gt;&lt;td&gt;${s.ssex}&lt;/td&gt;
+            &lt;td&gt;&lt;a href="student?action=delete&amp;sno=${s.sno}"&gt;删除&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/c:forEach&gt;
+&lt;/table&gt;</code></pre>
+    <p class="sub"><b>报告要点（这一份最重要，分值最高）</b>：画出三层结构图；说明 M/V/C 各自的职责与"不该做什么"；说明为什么用 <code>sendRedirect</code> 做查询后跳转（防止刷新重复插入）；说明 JSP 里不写 SQL 的原因。</p>
+
+    <h3>实验 10 ★：EL 与 JSTL</h3>
+<pre><code>&lt;%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
+&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;
+&lt;%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %&gt;
+
+<span class="cm">&lt;!-- EL：自动从 page→request→session→application 找，找不到返回空 --&gt;</span>
+&lt;p&gt;用户：${sessionScope.loginUser}&lt;/p&gt;
+&lt;p&gt;参数：${param.username}&lt;/p&gt;
+&lt;p&gt;计算：${3 + 5 * 2}　比较：${score &gt;= 60 ? '及格' : '不及格'}&lt;/p&gt;
+
+<span class="cm">&lt;!-- 循环 + 状态变量 --&gt;</span>
+&lt;c:forEach items="${students}" var="s" varStatus="st"&gt;
+    &lt;tr&gt;
+        &lt;td&gt;${st.index + 1}&lt;/td&gt;
+        &lt;td&gt;${s.sname}&lt;/td&gt;
+        &lt;td&gt;
+            &lt;c:choose&gt;
+                &lt;c:when test="${s.score &gt;= 90}"&gt;优秀&lt;/c:when&gt;
+                &lt;c:when test="${s.score &gt;= 60}"&gt;及格&lt;/c:when&gt;
+                &lt;c:otherwise&gt;不及格&lt;/c:otherwise&gt;
+            &lt;/c:choose&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/c:forEach&gt;
+
+<span class="cm">&lt;!-- 条件 + 空判断 --&gt;</span>
+&lt;c:if test="${empty students}"&gt;暂无数据&lt;/c:if&gt;</code></pre>
+    <p class="sub"><b>报告要点</b>：EL 与脚本表达式的区别（不用导包、不用强转、找不到不抛异常）；JSTL 需要 <code>jstl.jar</code> + <code>standard.jar</code>（Tomcat 9 用 jstl 1.2 单个 jar）；<code>c:forEach</code> 的 <code>varStatus</code> 提供 index/count/first/last。</p>
+
+    <div class="box tip">
+      <span class="t">✅ JavaWeb 实验报告模板（照这个结构写，稳过）</span>
+      <b>一、实验目的与要求</b>（抄指导书）<br>
+      <b>二、实验环境</b>（JDK 8 / Tomcat 9.0.x / IDEA 2020.3 / MySQL 8.4 / 浏览器）<br>
+      <b>三、实验内容与步骤</b>（每个任务：① 任务描述 ② 关键代码 ③ 代码说明 ④ 运行截图）<br>
+      <b>四、实验结果与分析</b>（截图 + 一句话结论，如"连点 5 次仅触发 1 次请求，防抖生效"）<br>
+      <b>五、问题与解决</b>（写 1~2 个真实 bug，如 405、中文乱码、ClassNotFoundException）<br>
+      <b>六、实验总结</b>（3~5 行，讲学到什么、下一步想怎么做）
+    </div>
+<h2 id="db1">三、数据库实验一 · 数据库基础管理</h2>
+
+    <div class="box info">
+      <span class="t">📌 本次实验用到的表结构（按报告题面）</span>
+      <code>course(cNo CHAR(6) 主键, cName VARCHAR(30) 非空, chour SMALLINT ≥32)</code><br>
+      <code>tc(tcNo CHAR(10) 主键, tno CHAR(6), cno CHAR(6) 非空, tchour SMALLINT, credit TINYINT, term CHAR(11))</code><br>
+      <code>sc(已有 score，需加 nscore / escore FLOAT(4,1))</code>　<code>teacher(tno, tname, title)</code>　<code>student(sno, sname, …)</code><br>
+      其余表（stuinfo、major、dept、stock）按你库里实际字段名替换即可。
+    </div>
+
+    <h3>（一）表的创建与管理</h3>
+
+    <p><b>1、创建课程信息表 course</b></p>
+<pre><code>CREATE TABLE course (
+    cNo   CHAR(6)     PRIMARY KEY,
+    cName VARCHAR(30) NOT NULL,
+    chour SMALLINT    CHECK (chour &gt;= 32)
+);</code></pre>
+
+    <p><b>2、创建开课信息表 tc</b></p>
+<pre><code>CREATE TABLE tc (
+    tcNo   CHAR(10)  PRIMARY KEY,
+    tno    CHAR(6),
+    cno    CHAR(6)   NOT NULL,
+    tchour SMALLINT,
+    credit TINYINT,
+    term   CHAR(11)
+);</code></pre>
+
+    <p><b>3、为 sc 表添加 nscore、escore 两列</b>（Float(4,1)，0 ≤ 值 ≤ 100）</p>
+<pre><code>ALTER TABLE sc ADD COLUMN nscore FLOAT(4,1) CHECK (nscore &gt;= 0 AND nscore &lt;= 100);
+ALTER TABLE sc ADD COLUMN escore FLOAT(4,1) CHECK (escore &gt;= 0 AND escore &lt;= 100);</code></pre>
+    <p class="sub">也可以写成一条：<code>ALTER TABLE sc ADD (nscore FLOAT(4,1) CHECK (...), escore FLOAT(4,1) CHECK (...));</code></p>
+
+    <p><b>4、为 sc 表添加自定义约束：score = nscore×0.4 + escore×0.6</b></p>
+<pre><code>ALTER TABLE sc
+ADD CONSTRAINT ck_sc_score CHECK (score = nscore * 0.4 + escore * 0.6);</code></pre>
+    <p class="sub">⚠️ 如果表中原有数据不满足这个等式，加约束会失败。先补数据：<code>UPDATE sc SET nscore = score, escore = score WHERE nscore IS NULL;</code> 再执行上面的语句。</p>
+
+    <p><b>5、为 tc 表添加外键：cno → course(cNo)，tno → teacher(tno)</b></p>
+<pre><code>ALTER TABLE tc ADD CONSTRAINT fk_tc_course
+    FOREIGN KEY (cno) REFERENCES course(cNo);
+ALTER TABLE tc ADD CONSTRAINT fk_tc_teacher
+    FOREIGN KEY (tno) REFERENCES teacher(tno);</code></pre>
+    <p class="sub">加外键前，tc 里已有的 cno/tno 必须能在主表里找到，否则报 1452 错误。</p>
+
+    <h3>（二）数据编辑</h3>
+
+    <p><b>1、把"陈潇潇"的职称由"讲师"改为"副教授"</b></p>
+<pre><code>UPDATE teacher SET title = '副教授' WHERE tname = '陈潇潇';</code></pre>
+
+    <p><b>2（1）、为 course 表添加新课程"金融数据挖掘"</b></p>
+<pre><code>INSERT INTO course (cNo, cName, chour)
+VALUES ('C251901', '金融数据挖掘', 32);</code></pre>
+    <p class="sub">课程号自拟（学校从未开设过，取一个不冲突的）；课时未给定，按 32 自拟（练习闭卷考试课一般 32 课时）。</p>
+
+    <p><b>2（2）、为 tc 表添加开课记录</b>（2 学分、专业必修、闭卷考试、本学期、上课时间地点未定）</p>
+<pre><code>INSERT INTO tc (tcNo, tno, cno, tchour, credit, term)
+VALUES ('TC25190001',
+        (SELECT tno FROM teacher WHERE tname = '陈潇潇'),
+        'C251901', 32, 2, '2026-2027-1');</code></pre>
+    <p class="sub">开课号自拟；<code>tchour</code> 未给定按 32；<code>term</code> 本学期用字符串常量表示（题干允许）。上课时间地点"未定"→ 表里没有这两个字段，或填空字符串，说明一句即可。</p>
+
+    <p><b>3、为 25194101 班全部同学在 sc 表添加选课记录</b></p>
+<pre><code><span class="cm">-- 先看这个班有谁（报告里可以贴这条的查询结果）</span>
+SELECT sno, sname FROM student WHERE LEFT(sno, 8) = '25194101';
+
+<span class="cm">-- 再批量插入选课记录（INSERT ... SELECT，一次搞定全班）</span>
+INSERT INTO sc (sno, tcNo, nscore, escore, score)
+SELECT sno, 'TC25190001', NULL, NULL, NULL
+FROM student
+WHERE LEFT(sno, 8) = '25194101';</code></pre>
+    <p class="sub">题干提示"学号前 8 位为班级号"，所以用 <code>LEFT(sno,8)</code> 或 <code>SUBSTRING(sno,1,8)</code>。成绩未产生 → 填 NULL。若 sc 的 score 有 NOT NULL 约束，就先填 0。</p>
+
+    <p><b>4（1）、添加新教师李波（男、博士、讲师、编号 110029）</b></p>
+<pre><code>INSERT INTO teacher (tno, tname, title, sex)
+VALUES ('110029', '李波', '讲师', '男');</code></pre>
+    <p class="sub">若 teacher 表还有 <code>degree</code>（学历）字段，加上 <code>degree='博士'</code>。字段以你库为准。</p>
+
+    <p><b>4（2）、把 25194101 班的"金融数据挖掘"改由李波任教</b></p>
+<pre><code>UPDATE tc
+SET tno = '110029'
+WHERE tcNo = 'TC25190001';</code></pre>
+    <p class="sub">更严谨的写法（不写死开课号）：<code>UPDATE tc SET tno='110029' WHERE cno='C251901' AND term='2026-2027-1';</code></p>
+
+    <p><b>5、陈潇潇本学期全部课程都由李波接替</b></p>
+<pre><code><span class="cm">-- 写法一：子查询（MySQL 允许在 UPDATE 的子查询里读被更新表以外的表，这里没问题）</span>
+UPDATE tc
+SET tno = '110029'
+WHERE term = '2026-2027-1'
+  AND tno = (SELECT tno FROM teacher WHERE tname = '陈潇潇');
+
+<span class="cm">-- 写法二：若上面报 1093 错误，先用变量存起来</span>
+SET @old_tno = (SELECT tno FROM teacher WHERE tname = '陈潇潇');
+UPDATE tc SET tno = '110029' WHERE tno = @old_tno AND term = '2026-2027-1';</code></pre>
+
+    <p><b>（三）思考题：数据对企业与国家的价值 + 如何应对数据删除</b></p>
+    <div class="box tip">
+      <span class="t">参考作答（改成自己的话）</span>
+      <b>价值</b>：数据是新型生产要素。对企业，它能降低决策不确定性（精准营销、库存预测、风控）；对国家，它是治理与安全的基础（疫情流调、经济运行监测、征信体系）。数据的价值来自"可复用"——同一份数据能被多次、多方使用而不减少。<br>
+      <b>应对数据删除</b>：① <b>备份与多副本</b>（全量 + 增量，异地容灾）；② <b>回收站 / 软删除</b>（用 is_deleted 标记，不物理删）；③ <b>权限与审计</b>（最小权限、操作日志、危险语句二次确认）；④ <b>事务与日志</b>（利用 binlog 做时间点恢复 PITR）；⑤ <b>禁止无 WHERE 的 UPDATE/DELETE</b>（开启 safe-updates 模式）；⑥ <b>合规层面</b>遵循《数据安全法》《个人信息保护法》，该删的按"被遗忘权"删、该留的按留存期限留。
+    </div>
+
+    <h2 id="db2">四、数据库实验二 · 基本查询（19 题 + 思考题）</h2>
+    <p class="sub">字段名请按你库核对：<code>student(sno,sname,ssex,birth)</code>、<code>stuinfo(sno,height,weight,native_place,clno,mno)</code>、<code>course(cNo,cName,chour)</code>、<code>tc(tcNo,tno,cno,tchour,credit,term)</code>、<code>sc(sno,tcNo,score,nscore,escore)</code>、<code>stock(stock_code,stock_name,trade_date,close_price,volume)</code>。</p>
+
+    <details class="qa">
+      <summary>第 1 题：查询有课程不及格（及格线 60）的学生的学号</summary>
+      <div class="a">
+<pre><code>SELECT DISTINCT sno
+FROM sc
+WHERE score &lt; 60;</code></pre>
+        <p class="sub"><b>DISTINCT 不能省</b>：一个学生可能有多门不及格，不去重会出现重复学号。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 2 题：查询出广东和海南的学生信息</summary>
+      <div class="a">
+<pre><code>SELECT *
+FROM stuinfo
+WHERE native_place IN ('广东', '海南');</code></pre>
+        <p>等价写法：<code>WHERE native_place = '广东' OR native_place = '海南'</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 3 题：查询每个同学的学号、姓名、性别及年龄</summary>
+      <div class="a">
+<pre><code>SELECT sno,
+       sname,
+       ssex,
+       TIMESTAMPDIFF(YEAR, birth, CURDATE()) AS age
+FROM student;</code></pre>
+        <p>也可以用：<code>YEAR(CURDATE()) - YEAR(birth) AS age</code>。若 <code>birth</code> 在 stuinfo 表里，就改成 <code>FROM student s JOIN stuinfo i ON s.sno = i.sno</code> 后取 <code>i.birth</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 4 题：偏瘦女生（BMI ≤ 19）的学号及 BMI（身高 cm → m）</summary>
+      <div class="a">
+<pre><code>SELECT i.sno,
+       ROUND(i.weight / (i.height / 100 * i.height / 100), 1) AS bmi
+FROM stuinfo i
+JOIN student s ON i.sno = s.sno
+WHERE s.ssex = '女'
+HAVING bmi &lt;= 19;</code></pre>
+        <p class="sub"><b>关键点</b>：身高单位是厘米，必须 <code>/100</code> 换成米；由于 WHERE 不能用 SELECT 里的别名，条件要用 <code>HAVING</code>（MySQL 允许 HAVING 引用别名），或者把表达式重复写一遍放在 WHERE。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 5 题：标准课时 48 且课程名称含"数据"或"信息"的课程</summary>
+      <div class="a">
+<pre><code>SELECT *
+FROM course
+WHERE chour = 48
+  AND (cName LIKE '%数据%' OR cName LIKE '%信息%');</code></pre>
+        <p class="sub"><b>括号必须加</b>：不加的话 OR 会把 <code>chour = 48</code> 的条件拆开，返回错误结果。这是最常被扣分的地方。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 6 题：身高在 150–159 及 175–179 之间的女生的学号及身高</summary>
+      <div class="a">
+<pre><code>SELECT i.sno, i.height
+FROM stuinfo i
+JOIN student s ON i.sno = s.sno
+WHERE s.ssex = '女'
+  AND (i.height BETWEEN 150 AND 159 OR i.height BETWEEN 175 AND 179)
+ORDER BY i.height;</code></pre>
+        <p class="sub">BETWEEN 含两端。两个区间必须用括号括起来再和 <code>ssex='女'</code> AND。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 7 题：让 1165 号专业所有学生选修 2413030333 号课程，查询选课明细单</summary>
+      <div class="a">
+        <p>题目要"查询出明细单进行显示"，所以是 SELECT（真正要插入就用第 3 题那种 INSERT…SELECT）。</p>
+<pre><code>SELECT s.sno        AS 学号,
+       s.sname      AS 姓名,
+       i.mno        AS 专业号,
+       '2413030333' AS 开课号,
+       c.cName      AS 课程名称
+FROM student s
+JOIN stuinfo i ON s.sno = i.sno
+JOIN tc t      ON t.tcNo = '2413030333'
+JOIN course c  ON t.cno = c.cNo
+WHERE i.mno = '1165'
+ORDER BY s.sno;</code></pre>
+        <p class="sub">若专业号字段在 student 表而不是 stuinfo 表，把 <code>i.mno</code> 改成 <code>s.mno</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 8 题：开课号 2413010302 课程中成绩及格的学生数量</summary>
+      <div class="a">
+<pre><code>SELECT COUNT(*) AS 及格人数
+FROM sc
+WHERE tcNo = '2413010302'
+  AND score &gt;= 60;</code></pre>
+        <p class="sub">注意 <code>COUNT(*)</code> 与 <code>COUNT(score)</code> 的区别：如果 score 为 NULL，用 <code>COUNT(score)</code> 会把 NULL 行排除。这里已经有 <code>score &gt;= 60</code> 过滤，两者结果相同。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 9 题：男同学中最高身高和最低身高的身高差</summary>
+      <div class="a">
+<pre><code>SELECT MAX(i.height) - MIN(i.height) AS 身高差
+FROM stuinfo i
+JOIN student s ON i.sno = s.sno
+WHERE s.ssex = '男';</code></pre>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 10 题：平均分大于 80 且至少选修了 2 门课程的学生学号</summary>
+      <div class="a">
+<pre><code>SELECT sno
+FROM sc
+WHERE score IS NOT NULL
+GROUP BY sno
+HAVING AVG(score) &gt; 80
+   AND COUNT(*) &gt;= 2;</code></pre>
+        <p class="sub">两个条件都是"分组之后"才能判断的，所以都写在 HAVING 里。<code>COUNT(*)</code> 数的是选课记录条数；如果要按"不同课程数"，用 <code>COUNT(DISTINCT tcNo)</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 11 题：24116502 班超过 5 人选修的课程的选修人数及平均分</summary>
+      <div class="a">
+<pre><code>SELECT sc.tcNo                AS 开课号,
+       c.cName                AS 课程名称,
+       COUNT(*)               AS 选修人数,
+       ROUND(AVG(sc.score), 2) AS 平均分
+FROM sc
+JOIN stuinfo i ON sc.sno = i.sno
+JOIN tc t      ON sc.tcNo = t.tcNo
+JOIN course c  ON t.cno = c.cNo
+WHERE i.clno = '24116502'
+GROUP BY sc.tcNo, c.cName
+HAVING COUNT(*) &gt; 5
+ORDER BY 选修人数 DESC;</code></pre>
+        <p class="sub">题干说"使用 clno 表示班号"。GROUP BY 里带上 cName 是为了让 SELECT 的非聚合列合法（否则触发 ONLY_FULL_GROUP_BY 报错）。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 12 题：从 tc 表查询有开课的教师人数</summary>
+      <div class="a">
+<pre><code>SELECT COUNT(DISTINCT tno) AS 有开课的教师人数
+FROM tc
+WHERE tno IS NOT NULL;</code></pre>
+        <p class="sub"><b>DISTINCT 是关键</b>：一个教师可能开多门课，不去重会把开课数当人数。这是本题唯一的考点。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 13 题：从 tc 表查询每个教师讲授的课程数量（不是开课班数量）</summary>
+      <div class="a">
+<pre><code>SELECT tno, COUNT(DISTINCT cno) AS 课程数量
+FROM tc
+GROUP BY tno
+ORDER BY 课程数量 DESC;</code></pre>
+        <p class="sub">题干特意强调"不是开课班数量"：同一门课可能有多个 tcNo（多个学期/多个班），所以必须 <code>COUNT(DISTINCT cno)</code>；写成 <code>COUNT(*)</code> 就是开课班数量，会错。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 14 题：查询不及格课程最多的学生学号</summary>
+      <div class="a">
+<pre><code>SELECT sno, COUNT(*) AS 不及格门数
+FROM sc
+WHERE score &lt; 60
+GROUP BY sno
+ORDER BY 不及格门数 DESC
+LIMIT 1;</code></pre>
+        <p>标准子查询写法（要并列第一时用它）：</p>
+<pre><code>SELECT sno, COUNT(*) AS cnt
+FROM sc
+WHERE score &lt; 60
+GROUP BY sno
+HAVING COUNT(*) = (
+    SELECT MAX(c) FROM (
+        SELECT COUNT(*) AS c FROM sc WHERE score &lt; 60 GROUP BY sno
+    ) t
+);</code></pre>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 15 题：使用并集查询广东和海南的学生信息</summary>
+      <div class="a">
+<pre><code>SELECT * FROM stuinfo WHERE native_place = '广东'
+UNION
+SELECT * FROM stuinfo WHERE native_place = '海南';</code></pre>
+        <p class="sub"><code>UNION</code> 自动去重；<code>UNION ALL</code> 不去重（更快）。两段查询的列数、列类型必须一致。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 16 题：使用交集查询既选修"数据库原理与应用"又选修"数据结构"的学生学号、姓名</summary>
+      <div class="a">
+<pre><code>SELECT s.sno, s.sname
+FROM sc
+JOIN tc     ON sc.tcNo = tc.tcNo
+JOIN course c ON tc.cno = c.cNo
+JOIN student s ON sc.sno = s.sno
+WHERE c.cName = '数据库原理与应用'
+
+INTERSECT
+
+SELECT s.sno, s.sname
+FROM sc
+JOIN tc     ON sc.tcNo = tc.tcNo
+JOIN course c ON tc.cno = c.cNo
+JOIN student s ON sc.sno = s.sno
+WHERE c.cName = '数据结构';</code></pre>
+        <p><b>如果 MySQL 版本低于 8.0.31</b>（不支持 INTERSECT），用等价的 JOIN / IN 写法，并在报告里注明"以下为 INTERSECT 的等价实现"：</p>
+<pre><code>SELECT DISTINCT s.sno, s.sname
+FROM student s
+JOIN sc x ON s.sno = x.sno
+JOIN tc tx ON x.tcNo = tx.tcNo
+JOIN course cx ON tx.cno = cx.cNo
+WHERE cx.cName = '数据库原理与应用'
+  AND s.sno IN (
+      SELECT y.sno FROM sc y
+      JOIN tc ty ON y.tcNo = ty.tcNo
+      JOIN course cy ON ty.cno = cy.cNo
+      WHERE cy.cName = '数据结构'
+  );</code></pre>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 17 题：使用差集查询选修了"数据库原理与应用"但没选修"数据结构"的学生</summary>
+      <div class="a">
+<pre><code>SELECT s.sno, s.sname
+FROM sc
+JOIN tc ON sc.tcNo = tc.tcNo
+JOIN course c ON tc.cno = c.cNo
+JOIN student s ON sc.sno = s.sno
+WHERE c.cName = '数据库原理与应用'
+
+EXCEPT
+
+SELECT s.sno, s.sname
+FROM sc
+JOIN tc ON sc.tcNo = tc.tcNo
+JOIN course c ON tc.cno = c.cNo
+JOIN student s ON sc.sno = s.sno
+WHERE c.cName = '数据结构';</code></pre>
+        <p>低版本 MySQL 的等价写法（<b>最常用、最保险</b>）：</p>
+<pre><code>SELECT DISTINCT s.sno, s.sname
+FROM student s
+JOIN sc x ON s.sno = x.sno
+JOIN tc tx ON x.tcNo = tx.tcNo
+JOIN course cx ON tx.cno = cx.cNo
+WHERE cx.cName = '数据库原理与应用'
+  AND s.sno NOT IN (
+      SELECT y.sno FROM sc y
+      JOIN tc ty ON y.tcNo = ty.tcNo
+      JOIN course cy ON ty.cno = cy.cNo
+      WHERE cy.cName = '数据结构'
+  );</code></pre>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 18 题：所有股票 5 月份的 5 日收盘均价（滑动窗口）</summary>
+      <div class="a">
+<pre><code>SELECT stock_code,
+       stock_name,
+       trade_date,
+       close_price,
+       ROUND(AVG(close_price) OVER (
+           PARTITION BY stock_code
+           ORDER BY trade_date
+           ROWS BETWEEN 4 PRECEDING AND CURRENT ROW
+       ), 2) AS ma5
+FROM stock
+WHERE trade_date &gt;= '2026-05-01'
+  AND trade_date &lt;  '2026-06-01'
+ORDER BY stock_code, trade_date;</code></pre>
+        <p class="sub"><b>核心考点</b>：<code>PARTITION BY stock_code</code> 保证每只股票单独算；<code>ROWS BETWEEN 4 PRECEDING AND CURRENT ROW</code> = 当前行 + 前 4 行 = 5 日窗口。字段名以你库为准（也可能是 <code>stkcode / date / close</code>）。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 19 题：5 月份南方航空的累加交易量</summary>
+      <div class="a">
+<pre><code>SELECT trade_date,
+       volume,
+       SUM(volume) OVER (
+           ORDER BY trade_date
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS 累加交易量
+FROM stock
+WHERE stock_name = '南方航空'
+  AND trade_date &gt;= '2026-05-01'
+  AND trade_date &lt;  '2026-06-01'
+ORDER BY trade_date;</code></pre>
+        <p class="sub"><code>UNBOUNDED PRECEDING</code> = 从第一行累加到当前行。可以简写为 <code>SUM(volume) OVER (ORDER BY trade_date)</code>（默认就是累计）。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>思考题 20：如何将实际查询需求转换为 SQL 语句？</summary>
+      <div class="a">
+        <p><b>五步法</b>（报告里按这个结构写）：</p>
+        <p><b>① 找输出</b>：需求里"要看到什么"→ 对应 SELECT 的列。<br>
+        <b>② 找表</b>：这些列分别在哪张表里 → 对应 FROM。<br>
+        <b>③ 连表</b>：表之间靠什么字段关联（学号、课程号）→ 对应 JOIN … ON。<br>
+        <b>④ 找条件</b>：需求里的限定词（"广东的""及格的""大于 80 的"）→ 对应 WHERE（行级）或 HAVING（组级）。<br>
+        <b>⑤ 找分组与排序</b>：出现"每个/各/人数/平均"→ GROUP BY；出现"最高/前几/排序"→ ORDER BY + LIMIT。</p>
+        <p><b>举例</b>："查询每个班平均分超过 80 的班级和平均分" → 输出（班号、平均分）→ 表（stuinfo、sc）→ 连接（sno）→ 条件（无行级）→ 分组（班号）+ HAVING AVG(score)&gt;80。<br>
+        先写这五步，再落成 SQL，比直接写快且不容易漏条件。</p>
+      </div>
+    </details>
+<h2 id="db3">五、数据库实验三 · 综合查询（19 题 + 思考题）</h2>
+    <p class="sub">本实验题干明确要求"哪些题用多表连接、哪些题用子查询"，报告里要按题号分别说明 —— 这就是评分点，写错方式会扣分。</p>
+
+    <details class="qa">
+      <summary>第 1 题【多表连接】"信息管理系"中来自"海南"的学生姓名及其专业名称</summary>
+      <div class="a">
+<pre><code>SELECT s.sname AS 学生姓名,
+       m.mname AS 专业名称
+FROM student s
+JOIN stuinfo i ON s.sno  = i.sno
+JOIN major   m ON i.mno  = m.mno
+JOIN dept    d ON m.dno  = d.dno
+WHERE d.dname = '信息管理系'
+  AND i.native_place = '海南';</code></pre>
+        <p class="sub">表关系链：student → stuinfo（学号）→ major（专业号）→ dept（系号）。<b>先在纸上画出这条链</b>，再一条条 JOIN 串起来，就不会漏表。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 2 题【多表连接·自连接】与"张凡"同籍贯、且年龄比她大的学生</summary>
+      <div class="a">
+<pre><code>SELECT b.sname       AS 学生姓名,
+       b.native_place AS 籍贯,
+       b.birth       AS 出生日期
+FROM stuinfo a
+JOIN stuinfo b ON a.native_place = b.native_place
+WHERE a.sname = '张凡'
+  AND b.birth &lt; a.birth      <span class="cm">-- 出生更早 = 年龄更大</span>
+  AND b.sno  &lt;&gt; a.sno;       <span class="cm">-- 排除自己（必写）</span></code></pre>
+        <p class="sub">若姓名在 student 表、籍贯在 stuinfo 表，就再 JOIN 一次 student：<code>FROM stuinfo a JOIN student sa ON a.sno=sa.sno JOIN stuinfo b ON a.native_place=b.native_place JOIN student sb ON b.sno=sb.sno</code>，条件用 <code>sa.sname='张凡'</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 3 题【多表连接】其他系中与计算机系某个学生籍贯相同的学生的姓名、籍贯及系别</summary>
+      <div class="a">
+<pre><code>SELECT DISTINCT s.sname, i.native_place, d.dname
+FROM student s
+JOIN stuinfo i ON s.sno = i.sno
+JOIN major   m ON i.mno = m.mno
+JOIN dept    d ON m.dno = d.dno
+JOIN stuinfo i2 ON i.native_place = i2.native_place        <span class="cm">-- 籍贯相同</span>
+JOIN major  m2 ON i2.mno = m2.mno
+JOIN dept   d2 ON m2.dno = d2.dno
+WHERE d2.dname = '计算机系'
+  AND d.dname &lt;&gt; '计算机系';</code></pre>
+        <p class="sub">"某个学生"= 只要计算机系有一个人跟他的籍贯一样就算，所以用 JOIN 而不是等值锁定某一个学号。<code>DISTINCT</code> 必须加（计算机系可能有多个同籍贯学生，会重复）。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 4 题【多表连接·左外连接】每个学生的选课情况（含没选课的），优先显示没选课的同学</summary>
+      <div class="a">
+<pre><code>SELECT s.sno   AS 学号,
+       s.sname AS 姓名,
+       sc.tcNo AS 开课编号,
+       sc.score AS 成绩
+FROM student s
+LEFT JOIN sc ON s.sno = sc.sno
+ORDER BY sc.tcNo IS NULL DESC, s.sno;</code></pre>
+        <p class="sub"><b>两个考点</b>：① 用 <code>LEFT JOIN</code> 以 student 为左表，没选课的记录 tcNo 为 NULL 但仍显示；② "优先显示没选课的"→ <code>ORDER BY sc.tcNo IS NULL DESC</code>，MySQL 里布尔值 1 排前面，NULL 行就排最前。写成 <code>ORDER BY sc.tcNo</code>（ASC 时 NULL 本来就在前）也可以，但要说明理由。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 5 题【多表连接】不及格人数最多的课程名称及不及格人数</summary>
+      <div class="a">
+<pre><code>SELECT c.cName           AS 课程名称,
+       COUNT(*)          AS 不及格人数
+FROM sc
+JOIN tc     ON sc.tcNo = tc.tcNo
+JOIN course c ON tc.cno = c.cNo
+WHERE sc.score &lt; 60
+GROUP BY c.cNo, c.cName
+ORDER BY 不及格人数 DESC
+LIMIT 1;</code></pre>
+        <p class="sub">同一门课可能有多个开课号，所以要按 <b>课程号</b>（c.cNo）而不是开课号分组，否则同一门课会被拆成多行。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 6 题【多表连接】所有课平均分大于 80 且至少选修 2 门的学生姓名</summary>
+      <div class="a">
+<pre><code>SELECT s.sname AS 姓名,
+       ROUND(AVG(sc.score), 2) AS 平均分,
+       COUNT(*) AS 选课门数
+FROM sc
+JOIN student s ON sc.sno = s.sno
+WHERE sc.score IS NOT NULL
+GROUP BY s.sno, s.sname
+HAVING AVG(sc.score) &gt; 80
+   AND COUNT(*) &gt;= 2;</code></pre>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 7 题【不用连接，用子查询】其他系中与计算机系某个学生籍贯相同的学生的姓名、籍贯及系别</summary>
+      <div class="a">
+        <p>与第 3 题题干相同，但这里要求换一种实现方式（子查询 / IN），报告里正好可以对比两种写法。</p>
+<pre><code>SELECT s.sname, i.native_place, d.dname
+FROM student s
+JOIN stuinfo i ON s.sno = i.sno
+JOIN major   m ON i.mno = m.mno
+JOIN dept    d ON m.dno = d.dno
+WHERE d.dname &lt;&gt; '计算机系'
+  AND i.native_place IN (
+      SELECT i2.native_place
+      FROM stuinfo i2
+      JOIN major m2 ON i2.mno = m2.mno
+      JOIN dept  d2 ON m2.dno = d2.dno
+      WHERE d2.dname = '计算机系'
+  );</code></pre>
+        <p class="sub"><code>IN</code> 会自动去重，所以不需要 DISTINCT。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 8 题：其他系中比计算机系<b>所有</b>学生年龄都小的学生姓名、系别及年龄</summary>
+      <div class="a">
+        <p>"比所有都小" = 出生日期比计算机系<b>最晚</b>的那个还晚 → 用 <code>&gt; ALL</code>。</p>
+<pre><code>SELECT s.sname AS 姓名,
+       d.dname AS 系别,
+       TIMESTAMPDIFF(YEAR, s.birth, CURDATE()) AS 年龄
+FROM student s
+JOIN stuinfo i ON s.sno = i.sno
+JOIN major   m ON i.mno = m.mno
+JOIN dept    d ON m.dno = d.dno
+WHERE d.dname &lt;&gt; '计算机系'
+  AND s.birth &gt; ALL (
+      SELECT s2.birth
+      FROM student s2
+      JOIN stuinfo i2 ON s2.sno = i2.sno
+      JOIN major   m2 ON i2.mno = m2.mno
+      JOIN dept    d2 ON m2.dno = d2.dno
+      WHERE d2.dname = '计算机系'
+  );</code></pre>
+        <p class="sub">等价写法：<code>s.birth &gt; (SELECT MAX(s2.birth) …)</code>。<b>注意方向</b>：年龄小 = birth 数值大。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 9 题【计数法】至少选修了 2411650206 所选修全部课程的学生学号和姓名</summary>
+      <div class="a">
+        <p>题干给了提示：把 206 选的课当"课程库"，只要某学生在这个库里选到的课数 = 库里的课程总数即可。</p>
+<pre><code>SELECT s.sno, s.sname
+FROM student s
+JOIN sc y ON y.sno = s.sno
+WHERE y.tcNo IN (SELECT tcNo FROM sc WHERE sno = '2411650206')
+GROUP BY s.sno, s.sname
+HAVING COUNT(DISTINCT y.tcNo) = (
+    SELECT COUNT(DISTINCT tcNo) FROM sc WHERE sno = '2411650206'
+);</code></pre>
+        <p class="sub">两边都要 <code>DISTINCT</code>，否则重复选课记录会让计数虚高。这个"计数法"比 NOT EXISTS 好写，考试推荐。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 10 题：高等数学课程的成绩高于刘晨的学生学号和成绩</summary>
+      <div class="a">
+<pre><code>SELECT sc.sno AS 学号, sc.score AS 成绩
+FROM sc
+JOIN tc     ON sc.tcNo = tc.tcNo
+JOIN course c ON tc.cno = c.cNo
+WHERE c.cName = '高等数学'
+  AND sc.score &gt; (
+      SELECT sc2.score
+      FROM sc sc2
+      JOIN student s2 ON sc2.sno = s2.sno
+      JOIN tc t2      ON sc2.tcNo = t2.tcNo
+      JOIN course c2  ON t2.cno = c2.cNo
+      WHERE s2.sname = '刘晨' AND c2.cName = '高等数学'
+  );</code></pre>
+        <p class="sub">如果刘晨修了多个"高等数学"开课班（多个学期），标量子查询会返回多行报错。稳妥写法：把 <code>&gt;</code> 改成 <code>&gt; ALL(…)</code> 或 <code>&gt; ANY(…)</code>，并在报告里说明你的选择。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 11 题【子查询】平均分大于 80 且至少选修 2 门的学生姓名</summary>
+      <div class="a">
+<pre><code>SELECT s.sname
+FROM student s
+WHERE s.sno IN (
+    SELECT sno
+    FROM sc
+    WHERE score IS NOT NULL
+    GROUP BY sno
+    HAVING AVG(score) &gt; 80 AND COUNT(*) &gt;= 2
+);</code></pre>
+        <p class="sub">和第 6 题对比：第 6 题在<b>外层</b>分组，这题把分组放到<b>子查询</b>里，外层只负责取姓名。两种写法结果相同，报告里写"子查询把复杂条件封装，主查询更清晰"。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 12 题【子查询】与"张凡"同籍贯且年龄比她大的学生信息</summary>
+      <div class="a">
+<pre><code>SELECT *
+FROM stuinfo
+WHERE native_place = (
+        SELECT native_place FROM stuinfo a
+        JOIN student s ON a.sno = s.sno
+        WHERE s.sname = '张凡'
+      )
+  AND birth &lt; (
+        SELECT birth FROM student WHERE sname = '张凡'
+      )
+  AND sno &lt;&gt; (
+        SELECT sno FROM student WHERE sname = '张凡'
+      );</code></pre>
+        <p class="sub">三个标量子查询分别取"籍贯、出生日期、学号"。前提是"张凡"在你库里唯一；若有同名，就要先用 <code>ANY</code>/<code>IN</code> 或加学号条件。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 13 题【全称量词变换】用双重 NOT EXISTS 实现第 9 题</summary>
+      <div class="a">
+        <p>逻辑变换：<b>"该生选了 206 的全部课程"</b> ≡ <b>"不存在一门 206 选了的课，该生没选"</b>。</p>
+<pre><code>SELECT s.sno, s.sname
+FROM student s
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM sc x
+    WHERE x.sno = '2411650206'
+      AND NOT EXISTS (
+          SELECT 1
+          FROM sc y
+          WHERE y.sno = s.sno
+            AND y.tcNo = x.tcNo
+      )
+);</code></pre>
+        <p class="sub">这是数据库理论里"<b>全称量词 → 双重否定</b>"的标准变换：∀x P(x) ≡ ¬∃x ¬P(x)。报告里写出这句话就是满分级别的说明。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 14 题：每个同学每门课成绩在其所有课程总成绩中的比重</summary>
+      <div class="a">
+<pre><code>SELECT sno AS 学号,
+       tcNo AS 开课号,
+       score AS 成绩,
+       ROUND(score / SUM(score) OVER (PARTITION BY sno) * 100, 2) AS 占比百分比
+FROM sc
+WHERE score IS NOT NULL
+ORDER BY sno, tcNo;</code></pre>
+        <p>不用窗口函数的写法（自连接求和，效率低但教材常见）：</p>
+<pre><code>SELECT a.sno, a.tcNo, a.score,
+       ROUND(a.score / t.total * 100, 2) AS 占比百分比
+FROM sc a
+JOIN (SELECT sno, SUM(score) AS total FROM sc WHERE score IS NOT NULL GROUP BY sno) t
+  ON a.sno = t.sno
+WHERE a.score IS NOT NULL;</code></pre>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 15 题【普通相关子查询，禁用内嵌视图】成绩高于自己所有课程平均分的学生、课程、成绩</summary>
+      <div class="a">
+<pre><code>SELECT s.sname AS 姓名,
+       c.cName AS 课程名称,
+       sc.score AS 成绩
+FROM sc
+JOIN student s ON sc.sno = s.sno
+JOIN tc t      ON sc.tcNo = t.tcNo
+JOIN course c  ON t.cno = c.cNo
+WHERE sc.score &gt; (
+    SELECT AVG(sc2.score)
+    FROM sc sc2
+    WHERE sc2.sno = sc.sno        <span class="cm">-- 相关：引用外层当前行的学号</span>
+);</code></pre>
+        <p class="sub"><b>为什么叫"相关"</b>：内层 <code>sc2.sno = sc.sno</code> 依赖外层当前行，所以外层的每一行都会重新执行一次子查询。题目禁止"内嵌视图"（FROM 里的子查询）就是为了考这个写法。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 16 题：同上，但要多显示一列"平均成绩"</summary>
+      <div class="a">
+<pre><code>SELECT s.sname AS 姓名,
+       c.cName AS 课程名称,
+       sc.score AS 成绩,
+       (SELECT ROUND(AVG(sc2.score), 2)
+        FROM sc sc2 WHERE sc2.sno = sc.sno) AS 本人平均成绩
+FROM sc
+JOIN student s ON sc.sno = s.sno
+JOIN tc t      ON sc.tcNo = t.tcNo
+JOIN course c  ON t.cno = c.cNo
+WHERE sc.score &gt; (
+    SELECT AVG(sc3.score) FROM sc sc3 WHERE sc3.sno = sc.sno
+)
+ORDER BY s.sname, sc.score DESC;</code></pre>
+        <p class="sub">把同一个相关子查询放到 SELECT 列表里，就多了一列。也可以写成窗口函数版：<code>AVG(sc.score) OVER (PARTITION BY sc.sno)</code>，报告里加一句"窗口函数版本更高效"会加分。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 17 题：查询全部课程都不及格（&lt; 60）的学生学号</summary>
+      <div class="a">
+        <p>"全部不及格" = 最高分都不到 60（等价于不存在一门及格）。</p>
+<pre><code><span class="cm">-- 写法一：分组 + HAVING MAX</span>
+SELECT sno
+FROM sc
+WHERE score IS NOT NULL
+GROUP BY sno
+HAVING MAX(score) &lt; 60;
+
+<span class="cm">-- 写法二：NOT EXISTS（有成绩但没一门及格）</span>
+SELECT DISTINCT sno
+FROM sc a
+WHERE a.score IS NOT NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM sc b WHERE b.sno = a.sno AND b.score &gt;= 60
+  );</code></pre>
+        <p class="sub"><b>注意与"有不及格课程"的区别</b>：第 1 题（实验二）只要有任意一门 &lt; 60 就算，这里要求<b>全部</b>都 &lt; 60。写错这一句是本题最大陷阱。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 18 题：按 BMI 显示学生姓名、性别及体重情况（偏瘦/正常/超重/肥胖）</summary>
+      <div class="a">
+        <p>用 FROM 子查询先算 BMI（题干允许），再用 CASE 分类。</p>
+<pre><code>SELECT s.sname AS 姓名,
+       s.ssex  AS 性别,
+       t.bmi   AS BMI,
+       CASE
+           WHEN t.bmi &lt; 18.5 THEN '偏瘦'
+           WHEN t.bmi &gt;= 18.5 AND t.bmi &lt; 24.0 THEN '正常'
+           WHEN t.bmi &gt;= 24.0 AND t.bmi &lt; 28.0 THEN '超重'
+           ELSE '肥胖'
+       END AS 体重情况
+FROM (
+    SELECT sno, ROUND(weight / (height / 100 * height / 100), 1) AS bmi
+    FROM stuinfo
+    WHERE height IS NOT NULL AND weight IS NOT NULL
+) t
+JOIN student s ON t.sno = s.sno
+ORDER BY t.bmi;</code></pre>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>第 19 题：根据 BMI 统计每个体重情况的学生人数</summary>
+      <div class="a">
+<pre><code>SELECT CASE
+           WHEN t.bmi &lt; 18.5 THEN '偏瘦'
+           WHEN t.bmi &gt;= 18.5 AND t.bmi &lt; 24.0 THEN '正常'
+           WHEN t.bmi &gt;= 24.0 AND t.bmi &lt; 28.0 THEN '超重'
+           ELSE '肥胖'
+       END AS 体重情况,
+       COUNT(*) AS 人数
+FROM (
+    SELECT sno, ROUND(weight / (height / 100 * height / 100), 1) AS bmi
+    FROM stuinfo
+    WHERE height IS NOT NULL AND weight IS NOT NULL
+) t
+GROUP BY 体重情况;</code></pre>
+        <p class="sub">MySQL 允许 <code>GROUP BY</code> 直接引用 SELECT 里的别名（这是 MySQL 的扩展，标准 SQL 不允许）。如果报错，就把 CASE 表达式完整重复一遍放进 GROUP BY。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>思考题 20：如何求出"金融学"成绩排名第 5 到第 10 之间的学生姓名</summary>
+      <div class="a">
+        <p><b>方案一：窗口函数（最标准，能处理并列）</b></p>
+<pre><code>SELECT 姓名, 成绩, 名次 FROM (
+    SELECT s.sname AS 姓名,
+           sc.score AS 成绩,
+           RANK() OVER (ORDER BY sc.score DESC) AS 名次
+    FROM sc
+    JOIN student s ON sc.sno = s.sno
+    JOIN tc t      ON sc.tcNo = t.tcNo
+    JOIN course c  ON t.cno = c.cNo
+    WHERE c.cName = '金融学'
+) x
+WHERE 名次 BETWEEN 5 AND 10;</code></pre>
+        <p><b>方案二：ORDER BY + LIMIT（简单，但不能处理并列）</b></p>
+<pre><code>SELECT s.sname, sc.score
+FROM sc
+JOIN student s ON sc.sno = s.sno
+JOIN tc t      ON sc.tcNo = t.tcNo
+JOIN course c  ON t.cno = c.cNo
+WHERE c.cName = '金融学'
+ORDER BY sc.score DESC
+LIMIT 4, 6;      <span class="cm">-- 跳过 4 行，取 6 行 → 第 5 名到第 10 名</span></code></pre>
+        <p class="sub"><b>必须说明</b>：<code>LIMIT 4,6</code> 是"第 5~10 名共 6 人"；<code>LIMIT 5,5</code> 是"跳过前 5 名，取 5 人"（第 6~10 名）。<code>RANK()</code> 遇并列会跳号（1,2,2,4…），<code>DENSE_RANK()</code> 不跳号 —— 报告里写出这两句就到位了。</p>
+      </div>
+    </details>
+<h2 id="ds">六、数据结构作业 3 / 5 / 6 / 7 + 实验 3</h2>
+
+    <div class="box warn">
+      <span class="t">⚠️ 先说清楚一件事</span>
+      你的 <code>课后作业3.docx</code>（第三章 栈和队列）、<code>课后作业5.docx</code>（第五章 递归）、<code>课后作业6.docx</code>（第六章 数组和稀疏矩阵）这三个文件里，<b>老师只留了题号和小标题（"一、问答题（一）（二）"），题目本身是空的</b>——大概率是他上传了答题模板。<br>
+      所以下面按<b>该章教材的典型题型</b>为你拟了题目并给出答案。<b>这不是原题</b>，交之前请对照老师后来发的题目/群通知核实；如果题目不同，把下面的解题方法套过去即可。<br>
+      <b>作业七是完整的原题</b>（8 道），答案已复核，可直接用。
+    </div>
+
+    <h3>作业七 · 第七章 树和二叉树（原题 + 标准答案）</h3>
+
+    <p><b>一、选择题</b></p>
+
+    <details class="qa">
+      <summary>1. 一棵二叉树中有 15 个度为 2 的结点、30 个度为 1 的结点，则总个数为（　）</summary>
+      <div class="a">
+        <p>A. 14　B. 15　C. 16　<b>D. 61</b></p>
+        <p><b>解</b>：由二叉树性质 n₀ = n₂ + 1 = 15 + 1 = 16（叶子结点 16 个）。</p>
+        <p>总数 n = n₀ + n₁ + n₂ = 16 + 30 + 15 = <b>61</b>。选 <b>D</b>。</p>
+        <p class="sub">写作业时把 n₀=n₂+1 的推导也写上：n = n₀+n₁+n₂，总边数 n−1 = n₁+2n₂，两式相减得 n₀ = n₂+1。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>2. 前序遍历 ABDECFG，中序遍历 DBEAFCG，根结点的右子树的根是（　）</summary>
+      <div class="a">
+        <p>A. B　<b>B. C</b>　C. F　D. G</p>
+        <p><b>解</b>：</p>
+        <p>① 前序第一个 A 是整棵树的根。</p>
+        <p>② 中序中 A 的位置：左边 <code>D B E</code> → 左子树；右边 <code>F C G</code> → 右子树。</p>
+        <p>③ 左子树 3 个结点，所以前序去掉 A 后的前 3 个（B D E）属于左子树，剩下 <code>C F G</code> 属于右子树。</p>
+        <p>④ 右子树的前序第一个是 <b>C</b>，它就是右子树的根。验证中序 FCG：C 左边 F、右边 G，结构 C(F, G) ✓。</p>
+        <p>整棵树：A 的左孩子 B（B 的左 D、右 E），右孩子 C（C 的左 F、右 G）。</p>
+      </div>
+    </details>
+
+    <p><b>二、填空题</b></p>
+    <p><b>3.</b> 将一棵普通树转换为二叉树后，原树中根结点的第二个孩子会成为二叉树中根结点的 <b>左孩子的右孩子</b>。</p>
+    <p class="sub">口诀"左孩子右兄弟"：第 1 个孩子占"左孩子"的位置，第 2 个孩子是第 1 个孩子的兄弟，所以是"左孩子的右孩子"。</p>
+    <p><b>4.</b> 对 n（n ≥ 2）个权值构造哈夫曼树时，该哈夫曼树中共有 <b>2n − 1</b> 个结点。</p>
+    <p class="sub">n 个叶子 + (n−1) 个内部结点（每次合并产生一个新结点，合并 n−1 次）= 2n−1。</p>
+
+    <p><b>三、判断题</b></p>
+    <p><b>5.</b> 二叉树的层次遍历必须借助队列来实现。 <b>（√）</b>　—— 一层一层进队出队，队列的 FIFO 特性天然匹配。</p>
+    <p><b>6.</b> 仅凭一棵二叉树的前序遍历序列和后序遍历序列，一定能唯一确定这棵二叉树。 <b>（×）</b>　—— 无法区分"只有一个孩子时它在左边还是右边"，所以不能唯一确定。</p>
+    <p><b>7.</b> 在线索二叉树中，线索是指向结点前驱或后继的指针。 <b>（√）</b>　—— 用空的左指针指向前驱、空的右指针指向后继。</p>
+
+    <p><b>四、简答题</b></p>
+
+    <details class="qa">
+      <summary>8. 具有 n 个结点的 m 次树：（1）孩子链的空指针数？（2）孩子兄弟链的空指针数？</summary>
+      <div class="a">
+        <p><b>（1）孩子链存储结构</b>：每个结点有 m 个指针域，总指针数 = n·m。树有 n−1 条边，每条边占用一个非空孩子指针，所以非空指针 = n−1。</p>
+        <div class="fml sm">空指针 = n·m − (n−1) = n(m−1) + 1</div>
+        <p><b>（2）孩子兄弟链存储结构</b>：每个结点有 2 个指针域（firstChild、nextSibling），总指针数 = 2n。每条树边对应一个非空的 firstChild 指针，共 n−1 个非空。</p>
+        <div class="fml sm">空指针 = 2n − (n−1) = n + 1</div>
+        <p class="sub">"n+1"与"n 个结点的二叉链表有 n+1 个空指针"是同一个结论（孩子兄弟链本质就是二叉链表）。</p>
+      </div>
+    </details>
+
+    <h3>作业三 · 第三章 栈和队列（题面为空，以下为本章典型题）</h3>
+
+    <details class="qa">
+      <summary>一、问答题（一）：什么是栈和队列？二者有何异同？各举两个实际应用。</summary>
+      <div class="a">
+        <p><b>栈</b>：只允许在同一端（栈顶）进行插入和删除的线性表，特点是<b>后进先出（LIFO）</b>。</p>
+        <p><b>队列</b>：只允许在一端（队尾）插入、另一端（队头）删除的线性表，特点是<b>先进先出（FIFO）</b>。</p>
+        <p><b>相同点</b>：都是操作受限的线性表；都可用顺序存储（数组）或链式存储实现；插入删除的时间复杂度都是 O(1)。</p>
+        <p><b>不同点</b>：操作端不同（栈一端、队列两端）；出表顺序不同（LIFO vs FIFO）；实现细节不同（栈只需一个 top 指针，循环队列需要 front 和 rear 两个指针）。</p>
+        <p><b>应用</b>：栈——括号匹配、表达式求值/中缀转后缀、函数调用（递归）、二叉树非递归遍历、浏览器前进后退。队列——二叉树层次遍历、图的 BFS、操作系统作业调度、打印任务缓冲、消息队列。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>一、问答题（二）：循环队列为什么要"牺牲一个存储单元"？如何判断队空和队满？</summary>
+      <div class="a">
+        <p><b>原因</b>：如果 front 指向队头元素、rear 指向队尾元素的下一个位置，那么队空时 <code>front == rear</code>；而当队列"绕满一圈"时，rear 也会追上 front，同样出现 <code>front == rear</code>。两种情况判据一模一样，无法区分。</p>
+        <p><b>解决</b>：让数组实际只能存 MAX−1 个元素，即"<b>牺牲一个单元</b>"，把 <code>(rear+1) % MAX == front</code> 定义为<b>队满</b>，把 <code>front == rear</code> 定义为<b>队空</b>。这样两者判据不再冲突。</p>
+        <div class="fml sm">队空：front == rear　　队满：(rear + 1) % MAX == front</div>
+        <div class="fml sm">元素个数 = (rear − front + MAX) % MAX</div>
+        <p class="sub">另一种做法是加一个计数器 count 或标志位 tag，就不用牺牲单元，但考卷上答"牺牲一个单元"最常见。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>二、算法分析题（一）：用栈判断一个字符串中的括号是否配对（含 () [] {}），写出算法并分析复杂度。</summary>
+      <div class="a">
+        <p><b>思路</b>：遇左括号入栈；遇右括号，若栈空或栈顶不匹配则失败，否则弹出。扫描结束栈必须为空。</p>
+<pre><code>import java.util.*;
+
+public class BracketCheck {
+    public static boolean isBalanced(String s) {
+        Deque&lt;Character&gt; stack = new ArrayDeque&lt;&gt;();
+        for (char c : s.toCharArray()) {
+            if (c == '(' || c == '[' || c == '{') {
+                stack.push(c);                       <span class="cm">// 左括号入栈</span>
+            } else if (c == ')' || c == ']' || c == '}') {
+                if (stack.isEmpty()) return false;   <span class="cm">// 右括号多余</span>
+                char top = stack.pop();
+                if ((c == ')' &amp;&amp; top != '(') ||
+                    (c == ']' &amp;&amp; top != '[') ||
+                    (c == '}' &amp;&amp; top != '{')) return false;
+            }
+        }
+        return stack.isEmpty();                      <span class="cm">// 左括号多余则不为空</span>
+    }
+
+    public static void main(String[] args) {
+        String[] tests = { "([{}])", "(]", "(((", "a(b)[c]{d}" };
+        for (String t : tests)
+            System.out.println(t + " → " + (isBalanced(t) ? "配对" : "不配对"));
+    }
+}</code></pre>
+        <p><b>复杂度</b>：时间 O(n)（每个字符进出栈各一次，O(1)）；空间 O(n)（最坏全为左括号）。</p>
+        <p class="sub">三个失败情形要写全：右括号多余（栈空还弹）、类型不匹配、扫描完栈非空。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>二、算法分析题（二）：用两个栈实现一个队列，并分析出队操作的复杂度。</summary>
+      <div class="a">
+        <p><b>思路</b>：<code>inStack</code> 负责入队（直接 push），<code>outStack</code> 负责出队；出队时若 <code>outStack</code> 为空，就把 <code>inStack</code> 全部弹出压入 <code>outStack</code>（顺序就反过来了，正好符合先进先出），再 pop。</p>
+<pre><code>import java.util.*;
+
+public class QueueByTwoStacks&lt;T&gt; {
+    private Deque&lt;T&gt; inStack  = new ArrayDeque&lt;&gt;();
+    private Deque&lt;T&gt; outStack = new ArrayDeque&lt;&gt;();
+
+    public void enqueue(T x) {
+        inStack.push(x);                      <span class="cm">// 入队：直接压入 in</span>
+    }
+
+    public T dequeue() {
+        if (outStack.isEmpty()) {
+            while (!inStack.isEmpty())        <span class="cm">// 一次性倒过去</span>
+                outStack.push(inStack.pop());
+        }
+        if (outStack.isEmpty()) throw new RuntimeException("队列为空");
+        return outStack.pop();
+    }
+
+    public boolean isEmpty() { return inStack.isEmpty() &amp;&amp; outStack.isEmpty(); }
+
+    public int size() { return inStack.size() + outStack.size(); }
+}</code></pre>
+        <p><b>复杂度</b>：<code>enqueue</code> 为 O(1)；<code>dequeue</code> 均摊 O(1) —— 每个元素最多被"倒"一次、被弹出一次，n 次操作总共 O(n)，所以平摊到每次是 O(1)。单次最坏情况是 O(n)（正好需要整体倒栈的那一次）。</p>
+        <p class="sub">答题时要写出"<b>均摊分析</b>"这四个字，这是本题的加分点。</p>
+      </div>
+    </details>
+
+    <h3>作业五 · 第五章 递归（题面为空，以下为本章典型题）</h3>
+
+    <details class="qa">
+      <summary>一、问答题（一）：什么是递归？递归必须满足哪三个条件？递归与迭代有何区别？</summary>
+      <div class="a">
+        <p><b>递归</b>：一个函数直接或间接地调用自身来解决问题的方法。它把规模为 n 的问题转化为规模更小的同类子问题。</p>
+        <p><b>三个必要条件</b>：</p>
+        <p>① <b>递归出口（边界条件）</b>：必须存在一个规模小到可以直接求解、不再递归的情形，否则无限递归导致栈溢出。</p>
+        <p>② <b>递推关系</b>：每次递归调用必须把问题规模缩小（如 n → n−1、n → n/2）。</p>
+        <p>③ <b>规模收敛</b>：不断缩小后一定能到达出口。</p>
+        <p><b>递归 vs 迭代</b>：</p>
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th style="width:130px">比较项</th><th>递归</th><th>迭代（循环）</th></tr></thead>
+          <tbody>
+            <tr><td>代码</td><td>简洁、贴近数学定义</td><td>相对冗长</td></tr>
+            <tr><td>空间</td><td>需要系统调用栈，O(递归深度)</td><td>通常 O(1)</td></tr>
+            <tr><td>时间</td><td>有函数调用开销，常数因子大</td><td>更快</td></tr>
+            <tr><td>风险</td><td>深度过大会栈溢出</td><td>不会</td></tr>
+            <tr><td>适合</td><td>树、图、分治、回溯这类天然递归的结构</td><td>线性、可用递推式直接算的问题</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>一、问答题（二）：汉诺塔问题：n 个盘从 A 移到 C（借助 B），写出递归算法，说明移动次数并证明。</summary>
+      <div class="a">
+        <p><b>思路</b>：把上面 n−1 个盘从 A 移到 B（借助 C）→ 把最大的第 n 个盘从 A 移到 C → 把 n−1 个盘从 B 移到 C（借助 A）。</p>
+<pre><code>public class Hanoi {
+    static int steps = 0;
+
+    public static void hanoi(int n, char A, char B, char C) {
+        if (n == 1) {                       <span class="cm">// 递归出口</span>
+            System.out.println("第 " + (++steps) + " 步：" + A + " → " + C);
+            return;
+        }
+        hanoi(n - 1, A, C, B);              <span class="cm">// ① n-1 个：A → B，借助 C</span>
+        System.out.println("第 " + (++steps) + " 步：" + A + " → " + C);  <span class="cm">// ② 最大盘</span>
+        hanoi(n - 1, B, A, C);              <span class="cm">// ③ n-1 个：B → C，借助 A</span>
+    }
+
+    public static void main(String[] args) {
+        hanoi(3, 'A', 'B', 'C');
+        System.out.println("n=3 共移动 " + steps + " 次");   <span class="cm">// 7 次</span>
+    }
+}</code></pre>
+        <p><b>移动次数</b>：设 T(n) 为移动 n 个盘所需次数，则 T(1) = 1，T(n) = 2T(n−1) + 1。</p>
+        <p>展开：T(n) = 2T(n−1)+1 = 4T(n−2)+2+1 = … = 2ⁿ⁻¹T(1) + (2ⁿ⁻² + … + 2 + 1) = 2ⁿ − 1。</p>
+        <div class="fml sm">T(n) = 2ⁿ − 1</div>
+        <p>n=3 → 7 次；n=64 → 约 1.8×10¹⁹ 次，即使每秒一次也要 5800 亿年（这是"世界末日"传说的由来）。</p>
+        <p><b>时间复杂度</b> O(2ⁿ)，<b>空间复杂度</b> O(n)（递归深度 n）。</p>
+      </div>
+    </details>
+
+    <h3>作业六 · 第六章 数组和稀疏矩阵（题面为空，以下为本章典型题）</h3>
+
+    <details class="qa">
+      <summary>一、问答题（一）：什么是稀疏矩阵？三元组表示法是什么？写出三元组顺序表转置的算法并分析复杂度。</summary>
+      <div class="a">
+        <p><b>稀疏矩阵</b>：非零元素个数远少于总元素个数（通常非零元素占比小于 5%）且分布无规律的矩阵。特点是零元素极多，用二维数组存储会浪费大量空间。</p>
+        <p><b>三元组表示法</b>：只存非零元素，每个元素记成 <code>(行号 i, 列号 j, 值 v)</code>，整体再记一个 <code>(行数 m, 列数 n, 非零元素个数 t)</code>。通常按行优先顺序存进一维数组。</p>
+        <p>例：矩阵 <code>[[0,0,3],[5,0,0],[0,7,0]]</code> 的三元组为 <code>(0,2,3), (1,0,5), (2,1,7)</code>，共 3 个非零元素。</p>
+
+        <p><b>普通转置算法</b>（按列扫描，简单但慢）：</p>
+<pre><code><span class="cm">// 三元组顺序表结构</span>
+class Triple {
+    int i, j, v;                     <span class="cm">// 行、列、值</span>
+    Triple(int i, int j, int v) { this.i = i; this.j = j; this.v = v; }
+}
+
+<span class="cm">// 普通转置：对 B 的每一列（即原矩阵每一行）扫描 A</span>
+public static Triple[] transpose(Triple[] a, int cols) {
+    Triple[] b = new Triple[a.length];
+    int k = 0;
+    for (int col = 0; col &lt; cols; col++)          <span class="cm">// 按列号从小到大</span>
+        for (int p = 0; p &lt; a.length; p++)         <span class="cm">// 扫描整个三元组表</span>
+            if (a[p].j == col) {
+                b[k++] = new Triple(a[p].j, a[p].i, a[p].v);  <span class="cm">// 行、列互换</span>
+            }
+    return b;
+}</code></pre>
+        <p><b>复杂度</b>：时间 O(cols × t)（t 为非零元素个数），当 t 与 m×n 同阶时退化为 O(m×n²)，不理想。</p>
+
+        <p><b>快速转置</b>（先统计每列元素个数，直接算出每个元素在 B 中的位置，一次扫描完成）：</p>
+<pre><code>public static Triple[] fastTranspose(Triple[] a, int rows, int cols) {
+    int[] num = new int[cols];        <span class="cm">// 每一列的非零元素个数</span>
+    int[] cpot = new int[cols];       <span class="cm">// 每一列第一个非零元素在 b 中的位置</span>
+
+    for (Triple t : a) num[t.j]++;                    <span class="cm">// ① 统计</span>
+    cpot[0] = 0;
+    for (int c = 1; c &lt; cols; c++)
+        cpot[c] = cpot[c - 1] + num[c - 1];           <span class="cm">// ② 求起始位置</span>
+
+    Triple[] b = new Triple[a.length];
+    for (Triple t : a) {                              <span class="cm">// ③ 一次扫描直接定位</span>
+        int pos = cpot[t.j]++;
+        b[pos] = new Triple(t.j, t.i, t.v);
+    }
+    return b;
+}</code></pre>
+        <p><b>复杂度</b>：时间 O(cols + t)，空间 O(cols)（两个辅助数组），是稀疏矩阵转置的标准解法。</p>
+      </div>
+    </details>
+
+    <h3>实验三 · 第三章 栈和队列实验（题面为空，以下按本章实验常规要求）</h3>
+
+    <details class="qa">
+      <summary>实验（一）：顺序栈的基本操作（初始化、判空判满、入栈、出栈、取栈顶）</summary>
+      <div class="a">
+<pre><code><span class="cm">/* ===== SqStack.java ===== */</span>
+public class SqStack {
+    private int[] data;
+    private int top;                       <span class="cm">// 栈顶下标，-1 表示空栈</span>
+
+    public SqStack(int maxSize) {
+        data = new int[maxSize];
+        top = -1;
+    }
+    public boolean isEmpty() { return top == -1; }
+    public boolean isFull()  { return top == data.length - 1; }
+    public int size()        { return top + 1; }
+
+    public boolean push(int x) {
+        if (isFull()) { System.out.println("栈满，入栈失败"); return false; }
+        data[++top] = x;                   <span class="cm">// 先移指针再存</span>
+        return true;
+    }
+    public int pop() {
+        if (isEmpty()) throw new RuntimeException("栈空，出栈失败");
+        return data[top--];                <span class="cm">// 先取值再移指针</span>
+    }
+    public int peek() {
+        if (isEmpty()) throw new RuntimeException("栈空");
+        return data[top];
+    }
+    public void print() {
+        System.out.print("栈（底→顶）：");
+        for (int i = 0; i &lt;= top; i++) System.out.print(data[i] + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        SqStack s = new SqStack(5);
+        System.out.println("空栈？" + s.isEmpty());
+        for (int i = 1; i &lt;= 5; i++) s.push(i * 10);
+        s.print();                          <span class="cm">// 10 20 30 40 50</span>
+        System.out.println("满栈？" + s.isFull());
+        System.out.println("栈顶 = " + s.peek());
+        System.out.println("出栈 = " + s.pop());
+        System.out.println("出栈后元素个数 = " + s.size());
+        s.print();                          <span class="cm">// 10 20 30 40</span>
+    }
+}</code></pre>
+        <p><b>实验报告要点</b>：测例要覆盖三种情况——空栈出栈（抛异常）、满栈入栈（返回 false）、正常进出栈；截图 + 说明 top 的两种移动顺序（入栈 <code>++top</code> 先移再存，出栈 <code>top--</code> 先取再移）。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>实验（二）：循环队列的基本操作 + 用队列实现杨辉三角</summary>
+      <div class="a">
+<pre><code><span class="cm">/* ===== CircleQueue.java ===== */</span>
+public class CircleQueue {
+    private int[] data;
+    private int front;      <span class="cm">// 队头元素下标</span>
+    private int rear;       <span class="cm">// 队尾元素的下一个位置</span>
+
+    public CircleQueue(int maxSize) {
+        data = new int[maxSize];
+        front = rear = 0;
+    }
+    public boolean isEmpty() { return front == rear; }
+    public boolean isFull()  { return (rear + 1) % data.length == front; }  <span class="cm">// 牺牲一个单元</span>
+    public int size()        { return (rear - front + data.length) % data.length; }
+
+    public boolean enqueue(int x) {
+        if (isFull()) { System.out.println("队满，入队失败"); return false; }
+        data[rear] = x;
+        rear = (rear + 1) % data.length;
+        return true;
+    }
+    public int dequeue() {
+        if (isEmpty()) throw new RuntimeException("队空，出队失败");
+        int x = data[front];
+        front = (front + 1) % data.length;
+        return x;
+    }
+    public int peek() { return data[front]; }
+}
+
+<span class="cm">/* ===== 应用：杨辉三角（第 n 行用上一行相邻两数相加） ===== */</span>
+public class PascalTriangle {
+    public static void print(int rows) {
+        CircleQueue q = new CircleQueue(rows + 2);
+        q.enqueue(1);                       <span class="cm">// 第 1 行</span>
+        for (int i = 1; i &lt;= rows; i++) {
+            q.enqueue(0);                   <span class="cm">// 每行末尾补 0 作为分隔</span>
+            int prev = 0;
+            StringBuilder line = new StringBuilder();
+            for (int j = 1; j &lt;= i; j++) {
+                int cur = q.dequeue();
+                line.append(prev + cur).append(" ");
+                q.enqueue(prev + cur);      <span class="cm">// 新值入队，给下一行用</span>
+                prev = cur;
+            }
+            q.dequeue();                    <span class="cm">// 去掉补的 0</span>
+            System.out.println(line.toString().trim());
+        }
+    }
+    public static void main(String[] args) { print(6); }
+}</code></pre>
+        <p><b>实验报告要点</b>：必须写清 <code>isEmpty</code>/<code>isFull</code> 的判据和"为什么牺牲一个单元"；测试覆盖队满、队空、循环绕回（入队出队各 MAX−1 次后再入队）；杨辉三角的输出截图。</p>
+      </div>
+    </details>
+
+    <div class="box tip">
+      <span class="t">✅ 数据结构作业/实验报告统一格式（照抄这个结构不会扣格式分）</span>
+      <b>作业</b>：一、选择题（答案 + 简要理由）二、填空题 三、判断题 四、简答题（先写结论，再写推导过程）五、算法题（① 思路 ② 代码 ③ 复杂度分析）<br>
+      <b>实验</b>：一、实验目的 二、实验环境（JDK 版本 + IDEA）三、实验内容与步骤（每个任务：要求 → 代码 → 截图 → 说明）四、实验结果分析 五、问题与解决 六、小结<br>
+      <b>格式</b>：中文宋体、英文 Times New Roman、五号、单倍行距；代码用 Courier New 或 Consolas 小五；表头信息别忘填。
+    </div>
+
+    <div class="box err">
+      <span class="t">⚠️ 最后的提醒</span>
+      作业 3/5/6 与实验 3 的题面是空的，上面是<b>按章节典型题拟的</b>。交之前做两件事：<br>
+      ① 翻群/学习通看老师有没有补发题目，有就按真题替换题干（解题方法照用）；<br>
+      ② 代码自己跑一遍再截你自己的运行图 —— 别人机器上的截图（分辨率、路径、字体不一致）一眼能看出来。
+    </div>
+
+  </main>
+</div>
+
+<div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>
+<footer>实验 / 作业答案库</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

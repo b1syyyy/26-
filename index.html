@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末救急 · 五科复习总站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">期末救急<span>·五科</span></div>
+  <nav>
+    <a href="index.html">🏠 总览</a>
+    <a href="probability.html">概率论</a>
+    <a href="datastructure.html">数据结构</a>
+    <a href="database.html">数据库</a>
+    <a href="javaweb.html">JavaWeb</a>
+    <a href="vue.html">Vue3</a>
+    <a href="labs.html">实验作业</a>
+    <a href="cheatsheet.html">速查卡</a>
+    <a href="quiz.html">模拟卷</a>
+  </nav>
+  <div class="tools">
+    <input id="q" placeholder="页内搜索…" style="width:110px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink);font-size:13px">
+    <button class="btn" onclick="pageSearch()">搜索</button>
+    <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</div>
+
+<div class="homewrap" style="max-width:1180px;margin:0 auto;padding:26px 22px 90px">
+
+  <div class="hero">
+    <h1>一个学期没听课，怎么把五门课救回来</h1>
+    <p>这套页面不是"资料汇总"，是<b>教材替代品</b>：每一科从零讲起，公式给推导思路，代码给能跑的模板，实验作业给能直接交的答案，最后给模拟卷。</p>
+    <p class="sub" style="color:rgba(255,255,255,.8)">年轻的朱自清893859442@qq.com</p>
+    <div class="chips">
+      <span>概率论与数理统计</span><span>数据结构（Java）</span><span>数据库原理与应用</span>
+      <span>JavaWeb（原生 Servlet/JSP）</span><span>Vue.js 前端开发实战</span>
+    </div>
+  </div>
+
+  <div id="q-res" class="sub" style="margin:-10px 0 14px"></div>
+
+  <h2>五科入口</h2>
+  <div class="cards">
+    <a class="subj" href="probability.html">
+      <div class="ico">🎲</div>
+      <h3>概率论与数理统计</h3>
+      <p><b>已收录 Kira《4 小时速通课》讲义</b>：98 页浓缩成"按题型"路线，20 张原讲义截图（韦恩图 / 思维导图 / 分布函数性质）已贴进对应章节<br>古典概型 → 全概率/贝叶斯 → 分布 → 期望方差 → 大数定律与中心极限 → 参数估计 → 假设检验</p>
+      <div class="meta">公式最多、最容易靠刷题型拿分｜含 4 小时速通路线</div>
+    </a>
+    <a class="subj" href="datastructure.html">
+      <div class="ico">🌳</div>
+      <h3>数据结构（Java 描述）</h3>
+      <p>线性表 / 栈队列 / 串 / 树与二叉树 / 哈夫曼 / 图 / 查找 / 排序 + 复杂度计算</p>
+      <div class="meta">考试重计算与手写算法，作业原题已解</div>
+    </a>
+    <a class="subj" href="database.html">
+      <div class="ico">🗄️</div>
+      <h3>数据库原理与应用</h3>
+      <p>关系模型 / SQL 查询（重点）/ 连接与子查询 / 窗口函数 / 范式 / ER 图 / 事务与索引</p>
+      <div class="meta">实验一二三 40 道 SQL 全部给了答案</div>
+    </a>
+    <a class="subj" href="javaweb.html">
+      <div class="ico">☕</div>
+      <h3>JavaWeb 开发技术与实战</h3>
+      <p><b>已收录老师发的《复习指引》</b>：单选 15 + 判断 15 + 填空 20 + 简答 35 + 应用 15，简答 11 题押题全给了要点答案</p>
+      <div class="meta">官方不考清单也在里面（前端 / XML / HTTP / Filter链 / Listener / 连接池）</div>
+    </a>
+    <a class="subj" href="vue.html">
+      <div class="ico">💚</div>
+      <h3>Vue.js 前端开发实战</h3>
+      <p>模板语法 / 响应式 / 计算属性 / 组件通信 / 自定义指令 / 生命周期 / 路由 / Pinia / axios</p>
+      <div class="meta">含 5 道实验题完整可交代码</div>
+    </a>
+    <a class="subj" href="labs.html">
+      <div class="ico">📝</div>
+      <h3>实验 / 作业答案库</h3>
+      <p>Vue 五道实验、JavaWeb 九个实验、数据库三个实验报告、数据结构作业 3/5/6/7</p>
+      <div class="meta">按老师给的模板与评分点写</div>
+    </a>
+    <a class="subj" href="cheatsheet.html">
+      <div class="ico">⚡</div>
+      <h3>考前 2 小时速查卡</h3>
+      <p>公式卡、SQL 卡、Java 代码卡、Vue 语法卡、易错点清单，一屏一条</p>
+      <div class="meta">进考场前最后看的东西</div>
+    </a>
+    <a class="subj" href="quiz.html">
+      <div class="ico">🎯</div>
+      <h3>模拟卷（带解析）</h3>
+      <p>五科各一套贴近期末考试结构的卷子，做完点开答案看评分点</p>
+      <div class="meta">先做再对答案，别反过来</div>
+    </a>
+    <a class="subj" href="mobile.html">
+      <div class="ico">📱</div>
+      <h3>手机单文件版</h3>
+      <p>一个文件装全部内容，切换只看顶部横条，<b>不需要任何页面跳转</b>。手机/微信里打开就用这个</p>
+      <div class="meta">在手机上打不开别的页面 → 点这里</div>
+    </a>
+  </div>
+
+  <h2>先搞清楚：你现在到底缺什么</h2>
+
+  <p class="lead">翘课一个学期，缺的不是"聪明"，是三件具体的东西。按顺序补，别跳：</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <h4 style="margin-top:0">① 缺"术语表"</h4>
+      <p class="sub" style="margin:0">老师上课反复念的名词你没听过，导致看书每三行卡一次。→ 每科的<b>第 1 节</b>都是"人话术语表"，先背名词。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">② 缺"题型手感"</h4>
+      <p class="sub" style="margin:0">知道概念但不会做题。→ 每科都写了<b>题型套路</b>：看到这类题第一步写什么、第二步写什么。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">③ 缺"平时分"</h4>
+      <p class="sub" style="margin:0">实验报告没交，平时分是 0，期末要考很高才不挂。→ <a href="labs.html">实验作业答案库</a>优先补交，这是最快的分。</p>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <span class="t">⚠️ 先说结论：过线的分数从哪来</span>
+    大学的课，总评一般 = 平时 30%~40% + 期末 60%~70%。你平时分大概率残缺，所以<b>目标不是"学懂"，是"把期末卷面上会考的那 70 分拿住"</b>。本站所有内容都按这个优先级排序：<b>必考 → 常考 → 加分</b>，标了 <span class="tag must">必考</span> <span class="tag core">常考</span> <span class="tag hard">加分</span> <span class="tag skip">可跳</span>。
+  </div>
+
+  <h2>12 天冲刺计划（每天 3~4 小时）</h2>
+  <p class="sub">假设离考试还有两周左右。如果更紧，按"每天两科"压缩，但<b>顺序不要变</b>——先补能迅速拿分的，再补要长期积累的。</p>
+
+  <div class="card">
+    <div class="check"><input type="checkbox" data-id="d1"><label><b>D1–D2　数据库 SQL</b>：本站 <a href="database.html">数据库</a> 第 2~4 节 + 实验一二三的 40 道题。SQL 是五科里<b>投入产出比最高</b>的，两天能从 0 到能写多表查询。</label></div>
+    <div class="check"><input type="checkbox" data-id="d2"><label><b>D3–D4　Vue3</b>：组合式 API + 组件通信 + 指令。顺手把 <a href="labs.html#vue">5 道 Vue 实验</a> 抄进项目交掉，拿平时分。</label></div>
+    <div class="check"><input type="checkbox" data-id="d3"><label><b>D5–D6　JavaWeb</b>：<b>先背 <a href="javaweb.html">§0.3 那 11 道简答</a>（35 分）+ §0.4 陷阱表（15 分）</b>，再补 Servlet 三件套、转发重定向、JSP 隐式对象、JDBC 六步。应用 15 分只练 §0.5 三个模板，别死磕编程。</label></div>
+    <div class="check"><input type="checkbox" data-id="d4"><label><b>D7–D9　概率论</b>：三天。<b>D7</b> 古典概型+条件概率+全概率贝叶斯；<b>D8</b> 随机变量与分布+期望方差；<b>D9</b> 统计部分（估计+检验）。每天必须动笔算 10 道题。</label></div>
+    <div class="check"><input type="checkbox" data-id="d5"><label><b>D10–D11　数据结构</b>：二叉树性质与遍历、哈夫曼、图的最短路径、排序算法的复杂度与稳定性表 —— 这四块是期末计算题的 80%。</label></div>
+    <div class="check"><input type="checkbox" data-id="d6"><label><b>D12　全科速查 + 模拟卷</b>：上午看 <a href="cheatsheet.html">速查卡</a>，下午做 <a href="quiz.html">模拟卷</a>，晚上只复习错的地方。</label></div>
+    <div class="progress-line"><span id="pbar-text">本页进度 0/6</span><span class="pbar"><i id="pbar-fill"></i></span></div>
+  </div>
+
+  <h2>每科怎么"最少努力拿最多分"</h2>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:130px">科目</th><th>考试大概率长这样</th><th>你的得分策略</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>概率论</b></td>
+        <td>填空/选择 30% + 计算 50% + 证明 20%。计算题集中在：全概率与贝叶斯、一维随机变量分布与数字特征、二维独立性、矩估计与最大似然、区间估计、假设检验。</td>
+        <td><b>死磕 6 类计算题模板</b>，每种背一套固定书写步骤。选择题靠"常见分布表 + 性质判断"。证明题只背切比雪夫不等式与无偏性两段。<br><b>时间只剩一两天就走 <a href="probability.html#kira">§K 的四题型速通路</a></b>，那条线把整门课压成 4 类题。</td>
+      </tr>
+      <tr>
+        <td><b>数据结构</b></td>
+        <td>选择/填空 40%（性质、复杂度、遍历序列）+ 应用题 40%（画树、哈夫曼编码、最短路、排序过程）+ 算法 20%。</td>
+        <td><b>性质公式 + 手算流程</b>是性价比最高的：二叉树 n0=n2+1、哈夫曼 WPL、Dijkstra 表格、八大排序一趟一趟写。算法题只准备"顺序表/单链表/二叉树遍历"三套模板。</td>
+      </tr>
+      <tr>
+        <td><b>数据库</b></td>
+        <td>SQL 写查询（大头）+ 关系代数 + 范式判断 + ER 转换 + 事务/并发/索引简答。</td>
+        <td><b>SQL 必须动手写</b>，看到题目先写 FROM/WHERE 再想 SELECT。范式题用"候选码→部分依赖→传递依赖"三步法。简答题背 5 段话。</td>
+      </tr>
+      <tr>
+        <td><b>JavaWeb</b><br><span class="tag must">已有官方指引</span></td>
+        <td><b>官方确定：单选 15 + 判断 15 + 填空 20 + 简答 35 + 应用 15</b>（看程序写结果 5 / 程序设计 5 / 程序填空 5）。120 分钟闭卷统考，范围第 2~9 章。</td>
+        <td><b>简答 35 分是最大头</b>，去 <a href="javaweb.html">JavaWeb 讲义 §0.3</a> 背那 11 道题的要点答案；再背 §0.4 的陷阱表（判断题 15 分）。<b>前端 / XML / HTTP / Filter链 / Listener / 连接池官方明确不考</b>，别浪费时间。</td>
+      </tr>
+      <tr>
+        <td><b>Vue3</b></td>
+        <td>选择 + 读程序写结果 + 编程（组件、指令、通信）。上机/实验分占比可能不低。</td>
+        <td>把 <b>5 道实验题</b>真正跑一遍（Vite 建项目，10 分钟），考试写代码就是默写。记住 setup 里没有 this、ref 要 .value、props 只读。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>你老师给的资料 → 对应到本站哪一节</h2>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:300px">你手上的文件</th><th>内容</th><th>本站对应</th></tr></thead>
+    <tbody>
+      <tr><td><b>《概率统计 4 小时速通课》讲义（Kira 老师）</b><br><span class="sub">98 页 / 11.9 MB / 纯图片版</span></td><td>按<b>四大题型</b>组织的速通讲义：事件关系与运算律（配韦恩图）、概率四条性质、条件概率与乘法公式、概率不等式、独立性、全概率与贝叶斯、"抽签原理"、随机变量与分布函数、"P{X≤a} 与 P{X&lt;a} 的区别"</td><td><a href="probability.html#kira">概率论讲义 §K</a>（浓缩版 + 12 张原图直接贴好）</td></tr>
+      <tr><td><b>2026-2027-1 JavaWeb 复习指引.doc</b><br><span class="sub">老师发的，1.8MB，含卷面示例图</span></td><td><b>最有价值的一份</b>：考试形式（120 分钟闭卷统考）、题型分值（单选15/判断15/填空20/<b>简答35</b>/应用15）、25 条详细知识点、明确不考清单、答题册书写要求</td><td><a href="javaweb.html">JavaWeb 讲义 §0</a>（已全文整理成表 + 押题）</td></tr>
+      <tr><td>Web程序实验指导书v2.1.docx<br><span class="sub">李捷 / 周瑞红，2026-08</span></td><td>JavaWeb 10 个实验：环境、JSP、Servlet、request/response、Session、JSP 语法、JavaBean、Filter/Listener、JDBC、MVC、EL/JSTL</td><td><a href="javaweb.html">JavaWeb 讲义</a> · <a href="labs.html#javaweb">九个实验通关代码</a></td></tr>
+      <tr><td>《数据库原理与应用》实验报告 1/2/3</td><td>实验一 建表与数据编辑；实验二 基本查询（20 题）；实验三 综合查询（20 题，含窗口函数、全称量词变换）</td><td><a href="database.html">数据库讲义</a> · <a href="labs.html#db1">40 道 SQL 答案</a></td></tr>
+      <tr><td>课后作业 3 / 5 / 6 / 7 + 实验3</td><td>数据结构：栈和队列、递归、树和二叉树（作业 7 有 8 道原题，已在上面的图里）</td><td><a href="datastructure.html">数据结构讲义</a> · <a href="labs.html#ds">作业答案</a></td></tr>
+      <tr><td>5 张 Vue 实验截图</td><td>① 全局指令 v-debounce-click ② 组件通信（defineEmits + provide/inject）③ Props 校验 GoodsBadge ④ 全局/局部组件注册仪表盘 ⑤ SmartForm 原生事件与修饰符</td><td><a href="vue.html">Vue3 讲义</a> · <a href="labs.html#vue">5 道实验完整代码</a></td></tr>
+      <tr><td>—</td><td>概率论（教材《概率论与数理统计》）没有资料，按通用期末大纲写</td><td><a href="probability.html">概率论讲义</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>怎么用这个站（重要）</h2>
+  <ol>
+    <li><b>别通读。</b>先看你那科的"考试题型"表，再只读对应小节。</li>
+    <li><b>每个公式都自己抄一遍</b>在纸上。抄一遍 &gt; 看十遍。</li>
+    <li><b>答案默认是折叠的。</b>先自己想 30 秒，再点开。<code>👀 展开答案</code> 按钮在每页右上角。</li>
+    <li><b>勾选框会自动保存</b>（存在浏览器本地），下次打开还在。</li>
+    <li><b>夜间模式</b>在右上角，晚上刷题护眼。</li>
+    <li><b>Ctrl+P 可以打印</b>，会自动去掉导航，适合打印成纸质卷子。</li>
+  </ol>
+
+  <div class="box info">
+    <span class="t">💡 一句实话</span>
+    你现在的最大风险不是"学不会"，是<b>实验报告没交导致平时分太低</b>。先花半天把 <a href="labs.html">实验答案库</a> 里的东西抄进模板交上去——这部分分数是确定的，比赌期末超常发挥可靠得多。
+  </div>
+
+</div>
+
+<div class="fab">
+  <button onclick="scrollTop_()" title="回到顶部">↑</button>
+</div>
+
+<footer>期末救急站 · 纯本地离线页面 · 内容按通用本科教学大纲 + 你提供的实验资料编写</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

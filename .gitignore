@@ -1,0 +1,12 @@
+# 中间产物
+_site/
+*.zip
+
+# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

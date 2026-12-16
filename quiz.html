@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五科模拟卷 · 带答案与解析</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">期末救急<span>·模拟卷</span></div>
+  <nav>
+    <a href="index.html">🏠 总览</a>
+    <a href="probability.html">概率论</a>
+    <a href="datastructure.html">数据结构</a>
+    <a href="database.html">数据库</a>
+    <a href="javaweb.html">JavaWeb</a>
+    <a href="vue.html">Vue3</a>
+    <a href="labs.html">实验作业</a>
+    <a href="cheatsheet.html">速查卡</a>
+    <a href="quiz.html">模拟卷</a>
+  </nav>
+  <div class="tools">
+    <input id="q" placeholder="页内搜索…" style="width:100px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink);font-size:13px">
+    <button class="btn" onclick="pageSearch()">搜索</button>
+    <button class="btn" id="btn-ans" onclick="toggleAllAnswers()">👀 展开答案</button>
+    <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc" id="toc"></aside>
+  <main>
+
+    <h1>五科模拟卷</h1>
+    <p class="lead">五套精简模拟卷。题目按<b>各科最常见的题型与分值结构</b>出，答案全部折叠——<b>先自己做，做完再展开对答案</b>。这不是押题，是让你熟悉"考试时手要往哪写"。</p>
+
+    <div class="box tip">
+      <span class="t">📄 先做老师给的练习卷</span>
+      《概率论与数理统计B》<b>练习卷 1 / 2 / 3 已经整份收进网站</b>——原卷图 + 每道题的答案与解析（答案折叠，先自己做）。
+      <a href="probability.html#lianxi"><b>点这里去做 →</b></a><br>
+      <span class="sub">三套卷结构一样、考点高度重复，覆盖 14 类必考题。做完这三套，下面这套模拟卷就是热身。</span>
+    </div>
+
+    <div class="box warn">
+      <span class="t">⏱ 建议答法</span>
+      每套限时：概率论 60 分钟 / 数据结构 50 分钟 / 数据库 45 分钟 / JavaWeb 45 分钟 / Vue 30 分钟。<br>
+      <b>先通读一遍，把会做的先写掉</b>，再回头攻难题。做完立刻对答案，错题回对应章节看。
+    </div>
+
+    <div class="box info">
+      <span class="t">📊 自评标准</span>
+      对 80% 以上 → 这科稳了，只需复习错题；60%~80% → 把错的知识点回看一遍；60% 以下 → 那一章从"第 0 节 人话术语"重新过。
+    </div>
+
+    <h2>模拟卷 A · 概率论与数理统计</h2>
+    <p class="sub">满分 100：选择 5×4 = 20，填空 5×4 = 20，计算 4×10 = 40，综合 1×20 = 20</p>
+
+    <div class="card">
+      <h4 style="margin-top:0">一、选择题（每题 4 分）</h4>
+      <p><b>1.</b> 设 P(A) = 0.5，P(B) = 0.4，P(A∪B) = 0.7，则 P(A|B) = （　）<br>
+      A. 0.2　B. 0.5　C. 0.6　D. 0.75</p>
+      <p><b>2.</b> 随机变量 X ~ B(10, 0.3)，则 D(X) = （　）<br>
+      A. 3　B. 2.1　C. 0.21　D. 7</p>
+      <p><b>3.</b> 若 X、Y 相互独立，则下列<b>一定</b>成立的是（　）<br>
+      A. Cov(X,Y) = 0 且 X、Y 不相关　B. X、Y 不相关但可能相关　C. D(X+Y) = D(X)+D(Y)+2Cov　D. E(XY) ≠ E(X)E(Y)</p>
+      <p><b>4.</b> 设 X ~ N(0,1)，Φ(1.96) = 0.975，则 P(|X| &lt; 1.96) = （　）<br>
+      A. 0.975　B. 0.95　C. 0.05　D. 1.96</p>
+      <p><b>5.</b> 关于假设检验，下列说法<b>错误</b>的是（　）<br>
+      A. H₀ 与 H₁ 地位不对等　B. α 是犯第一类错误的概率　C. 不拒绝 H₀ 就说明 H₀ 一定正确　D. 样本量增大，检验功效提高</p>
+    </div>
+
+    <details class="qa">
+      <summary>选择题答案与解析</summary>
+      <div class="a">
+        <p><b>1. B</b>。P(AB) = P(A)+P(B)−P(A∪B) = 0.5+0.4−0.7 = 0.2；P(A|B) = P(AB)/P(B) = 0.2/0.4 = 0.5。</p>
+        <p><b>2. B</b>。D(X) = np(1−p) = 10×0.3×0.7 = 2.1。</p>
+        <p><b>3. A</b>。独立必不相关，Cov = 0，D(X+Y) = D(X)+D(Y)（C 多写了 2Cov，D 方向相反）。注意"不相关⇏独立"只在一般情形成立，独立⇒不相关是确定的。</p>
+        <p><b>4. B</b>。P(|X|&lt;1.96) = P(−1.96&lt;X&lt;1.96) = Φ(1.96) − Φ(−1.96) = 0.975 − 0.025 = 0.95。</p>
+        <p><b>5. C</b>。"不拒绝 H₀"只是"证据不足以拒绝"，不等于 H₀ 为真 —— 这是假设检验最常见的概念错。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">二、填空题（每题 4 分）</h4>
+      <p><b>6.</b> 一批产品次品率 0.1，任取 3 件，至少有一件次品的概率为 ________。</p>
+      <p><b>7.</b> X ~ P(λ)（泊松），若 E(X) = 3，则 D(X) = ________。</p>
+      <p><b>8.</b> X ~ U(0, 2)，则 f(x) = ________（0 ≤ x ≤ 2），E(X) = ________。</p>
+      <p><b>9.</b> 设 X₁,…,X₉ 来自 N(μ,9)，样本均值 X̄ 的标准差为 ________。</p>
+      <p><b>10.</b> 切比雪夫不等式：P(|X−μ| ≥ 3σ) ≤ ________。</p>
+    </div>
+
+    <details class="qa">
+      <summary>填空题答案</summary>
+      <div class="a">
+        <p><b>6.</b> 1 − 0.9³ = 1 − 0.729 = <b>0.271</b>（"至少一个"用对立事件）。</p>
+        <p><b>7.</b> 泊松的 E = D = λ，所以 D(X) = <b>3</b>。</p>
+        <p><b>8.</b> f(x) = <b>1/2</b>；E(X) = (0+2)/2 = <b>1</b>。</p>
+        <p><b>9.</b> σ_X̄ = σ/√n = 3/√9 = <b>1</b>。</p>
+        <p><b>10.</b> σ²/ε²，ε = 3σ → σ²/(9σ²) = <b>1/9</b>。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">三、计算题（每题 10 分）</h4>
+      <p><b>11.</b> 甲、乙两台机床加工同种零件，产量分别占 60% 和 40%，次品率分别为 2% 和 5%。（1）任取一件是次品的概率；（2）已知取到的是次品，它来自甲机床的概率。</p>
+      <p><b>12.</b> 设 X 的分布律为 P(X=0)=0.2，P(X=1)=0.5，P(X=2)=0.3。求 E(X)、D(X)、E(3X+1)、D(3X+1)。</p>
+      <p><b>13.</b> 某次考试成绩 X ~ N(70, 10²)。求：（1）及格率（≥60）；（2）如果要从高分到低分取前 10%，分数线是多少（Φ(1.28)=0.90）？</p>
+      <p><b>14.</b> 某灯泡寿命 X ~ E(λ)，平均寿命 1000 小时。求：（1）λ；（2）一个灯泡能用超过 2000 小时的概率（提示：P(X&gt;x)=e^(−λx)）。</p>
+    </div>
+
+    <details class="qa">
+      <summary>计算题答案与过程</summary>
+      <div class="a">
+        <p><b>11.</b> 设 A₁ = 来自甲，A₂ = 来自乙，B = 次品。</p>
+        <p>（1）全概率：P(B) = 0.6×0.02 + 0.4×0.05 = 0.012 + 0.02 = <b>0.032</b>。</p>
+        <p>（2）贝叶斯：P(A₁|B) = 0.012 / 0.032 = <b>0.375</b>。</p>
+
+        <p><b>12.</b> E(X) = 0×0.2 + 1×0.5 + 2×0.3 = 1.1。</p>
+        <p>E(X²) = 0 + 1×0.5 + 4×0.3 = 1.7。D(X) = 1.7 − 1.1² = 1.7 − 1.21 = 0.49。</p>
+        <p>E(3X+1) = 3×1.1 + 1 = 4.3。</p>
+        <p>D(3X+1) = 3²×0.49 = 4.41。</p>
+
+        <p><b>13.</b>（1）Z = (60−70)/10 = −1，P(X≥60) = 1 − Φ(−1) = Φ(1) = <b>0.8413</b>。</p>
+        <p>（2）找 x 使 P(X≥x) = 0.10，即 Φ((x−70)/10) = 0.90 → (x−70)/10 = 1.28 → x = <b>82.8</b>。</p>
+
+        <p><b>14.</b>（1）E(X) = 1/λ = 1000 → λ = <b>0.001</b>。</p>
+        <p>（2）P(X&gt;2000) = e^(−0.001×2000) = e^(−2) ≈ <b>0.1353</b>。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">四、综合题（20 分）</h4>
+      <p><b>15.</b> 某批次零件长度服从正态分布、方差未知。抽 16 个样本，得 X̄ = 52.0，S = 4.0。检验这批零件平均长度是否为 50（α = 0.05，t₀.₀₂₅(15) = 2.131）。（1）写出 H₀ 与 H₁；（2）选统计量并计算；（3）下结论。</p>
+    </div>
+
+    <details class="qa">
+      <summary>综合题答案（六步完整版）</summary>
+      <div class="a">
+        <p><b>① 提出假设</b>：H₀: μ = 50（长度合格）；H₁: μ ≠ 50（双侧检验）。</p>
+        <p><b>② 选统计量</b>：σ 未知、小样本、正态总体 → t 检验。</p>
+        <div class="fml sm">t = (X̄ − μ₀) / (S/√n) ~ t(n−1)</div>
+        <p><b>③ 计算</b>：t = (52.0 − 50) / (4.0/√16) = 2.0 / 1.0 = <b>2.0</b>。</p>
+        <p><b>④ 定临界值</b>：α = 0.05，双侧 → 查 t₀.₀₂₅(15) = <b>2.131</b>。</p>
+        <p><b>⑤ 比较</b>：|t| = 2.0 &lt; 2.131，落在接受域内。</p>
+        <p><b>⑥ 结论</b>：<b>不拒绝 H₀</b>，即没有充分证据认为这批零件的平均长度不等于 50（可以认为合格）。</p>
+        <p class="sub">注意措辞："不拒绝 H₀"，不要写"接受 H₀"或"H₀ 成立"。写出 |t| 的绝对值比较、双侧为什么用 α/2，这两处都是得分点。</p>
+      </div>
+    </details>
+
+    <h2>模拟卷 B · 数据结构</h2>
+    <p class="sub">满分 100：选择 5×4 = 20，填空 5×4 = 20，简答 3×8 = 24，算法 2×18 = 36</p>
+
+    <div class="card">
+      <h4 style="margin-top:0">一、选择题（每题 4 分）</h4>
+      <p><b>1.</b> 在单链表中，要删除 p 所指结点的后继结点，需执行（　）<br>
+      A. p = p.next　B. p.next = p.next.next　C. p.next = p　D. p = p.next.next</p>
+      <p><b>2.</b> 循环队列 MAX = 10，front = 3，rear = 8，则队列中元素个数为（　）<br>
+      A. 5　B. 6　C. 4　D. 11</p>
+      <p><b>3.</b> 一棵完全二叉树有 1000 个结点，则叶子结点个数为（　）<br>
+      A. 500　B. 499　C. 501　D. 512</p>
+      <p><b>4.</b> 下列排序算法中，最坏情况下时间复杂度仍为 O(n log n) 的是（　）<br>
+      A. 快速排序　B. 冒泡排序　C. 堆排序　D. 直接插入排序</p>
+      <p><b>5.</b> 对含 n 个顶点的无向连通图，其边数最少为（　）<br>
+      A. n−1　B. n　C. n(n−1)/2　D. 2n</p>
+    </div>
+
+    <details class="qa">
+      <summary>选择题答案与解析</summary>
+      <div class="a">
+        <p><b>1. B</b>。跳过被删结点：<code>p.next = p.next.next</code>。</p>
+        <p><b>2. A</b>。(rear − front + MAX) % MAX = (8−3+10)%10 = 5。</p>
+        <p><b>3. A</b>。n=1000 为偶数，n₁ = 1，由 n₀ = (n+1)/2 = 500（推导：n₀ = n₂+1，n = n₀+n₁+n₂，n₁=1 → n₀ = 500）。</p>
+        <p><b>4. C</b>。堆排序最坏也是 O(n log n)；快排最坏 O(n²)。</p>
+        <p><b>5. A</b>。连通图最少 n−1 条边（即一棵树），最多 n(n−1)/2（完全图）。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">二、填空题（每题 4 分）</h4>
+      <p><b>6.</b> 一个栈的入栈序列是 1,2,3,4，则不可能的出栈序列是 ________（举一例）。</p>
+      <p><b>7.</b> 具有 n 个结点的二叉链表，共有 ________ 个空指针。</p>
+      <p><b>8.</b> 对权值 {2,3,5,7} 构造哈夫曼树，其 WPL = ________。</p>
+      <p><b>9.</b> 有 n 个权值构造哈夫曼树，共需构造 ________ 个结点。</p>
+      <p><b>10.</b> 折半查找要求线性表必须 ________ 且 ________。</p>
+    </div>
+
+    <details class="qa">
+      <summary>填空题答案</summary>
+      <div class="a">
+        <p><b>6.</b> <b>4,1,2,3</b>（或 3,1,2,4、4,3,1,2 等）。判断标准：任何元素出栈时，它后面入栈的元素必须逆序出栈。</p>
+        <p><b>7.</b> <b>n + 1</b>。</p>
+        <p><b>8.</b> <b>32</b>。构造：2+3=5（新）；5+5=10（新，与原来的 5 竞争取较小的两个：5 和 5）；7+10=17。WPL = 2×2 + 3×2 + 5×2 + 7×2 = 32。</p>
+        <p><b>9.</b> <b>2n − 1</b>。</p>
+        <p><b>10.</b> <b>有序</b> 且 <b>顺序存储</b>（能随机访问）。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">三、简答题（每题 8 分）</h4>
+      <p><b>11.</b> 简述栈和队列的区别，并各举两个应用。</p>
+      <p><b>12.</b> 已知一棵二叉树的中序遍历为 DBEAFCG，后序遍历为 DEBFGCA，画出这棵树并写出先序遍历。</p>
+      <p><b>13.</b> 简述快速排序的基本思想，说明它在什么情况下退化为 O(n²)，如何改进。</p>
+    </div>
+
+    <details class="qa">
+      <summary>简答题参考答案</summary>
+      <div class="a">
+        <p><b>11.</b> 栈是只在一端（栈顶）插入删除的线性表，LIFO；队列是一端插入（队尾）、另一端删除（队头），FIFO。应用：栈——括号匹配、表达式求值、递归、非递归遍历；队列——层次遍历、BFS、任务调度、缓冲区。</p>
+        <p><b>12.</b> 后序末尾 A 是根；中序中 A 左边 DBE 为左子树，右边 FCG 为右子树。左子树后序 D E B → B 为根，中序 D B E → D 左、E 右。右子树后序 F G C → C 为根，中序 F C G → F 左、G 右。树：A(B(D,E), C(F,G))。<b>先序：A B D E C F G</b>。</p>
+        <p><b>13.</b> 思想：选一个基准（pivot），一趟划分把比它小的放左边、大的放右边，再对左右子区间递归。当序列<b>基本有序或逆序</b>且固定取第一个/最后一个元素为基准时，每次划分极不均衡，递归深度达 n，退化为 O(n²)。改进：① <b>随机选基准</b>；② <b>三数取中</b>；③ 小区间改用插入排序；④ 三路划分处理大量重复元素。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">四、算法题（每题 18 分）</h4>
+      <p><b>14.</b> 写出单链表就地逆置的算法（Java），并分析时间复杂度与空间复杂度。</p>
+      <p><b>15.</b> 写出二叉树的后序遍历（递归 + 非递归两种），并求二叉树中叶子结点的个数。</p>
+    </div>
+
+    <details class="qa">
+      <summary>算法题参考代码</summary>
+      <div class="a">
+        <p><b>14. 单链表就地逆置</b></p>
+<pre><code>public Node reverse(Node head) {
+    Node prev = null, cur = head, next;
+    while (cur != null) {
+        next = cur.next;      <span class="cm">// 先存后继</span>
+        cur.next = prev;      <span class="cm">// 反转指针</span>
+        prev = cur;           <span class="cm">// prev 前移</span>
+        cur = next;           <span class="cm">// cur 前移</span>
+    }
+    return prev;              <span class="cm">// prev 就是新头结点</span>
+}</code></pre>
+        <p>时间 O(n)（遍历一次），空间 O(1)（只用三个指针）。</p>
+
+        <p><b>15. 后序遍历</b></p>
+<pre><code><span class="cm">// 递归</span>
+void postOrder(Node t) {
+    if (t == null) return;
+    postOrder(t.left);
+    postOrder(t.right);
+    System.out.print(t.data + " ");
+}
+
+<span class="cm">// 非递归（双栈法：根右左 → 逆序即左右根）</span>
+void postOrderIter(Node root) {
+    if (root == null) return;
+    Deque&lt;Node&gt; s1 = new ArrayDeque&lt;&gt;(), s2 = new ArrayDeque&lt;&gt;();
+    s1.push(root);
+    while (!s1.isEmpty()) {
+        Node t = s1.pop();
+        s2.push(t);
+        if (t.left  != null) s1.push(t.left);
+        if (t.right != null) s1.push(t.right);
+    }
+    while (!s2.isEmpty()) System.out.print(s2.pop().data + " ");
+}
+
+<span class="cm">// 叶子结点个数</span>
+int countLeaf(Node t) {
+    if (t == null) return 0;
+    if (t.left == null &amp;&amp; t.right == null) return 1;
+    return countLeaf(t.left) + countLeaf(t.right);
+}</code></pre>
+      </div>
+    </details>
+
+    <h2>模拟卷 C · 数据库原理与应用</h2>
+    <p class="sub">满分 100：选择 5×4 = 20，填空 5×4 = 20，SQL 5×8 = 40，设计 1×20 = 20</p>
+
+    <div class="card">
+      <h4 style="margin-top:0">一、选择题（每题 4 分）</h4>
+      <p><b>1.</b> 数据库系统的三级模式结构中，视图对应（　）<br>
+      A. 外模式　B. 模式　C. 内模式　D. 存储模式</p>
+      <p><b>2.</b> 关系中候选键是指（　）<br>
+      A. 能唯一标识元组的最小属性组　B. 任一属性组　C. 含最多属性的组　D. 外键</p>
+      <p><b>3.</b> 下列 SQL 语句中，不能使用聚合函数的是（　）<br>
+      A. SELECT 列表　B. HAVING 子句　C. WHERE 子句　D. ORDER BY 子句</p>
+      <p><b>4.</b> 关系 R(A,B,C) 中 A→B，B→C，则 R 至少违反（　）<br>
+      A. 1NF　B. 2NF　C. 3NF　D. BCNF</p>
+      <p><b>5.</b> 事务的"要么全做、要么全不做"特性是（　）<br>
+      A. 原子性　B. 一致性　C. 隔离性　D. 持久性</p>
+    </div>
+
+    <details class="qa">
+      <summary>选择题答案与解析</summary>
+      <div class="a">
+        <p><b>1. A</b>。外模式 = 用户视图 = 视图/部分数据；模式 = 全体数据的逻辑结构 = 基本表；内模式 = 物理存储。</p>
+        <p><b>2. A</b>。候选键的关键是"唯一"+"最小"，多一个属性就不叫候选键。</p>
+        <p><b>3. C</b>。WHERE 在分组之前执行，此时还没有组，所以不能用聚合函数；聚合只能用 HAVING 或 SELECT 列表。</p>
+        <p><b>4. C</b>。A→B→C 是传递依赖，违反 3NF（若 A 是主键，则满足 2NF 但违反 3NF）。</p>
+        <p><b>5. A</b>。原子性。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">二、填空题（每题 4 分）</h4>
+      <p><b>6.</b> SQL 语句的执行顺序（逻辑）是 FROM → WHERE → ________ → HAVING → SELECT → ORDER BY。</p>
+      <p><b>7.</b> 关系模型的三类完整性约束是实体完整性、________ 和用户定义完整性。</p>
+      <p><b>8.</b> 若关系 R 有 5 个属性，则其可能的候选键最多由 ________ 个属性组成（此处按最多讨论）。</p>
+      <p><b>9.</b> E-R 图中，m:n 的联系在转换为关系模式时需________。</p>
+      <p><b>10.</b> MySQL 中查看表结构的命令是 ________。</p>
+    </div>
+
+    <details class="qa">
+      <summary>填空题答案</summary>
+      <div class="a">
+        <p><b>6.</b> <b>GROUP BY</b>。</p>
+        <p><b>7.</b> <b>参照完整性</b>。</p>
+        <p><b>8.</b> <b>5</b>（极端情况：所有属性一起才能唯一确定元组，即全码）。</p>
+        <p><b>9.</b> <b>单独建一张新表</b>（包含双方主键 + 联系自身的属性）。</p>
+        <p><b>10.</b> <b>DESC 表名;</b>（或 <code>DESCRIBE 表名;</code> / <code>SHOW COLUMNS FROM 表名;</code>）</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">三、SQL 题（每题 8 分）</h4>
+      <p class="sub">表：<code>student(sno, sname, ssex, birth)</code>、<code>course(cNo, cName, chour)</code>、<code>tc(tcNo, tno, cno, credit, term)</code>、<code>sc(sno, tcNo, score)</code></p>
+      <p><b>11.</b> 查询选修了课程的学生人数（去重）。</p>
+      <p><b>12.</b> 查询每门课程的平均分，只显示平均分大于 75 的，并按平均分降序。</p>
+      <p><b>13.</b> 查询没有选修任何课程的学生学号和姓名。</p>
+      <p><b>14.</b> 查询"数据库原理与应用"成绩最高的学生姓名和成绩。</p>
+      <p><b>15.</b> 查询平均分最高的学生的学号（用子查询）。</p>
+    </div>
+
+    <details class="qa">
+      <summary>SQL 题答案</summary>
+      <div class="a">
+        <p><b>11.</b></p>
+<pre><code>SELECT COUNT(DISTINCT sno) AS 选课人数 FROM sc;</code></pre>
+        <p><b>12.</b></p>
+<pre><code>SELECT sc.tcNo, ROUND(AVG(sc.score), 2) AS 平均分
+FROM sc
+GROUP BY sc.tcNo
+HAVING AVG(sc.score) &gt; 75
+ORDER BY 平均分 DESC;</code></pre>
+        <p><b>13.</b></p>
+<pre><code>SELECT s.sno, s.sname
+FROM student s
+WHERE NOT EXISTS (SELECT 1 FROM sc WHERE sc.sno = s.sno);
+<span class="cm">-- 或：WHERE s.sno NOT IN (SELECT sno FROM sc WHERE sno IS NOT NULL)</span></code></pre>
+        <p><b>14.</b></p>
+<pre><code>SELECT s.sname, sc.score
+FROM sc
+JOIN student s ON sc.sno = s.sno
+JOIN tc t      ON sc.tcNo = t.tcNo
+JOIN course c  ON t.cno = c.cNo
+WHERE c.cName = '数据库原理与应用'
+ORDER BY sc.score DESC
+LIMIT 1;</code></pre>
+        <p><b>15.</b></p>
+<pre><code>SELECT sno
+FROM sc
+WHERE score IS NOT NULL
+GROUP BY sno
+HAVING AVG(score) = (
+    SELECT MAX(avg_s) FROM (
+        SELECT AVG(score) AS avg_s FROM sc WHERE score IS NOT NULL GROUP BY sno
+    ) t
+);</code></pre>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">四、设计题（20 分）</h4>
+      <p><b>16.</b> 某图书馆：一个读者可借多本书，一本书同一时间只能被一个读者借；每本书有书号、书名、作者、出版社；读者有读者号、姓名、电话；借阅要记录借出日期和归还日期。要求：（1）画 E-R 图（文字描述实体、属性、联系及类型）；（2）转换为关系模式并标出主键外键；（3）判断是否满足 3NF。</p>
+    </div>
+
+    <details class="qa">
+      <summary>设计题参考答案</summary>
+      <div class="a">
+        <p><b>（1）E-R</b>：</p>
+        <p>实体 <b>读者</b>（读者号、姓名、电话），实体 <b>图书</b>（书号、书名、作者、出版社）。</p>
+        <p>联系 <b>借阅</b>：一个读者可借多本书，一本书同一时间只能被一人借 → <b>1:n</b>（读者 1，图书 n）。联系属性：借出日期、归还日期。</p>
+        <p><b>（2）关系模式</b>：</p>
+<pre><code>读者(读者号, 姓名, 电话)                         主键：读者号
+图书(书号, 书名, 作者, 出版社, 读者号, 借出日期, 归还日期)
+                                                主键：书号
+                                                外键：读者号 → 读者(读者号)</code></pre>
+        <p class="sub">1:n 联系把"1"端的主键作为外键放到"n"端，联系的属性（借出/归还日期）也一起放到 n 端。</p>
+        <p><b>（3）范式判断</b>：</p>
+        <p>读者表：单属性主键，所有非主属性完全依赖于它，无部分依赖；也没有非主属性之间的传递依赖 → <b>满足 3NF</b>。</p>
+        <p>图书表：主键书号，其余属性（书名、作者、出版社、读者号、借出日期、归还日期）都完全依赖于书号；读者号、借出日期、归还日期依赖于书号（一本书一条借阅记录）→ 无传递依赖 → <b>满足 3NF</b>。</p>
+        <p class="sub">如果想答得更严谨，可以补一句"若一本书历史上被多人借阅过，则应改为建独立的借阅表 借阅(书号, 读者号, 借出日期, 归还日期)，主键为(书号, 借出日期)，此时更符合实际"。</p>
+      </div>
+    </details>
+
+    <h2>模拟卷 D · JavaWeb（按官方指引结构出题）</h2>
+    <p class="sub">官方结构照搬：<b>单选 15 题 × 1 分 = 15 ｜ 判断 15 题 × 1 分 = 15 ｜ 填空 20 空 × 1 分 = 20 ｜ 简答 5 题 × 7 分 = 35 ｜ 应用 15 分（看程序写结果 5 / 程序设计 5 / 程序填空 5）</b>。限时 90 分钟，闭卷，不许翻讲义。</p>
+
+    <div class="box tip">
+      <span class="t">📌 这张卷子怎么用</span>
+      先整张做完再对答案（答案在每部分下面折叠着）。<b>简答每题掐 8 分钟</b>，写不出来就空着，做完再回去背 §0.3。
+      及格线按 60 分算：客观题拿 40 + 简答拿 25 就过了。
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">一、单项选择题（15 题 × 1 分 = 15 分）</h4>
+      <p><b>1.</b> Servlet 的 service() 方法在一次请求中被调用（　）<br>A. 0 次　B. 1 次　C. 2 次　D. 不确定</p>
+      <p><b>2.</b> 下列（　）不属于 JSP 的九大隐式对象。<br>A. request　B. session　C. cookie　D. pageContext</p>
+      <p><b>3.</b> 使用重定向后，在目标页面取不到（　）中的数据。<br>A. session　B. request　C. application　D. Cookie</p>
+      <p><b>4.</b> 关于 PreparedStatement，说法<b>错误</b>的是（　）<br>A. 会预编译　B. 能防 SQL 注入　C. 参数下标从 0 开始　D. 支持批处理</p>
+      <p><b>5.</b> 过滤器中没有调用 <code>chain.doFilter()</code>，结果是（　）<br>A. 请求继续　B. 请求被拦截，后续资源不执行　C. 编译报错　D. 自动跳转首页</p>
+      <p><b>6.</b> 编写处理 HTTP 请求的 Servlet，通常继承（　）<br>A. HttpServlet　B. GenericServlet　C. Servlet　D. HttpRequest</p>
+      <p><b>7.</b> 一个 JSP 页面第一次被访问时，容器会（　）<br>A. 直接返回源码　B. 先翻译成 .java 再编译成 .class　C. 交给浏览器解释　D. 转成 HTML 缓存文件</p>
+      <p><b>8.</b> 要让所有用户共享一份数据，应存放在（　）<br>A. pageContext　B. request　C. session　D. application</p>
+      <p><b>9.</b> 实现请求转发调用的是（　）<br>A. sendRedirect()　B. forward()　C. include()　D. getParameter()</p>
+      <p><b>10.</b> 获取同名复选框的多个值，使用（　）<br>A. getParameter()　B. getAttribute()　C. getParameterValues()　D. getParameterMap()</p>
+      <p><b>11.</b> 在 <code>&lt;%= %&gt;</code> 中，下列（　）是错的。<br>A. 写变量名　B. 写表达式　C. 结尾加分号　D. 调用方法返回值</p>
+      <p><b>12.</b> Session 默认的有效时间（不活动）是（　）<br>A. 10 分钟　B. 30 分钟　C. 60 分钟　D. 永久</p>
+      <p><b>13.</b> web.xml 中指定 Servlet 访问路径的标签是（　）<br>A. <code>&lt;servlet-name&gt;</code>　B. <code>&lt;url-pattern&gt;</code>　C. <code>&lt;servlet-class&gt;</code>　D. <code>&lt;init-param&gt;</code></p>
+      <p><b>14.</b> 符合 JavaBean 规范的说法是（　）<br>A. 必须有 public 无参构造　B. 属性必须 public　C. 必须继承 HttpServlet　D. 必须实现 Runnable</p>
+      <p><b>15.</b> 执行 insert / update / delete 应使用（　）<br>A. executeQuery()　B. execute()　C. executeUpdate()　D. next()</p>
+    </div>
+
+    <details class="qa"><summary>一、选择题答案（15 分）</summary>
+      <div class="a">
+        <p><b>1. B</b>　每次请求调一次 service，由它分派到 doGet/doPost。</p>
+        <p><b>2. C</b>　cookie 不是隐式对象，要用 <code>request.getCookies()</code> 拿。</p>
+        <p><b>3. B</b>　重定向是两次请求，request 域已失效。</p>
+        <p><b>4. C</b>　下标从 <b>1</b> 开始。</p>
+        <p><b>5. B</b>　不放行就断在过滤器里。</p>
+        <p><b>6. A</b>　HttpServlet（→ GenericServlet → Servlet 接口）。</p>
+        <p><b>7. B</b>　JSP → .java → .class，这正说明"JSP 本质是 Servlet"。</p>
+        <p><b>8. D</b>　application（ServletContext）全应用一份。</p>
+        <p><b>9. B</b>　<code>request.getRequestDispatcher("x").forward(req, resp)</code>。</p>
+        <p><b>10. C</b>　返回 String[]。</p>
+        <p><b>11. C</b>　表达式不能加分号。</p>
+        <p><b>12. B</b>　默认 30 分钟（web.xml 里 session-config 可改）。</p>
+        <p><b>13. B</b>　<code>&lt;url-pattern&gt;</code>。</p>
+        <p><b>14. A</b>　属性要 private，其余三条都不对。</p>
+        <p><b>15. C</b>　executeUpdate 返回影响行数。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">二、判断题（15 题 × 1 分 = 15 分）</h4>
+      <p><b>1.</b> Servlet 对象是程序员用 new 创建出来的。（　）</p>
+      <p><b>2.</b> 每次请求都会执行一次 init() 方法。（　）</p>
+      <p><b>3.</b> 使用重定向后，浏览器地址栏的 URL 会发生变化。（　）</p>
+      <p><b>4.</b> 请求转发后，目标页面可以取到原页面放在 request 域中的数据。（　）</p>
+      <p><b>5.</b> Session 中的数据保存在客户端浏览器里。（　）</p>
+      <p><b>6.</b> JSP 页面最终会被翻译成 Servlet 来运行。（　）</p>
+      <p><b>7.</b> <code>&lt;%! %&gt;</code> 中声明的变量，每次请求都会被重新初始化。（　）</p>
+      <p><b>8.</b> application 对象中的数据对所有用户共享。（　）</p>
+      <p><b>9.</b> GET 请求的参数会显示在 URL 中。（　）</p>
+      <p><b>10.</b> 使用 Statement 拼接 SQL 可以防止 SQL 注入。（　）</p>
+      <p><b>11.</b> <code>executeQuery()</code> 可以用来执行 insert 语句。（　）</p>
+      <p><b>12.</b> 同一个 <code>&lt;url-pattern&gt;</code> 可以同时映射给多个 Servlet。（　）</p>
+      <p><b>13.</b> 请求转发可以跳转到百度这样的外部网站。（　）</p>
+      <p><b>14.</b> Cookie 可以通过 setMaxAge() 设置保存时间。（　）</p>
+      <p><b>15.</b> 请求转发过程中，浏览器只发出了一次请求。（　）</p>
+    </div>
+
+    <details class="qa"><summary>二、判断题答案（15 分）</summary>
+      <div class="a">
+        <p><b>1. ×</b>　由容器（Tomcat）创建和管理。</p>
+        <p><b>2. ×</b>　init 只执行一次，每次请求执行的是 service。</p>
+        <p><b>3. √</b>　重定向是浏览器重新请求新地址。</p>
+        <p><b>4. √</b>　一次请求，request 域仍有效。</p>
+        <p><b>5. ×</b>　Session 在服务器，客户端只存 JSESSIONID。</p>
+        <p><b>6. √</b>　JSP → .java(Servlet) → .class。</p>
+        <p><b>7. ×</b>　声明的是成员变量，只在实例化时初始化一次，会累加。</p>
+        <p><b>8. √</b>　ServletContext 全应用共享。</p>
+        <p><b>9. √</b>　形如 <code>x.jsp?name=tom</code>。</p>
+        <p><b>10. ×</b>　要 PreparedStatement 用 ? 占位才能防。</p>
+        <p><b>11. ×</b>　查询用 executeQuery，增删改用 executeUpdate。</p>
+        <p><b>12. ×</b>　会冲突，容器启动报错。</p>
+        <p><b>13. ×</b>　转发只能站内；跳外部要用 sendRedirect。</p>
+        <p><b>14. √</b>　单位是秒。</p>
+        <p><b>15. √</b>　服务器内部转向，浏览器不知情。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">三、填空题（20 空 × 1 分 = 20 分）</h4>
+      <p><b>1.</b> Servlet 生命周期的三个方法是 init()、________、destroy()。</p>
+      <p><b>2.</b> 编写 HTTP Servlet 通常继承 ________ 类。</p>
+      <p><b>3.</b> Servlet 3.0 之后可以用注解 ________ 代替 web.xml 配置。</p>
+      <p><b>4.</b> 获取表单中单个参数值调用 request.________("name")。</p>
+      <p><b>5.</b> 向域对象中保存数据调用 ________("key", value)。</p>
+      <p><b>6.</b> 请求转发：request.getRequestDispatcher("a.jsp").________(request, response)。</p>
+      <p><b>7.</b> 重定向：response.________("a.jsp")。</p>
+      <p><b>8.</b> JSP 中声明全局变量/方法使用 ________ 语法。</p>
+      <p><b>9.</b> JSP 中输出表达式使用 ________ 语法。</p>
+      <p><b>10.</b> 三种注释中，客户端完全看不到的是 ________ 注释。</p>
+      <p><b>11.</b> 九大隐式对象中负责向页面输出内容的是 ________。</p>
+      <p><b>12.</b> 九大隐式对象中代表整个 Web 应用的是 ________。</p>
+      <p><b>13.</b> 代表一次会话的对象是 ________。</p>
+      <p><b>14.</b> 设置响应内容类型和编码：response.________("text/html;charset=UTF-8")。</p>
+      <p><b>15.</b> 加载数据库驱动：Class.________("com.mysql.cj.jdbc.Driver")。</p>
+      <p><b>16.</b> 获取数据库连接：DriverManager.________(url, user, password)。</p>
+      <p><b>17.</b> 创建预编译 SQL 对象：conn.________(sql)。</p>
+      <p><b>18.</b> 执行查询语句：ps.________()。</p>
+      <p><b>19.</b> 遍历结果集：while (rs.________()) { ... }</p>
+      <p><b>20.</b> MVC 中 Controller 由 ________ 实现。</p>
+    </div>
+
+    <details class="qa"><summary>三、填空题答案（20 分）</summary>
+      <div class="a">
+        <p><b>1.</b> <b>service()</b>（三个：init、service、destroy）</p>
+        <p><b>2.</b> <b>HttpServlet</b></p>
+        <p><b>3.</b> <b>@WebServlet</b></p>
+        <p><b>4.</b> <b>getParameter</b></p>
+        <p><b>5.</b> <b>setAttribute</b></p>
+        <p><b>6.</b> <b>forward</b></p>
+        <p><b>7.</b> <b>sendRedirect</b></p>
+        <p><b>8.</b> <b><code>&lt;%! %&gt;</code></b></p>
+        <p><b>9.</b> <b><code>&lt;%= %&gt;</code></b></p>
+        <p><b>10.</b> <b><code>&lt;%-- --%&gt;</code></b>（JSP 注释）</p>
+        <p><b>11.</b> <b>out</b></p>
+        <p><b>12.</b> <b>application</b></p>
+        <p><b>13.</b> <b>session</b></p>
+        <p><b>14.</b> <b>setContentType</b></p>
+        <p><b>15.</b> <b>forName</b></p>
+        <p><b>16.</b> <b>getConnection</b></p>
+        <p><b>17.</b> <b>prepareStatement</b></p>
+        <p><b>18.</b> <b>executeQuery</b></p>
+        <p><b>19.</b> <b>next</b></p>
+        <p><b>20.</b> <b>Servlet</b></p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">四、简答题（5 题 × 7 分 = 35 分）</h4>
+      <p><b>1.</b> 简述 Servlet 的生命周期（写清各阶段调用次数）。</p>
+      <p><b>2.</b> 比较请求转发与重定向的区别（至少 5 点，写出代码）。</p>
+      <p><b>3.</b> JSP 有哪四个域对象？分别说明作用范围。</p>
+      <p><b>4.</b> 什么是 MVC？三层各由什么技术实现？有何优缺点？</p>
+      <p><b>5.</b> 简述 JDBC 操作数据库的六大步骤。</p>
+    </div>
+
+    <details class="qa"><summary>四、简答题参考答案（35 分）</summary>
+      <div class="a">
+        <p><b>1.（7 分）</b>四个阶段，写清次数就有分：<br>
+        ① <b>实例化</b>：首次访问（或 load-on-startup）时容器 new 出实例，<b>一次</b>；<br>
+        ② <b>初始化</b>：调用 init(ServletConfig)，<b>一次</b>，读初始化参数；<br>
+        ③ <b>服务</b>：每次请求调用 service()，再分派到 doGet()/doPost()，<b>多次</b>；<br>
+        ④ <b>销毁</b>：容器关闭或应用卸载时调用 destroy()，<b>一次</b>，释放资源。</p>
+        <p><b>2.（7 分）</b><br>
+        ① 请求次数：转发 <b>1 次</b>，重定向 <b>2 次</b>；<br>
+        ② 转向者：转发由<b>服务器内部</b>完成，重定向由<b>浏览器</b>重新发起；<br>
+        ③ 地址栏：转发<b>不变</b>，重定向<b>改变</b>；<br>
+        ④ 数据共享：转发<b>能</b>共享 request 域，重定向<b>不能</b>（数据丢失）；<br>
+        ⑤ 跳转范围：转发只能站内，重定向可以是任意 URL；<br>
+        ⑥ 代码：<code>request.getRequestDispatcher("a.jsp").forward(req,resp)</code> / <code>response.sendRedirect("a.jsp")</code>；<br>
+        ⑦ 用途：转发用于带数据交给 JSP 显示，重定向用于防表单重复提交、登录后跳主页。</p>
+        <p><b>3.（7 分）</b><br>
+        pageContext：当前 JSP 页面，页面执行完即失效；<br>
+        request：一次请求（含转发），响应结束失效；<br>
+        session：一次会话（同一浏览器），默认 30 分钟不活动失效；<br>
+        application：整个 Web 应用，服务器启动到关闭，所有用户共享。<br>
+        统一用 setAttribute / getAttribute / removeAttribute 存取。</p>
+        <p><b>4.（7 分）</b>MVC 是把应用分成 Model、View、Controller 三层，本质是<b>各司其职</b>。<br>
+        M：<b>JavaBean + JDBC/DAO</b>，负责数据存储与业务逻辑；<br>
+        V：<b>JSP</b>，负责与用户互动、显示；<br>
+        C：<b>Servlet</b>，负责流程控制、调 Model、选 View 并转发。<br>
+        优点：职责分离、易维护、可复用、便于分工；缺点：分层多、结构复杂、小项目显累赘、代码量增加。</p>
+        <p><b>5.（7 分）</b>① 加载驱动 <code>Class.forName("com.mysql.cj.jdbc.Driver")</code>；② 获取连接 <code>DriverManager.getConnection(url,user,pwd)</code>；③ 创建 <code>PreparedStatement</code>（SQL 用 ? 占位）；④ 执行 <code>executeQuery()</code>/<code>executeUpdate()</code>；⑤ 处理结果（while(rs.next())）；⑥ 关闭资源（rs → ps → conn，先开的后关）。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">五、应用题（15 分）</h4>
+      <p><b>（1）看程序写结果（5 分）</b>　下面 JSP 被连续访问两次，分别输出什么？</p>
+<pre>&lt;%! <span class="kw">int</span> n = 0; %&gt;
+&lt;% n++; %&gt;
+访问次数：&lt;%= n %&gt;
+&lt;% <span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 3; i++) { %&gt;
+[&lt;%= i * 2 %&gt;]
+&lt;% } %&gt;</pre>
+      <p><b>（2）程序设计（5 分）</b>　写一个 Servlet 的 doPost 方法：接收表单参数 <code>username</code> 和 <code>password</code>，若 username 为空则转发回 login.jsp 并带上提示"用户名不能为空"，否则重定向到 index.jsp。要求处理中文编码。</p>
+      <p><b>（3）程序填空（5 分）</b>　补全下面 Servlet 的 6 处空缺。</p>
+<pre><span class="fn">@WebServlet</span>(<span class="st">"/hello"</span>)
+<span class="kw">public class</span> HelloServlet <span class="kw">extends</span> <u>　①　</u> {
+    <span class="kw">protected void</span> <u>　②　</u>(HttpServletRequest request, HttpServletResponse response)
+            <span class="kw">throws</span> ServletException, IOException {
+        <u>　③　</u>.setCharacterEncoding(<span class="st">"UTF-8"</span>);
+        String name = request.<u>　④　</u>(<span class="st">"name"</span>);
+        request.<u>　⑤　</u>(<span class="st">"msg"</span>, <span class="st">"你好"</span> + name);
+        request.getRequestDispatcher(<span class="st">"hello.jsp"</span>).<u>　⑥　</u>(request, response);
+    }
+    <span class="kw">protected void</span> doGet(HttpServletRequest req, HttpServletResponse resp)
+            <span class="kw">throws</span> ServletException, IOException { doPost(req, resp); }
+}</pre>
+    </div>
+
+    <details class="qa"><summary>五、应用题参考答案（15 分）</summary>
+      <div class="a">
+        <p><b>（1）（5 分）</b></p>
+        <p>第一次访问输出：<br><code>访问次数：1[2][4][6]</code></p>
+        <p>第二次访问输出：<br><code>访问次数：2[2][4][6]</code></p>
+        <p class="sub"><b>采分点</b>：<code>&lt;%! %&gt;</code> 声明的是成员变量，整个 Servlet 只有一份、不会每次重置，所以数字会累加（1→2→3…）；而循环里的 <code>[2][4][6]</code> 每次都一样。写错成"每次都是 1"就是没分清声明和脚本片段。</p>
+
+        <p><b>（2）（5 分）</b></p>
+<pre><span class="kw">protected void</span> doPost(HttpServletRequest request, HttpServletResponse response)
+        <span class="kw">throws</span> ServletException, IOException {
+    request.setCharacterEncoding(<span class="st">"UTF-8"</span>);              <span class="cm">// ① 中文编码，必须第一句</span>
+    String username = request.getParameter(<span class="st">"username"</span>);   <span class="cm">// ② 取参数</span>
+    String password = request.getParameter(<span class="st">"password"</span>);
+
+    <span class="kw">if</span> (username == <span class="kw">null</span> || username.trim().isEmpty()) {
+        request.setAttribute(<span class="st">"msg"</span>, <span class="st">"用户名不能为空"</span>);      <span class="cm">// ③ 存提示到 request</span>
+        request.getRequestDispatcher(<span class="st">"login.jsp"</span>).forward(request, response); <span class="cm">// ④ 转发（能带 msg）</span>
+    } <span class="kw">else</span> {
+        response.sendRedirect(<span class="st">"index.jsp"</span>);                   <span class="cm">// ⑤ 重定向</span>
+    }
+}</pre>
+        <p class="sub"><b>采分点</b>：编码 1 分、getParameter 1 分、setAttribute 1 分、失败用 forward 1 分、成功用 sendRedirect 1 分。<b>失败必须用转发</b>（重定向带不了 request 里的提示语），这是这题的设计意图。</p>
+
+        <p><b>（3）（5 分）</b>　① <code>HttpServlet</code>　② <code>doPost</code>　③ <code>request</code>　④ <code>getParameter</code>　⑤ <code>setAttribute</code>　⑥ <code>forward</code></p>
+        <p class="sub">注意 ③ 是 request 不是 response——设置请求编码用 request.setCharacterEncoding；设置响应编码才是 response.setContentType。</p>
+      </div>
+    </details>
+
+    <details class="qa"><summary>附加：官方指引里另外两道高频简答（不在本卷计分，但很可能考）</summary>
+      <div class="a">
+        <p><b>A. Servlet 是线程安全的吗？怎么解决？</b><br>
+        不安全。容器为每个 Servlet 只创建一个实例，多个请求线程共享它；若用实例变量保存请求数据会被其他请求覆盖。<br>
+        解决：① 优先使用<b>局部变量</b>（最推荐）；② 必须共享时加 <code>synchronized</code>（性能差）；③ 用 <code>ThreadLocal</code>；④ 实现 SingleThreadModel（已废弃，不推荐）。</p>
+        <p><b>B. 中文乱码有哪些场景，分别怎么解决？</b><br>
+        ① POST 请求参数：<code>request.setCharacterEncoding("UTF-8")</code>，必须在取参数前；<br>
+        ② 响应输出：<code>response.setContentType("text/html;charset=UTF-8")</code>；<br>
+        ③ JSP 页面：page 指令的 contentType 和 pageEncoding 都写 UTF-8；<br>
+        ④ 数据库：JDBC URL 加 <code>characterEncoding=utf8</code>，库表用 utf8mb4；<br>
+        ⑤ GET 请求：Tomcat 8 以后默认 UTF-8，老版本改 server.xml 的 URIEncoding。</p>
+      </div>
+    </details>
+
+    <h2>模拟卷 E · Vue.js 3</h2>
+    <p class="sub">满分 100：选择 5×4 = 20，填空 5×4 = 20，简答 3×10 = 30，编程 1×30 = 30</p>
+
+    <div class="card">
+      <h4 style="margin-top:0">一、选择题（每题 4 分）</h4>
+      <p><b>1.</b> 关于 v-if 和 v-show，正确的是（　）<br>
+      A. v-show 会销毁元素　B. v-if 初始开销更小　C. 频繁切换用 v-if　D. 两者完全等价</p>
+      <p><b>2.</b> 在 <code>&lt;script setup&gt;</code> 中定义 <code>const n = ref(0)</code>，脚本里要让 n 加 1 应写（　）<br>
+      A. <code>n++</code>　B. <code>n.value++</code>　C. <code>this.n++</code>　D. <code>$n++</code></p>
+      <p><b>3.</b> 子组件向父组件传值应使用（　）<br>
+      A. props　B. provide　C. defineEmits　D. v-model 只能单向</p>
+      <p><b>4.</b> 自定义指令中，获取 <code>v-demo:500="fn"</code> 里的 <code>500</code> 应使用（　）<br>
+      A. binding.value　B. binding.arg　C. binding.modifiers　D. binding.name</p>
+      <p><b>5.</b> <code>@click.self</code> 的作用是（　）<br>
+      A. 只触发一次　B. 阻止冒泡　C. 仅在事件目标是元素自身时触发　D. 阻止默认行为</p>
+    </div>
+
+    <details class="qa">
+      <summary>选择题答案</summary>
+      <div class="a">
+        <p><b>1. B</b>。v-if 初始 false 时不渲染，初始开销小；v-show 始终渲染只切 display。频繁切换用 v-show。</p>
+        <p><b>2. B</b>。脚本中 ref 必须 <code>.value</code>。</p>
+        <p><b>3. C</b>。defineEmits 声明 + emit 触发。</p>
+        <p><b>4. B</b>。<code>binding.arg</code> 取参数，<code>binding.value</code> 取绑定值（fn）。</p>
+        <p><b>5. C</b>。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">二、填空题（每题 4 分）</h4>
+      <p><b>6.</b> Vue3 中给组件根元素绑原生事件<b>不再需要</b>的修饰符是 ________。</p>
+      <p><b>7.</b> 监听数据变化并执行副作用用 ________，由依赖计算出新值用 ________。</p>
+      <p><b>8.</b> 全局注册组件的方法是 <code>app.________('名', 组件)</code>。</p>
+      <p><b>9.</b> 自定义指令在元素挂载后执行 ________ 钩子，组件卸载前执行 ________ 钩子。</p>
+      <p><b>10.</b> <code>v-for</code> 必须配合 ________ 使用，其值应唯一。</p>
+    </div>
+
+    <details class="qa">
+      <summary>填空题答案</summary>
+      <div class="a">
+        <p><b>6.</b> <b>.native</b>（Vue3 已移除）。</p>
+        <p><b>7.</b> <b>watch（或 watchEffect）</b>；<b>computed</b>。</p>
+        <p><b>8.</b> <b>component</b>。</p>
+        <p><b>9.</b> <b>mounted</b>；<b>beforeUnmount</b>。</p>
+        <p><b>10.</b> <b>:key</b>。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">三、简答题（每题 10 分）</h4>
+      <p><b>11.</b> 说明 props 的单向数据流含义，以及子组件想改数据时该怎么做。</p>
+      <p><b>12.</b> computed 与 methods 的区别？computed 与 watch 各自适用什么场景？</p>
+      <p><b>13.</b> 全局注册组件与局部注册组件的区别，分别适用什么情况？</p>
+    </div>
+
+    <details class="qa">
+      <summary>简答题参考答案</summary>
+      <div class="a">
+        <p><b>11.</b> 单向数据流指数据只能从父组件通过 props 流向子组件，子组件不能直接修改 props（Vue 会警告）。这样做是为了让数据流向可追踪，避免多个子组件同时改同一份数据导致状态难以调试。子组件要改数据时应通过 <code>defineEmits</code> 声明事件、<code>emit('事件名', 新值)</code> 通知父组件，由父组件修改自己的状态后再通过 props 传下来。跨层级可用 provide/inject 下发的修改函数，或用 Pinia 这类状态管理。</p>
+        <p><b>12.</b> computed 有缓存，依赖不变不重新计算，适合"由已有数据算出新值"（如总价、过滤后的列表）；methods 每次调用都执行，适合"事件处理"这类每次都要执行的动作。<br>
+        computed 与 watch：需要产出一个新值用 computed；需要在数据变化后"做事"（发请求、写 localStorage、改另一个状态）用 watch。watchEffect 会自动收集依赖并立即执行一次。</p>
+        <p><b>13.</b> 全局注册在 main.js 里 <code>app.component()</code>，注册后任何组件都能直接使用、无需 import，适合高频复用的基础组件（按钮、图标、加载框）；缺点是即使没用到的组件也会被打进包，增加体积。局部注册在组件内 import，只在该组件可用，适合业务组件（统计卡、用户列表），利于按需加载与维护。一般原则是"默认局部，基础组件才全局"。</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h4 style="margin-top:0">四、编程题（30 分）</h4>
+      <p><b>14.</b> 写一个 <code>TodoList.vue</code>：（1）用 <code>v-model</code> 输入待办事项，按钮添加；（2）用 <code>v-for</code> 渲染列表，带 <code>:key</code>；（3）点击某一项可标记完成（加删除线）；（4）显示"已完成 x / 总数 y"，用 computed 实现；（5）空列表时显示"暂无待办"。</p>
+    </div>
+
+    <details class="qa">
+      <summary>编程题参考答案</summary>
+      <div class="a">
+<pre><code>&lt;script setup&gt;
+import { ref, computed } from 'vue'
+
+const input = ref('')
+const list = ref([
+  { id: 1, text: '复习概率论', done: false },
+  { id: 2, text: '写数据库实验', done: true }
+])
+let nextId = 3
+
+function addTodo() {
+  const text = input.value.trim()
+  if (!text) return
+  list.value.push({ id: nextId++, text, done: false })
+  input.value = ''
+}
+
+function toggle(item) { item.done = !item.done }
+
+function remove(id) { list.value = list.value.filter(t =&gt; t.id !== id) }
+
+const doneCount = computed(() =&gt; list.value.filter(t =&gt; t.done).length)
+const total = computed(() =&gt; list.value.length)
+const allDone = computed(() =&gt; total.value &gt; 0 &amp;&amp; doneCount.value === total.value)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="todo"&gt;
+    &lt;h2&gt;待办清单&lt;/h2&gt;
+
+    &lt;div class="add"&gt;
+      &lt;input v-model="input" placeholder="输入待办事项" @keyup.enter="addTodo" /&gt;
+      &lt;button @click="addTodo"&gt;添加&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;p class="stat"&gt;已完成 {{ doneCount }} / 总数 {{ total }}&lt;/p&gt;
+
+    &lt;p v-if="list.length === 0" class="empty"&gt;暂无待办&lt;/p&gt;
+
+    &lt;ul v-else&gt;
+      &lt;li v-for="item in list" :key="item.id" :class="{ done: item.done }"&gt;
+        &lt;span @click="toggle(item)"&gt;{{ item.text }}&lt;/span&gt;
+        &lt;button class="del" @click.stop="remove(item.id)"&gt;删除&lt;/button&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.todo { max-width: 460px; margin: 40px auto; font-family: system-ui, sans-serif; }
+.add { display: flex; gap: 8px; }
+input { flex: 1; padding: 8px 12px; border: 1px solid #d5dbe6; border-radius: 8px; }
+button { padding: 8px 16px; border: 0; border-radius: 8px; background: #2f6df6; color: #fff; cursor: pointer; }
+.stat { color: #4b5768; font-size: 14px; }
+.empty { padding: 20px; text-align: center; color: #98a2b3; background: #f6f8fb; border-radius: 8px; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center;
+     padding: 10px 12px; border-bottom: 1px solid #eef1f6; }
+li span { cursor: pointer; }
+li.done span { text-decoration: line-through; color: #98a2b3; }
+.del { background: #fdecec; color: #d9494a; font-size: 12px; padding: 4px 10px; }
+&lt;/style&gt;</code></pre>
+        <p class="sub">评分点：① v-model 双向绑定；② v-for + :key；③ 点击切换 done（用 <code>@click</code>）；④ computed 统计；⑤ v-if / v-else 处理空状态；⑥ 删除按钮用 <code>@click.stop</code> 防止冒泡触发 toggle（这是最容易漏的细节）。</p>
+      </div>
+    </details>
+
+    <div class="box exam">
+      <span class="t">🎯 做完五套之后</span>
+      把所有做错的题抄在一张纸上，只写"知识点名称"（如"贝叶斯公式""循环队列判满""转发vs重定向"），考前 30 分钟只看这张纸。<br>
+      <b>错题清单比任何资料都有用</b> —— 因为它只包含你真正不会的东西。
+    </div>
+
+  </main>
+</div>
+
+<div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>
+<footer>五科模拟卷 · 带答案与解析</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

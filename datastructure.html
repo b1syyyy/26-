@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据结构教程（Java 语言描述）· 期末救急</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">期末救急<span>·数据结构</span></div>
+  <nav>
+    <a href="index.html">🏠 总览</a>
+    <a href="probability.html">概率论</a>
+    <a href="datastructure.html">数据结构</a>
+    <a href="database.html">数据库</a>
+    <a href="javaweb.html">JavaWeb</a>
+    <a href="vue.html">Vue3</a>
+    <a href="labs.html">实验作业</a>
+    <a href="cheatsheet.html">速查卡</a>
+    <a href="quiz.html">模拟卷</a>
+  </nav>
+  <div class="tools">
+    <input id="q" placeholder="页内搜索…" style="width:100px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink);font-size:13px">
+    <button class="btn" onclick="pageSearch()">搜索</button>
+    <button class="btn" id="btn-ans" onclick="toggleAllAnswers()">👀 展开答案</button>
+    <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc" id="toc"></aside>
+  <main>
+
+    <h1>数据结构教程（Java 语言描述）</h1>
+    <p class="lead">任课教师：程建鹏（大数据与人工智能学院）。这门课期末<b>不考你写大型程序</b>，考三样：① 会不会算（性质、复杂度、遍历序列、哈夫曼 WPL）② 会不会画（建树、建图、排序过程表）③ 会不会写基础算法（顺序表、单链表、二叉树的几套模板）。</p>
+
+    <div class="box exam">
+      <span class="t">🎯 期末卷面结构（通用）</span>
+      <b>一、选择/填空 40%</b>：性质计算（n0=n2+1 这类）、复杂度、遍历序列还原、稳定性判断、存储结构辨析<br>
+      <b>二、应用题 40%</b>：画哈夫曼树并求编码/WPL、给前序中序画二叉树、Dijkstra/Prim 过程表、排序每趟结果、哈希表构造<br>
+      <b>三、算法设计 20%</b>：顺序表/单链表/二叉树遍历/简单递归，写 Java 代码
+    </div>
+
+    <h2>0. 先建立"这门课在干嘛"的整体感</h2>
+    <p>一句话：<b>数据结构 = 数据怎么摆放 + 在这样摆放的基础上怎么高效地操作</b>。</p>
+    <p>"摆放"叫<b>逻辑结构</b>（线性/树/图/集合）和<b>存储结构</b>（顺序存储=数组、链式存储=指针）。"高效"用<b>时间复杂度</b>衡量。整本书就是这两件事的排列组合：</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>逻辑结构</th><th>典型实现</th><th>核心操作</th><th>考试占比</th></tr></thead>
+      <tbody>
+        <tr><td>线性表</td><td>顺序表（数组）、单/双/循环链表</td><td>插入、删除、查找</td><td><span class="tag must">必考</span></td></tr>
+        <tr><td>栈、队列</td><td>顺序栈、链栈、循环队列</td><td>push/pop、入队/出队、判空判满</td><td><span class="tag must">必考</span></td></tr>
+        <tr><td>串</td><td>顺序串</td><td>模式匹配（BF、KMP）</td><td><span class="tag core">常考</span></td></tr>
+        <tr><td>树、二叉树</td><td>孩子链、孩子兄弟链、二叉链表</td><td>遍历、建树、哈夫曼、线索化</td><td><span class="tag must">必考（最大块）</span></td></tr>
+        <tr><td>图</td><td>邻接矩阵、邻接表</td><td>DFS/BFS、最小生成树、最短路、拓扑排序</td><td><span class="tag must">必考</span></td></tr>
+        <tr><td>查找</td><td>顺序、折半、二叉排序树、哈希</td><td>ASL 计算、哈希冲突处理</td><td><span class="tag core">常考</span></td></tr>
+        <tr><td>排序</td><td>插入、交换、选择、归并、基数</td><td>每趟结果、复杂度、稳定性</td><td><span class="tag must">必考</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>1. 时间复杂度：怎么"看"出来 <span class="tag must">必考</span></h2>
+
+    <p>不用严格证明，会数<b>循环嵌套层数和每层规模</b>就行：</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:200px">代码形态</th><th>复杂度</th><th>例子</th></tr></thead>
+      <tbody>
+        <tr><td>没有循环、只有几条语句</td><td>O(1)</td><td>取数组第 i 个元素</td></tr>
+        <tr><td>单层循环，次数 n</td><td>O(n)</td><td>顺序查找、求最大值</td></tr>
+        <tr><td>循环次数减半（i*=2 或 /2）</td><td>O(log n)</td><td>折半查找</td></tr>
+        <tr><td>双层循环各 n</td><td>O(n²)</td><td>冒泡、选择、插入排序</td></tr>
+        <tr><td>分治 + 合并 O(n)</td><td>O(n log n)</td><td>归并、快速排序（平均）</td></tr>
+        <tr><td>三层循环</td><td>O(n³)</td><td>Floyd 最短路</td></tr>
+        <tr><td>递归 T(n)=2T(n/2)+O(n)</td><td>O(n log n)</td><td>归并排序</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box tip">
+      <span class="t">✅ 三条速判口诀</span>
+      ① 只保留最高阶项，去掉系数：3n²+5n+7 → O(n²)。<br>
+      ② <b>循环变量每次乘/除常数 → log</b>（看到 <code>i *= 2</code>、<code>i /= 2</code> 就写 log）。<br>
+      ③ 递归看递推式，别一层层展开。T(n)=T(n−1)+O(1) → O(n)；T(n)=2T(n/2)+O(1) → O(n)。
+    </div>
+
+    <h2>2. 线性表：顺序表 vs 链表 <span class="tag must">必考</span></h2>
+
+    <h3>2.1 对比表（选择填空直接考这张表）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">比较项</th><th>顺序表（数组）</th><th>单链表</th></tr></thead>
+      <tbody>
+        <tr><td>存储</td><td>连续空间，逻辑相邻=物理相邻</td><td>离散空间，靠指针连</td></tr>
+        <tr><td>随机访问</td><td>O(1)（下标直接算地址）</td><td>O(n)（必须从头走）</td></tr>
+        <tr><td>插入/删除</td><td>O(n)（要挪元素）</td><td>O(1)（已知前驱时只改指针）</td></tr>
+        <tr><td>空间</td><td>可能浪费（预分配）</td><td>多花指针域，但按需分配</td></tr>
+        <tr><td>适用</td><td>查多改少</td><td>改多查少</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="box warn">
+      <span class="t">⚠️ 必背公式</span>
+      顺序表插入元素平均移动次数 = <b>n/2</b>；删除元素平均移动次数 = <b>(n−1)/2</b>。<br>
+      顺序表第 i 个位置插入需移动 <b>n−i+1</b> 个元素（从表尾往后退）。<br>
+      在长度为 n 的顺序表中，插入位置有 n+1 种可能，所以平均值 = [n+(n−1)+…+0]/(n+1) = n/2。
+    </div>
+
+    <h3>2.2 Java 代码模板：单链表（考试写这个就够）</h3>
+<pre><code><span class="cm">// 结点定义</span>
+class Node {
+    int data;
+    Node next;
+    Node(int data) { this.data = data; this.next = null; }
+}
+
+<span class="cm">// 头插法建表：输入 1,2,3 → 链表 3,2,1（逆序）</span>
+Node head = null;
+for (int x : arr) {
+    Node s = new Node(x);
+    s.next = head;
+    head = s;
+}
+
+<span class="cm">// 尾插法建表：保持原顺序（需要尾指针）</span>
+Node head = null, tail = null;
+for (int x : arr) {
+    Node s = new Node(x);
+    if (head == null) { head = tail = s; }
+    else { tail.next = s; tail = s; }
+}
+
+<span class="cm">// 按值查找，返回结点</span>
+Node find(Node head, int key) {
+    Node p = head;
+    while (p != null &amp;&amp; p.data != key) p = p.next;
+    return p;
+}
+
+<span class="cm">// 在第 i 个位置前插入（i 从 1 开始）</span>
+boolean insert(Node head, int i, int x) {
+    Node p = head; int j = 0;
+    while (p != null &amp;&amp; j &lt; i - 1) { p = p.next; j++; }   <span class="cm">// 找第 i-1 个结点</span>
+    if (p == null) return false;
+    Node s = new Node(x);
+    s.next = p.next; p.next = s;
+    return true;
+}
+
+<span class="cm">// 删除值为 x 的第一个结点</span>
+boolean delete(Node head, int x) {
+    Node p = head;
+    while (p.next != null &amp;&amp; p.next.data != x) p = p.next;
+    if (p.next == null) return false;
+    p.next = p.next.next;
+    return true;
+}
+
+<span class="cm">// 就地逆置（考过很多次）</span>
+Node reverse(Node head) {
+    Node pre = null, p = head;
+    while (p != null) {
+        Node q = p.next;   <span class="cm">// 先存后一个</span>
+        p.next = pre;      <span class="cm">// 反转指针</span>
+        pre = p; p = q;    <span class="cm">// 前移</span>
+    }
+    return pre;
+}</code></pre>
+    <p class="sub">注意第 4 段用"头结点"的写法（head 本身不存数据），这是教材常用约定；如果题目没给头结点，就把 <code>p = head; j = 0</code> 改成从第一个真实结点开始数。</p>
+
+    <h2>3. 栈和队列 <span class="tag must">必考（作业 3 就是这章）</span></h2>
+
+    <h3>3.1 栈：后进先出 LIFO</h3>
+    <p>顺序栈三个要素：<code>data[]</code>、<code>top</code>（栈顶下标，初始 −1）、<code>MAX</code>。</p>
+<pre><code>class SqStack {
+    int[] data = new int[100];
+    int top = -1;                       <span class="cm">// 空栈标志</span>
+    boolean empty() { return top == -1; }
+    boolean full()  { return top == data.length - 1; }
+    boolean push(int x) { if (full()) return false; data[++top] = x; return true; }
+    int pop() { if (empty()) throw new RuntimeException("栈空"); return data[top--]; }
+    int peek() { return data[top]; }
+}</code></pre>
+    <div class="box err">
+      <span class="t">❌ 栈的判空判满条件是最容易记混的</span>
+      <b>顺序栈</b>（top 初始 −1）：空 = top==−1；满 = top==MAX−1；元素个数 = top+1。<br>
+      <b>循环队列</b>（front 指向队头元素，rear 指向队尾元素的下一个）：<b>空 = front==rear；满 = (rear+1)%MAX==front</b>；元素个数 = <b>(rear−front+MAX)%MAX</b>。<br>
+      "牺牲一个单元"是为了区分空和满 —— 这句话经常被出成简答题。
+    </div>
+
+    <h3>3.2 队列：先进先出 FIFO，重点是循环队列</h3>
+<pre><code>class CircleQueue {
+    int[] data = new int[10];
+    int front = 0, rear = 0;
+    boolean empty() { return front == rear; }
+    boolean full()  { return (rear + 1) % data.length == front; }
+    boolean enqueue(int x) {
+        if (full()) return false;
+        data[rear] = x; rear = (rear + 1) % data.length; return true;
+    }
+    int dequeue() {
+        if (empty()) throw new RuntimeException("队空");
+        int x = data[front]; front = (front + 1) % data.length; return x;
+    }
+    int size() { return (rear - front + data.length) % data.length; }
+}</code></pre>
+
+    <h3>3.3 栈和队列的经典应用（简答题常考）</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">栈的四个用途</h4>
+        <ul style="margin:0">
+          <li>括号匹配（左括号入栈，右括号出栈比对）</li>
+          <li>表达式求值 / 中缀转后缀</li>
+          <li>递归的实现（系统调用栈）</li>
+          <li>二叉树非递归遍历、DFS</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">队列的四个用途</h4>
+        <ul style="margin:0">
+          <li>二叉树的<b>层次遍历</b>（判断题原题）</li>
+          <li>图的 BFS</li>
+          <li>操作系统作业调度、打印缓冲</li>
+          <li>杨辉三角、广度搜索类问题</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>4. 递归 <span class="tag core">作业 5 是这章</span></h2>
+    <p>递归三要素：<b>出口（边界条件）+ 递推关系 + 参数缩小</b>。写不出来多半是找不到"规模怎么变小"。</p>
+<pre><code><span class="cm">// 1. 阶乘</span>
+long fact(int n) { return n &lt;= 1 ? 1 : n * fact(n - 1); }
+
+<span class="cm">// 2. 斐波那契（会有大量重复计算，考试可能问"为什么慢"）</span>
+int fib(int n) { return n &lt;= 2 ? 1 : fib(n - 1) + fib(n - 2); }
+
+<span class="cm">// 3. 汉诺塔：把 n-1 个从 A 移到 B，最大的移到 C，再把 n-1 个从 B 移到 C</span>
+void hanoi(int n, char A, char B, char C) {
+    if (n == 1) { System.out.println(A + "-&gt;" + C); return; }
+    hanoi(n - 1, A, C, B);
+    System.out.println(A + "-&gt;" + C);
+    hanoi(n - 1, B, A, C);
+}
+
+<span class="cm">// 4. 全排列（回溯模板，考试常考）</span>
+void perm(char[] a, int k) {
+    if (k == a.length) { System.out.println(new String(a)); return; }
+    for (int i = k; i &lt; a.length; i++) {
+        swap(a, k, i);
+        perm(a, k + 1);
+        swap(a, k, i);          <span class="cm">// 回溯：恢复现场</span>
+    }
+}
+
+<span class="cm">// 5. 递归求数组最大值（分治思想）</span>
+int max(int[] a, int l, int r) {
+    if (l == r) return a[l];
+    int m = (l + r) / 2;
+    return Math.max(max(a, l, m), max(a, m + 1, r));
+}</code></pre>
+    <div class="box tip">
+      <span class="t">✅ 递归题的手写步骤</span>
+      ① 先写出口（n=0 或 n=1 时返回什么）② 再写"n 和 n−1 的关系" ③ 最后检查参数是否真的在变小。<br>
+      汉诺塔移动次数 = <b>2ⁿ − 1</b>，这个数字常考。
+    </div>
+
+    <h2>5. 树与二叉树 <span class="tag must">本课最大考点，作业 7 就是这章</span></h2>
+
+    <h3>5.1 五个必背性质</h3>
+    <div class="fml sm">① 第 i 层最多 2<sup>i−1</sup> 个结点（i ≥ 1）</div>
+    <div class="fml sm">② 深度为 k 的二叉树最多 2<sup>k</sup> − 1 个结点</div>
+    <div class="fml sm">③ n₀ = n₂ + 1（叶子数 = 度为 2 的结点数 + 1）<b>最高频</b></div>
+    <div class="fml sm">④ 完全二叉树中，n 个结点的深度 = ⌈log₂(n+1)⌉（也写成 ⌊log₂n⌋+1）</div>
+    <div class="fml sm">⑤ 完全二叉树按层编号：结点 i 的左孩子 2i，右孩子 2i+1，父结点 ⌊i/2⌋</div>
+
+    <p><b>性质③的推导（考简答要写）</b>：设 n 为总结点数，n₀/n₁/n₂ 分别为度 0/1/2 的结点数。则 n = n₀+n₁+n₂；又因为除根外每个结点都对应一条入边，总边数 = n−1 = 0·n₀ + 1·n₁ + 2·n₂。两式相减得 n₀ = n₂ + 1。</p>
+
+    <details class="qa">
+      <summary>作业 7 原题 1（选择题）：二叉树中有 15 个度为 2 的结点、30 个度为 1 的结点，求总结点数。</summary>
+      <div class="a">
+        <p>由 n₀ = n₂ + 1 = 15 + 1 = 16。</p>
+        <p>n = n₀ + n₁ + n₂ = 16 + 30 + 15 = <b>61</b>。选 <b>D</b>。</p>
+      </div>
+    </details>
+
+    <h3>5.2 遍历：四种顺序（必须能互推）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>遍历</th><th>顺序</th><th>口诀</th></tr></thead>
+      <tbody>
+        <tr><td>先序（前序）</td><td>根 → 左 → 右</td><td>先访问根</td></tr>
+        <tr><td>中序</td><td>左 → 根 → 右</td><td>根在中间</td></tr>
+        <tr><td>后序</td><td>左 → 右 → 根</td><td>最后访问根</td></tr>
+        <tr><td>层次</td><td>一层一层从左到右</td><td>需要队列</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+<pre><code><span class="cm">// 二叉链表结点</span>
+class TreeNode {
+    char data; TreeNode left, right;
+    TreeNode(char d) { data = d; }
+}
+
+<span class="cm">// 先序</span>
+void preOrder(TreeNode t) {
+    if (t == null) return;
+    System.out.print(t.data + " ");
+    preOrder(t.left); preOrder(t.right);
+}
+<span class="cm">// 中序：把 print 放到中间即可</span>
+void inOrder(TreeNode t) {
+    if (t == null) return;
+    inOrder(t.left); System.out.print(t.data + " "); inOrder(t.right);
+}
+<span class="cm">// 后序：把 print 放到最后</span>
+void postOrder(TreeNode t) {
+    if (t == null) return;
+    postOrder(t.left); postOrder(t.right); System.out.print(t.data + " ");
+}
+
+<span class="cm">// 层次遍历（用队列）—— 判断题：二叉树层次遍历必须借助队列（√）</span>
+void levelOrder(TreeNode root) {
+    if (root == null) return;
+    java.util.Queue&lt;TreeNode&gt; q = new java.util.LinkedList&lt;&gt;();
+    q.offer(root);
+    while (!q.isEmpty()) {
+        TreeNode t = q.poll();
+        System.out.print(t.data + " ");
+        if (t.left != null) q.offer(t.left);
+        if (t.right != null) q.offer(t.right);
+    }
+}
+
+<span class="cm">// 统计结点数 / 求深度 / 求叶子数（"三件套"，考试爱考其中之一）</span>
+int count(TreeNode t) { return t == null ? 0 : 1 + count(t.left) + count(t.right); }
+int depth(TreeNode t) { return t == null ? 0 : 1 + Math.max(depth(t.left), depth(t.right)); }
+int leaves(TreeNode t) {
+    if (t == null) return 0;
+    if (t.left == null &amp;&amp; t.right == null) return 1;
+    return leaves(t.left) + leaves(t.right);
+}</code></pre>
+
+    <h3>5.3 由两个序列还原二叉树（几乎必考的应用题）</h3>
+    <div class="box info">
+      <span class="t">💡 三条结论先记住</span>
+      ① <b>先序 + 中序</b> 可以唯一确定二叉树；<br>
+      ② <b>后序 + 中序</b> 可以唯一确定；<br>
+      ③ <b>先序 + 后序</b> <b>不能</b>唯一确定（判断题原题答案：×）。原因：分不清只有一个孩子时它在左还是右。
+    </div>
+    <p><b>还原三步法</b>：先序第一个 = 根 → 在中序里找到根，把中序切成左段和右段 → 左段长度决定先序里哪些属于左子树 → 递归。</p>
+
+    <details class="qa">
+      <summary>作业 7 原题 2：前序 ABDECFG，中序 DBEAFCG，求根结点右子树的根。</summary>
+      <div class="a">
+        <p><b>第一步</b>：前序首字母 A = 整棵树的根。</p>
+        <p><b>第二步</b>：中序里 A 的位置 → 左边是 <code>DBE</code>（左子树），右边是 <code>FCG</code>（右子树）。</p>
+        <p><b>第三步</b>：右子树的前序片段 = <code>C F G</code>（去掉 A 后，前 3 个属于左子树，剩 3 个属于右子树）。前序片段第一个 C 就是右子树的根。</p>
+        <p>验证：中序片段 FCG 中，C 左边 F、右边 G，结构为 C(F, G)，成立。</p>
+        <p><b>答案：C</b>（选项 B）。顺带把整棵树画出来：A 的左孩子 B（B 的左 D、右 E），右孩子 C（C 的左 F、右 G）。</p>
+      </div>
+    </details>
+
+    <h3>5.4 树、森林与二叉树的转换 <span class="tag core">作业 7 填空考了</span></h3>
+    <div class="box tip">
+      <span class="t">✅ 转换口诀："左孩子右兄弟"</span>
+      每个结点：<b>第一个孩子</b>变成它的<b>左孩子</b>，<b>下一个兄弟</b>变成它的<b>右孩子</b>。<br>
+      所以原树根结点的第 2 个孩子 → 二叉树中根结点的<b>左孩子的右孩子</b>（因为第 1 个孩子占左孩子位，第 2 个孩子是第 1 个的兄弟 → 右孩子）。
+    </div>
+    <p class="sub">配套结论：树的后序遍历 = 对应二叉树的<b>中序</b>遍历；树的先序 = 二叉树的<b>先序</b>。这两个对应关系常出填空。</p>
+
+    <details class="qa">
+      <summary>作业 7 原题 8（简答）：n 个结点的 m 次树，(1) 孩子链存储有多少空指针？(2) 孩子兄弟链有多少空指针？</summary>
+      <div class="a">
+        <p><b>(1) 孩子链</b>：每个结点有 m 个指针域，总指针数 = nm。树有 n−1 条边，每条边占一个非空指针，所以非空 = n−1。</p>
+        <div class="fml sm">空指针 = nm − (n−1) = n(m−1) + 1</div>
+        <p><b>(2) 孩子兄弟链</b>：每个结点 2 个指针（firstChild、nextSibling），总 2n。每条边对应一个 firstChild 非空指针，共 n−1 个非空。</p>
+        <div class="fml sm">空指针 = 2n − (n−1) = n + 1</div>
+        <p class="sub">"n+1" 这个结论跟"n 个结点的二叉链表有 n+1 个空指针"是同一个道理，记一个就够。</p>
+      </div>
+    </details>
+
+    <h3>5.5 哈夫曼树与哈夫曼编码 <span class="tag must">必考大题</span></h3>
+    <p><b>构造</b>：每次从集合里取两个<b>最小</b>权值合并成新结点（权值相加），放回集合，重复到只剩一个。</p>
+    <p><b>三个必背结论</b>：</p>
+    <div class="fml sm">n 个叶子 → 哈夫曼树共有 2n − 1 个结点（= n 个叶子 + n−1 个内部结点）</div>
+    <div class="fml sm">WPL = Σ(wᵢ × lᵢ)，lᵢ 是第 i 个叶子的路径长度（边数）</div>
+    <div class="fml sm">哈夫曼编码是前缀编码，没有任何编码是另一个的前缀；且是最优前缀编码</div>
+
+    <details class="qa">
+      <summary>例题 5-1：权值 {2, 3, 5, 7}，构造哈夫曼树，求 WPL 与编码。</summary>
+      <div class="a">
+        <p><b>构造过程</b>：</p>
+        <p>① 取最小两个 2、3 → 合并成 5。集合变 {5, 5, 7}。</p>
+        <p>② 取 5、5 → 合并成 10。集合变 {7, 10}。</p>
+        <p>③ 取 7、10 → 合并成 17。完成。</p>
+        <p><b>树形</b>：根 17，左 7，右 10；10 的左 5（叶），右 5（内部）；这个 5 的左 2、右 3。</p>
+        <p><b>编码</b>（左 0 右 1）：7 → <code>0</code>；权 5 的叶子 → <code>10</code>；2 → <code>110</code>；3 → <code>111</code>。</p>
+        <p><b>WPL</b> = 7×1 + 5×2 + 2×3 + 3×3 = 7 + 10 + 6 + 9 = <b>32</b>。</p>
+        <p class="sub">也可以用"WPL = 所有内部结点权值之和"快速验算：5 + 10 + 17 = 32 ✓。这个技巧能省一半时间。</p>
+      </div>
+    </details>
+
+    <h3>5.6 线索二叉树 <span class="tag core">判断题考过</span></h3>
+    <p>把空的左指针改成指向前驱、空的右指针改成指向后继，这些指针叫<b>线索</b>。目的：不用栈就能中序遍历。</p>
+    <div class="box info">
+      <span class="t">💡 判断"是孩子还是线索"</span>
+      看标志位：<code>ltag=0</code> 表示 left 是真左孩子，<code>ltag=1</code> 表示 left 是前驱线索。结点结构 = ltag + left + data + right + rtag。
+    </div>
+<h2>6. 图 <span class="tag must">必考</span></h2>
+
+    <h3>6.1 两种存储结构</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">对比项</th><th>邻接矩阵</th><th>邻接表</th></tr></thead>
+      <tbody>
+        <tr><td>空间</td><td>O(n²)，稠密图划算</td><td>O(n+e)，稀疏图划算</td></tr>
+        <tr><td>判断两点是否相邻</td><td>O(1)</td><td>O(度数)</td></tr>
+        <tr><td>找某点所有邻居</td><td>O(n)</td><td>O(度数)，更快</td></tr>
+        <tr><td>无向图存储规模</td><td>对称矩阵，有 2e 个非零</td><td>2e 个表结点</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub">必背：<b>无向图</b>邻接矩阵第 i 行非零个数 = 顶点 i 的度；<b>有向图</b>第 i 行 = 出度，第 i 列 = 入度。邻接表求<b>入度</b>很麻烦（要遍历全部），这也是常考简答。</p>
+
+    <h3>6.2 DFS 与 BFS</h3>
+<pre><code><span class="cm">// 邻接矩阵存图，n 个顶点</span>
+int[][] g; boolean[] vis;
+void dfs(int u) {
+    vis[u] = true; System.out.print(u + " ");
+    for (int v = 0; v &lt; n; v++)
+        if (g[u][v] == 1 &amp;&amp; !vis[v]) dfs(v);
+}
+void bfs(int s) {
+    boolean[] vis = new boolean[n];
+    java.util.Queue&lt;Integer&gt; q = new java.util.LinkedList&lt;&gt;();
+    q.offer(s); vis[s] = true;
+    while (!q.isEmpty()) {
+        int u = q.poll(); System.out.print(u + " ");
+        for (int v = 0; v &lt; n; v++)
+            if (g[u][v] == 1 &amp;&amp; !vis[v]) { vis[v] = true; q.offer(v); }
+    }
+}</code></pre>
+    <p class="sub">复杂度：邻接矩阵 O(n²)，邻接表 O(n+e)。DFS 用<b>栈</b>（递归），BFS 用<b>队列</b>。</p>
+
+    <h3>6.3 最小生成树：Prim vs Kruskal</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:110px">算法</th><th>思路</th><th>复杂度</th><th>适用</th></tr></thead>
+      <tbody>
+        <tr><td>Prim（普里姆）</td><td>从一个顶点开始，每次加入"离当前树最近"的顶点</td><td>O(n²)</td><td>稠密图</td></tr>
+        <tr><td>Kruskal（克鲁斯卡尔）</td><td>把所有边按权值排序，从小到大选，不成环就要</td><td>O(e log e)</td><td>稀疏图</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub">两者都得到 n−1 条边。判断"会不会成环"——Kruskal 用并查集。</p>
+
+    <h3>6.4 最短路径：Dijkstra（手算表格题）<span class="tag must">必考</span></h3>
+    <p>单源最短路，要求<b>权值非负</b>。手算就画一张表，每轮选"当前 dist 最小且未确定"的顶点，然后松弛。</p>
+
+    <details class="qa">
+      <summary>例题 6-1（Dijkstra 手算示范）：顶点 1~5，边 1-2=10, 1-4=30, 1-5=100, 2-3=50, 3-5=10, 4-3=20, 4-5=60。求 1 到各点的最短距离。</summary>
+      <div class="a">
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>轮次</th><th>确定顶点</th><th>d[2]</th><th>d[3]</th><th>d[4]</th><th>d[5]</th></tr></thead>
+          <tbody>
+            <tr><td>初始</td><td>1</td><td>10</td><td>∞</td><td>30</td><td>100</td></tr>
+            <tr><td>1</td><td>2（10 最小）</td><td>10✓</td><td>60</td><td>30</td><td>100</td></tr>
+            <tr><td>2</td><td>4（30）</td><td>—</td><td>min(60,30+20=50)=50</td><td>30✓</td><td>min(100,30+60=90)=90</td></tr>
+            <tr><td>3</td><td>3（50）</td><td>—</td><td>50✓</td><td>—</td><td>min(90,50+10=60)=60</td></tr>
+            <tr><td>4</td><td>5（60）</td><td>—</td><td>—</td><td>—</td><td>60✓</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>结果：1→2=10，1→4=30，1→3 经 2、4 得 50（1→4→3），1→5 经 4、3 得 60（1→4→3→5）。</p>
+        <p class="sub">考试写法：表格 + 每轮"选谁、为什么"一句话。表格画对了过程分基本满。</p>
+      </div>
+    </details>
+
+    <p>多源最短路用 <b>Floyd</b>，三重循环 O(n³)，代码三行核心：<code>if (d[i][k]+d[k][j] &lt; d[i][j]) d[i][j] = d[i][k]+d[k][j];</code></p>
+
+    <h3>6.5 拓扑排序与关键路径</h3>
+    <p><b>拓扑排序</b>（AOV 网）：每次输出一个<b>入度为 0</b> 的顶点，删掉它的出边，重复。若还有顶点没输出 → 图中有环。</p>
+    <p><b>关键路径</b>（AOE 网）：最早开始时间 ve（正向取 max）、最迟开始时间 vl（反向取 min），<b>ve = vl 的活动就是关键活动</b>，它们连成关键路径，长度即最短工期。</p>
+
+    <h2>7. 查找 <span class="tag core">常考</span></h2>
+
+    <h3>7.1 折半查找（二分）</h3>
+    <p>前提：<b>有序 + 顺序存储</b>。每次砍一半，复杂度 O(log₂n)。</p>
+    <p><b>ASL 计算</b>（折半查找的判定树）：把 mid 当作根，左半递归为左子树。n=11 时判定树高度 4，ASL成功 = (1×1 + 2×2 + 4×3 + 4×4)/11 = 33/11 = 3。</p>
+<pre><code>int binarySearch(int[] a, int key) {
+    int low = 0, high = a.length - 1;
+    while (low &lt;= high) {
+        int mid = (low + high) / 2;
+        if (a[mid] == key) return mid;
+        else if (a[mid] &lt; key) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}</code></pre>
+
+    <h3>7.2 二叉排序树（BST）</h3>
+    <p>左子树全部小于根、右子树全部大于根。<b>中序遍历得到升序序列</b>——这条最常考。</p>
+    <p>查找/插入平均 O(log n)，但<b>退化成单链表时是 O(n)</b>（插入有序序列就会退化），所以才有 AVL 平衡树。</p>
+    <p>删除结点的三种情况：① 叶子直接删；② 只有一个孩子，孩子顶上来；③ 两个孩子，用<b>中序前驱或后继</b>替换。</p>
+
+    <h3>7.3 哈希表（散列表）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">要点</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>常用哈希函数</td><td>除留余数法 H(key) = key mod p（p 取小于表长的最大质数）</td></tr>
+        <tr><td>冲突处理·开放定址</td><td>线性探测（+1,+2,…）、二次探测（±1²,±2²…）、再哈希</td></tr>
+        <tr><td>冲突处理·链地址</td><td>同一地址的元素挂成链表（拉链法）</td></tr>
+        <tr><td>装填因子</td><td>α = 表中记录数 n ÷ 表长 m，α 越大冲突越多</td></tr>
+        <tr><td>ASL</td><td>成功 ASL = Σ(每个元素的比较次数)/n</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <details class="qa">
+      <summary>例题 7-1（哈希构造）：关键字 {19, 14, 23, 1, 68, 20, 84, 27, 55, 11}，表长 13，H(key)=key mod 13，线性探测处理冲突。求各关键字地址与成功 ASL。</summary>
+      <div class="a">
+        <p>逐个算 H：19→6，14→1，23→10，1→1（冲突，探测到 2），68→3，20→7，84→6（冲突→8），27→1（冲突→2、3、4 → 4），55→3（冲突→4、5 → 5），11→11。</p>
+        <p>比较次数：19:1，14:1，23:1，1:2，68:1，20:1，84:2，27:4，55:3，11:1。</p>
+        <p>ASL成功 = (1+1+1+2+1+1+2+4+3+1)/10 = 17/10 = <b>1.7</b>。</p>
+      </div>
+    </details>
+
+    <h2>8. 排序 <span class="tag must">必考，且是最容易拿分的一块</span></h2>
+
+    <h3>8.1 八大排序总表（这张表背下来，选择填空白送）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>排序</th><th>平均</th><th>最好</th><th>最坏</th><th>空间</th><th>稳定</th><th>一句话原理</th></tr></thead>
+      <tbody>
+        <tr><td>直接插入</td><td>O(n²)</td><td>O(n)</td><td>O(n²)</td><td>O(1)</td><td>✔ 稳定</td><td>把当前元素插到前面已排好的序列里</td></tr>
+        <tr><td>希尔</td><td>O(n^1.3)</td><td>—</td><td>O(n²)</td><td>O(1)</td><td>✘ 不稳定</td><td>分组插入，增量逐步减到 1</td></tr>
+        <tr><td>冒泡</td><td>O(n²)</td><td>O(n)</td><td>O(n²)</td><td>O(1)</td><td>✔ 稳定</td><td>相邻逆序就交换，每趟冒一个最大到末尾</td></tr>
+        <tr><td>快速</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>✘ 不稳定</td><td>选基准，小的放左大的放右，再递归</td></tr>
+        <tr><td>直接选择</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✘ 不稳定</td><td>每趟找最小放到前面</td></tr>
+        <tr><td>堆排序</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>✘ 不稳定</td><td>建大顶堆，堆顶和末尾交换后调整</td></tr>
+        <tr><td>归并</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✔ 稳定</td><td>递归分半，再合并两个有序段</td></tr>
+        <tr><td>基数</td><td>O(d(n+r))</td><td>—</td><td>—</td><td>O(n+r)</td><td>✔ 稳定</td><td>按个位、十位… 逐位分配收集</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box tip">
+      <span class="t">✅ 记忆压缩</span>
+      <b>不稳定的只有四个</b>：希尔、快速、选择、堆（口诀"<b>希快选堆</b>"，谐音"喜欢选堆"）。<br>
+      <b>速度王者</b>：快排平均最快；<b>最坏 O(n²) 的 n log n 算法</b>只有快排（堆排、归并都是稳定 O(n log n)）。<br>
+      <b>空间</b>：只有归并 O(n)、快排 O(log n)，其余 O(1)。
+    </div>
+
+    <h3>8.2 每趟结果怎么写（手算示范）</h3>
+    <details class="qa">
+      <summary>例题 8-1：对序列 49, 38, 65, 97, 76, 13, 27 分别写出<b>冒泡</b>和<b>快速</b>排序的前两趟结果。</summary>
+      <div class="a">
+        <p><b>冒泡（升序，每趟把最大送到末尾）</b></p>
+        <p>第 1 趟：49↔38→38,49；49↔65 不变；65↔97 不变；97↔76→97 后移；97↔13→；97↔27→。结果：<code>38 49 65 76 13 27 97</code>（97 到位）</p>
+        <p>第 2 趟：<code>38 49 65 13 27 76 97</code>（76 到位）</p>
+        <p><b>快速（取第一个 49 为基准）</b></p>
+        <p>第 1 趟划分：从右找小于 49 的（27），从左找大于 49 的（65），交换 → 49,38,<b>27</b>,97,76,13,<b>65</b>；继续：右找 13，左找 97，交换 → 49,38,27,<b>13</b>,76,<b>97</b>,65；再右找 13 与基准交换 → <code>13 38 27 49 76 97 65</code>（49 到位，左小右大）</p>
+        <p>第 2 趟：左段 13,38,27 以 13 为基准 → <code>13 27 38</code>；右段 76,97,65 以 76 为基准 → <code>65 76 97</code>。整体 <code>13 27 38 49 65 76 97</code>。</p>
+        <p class="sub">考试要求写"每趟结果"，不要只写最终答案。快排的划分过程要标出 low/high 指针移动，评分点在这。</p>
+      </div>
+    </details>
+
+    <h3>8.3 三个必会代码</h3>
+<pre><code><span class="cm">// 冒泡（带优化：某趟无交换就提前结束）</span>
+void bubble(int[] a) {
+    for (int i = 0; i &lt; a.length - 1; i++) {
+        boolean flag = false;
+        for (int j = 0; j &lt; a.length - 1 - i; j++)
+            if (a[j] &gt; a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; flag = true; }
+        if (!flag) break;
+    }
+}
+
+<span class="cm">// 快速排序（考试标配写法）</span>
+void quick(int[] a, int low, int high) {
+    if (low &gt;= high) return;
+    int i = low, j = high, pivot = a[low];
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; a[j] &gt;= pivot) j--;
+        a[i] = a[j];
+        while (i &lt; j &amp;&amp; a[i] &lt;= pivot) i++;
+        a[j] = a[i];
+    }
+    a[i] = pivot;
+    quick(a, low, i - 1);
+    quick(a, i + 1, high);
+}
+
+<span class="cm">// 归并（分治模板）</span>
+void mergeSort(int[] a, int l, int r) {
+    if (l &gt;= r) return;
+    int m = (l + r) / 2;
+    mergeSort(a, l, m); mergeSort(a, m + 1, r);
+    int[] tmp = new int[r - l + 1];
+    int i = l, j = m + 1, k = 0;
+    while (i &lt;= m &amp;&amp; j &lt;= r) tmp[k++] = a[i] &lt;= a[j] ? a[i++] : a[j++];
+    while (i &lt;= m) tmp[k++] = a[i++];
+    while (j &lt;= r) tmp[k++] = a[j++];
+    System.arraycopy(tmp, 0, a, l, tmp.length);
+}</code></pre>
+
+    <h2>9. 串与 KMP（了解即可）<span class="tag skip">时间不够可跳</span></h2>
+    <p>BF（暴力）：主串每位都试一遍，O(nm)。KMP：利用"已匹配部分"的信息跳过不可能的位置，O(n+m)。核心是求 <b>next 数组</b>：next[j] = 模式串前 j−1 个字符的"最长相等前后缀"长度。</p>
+    <p class="sub">期末通常只考"next 数组怎么算"或"KMP 相比 BF 的优点"，不考完整代码。</p>
+
+    <h2>10. 题型套路总结</h2>
+    <div class="card">
+      <div class="check"><input type="checkbox" data-id="p1"><label><b>性质计算题</b>：先写 n₀=n₂+1，再写 n=n₀+n₁+n₂，两式联立。看到"度为 1 的结点 30 个"就想到总数为 61。</label></div>
+      <div class="check"><input type="checkbox" data-id="p2"><label><b>遍历还原题</b>：先序首 = 根 → 中序切左右 → 数长度分先序片段 → 递归。后序末 = 根，同理。</label></div>
+      <div class="check"><input type="checkbox" data-id="p3"><label><b>哈夫曼题</b>：每次取两个最小合并，画树 → 左 0 右 1 写编码 → WPL 用"内部结点权值和"验算。</label></div>
+      <div class="check"><input type="checkbox" data-id="p4"><label><b>最短路题</b>：画 dist 表，每轮选最小未确定顶点，写松弛结果。</label></div>
+      <div class="check"><input type="checkbox" data-id="p5"><label><b>排序题</b>：写"每趟结果"，不要跳步；最后标复杂度 + 稳定性。</label></div>
+      <div class="check"><input type="checkbox" data-id="p6"><label><b>算法题</b>：先写注释说明思路（得分点），再写代码，最后说复杂度。</label></div>
+      <div class="progress-line"><span id="pbar-text"></span><span class="pbar"><i id="pbar-fill"></i></span></div>
+    </div>
+
+    <h2>11. 自测</h2>
+
+    <details class="qa">
+      <summary>测 1：一棵完全二叉树有 1000 个结点，求叶子结点数。</summary>
+      <div class="a">
+        <p>n=1000。度为 0 或 1 的结点数：完全二叉树中度为 1 的结点最多 1 个。</p>
+        <p>n 为偶数 ⇒ 有一个度为 1 的结点。所以 n₀ = (n+1)/2 = 500.5 不行……用标准公式：</p>
+        <p>n 偶 ⇒ n₁=1，则 n₀+n₂=999，且 n₀=n₂+1 ⇒ 2n₂+1=999 ⇒ n₂=499，n₀=<b>500</b>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 2：n 个结点的二叉链表中有多少个空指针域？</summary>
+      <div class="a">
+        <p>总指针域 2n，非空指针 = 边数 = n−1，所以空指针 = 2n−(n−1) = <b>n+1</b>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 3：快速排序在什么情况下退化到 O(n²)？怎么避免？</summary>
+      <div class="a">
+        <p>当序列<b>基本有序</b>（或逆序）且固定取第一个元素为基准时，每次划分只减少一个元素，递归深度 n，退化为 O(n²)。</p>
+        <p>避免：随机选基准 / 三数取中 / 小数组改用插入排序。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 4：含 n 个顶点的无向连通图至少有多少条边？最多呢？</summary>
+      <div class="a">
+        <p>连通至少 <b>n−1</b> 条（此时是树）；简单无向图最多 <b>n(n−1)/2</b> 条（完全图）。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>测 5：写出下面这棵树的先序、中序、后序：A 的左孩子 B（B 的右孩子 D），A 的右孩子 C。中序结果是什么？</summary>
+      <div class="a">
+        <p>先序：A B D C；中序：B D A C（B 无左孩子，先 B 自己，再右孩子 D，然后根 A，再右子树 C）；后序：D B C A。</p>
+        <p class="sub">画出图再写，别在脑子里转。</p>
+      </div>
+    </details>
+
+    <div class="box tip">
+      <span class="t">✅ 数据结构考前 30 分钟只看四样</span>
+      ① 二叉树五个性质　② 八大排序总表　③ 哈夫曼构造 + WPL　④ Dijkstra 表格。
+    </div>
+
+  </main>
+</div>
+
+<div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>
+<footer>数据结构（Java）· 期末救急讲义</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

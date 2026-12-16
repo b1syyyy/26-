@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据库原理与应用 · 期末救急（含实验 SQL 答案）</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">期末救急<span>·数据库</span></div>
+  <nav>
+    <a href="index.html">🏠 总览</a>
+    <a href="probability.html">概率论</a>
+    <a href="datastructure.html">数据结构</a>
+    <a href="database.html">数据库</a>
+    <a href="javaweb.html">JavaWeb</a>
+    <a href="vue.html">Vue3</a>
+    <a href="labs.html">实验作业</a>
+    <a href="cheatsheet.html">速查卡</a>
+    <a href="quiz.html">模拟卷</a>
+  </nav>
+  <div class="tools">
+    <input id="q" placeholder="页内搜索…" style="width:100px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink);font-size:13px">
+    <button class="btn" onclick="pageSearch()">搜索</button>
+    <button class="btn" id="btn-ans" onclick="toggleAllAnswers()">👀 展开答案</button>
+    <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc" id="toc"></aside>
+  <main>
+
+    <h1>数据库原理与应用</h1>
+    <p class="lead">实验环境：MySQL 8.4+，库名 <code>smTest</code>。这门课的分数结构很清楚：<b>SQL 写查询占一半以上</b>，剩下是范式、ER 图、事务与索引的简答。<b>SQL 是五门课里最容易在两天内从 0 到能写多表查询的</b>，优先级最高。</p>
+
+    <div class="box exam">
+      <span class="t">🎯 期末卷面结构（通用）</span>
+      <b>一、选择/填空 25%</b>：三级模式、键与完整性、关系代数、范式判断、事务特性<br>
+      <b>二、SQL 题 40%</b>：建表带约束 / 单表查询 / 多表连接 / 子查询 / 分组统计 / 增删改<br>
+      <b>三、综合 35%</b>：ER 图转关系模式、求候选码并判范式、简答（索引、视图、事务隔离级别）
+    </div>
+
+    <div id="q-res" class="sub"></div>
+
+    <div class="box info">
+      <span class="t">📌 你的实验库结构（smTest，按实验报告反推）</span>
+      主要表：<code>student</code>（学生）、<code>stuinfo</code>（学生身体/班级信息：身高 cm、体重 kg、clno 班号、籍贯）、<code>teacher</code>（教师：tno, tname, title 职称）、<code>course</code>（课程：cNo, cName, chour 标准课时）、<code>tc</code>（开课：tcNo, tno, cno, tchour, credit, term）、<code>sc</code>（选课：sno, tcNo, score, nscore, escore）。<br>
+      <b>如果字段名和你库里不一致，按你库里的改</b>——SQL 结构不变，只换名字。
+    </div>
+
+    <h2>1. 三分钟搞懂"数据库"到底在讲什么</h2>
+    <div class="grid g3">
+      <div class="card">
+        <h4 style="margin-top:0">三级模式（必背）</h4>
+        <p class="sub" style="margin:0"><b>外模式</b>（用户视图/视图表）→ <b>模式</b>（全体表的结构，一个库一个）→ <b>内模式</b>（物理存储）。两级映像保证<b>逻辑独立性</b>和<b>物理独立性</b>。</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">三类完整性</h4>
+        <p class="sub" style="margin:0"><b>实体完整性</b>：主键非空且唯一；<b>参照完整性</b>：外键要么为空、要么等于被参照表的主键；<b>用户定义完整性</b>：CHECK、NOT NULL、DEFAULT 等。</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">关系模型三要素</h4>
+        <p class="sub" style="margin:0"><b>关系</b>（表）、<b>元组</b>（行）、<b>属性</b>（列）。键：超键 ⊃ 候选键 ⊃ 主键；候选键是"最小超键"。</p>
+      </div>
+    </div>
+
+    <h2>2. SQL 的骨架：先背顺序，再谈技巧 <span class="tag must">地基</span></h2>
+
+    <p>一条查询的<b>书写顺序</b>和<b>执行顺序</b>不一样，这是理解一切的关键：</p>
+    <div class="fml sm">书写：SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</div>
+    <div class="fml sm">执行：FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</div>
+    <div class="box tip">
+      <span class="t">✅ 为什么这个顺序重要</span>
+      ① <b>WHERE 里不能写聚合函数</b>（那时还没分组），要用聚合条件就放 HAVING。<br>
+      ② <b>SELECT 里起的别名，WHERE 里不能用</b>（WHERE 先执行），但 ORDER BY 里可以用。<br>
+      ③ 知道"先 FROM 后 SELECT"，就不会把多表连接写错 —— 先把表连起来，再挑列。
+    </div>
+
+    <h3>2.1 单表查询的四个动作</h3>
+<pre><code><span class="cm">-- 1. 选列（投影）</span>
+SELECT sno, sname FROM student;
+
+<span class="cm">-- 2. 选行（选择）+ 去重</span>
+SELECT DISTINCT clno FROM stuinfo WHERE ssex = '女';
+
+<span class="cm">-- 3. 排序 + 限制条数</span>
+SELECT sname, score FROM sc ORDER BY score DESC LIMIT 5;
+
+<span class="cm">-- 4. 计算列 + 起别名（as 可省略）</span>
+SELECT sname, ROUND(weight / (height/100 * height/100), 1) AS bmi FROM stuinfo;</code></pre>
+
+    <h3>2.2 WHERE 里能写什么（考试就考这几类）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:170px">需求</th><th>写法</th></tr></thead>
+      <tbody>
+        <tr><td>区间</td><td><code>BETWEEN 150 AND 159</code>（含两端）</td></tr>
+        <tr><td>枚举</td><td><code>IN ('广东','海南')</code></td></tr>
+        <tr><td>模糊匹配</td><td><code>LIKE '%数据%'</code>；<code>_</code> 匹配一个字符</td></tr>
+        <tr><td>空值</td><td><code>IS NULL</code> / <code>IS NOT NULL</code>（<b>不能用 = NULL</b>）</td></tr>
+        <tr><td>多个条件</td><td><code>AND</code> / <code>OR</code> / <code>NOT</code>，注意加括号</td></tr>
+        <tr><td>否定</td><td><code>NOT IN</code>、<code>NOT LIKE</code>、<code>&lt;&gt;</code>（不等于）</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>2.3 聚合函数与分组</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>函数</th><th>作用</th><th>注意</th></tr></thead>
+      <tbody>
+        <tr><td>COUNT(*)</td><td>行数</td><td>COUNT(列) 会忽略 NULL；COUNT(*) 不会</td></tr>
+        <tr><td>SUM / AVG</td><td>求和 / 平均</td><td>AVG 自动忽略 NULL</td></tr>
+        <tr><td>MAX / MIN</td><td>最大 / 最小</td><td>可用于日期、字符串</td></tr>
+        <tr><td>GROUP_CONCAT</td><td>把一组值拼成字符串</td><td>MySQL 特有，展示用</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box err">
+      <span class="t">❌ 分组题的黄金规则</span>
+      <b>SELECT 里出现的非聚合列，必须出现在 GROUP BY 里</b>。否则 MySQL 8 默认报错（ONLY_FULL_GROUP_BY）。<br>
+      "每个 X 的 Y" → GROUP BY X；"筛选分组后的结果" → HAVING。
+    </div>
+
+    <details class="qa">
+      <summary>例 2-1：查询每个班的选课人数，只显示人数超过 5 人的班级，按人数降序。</summary>
+      <div class="a">
+<pre><code>SELECT i.clno, COUNT(*) AS cnt
+FROM sc s JOIN stuinfo i ON s.sno = i.sno
+GROUP BY i.clno
+HAVING COUNT(*) &gt; 5
+ORDER BY cnt DESC;</code></pre>
+        <p class="sub">注意 HAVING 里可以写聚合函数，WHERE 里不行。ORDER BY 可以用别名 cnt。</p>
+      </div>
+    </details>
+
+    <h2>3. 多表连接：一切查询题的 80% <span class="tag must">必考</span></h2>
+
+    <h3>3.1 四种连接的差别（画个图就懂）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:130px">类型</th><th>含义</th><th>语法</th></tr></thead>
+      <tbody>
+        <tr><td>内连接</td><td>只保留两边都匹配上的行</td><td><code>A JOIN B ON A.x=B.x</code></td></tr>
+        <tr><td>左外连接</td><td>保留 A 全部，B 没有的补 NULL</td><td><code>A LEFT JOIN B ON …</code></td></tr>
+        <tr><td>右外连接</td><td>保留 B 全部</td><td><code>A RIGHT JOIN B ON …</code></td></tr>
+        <tr><td>自连接</td><td>同一张表当成两张用，必须起两个别名</td><td><code>student a JOIN student b ON …</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="box tip">
+      <span class="t">✅ 看到这些词，就知道要用哪种连接</span>
+      "每个学生的选课情况<b>（包括没选课的）</b>" → <b>LEFT JOIN</b>，以学生为主表。<br>
+      "和某某<b>同一个</b>籍贯" → <b>自连接</b>。<br>
+      "选修了 A <b>且</b>选修了 B" → 两次 JOIN 或 <b>INTERSECT</b> / 两次 IN。<br>
+      "选修了 A <b>但没</b>选修 B" → <b>NOT IN</b> 或 <b>EXCEPT</b>。
+    </div>
+
+    <details class="qa">
+      <summary>例 3-1（三表连接）：查询"信息管理系"中来自"海南"的学生姓名及其专业名称。</summary>
+      <div class="a">
+<pre><code>SELECT s.sname, m.mname
+FROM student s
+JOIN stuinfo i ON s.sno = i.sno
+JOIN major   m ON i.mno = m.mno
+JOIN dept    d ON m.dno = d.dno
+WHERE d.dname = '信息管理系' AND i.native_place = '海南';</code></pre>
+        <p class="sub">做题顺序：<b>先在纸上把表的关系画成一条链</b>（学生→学生信息→专业→系），再一条条 JOIN 串起来。不要试图一次想清楚。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 3-2（自连接）：查询与"张凡"同籍贯、且年龄比她大的学生。</summary>
+      <div class="a">
+<pre><code>SELECT b.sname, b.native_place, b.birth
+FROM stuinfo a
+JOIN stuinfo b ON a.native_place = b.native_place
+WHERE a.sname = '张凡'
+  AND b.birth &lt; a.birth          <span class="cm">-- 出生更早 = 年龄更大</span>
+  AND b.sno &lt;&gt; a.sno;            <span class="cm">-- 排除自己</span></code></pre>
+        <p class="sub">自连接两个必写：① 两个不同别名 ② 排除自己（<code>b.sno &lt;&gt; a.sno</code>）。漏了第②点会被扣分。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 3-3（左连接）：查询每个学生的选课情况（包括没选课的），显示学号、姓名、开课号、成绩，优先显示没选课的。</summary>
+      <div class="a">
+<pre><code>SELECT s.sno, s.sname, sc.tcNo, sc.score
+FROM student s
+LEFT JOIN sc ON s.sno = sc.sno
+ORDER BY sc.tcNo IS NULL DESC, s.sno;</code></pre>
+        <p class="sub">"优先显示没选课的"= 让 tcNo 为 NULL 的排前面。<code>sc.tcNo IS NULL</code> 在 MySQL 里返回 0/1，DESC 就把 1（NULL 行）排前面。</p>
+      </div>
+    </details>
+
+    <h2>4. 子查询：把一句话拆成两句 <span class="tag must">必考</span></h2>
+
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">类型</th><th>长什么样</th><th>用在哪</th></tr></thead>
+      <tbody>
+        <tr><td>标量子查询</td><td>返回一个值</td><td>WHERE score &gt; (SELECT AVG(score) …)</td></tr>
+        <tr><td>IN 子查询</td><td>返回一列值</td><td>WHERE sno IN (SELECT …)</td></tr>
+        <tr><td>EXISTS 子查询</td><td>只判断有没有</td><td>WHERE EXISTS (SELECT 1 …)</td></tr>
+        <tr><td>ANY / ALL</td><td>与集合比较</td><td>&gt; ALL(…) 大于所有；&gt; ANY(…) 大于某一个</td></tr>
+        <tr><td>FROM 子查询（内嵌视图）</td><td>把查询结果当表</td><td>FROM (SELECT …) t</td></tr>
+        <tr><td>相关子查询</td><td>内层引用外层的列</td><td>逐行执行，性能差但表达力强</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="box info">
+      <span class="t">💡 "至少/所有/没有" 三类题的固定套路</span>
+      <b>"至少选修了 2 门"</b> → <code>GROUP BY sno HAVING COUNT(*) &gt;= 2</code><br>
+      <b>"选修了全部课程"</b> → 双重 NOT EXISTS（"不存在一门课，这个学生没选"）：<br>
+      <code>WHERE NOT EXISTS (SELECT * FROM course c WHERE NOT EXISTS (SELECT * FROM sc WHERE sno=s.sno AND cno=c.cno))</code><br>
+      <b>"一门都没选"</b> → <code>NOT EXISTS</code> 或 <code>sno NOT IN (SELECT sno FROM sc)</code>
+    </div>
+
+    <details class="qa">
+      <summary>例 4-1（标量子查询）：查询成绩高于自己所有课程平均分的学生姓名、课程名、成绩。</summary>
+      <div class="a">
+<pre><code>SELECT s.sname, c.cname, sc.score
+FROM sc
+JOIN student s ON sc.sno = s.sno
+JOIN tc t      ON sc.tcNo = t.tcNo
+JOIN course c  ON t.cno = c.cNo
+WHERE sc.score &gt; (
+    SELECT AVG(sc2.score) FROM sc sc2 WHERE sc2.sno = sc.sno
+);</code></pre>
+        <p class="sub">这是<b>相关子查询</b>：内层的 <code>sc.sno</code> 来自外层当前行，所以每行都重算一次平均分。题目说"不要使用内嵌视图"时就用这个写法。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 4-2（双重 NOT EXISTS，全称量词变换）：查询至少选修了学号 2411650206 这位同学所选全部课程的学生学号和姓名。</summary>
+      <div class="a">
+<pre><code><span class="cm">-- 思路：不存在一门 206 选过的课，该生没选</span>
+SELECT s.sno, s.sname
+FROM student s
+WHERE NOT EXISTS (
+    SELECT 1 FROM sc x
+    WHERE x.sno = '2411650206'
+      AND NOT EXISTS (
+          SELECT 1 FROM sc y
+          WHERE y.sno = s.sno AND y.tcNo = x.tcNo
+      )
+);</code></pre>
+        <p class="sub">另一种写法（教材爱考的"计数法"）：该生选的课里，属于 206 课集的数目 = 206 选的课总数。</p>
+<pre><code>SELECT s.sno, s.sname
+FROM student s
+JOIN sc y ON y.sno = s.sno
+WHERE y.tcNo IN (SELECT tcNo FROM sc WHERE sno = '2411650206')
+GROUP BY s.sno, s.sname
+HAVING COUNT(DISTINCT y.tcNo) = (SELECT COUNT(DISTINCT tcNo) FROM sc WHERE sno = '2411650206');</code></pre>
+      </div>
+    </details>
+
+    <h2>5. 集合运算与窗口函数 <span class="tag core">实验二、三考了</span></h2>
+
+    <h3>5.1 并、交、差</h3>
+<pre><code><span class="cm">-- UNION 并集（去重）；UNION ALL 不去重</span>
+SELECT * FROM stuinfo WHERE native_place = '广东'
+UNION
+SELECT * FROM stuinfo WHERE native_place = '海南';
+
+<span class="cm">-- INTERSECT 交集（MySQL 8.0.31+ 支持；低版本用 IN 或 JOIN 代替）</span>
+SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据库原理与应用')
+INTERSECT
+SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据结构');
+
+<span class="cm">-- EXCEPT 差集</span>
+SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据库原理与应用')
+EXCEPT
+SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据结构');</code></pre>
+    <div class="box warn">
+      <span class="t">⚠️ MySQL 版本坑</span>
+      如果你的 MySQL 低于 8.0.31，<code>INTERSECT</code>/<code>EXCEPT</code> 会报语法错误。考试要求"用交集"时，可以写 <code>INNER JOIN</code> 或 <code>IN</code> + <code>AND</code> 实现，并在旁边注明"等价于 INTERSECT"。
+    </div>
+
+    <h3>5.2 窗口函数（实验二 18/19 题必须用）</h3>
+    <p>窗口函数 = "<b>不合并行</b>的分组计算"。和 GROUP BY 的区别：GROUP BY 把多行压成一行，窗口函数<b>每行都保留</b>，只是多算一列。</p>
+    <div class="fml sm">函数() OVER (PARTITION BY 分组列 ORDER BY 排序列)</div>
+
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">函数</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>ROW_NUMBER()</td><td>组内序号 1,2,3（不留空）</td></tr>
+        <tr><td>RANK() / DENSE_RANK()</td><td>并列名次（RANK 跳号，DENSE_RANK 不跳）</td></tr>
+        <tr><td>SUM() OVER</td><td>累计求和（累加交易量）</td></tr>
+        <tr><td>AVG() OVER (ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)</td><td>滑动平均（5 日均线）</td></tr>
+        <tr><td>LAG / LEAD</td><td>取上一行 / 下一行的值（算环比）</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <details class="qa">
+      <summary>例 5-1（实验二第 18 题）：所有股票 5 月份的 5 日收盘均价（滑动窗口）。</summary>
+      <div class="a">
+<pre><code>SELECT stock_code, trade_date, close_price,
+       ROUND(AVG(close_price) OVER (
+           PARTITION BY stock_code
+           ORDER BY trade_date
+           ROWS BETWEEN 4 PRECEDING AND CURRENT ROW
+       ), 2) AS ma5
+FROM stock
+WHERE trade_date &gt;= '2026-05-01' AND trade_date &lt; '2026-06-01'
+ORDER BY stock_code, trade_date;</code></pre>
+        <p class="sub"><code>ROWS BETWEEN 4 PRECEDING AND CURRENT ROW</code> = 当前行 + 前 4 行 = 5 日窗口。这是"5 日均线"的标准写法，背下来。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 5-2（实验二第 19 题）：5 月份南方航空的累加交易量。</summary>
+      <div class="a">
+<pre><code>SELECT trade_date, volume,
+       SUM(volume) OVER (ORDER BY trade_date
+                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum_volume
+FROM stock
+WHERE stock_name = '南方航空'
+  AND trade_date &gt;= '2026-05-01' AND trade_date &lt; '2026-06-01'
+ORDER BY trade_date;</code></pre>
+        <p class="sub"><code>UNBOUNDED PRECEDING</code> = 从第一行开始，所以是"累计到当前行"。省略 ROWS 子句时默认就是 RANGE UNBOUNDED PRECEDING，也可以简写。</p>
+      </div>
+    </details>
+
+    <h3>5.3 排名取第 N 名（思考题常考）</h3>
+<pre><code><span class="cm">-- 金融学成绩排名第 5 到第 10 名（用窗口函数，最标准）</span>
+SELECT * FROM (
+    SELECT s.sname, sc.score,
+           RANK() OVER (ORDER BY sc.score DESC) AS rk
+    FROM sc JOIN student s ON sc.sno = s.sno
+    JOIN tc ON sc.tcNo = tc.tcNo
+    JOIN course c ON tc.cno = c.cNo
+    WHERE c.cname = '金融学'
+) t
+WHERE rk BETWEEN 5 AND 10;
+
+<span class="cm">-- 不用窗口函数的经典写法：LIMIT 偏移</span>
+SELECT s.sname, sc.score
+FROM sc JOIN student s ON sc.sno = s.sno
+JOIN tc ON sc.tcNo = tc.tcNo JOIN course c ON tc.cno = c.cNo
+WHERE c.cname = '金融学'
+ORDER BY sc.score DESC
+LIMIT 5, 5;      <span class="cm">-- 跳过 5 条，取 5 条 → 第 6~10 名</span></code></pre>
+    <p class="sub">注意 <code>LIMIT 5,5</code> 与 <code>LIMIT 5 OFFSET 5</code> 等价，都是"跳过 5 行取 5 行"。要取第 5~10 名（共 6 人）就是 <code>LIMIT 4,6</code>——考题里"第 5 到第 10"通常是含两端，自己按题意调整。</p>
+
+    <h2>6. 建表、约束、增删改 <span class="tag must">实验一就是这章</span></h2>
+
+    <h3>6.1 建表语法骨架</h3>
+<pre><code>CREATE TABLE course (
+    cNo     CHAR(6)      PRIMARY KEY,
+    cName   VARCHAR(30)  NOT NULL,
+    chour   SMALLINT     CHECK (chour &gt;= 32)
+);
+
+CREATE TABLE tc (
+    tcNo   CHAR(10) PRIMARY KEY,
+    tno    CHAR(6),
+    cno    CHAR(6)   NOT NULL,
+    tchour SMALLINT,
+    credit TINYINT,
+    term   CHAR(11),
+    CONSTRAINT fk_tc_course  FOREIGN KEY (cno) REFERENCES course(cNo),
+    CONSTRAINT fk_tc_teacher FOREIGN KEY (tno) REFERENCES teacher(tno)
+);</code></pre>
+
+    <h3>6.2 修改表（ALTER TABLE 四件套）</h3>
+<pre><code><span class="cm">-- 加列</span>
+ALTER TABLE sc ADD COLUMN nscore FLOAT(4,1) CHECK (nscore &gt;= 0 AND nscore &lt;= 100);
+ALTER TABLE sc ADD COLUMN escore FLOAT(4,1) CHECK (escore &gt;= 0 AND escore &lt;= 100);
+
+<span class="cm">-- 加约束（实验一第 4 题：score = nscore*0.4 + escore*0.6）</span>
+ALTER TABLE sc ADD CONSTRAINT ck_sc_score
+    CHECK (score = nscore * 0.4 + escore * 0.6);
+
+<span class="cm">-- 加外键</span>
+ALTER TABLE tc ADD CONSTRAINT fk_tc_cno FOREIGN KEY (cno) REFERENCES course(cNo);
+ALTER TABLE tc ADD CONSTRAINT fk_tc_tno FOREIGN KEY (tno) REFERENCES teacher(tno);
+
+<span class="cm">-- 删列 / 删约束 / 改类型</span>
+ALTER TABLE sc DROP COLUMN nscore;
+ALTER TABLE sc DROP CONSTRAINT ck_sc_score;
+ALTER TABLE sc MODIFY COLUMN score DECIMAL(5,1);</code></pre>
+
+    <div class="box warn">
+      <span class="t">⚠️ 加 CHECK 约束前先让数据合法</span>
+      MySQL 8 的 CHECK 会真正校验。如果表里已有不满足 <code>score = nscore*0.4+escore*0.6</code> 的行，加约束会失败。先把 nscore/escore 补上并让 score 跟上，或者先 <code>UPDATE</code> 再 <code>ALTER</code>。
+    </div>
+
+    <h3>6.3 数据编辑（实验一第（二）部分就是把业务翻成 SQL）</h3>
+<pre><code><span class="cm">-- 改职称</span>
+UPDATE teacher SET title = '副教授' WHERE tname = '陈潇潇';
+
+<span class="cm">-- 插新课程</span>
+INSERT INTO course (cNo, cName, chour) VALUES ('C251901', '金融数据挖掘', 32);
+
+<span class="cm">-- 插开课记录</span>
+INSERT INTO tc (tcNo, tno, cno, tchour, credit, term)
+VALUES ('TC25190001', (SELECT tno FROM teacher WHERE tname='陈潇潇'),
+        'C251901', 32, 2, '2026-2027-1');
+
+<span class="cm">-- 给整班学生选课（INSERT ... SELECT，一次搞定）</span>
+INSERT INTO sc (sno, tcNo, nscore, escore, score)
+SELECT s.sno, 'TC25190001', NULL, NULL, NULL
+FROM student s
+WHERE LEFT(s.sno, 8) = '25194101';
+
+<span class="cm">-- 换老师：先加新教师，再改开课表</span>
+INSERT INTO teacher (tno, tname, title, sex) VALUES ('110029', '李波', '讲师', '男');
+UPDATE tc SET tno = '110029' WHERE tcNo = 'TC25190001';
+
+<span class="cm">-- 陈潇潇本学期全部课程交给李波</span>
+UPDATE tc SET tno = '110029'
+WHERE tno = (SELECT tno FROM teacher WHERE tname = '陈潇潇')
+  AND term = '2026-2027-1';</code></pre>
+    <p class="sub">⚠️ MySQL 不允许在 UPDATE 的子查询里直接引用被更新的同一张表（会报 1093 错误）。上面最后一条如果报错，改成先用变量存 tno：<code>SET @t = (SELECT tno FROM teacher WHERE tname='陈潇潇'); UPDATE tc SET tno='110029' WHERE tno=@t AND term='2026-2027-1';</code></p>
+
+    <h2>7. 范式与候选码 <span class="tag must">综合题必考</span></h2>
+
+    <h3>7.1 四个范式，用人话讲</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:90px">范式</th><th>要求</th><th>违反的例子</th></tr></thead>
+      <tbody>
+        <tr><td>1NF</td><td>每个字段都是<b>不可再分的原子值</b>（不能一个格子里塞多个值）</td><td>电话 = "123,456"</td></tr>
+        <tr><td>2NF</td><td>1NF + <b>非主属性完全依赖候选码</b>（不能只依赖复合码的一部分）</td><td>选课表(学号,课号,课程名)，课程名只依赖课号 → 部分依赖</td></tr>
+        <tr><td>3NF</td><td>2NF + <b>非主属性不传递依赖</b>候选码</td><td>学生(学号,系名,系主任)，系主任依赖系名，系名依赖学号 → 传递</td></tr>
+        <tr><td>BCNF</td><td>所有函数依赖的<b>左边都包含候选码</b></td><td>仓库(仓库,物品,管理员)，管理员→仓库，左边不含候选码</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box tip">
+      <span class="t">✅ 判断三连问</span>
+      ① 有非原子值？ → 不是 1NF。<br>
+      ② 候选码是复合的，且存在只依赖其中一部分的属性？ → 不是 2NF。<br>
+      ③ 存在"A→B，B→C"且 B 不是候选码？ → 不是 3NF。<br>
+      ④ 有"A→B"但 A 不含候选码？ → 不是 BCNF。<br>
+      <b>另外记：3NF 一定 2NF，2NF 一定 1NF；BCNF 一定 3NF。</b>
+    </div>
+
+    <h3>7.2 求候选码的三步法</h3>
+    <ol>
+      <li>把属性分四类：只出现在左边（L 类）、只出现在右边（R 类）、两边都出现（LR 类）、都不出现（N 类）。</li>
+      <li><b>L 类和 N 类属性一定在候选码里</b>。</li>
+      <li>求这些属性的闭包：如果闭包 = 全部属性 U，就是候选码；否则从 LR 类里逐个加入再试。</li>
+    </ol>
+    <details class="qa">
+      <summary>例 7-1：R(A,B,C,D)，F = {A→B, B→C, A→D}。求候选码并判断范式。</summary>
+      <div class="a">
+        <p>L 类：A（只出现在左边）。R 类：C, D。LR 类：B。</p>
+        <p>A 的闭包：A⁺ = {A} ∪ {B} ∪ {C} ∪ {D} = ABCD = U。所以 <b>候选码是 A</b>。</p>
+        <p>主属性 A，非主属性 B、C、D。存在 A→B→C（B 不是候选码）→ <b>有传递依赖，只满足 2NF</b>。</p>
+        <p>分解到 3NF：R1(A,B,D)、R2(B,C)。</p>
+      </div>
+    </details>
+
+    <h2>8. ER 图 → 关系模式（综合题）</h2>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:180px">联系类型</th><th>转换规则</th></tr></thead>
+      <tbody>
+        <tr><td>1:1</td><td>可以合并到任一端，把另一端的码作为外键</td></tr>
+        <tr><td>1:n</td><td><b>在 n 端加外键</b>指向 1 端（不需要新表）</td></tr>
+        <tr><td>m:n</td><td><b>必须新建一张联系表</b>，主码 = 两端主码的组合，联系的属性放进去</td></tr>
+        <tr><td>三元联系</td><td>新建表，主码 = 三个实体主码的组合</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub">画 ER 图：矩形=实体，椭圆=属性，菱形=联系，主键属性加下划线。1:n 在菱形旁边标 1 和 n。<b>转换时别丢联系的属性</b>（比如"选修"上的成绩），这是最常见的扣分点。</p>
+
+    <h2>9. 事务、并发、索引（简答题四段话）</h2>
+
+    <h3>9.1 事务 ACID</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">四个特性</h4>
+        <ul style="margin:0" class="sub">
+          <li><b>原子性 A</b>：要么全做，要么全不做（undo 日志保证）</li>
+          <li><b>一致性 C</b>：从一个一致状态到另一个一致状态</li>
+          <li><b>隔离性 I</b>：并发事务互不干扰（锁 / MVCC 保证）</li>
+          <li><b>持久性 D</b>：提交后永久生效（redo 日志保证）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">并发三大问题</h4>
+        <ul style="margin:0" class="sub">
+          <li><b>丢失修改</b>：两个事务读同一数据，后写的覆盖前写的</li>
+          <li><b>不可重复读</b>：同一事务内两次读同一行结果不同</li>
+          <li><b>读"脏"数据</b>：读到了别人未提交的数据</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>9.2 四个隔离级别（必背表格）</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>隔离级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th></tr></thead>
+      <tbody>
+        <tr><td>READ UNCOMMITTED（读未提交）</td><td>会</td><td>会</td><td>会</td></tr>
+        <tr><td>READ COMMITTED（读已提交）</td><td>不会</td><td>会</td><td>会</td></tr>
+        <tr><td>REPEATABLE READ（可重复读）<b>MySQL 默认</b></td><td>不会</td><td>不会</td><td>会（MySQL 用间隙锁基本避免）</td></tr>
+        <tr><td>SERIALIZABLE（串行化）</td><td>不会</td><td>不会</td><td>不会</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>9.3 索引（简答必考"为什么快/为什么不建太多"）</h3>
+    <p><b>原理</b>：InnoDB 用 B+ 树，非叶结点只存键做索引，叶结点存数据并用链表相连，所以范围查询快、树高度低（千万级数据 3 层）。</p>
+    <p><b>优点</b>：加快 WHERE、JOIN、ORDER BY；<b>代价</b>：占空间、降低 INSERT/UPDATE 速度、维护成本。</p>
+    <p><b>失效场景</b>（考"为什么我建的索引用不上"）：在索引列上做运算或函数、隐式类型转换（字符串列传数字）、<code>LIKE '%x'</code> 前置通配、OR 中有列没索引、联合索引不满足最左前缀。</p>
+
+    <h3>9.4 视图</h3>
+    <p>视图是<b>虚表</b>，只存定义不存数据。作用：简化复杂查询、控制列级权限、提供逻辑独立性。<b>可更新视图</b>的限制：不能含聚合函数、DISTINCT、GROUP BY、UNION 等。</p>
+
+    <h2>10. 数据库题型套路</h2>
+    <div class="card">
+      <div class="check"><input type="checkbox" data-id="q1"><label><b>写查询题</b>：① 圈出要输出的列 ② 圈出涉及的表 ③ 画表间关系 ④ 先写 FROM+JOIN，再写 WHERE，最后补 SELECT 和 GROUP BY。</label></div>
+      <div class="check"><input type="checkbox" data-id="q2"><label><b>"每个/各"</b> → GROUP BY；<b>"超过/至少/大于"</b> → HAVING 或子查询。</label></div>
+      <div class="check"><input type="checkbox" data-id="q3"><label><b>范式题</b>：先求候选码（L/N 类必在码里），再找部分依赖、传递依赖，逐级判断。</label></div>
+      <div class="check"><input type="checkbox" data-id="q4"><label><b>ER 转换</b>：1:n 加外键，m:n 建新表，别漏联系属性。</label></div>
+      <div class="check"><input type="checkbox" data-id="q5"><label><b>简答题</b>：ACID 四句 + 隔离级别表 + 索引优缺点，背这三块覆盖 80%。</label></div>
+      <div class="progress-line"><span id="pbar-text"></span><span class="pbar"><i id="pbar-fill"></i></span></div>
+    </div>
+
+    <div class="box info">
+      <span class="t">📎 实验报告 40 道题的具体答案</span>
+      实验一（建表与数据编辑）→ <a href="labs.html#db1">实验一答案</a><br>
+      实验二（基本查询 20 题）→ <a href="labs.html#db2">实验二答案</a><br>
+      实验三（综合查询 20 题）→ <a href="labs.html#db3">实验三答案</a>
+    </div>
+
+  </main>
+</div>
+
+<div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>
+<footer>数据库原理与应用 · 期末救急讲义</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
