@@ -58,3 +58,23 @@ python build_mobile.py
 ```
 
 只依赖标准库，不需要 `pip install` 任何东西。
+## 位置
+
+`
+E:\期末救急\          ← 就是这一个文件夹，全部内容都在这
+`
+
+改文件只改这里的，别的地方的副本不算数。
+
+## 第一次发布的完整流程
+
+1. 注册 GitHub 账号：https://github.com/signup
+2. 建空仓库：https://github.com/new （名字 kaoshi，选 Public，三个勾都不要打）
+3. 双击 **首次发布.bat**，按提示输入用户名和仓库名
+4. 打开仓库的 Settings → Pages → Source 选 **GitHub Actions**
+
+网址：https://<用户名>.github.io/<仓库名>/mobile.html
+
+## 之后每次更新
+
+双击 **push.bat** 即可。
