@@ -1,24 +1,26 @@
-name: Build and Deploy
+name: Rebuild mobile.html
+
+# 只做一件事：把你改过的分科页面合并成手机单文件版，再提交回仓库。
+# 网站的发布由 Settings → Pages → Deploy from a branch（main / root）负责，
+# 不经过 Pages API，所以不会出现 Not Found 权限问题。
+
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: rebuild-mobile
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  rebuild:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # 防止自己提交触发自己
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -36,29 +38,20 @@ jobs:
           test -f mobile.html
           SIZE=$(stat -c%s mobile.html)
           echo "mobile.html = $SIZE 字节"
-          if [ "$SIZE" -lt 1000000 ]; then echo "体积异常，中止"; exit 1; fi
+          if [ "$SIZE" -lt 1000000 ]; then
+            echo "::error::体积异常（$SIZE），中止，不提交"
+            exit 1
+          fi
 
-      - name: 组装发布目录
+      - name: 有变化才提交回去
         run: |
-          mkdir -p _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_mob' \
-                    --exclude='_site' --exclude='build_mobile.py' \
-                    --exclude='build_phone.py' \
-                    --exclude='*.bat' --exclude='*.zip' ./ _site/
-          touch _site/.nojekyll
-          echo "---- 发布内容 ----"
-          ls -la _site | head -30
-
-      - name: 配置 Pages（不存在则自动创建）
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: 上传产物
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - name: 部署
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- mobile.html; then
+            echo "mobile.html 没有变化，跳过提交"
+          else
+            git add mobile.html
+            git commit -m "自动重建 mobile.html [skip ci]"
+            git push
+            echo "已提交新的 mobile.html"
+          fi
