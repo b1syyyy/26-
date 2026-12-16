@@ -81,9 +81,22 @@ def run(cmd, timeout=300):
         return False, "执行异常: %r" % (e,)
 
 
+def pull():
+    """先跟远端对齐（云端工作流可能刚自动提交过 mobile.html）"""
+    ok, out = run(["git", "pull", "--rebase", "--autostash", "origin", "main"], timeout=180)
+    if ok:
+        log("· 已与远端对齐")
+    else:
+        log("! 拉取未成功（不影响继续尝试）: " + out[-300:].replace("\n", " "))
+    return ok
+
+
 def deploy():
     """构建 + 提交 + 推送，返回 True 表示成功/无变化"""
     log("── 检测到改动，开始同步 ──")
+
+    # 0) 先同步远端，否则推送会被 reject
+    pull()
 
     # 1) 重建手机版
     ok, out = run([sys.executable, "build_mobile.py"], timeout=180)
@@ -111,15 +124,17 @@ def deploy():
         return False
     log("✓ 已提交: " + msg)
 
-    # 4) 推送
+    # 4) 推送（被拒就先拉再推一次）
     ok, out = run(["git", "push", "origin", "main"], timeout=180)
+    if not ok and ("rejected" in out or "fetch first" in out):
+        log("· 远端有新提交，先 rebase 再推")
+        pull()
+        ok, out = run(["git", "push", "origin", "main"], timeout=180)
     if not ok:
         log("✗ 推送失败（网络/代理？）: " + out[-600:])
         return False
     log("✓ 已推送 → 约 1 分钟后线上生效")
 
-    # 5) 清理云端自动提交带来的本地落后
-    run(["git", "pull", "--rebase", "--autostash", "origin", "main"], timeout=120)
     return True
 
 
