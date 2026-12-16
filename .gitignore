@@ -10,3 +10,7 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# 自动推送守护进程
+_auto_push.log
+_auto_push.pid
