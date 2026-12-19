@@ -4235,6 +4235,3056 @@ class Student implements Comparable&lt;Student&gt; {
       ⑤ C→Java 语法对照（struct→class、指针→引用、malloc→new）
     </div>
 
+  <h2>14. 蜂考系统课 · 讲义原题（考点表 + 全部题目 + 官方答案）</h2>
+<p class="sub">这一节把《蜂考 · 数据结构系统课（12.5 小时）》192 页讲义里的<b>考点权重表</b>和<b>全部原题</b>原样搬了过来 —— 考点、占分、星级、题型都是蜂考自己标的，题目的<b>选项和答案是 OCR 从原书还原的</b>，不是我编的。<br>用法：<b>先看每课时的考点表</b>（★越多越该背），再看题。<b>正文内嵌的题都有官方答案</b>，可以纯自测；<b>每课时末尾的「练习题」原书答案要扫码</b>，纸上就是空的，所以只能用来自测。</p>
+<h3>课时一 · 数据结构的基本概念和算法 <span class="tag must">2 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.数据结构的基本概念</td><td>2～3</td><td>★★</td><td>选择、填空</td></tr>
+<tr><td>2.算法</td><td>2～5</td><td>★★★</td><td>选择、填空</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　数据的逻辑结构从形式上可以用三元组(D,R)表示，其中R是（）的有限集。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 算法</li>
+<li><b>B.</b> 数据元素</li>
+<li><b>C.</b> 数据线</li>
+<li><b>D.</b> 数据关系</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题2　可以表示数据的最小的单位是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 元素</li>
+<li><b>B.</b> 节点</li>
+<li><b>C.</b> 数据类型</li>
+<li><b>D.</b> 数据项</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题3　数据的不可分割的基本单位是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 元素</li>
+<li><b>B.</b> 结点</li>
+<li><b>C.</b> 数据类型</li>
+<li><b>D.</b> 数据项</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题4　下列数据中，（）是非线性数据结构。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 栈</li>
+<li><b>B.</b> 队列</li>
+<li><b>C.</b> 完全二叉树</li>
+<li><b>D.</b> 串</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题5　常用的两种存储结构是</summary><div class="a">
+<p><b>答案：</b>顺序存储和链式存储2.算法</p>
+</div></details>
+<details class="qa"><summary>题1　通常是以算法执行所耗费的和所占用的来判断一个算法的优劣。</summary><div class="a">
+<p><b>答案：</b>时间、空间</p>
+</div></details>
+<details class="qa"><summary>题2　什么是算法？算法的5个特性是什么？试分别简述</summary><div class="a">
+<p><b>答案：</b>算法是指对特定问题求解步骤的一种描述特征：（1）有穷性：算法是由若干条指令组成的有穷序列，总是在执行若干次后结束，不可能永不停止。</p>
+</div></details>
+<details class="qa"><summary>题3　下面算法的时间复杂度为（int algorithm (int n)int t=l;while(t&lt;=n)t=t*2;return t;</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> O(log2n)</li>
+<li><b>B.</b> O(2n)</li>
+<li><b>C.</b> O(n?)</li>
+<li><b>D.</b> (n)</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<h4>课时一 练习题（5 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　执行下面程序段时，执行S语句的次数为（）。for(int i=l; i&lt;=n; i++)for(int j=l; j&lt;=n; j++)S;</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n?</li>
+<li><b>B.</b> n² /2</li>
+<li><b>C.</b> n(n +1)</li>
+<li><b>D.</b> n(n +1)/2</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　算法是指令的有限序列，其中每一条指令表示一个或多个操作。下列（）不属于算法的五个特性之一。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 有一或多个输出</li>
+<li><b>B.</b> 有零或多个输入</li>
+<li><b>C.</b> 有穷性</li>
+<li><b>D.</b> 通俗易懂性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　在数据结构中，从逻辑上可以把数据结构分为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 动态结构和静态结构</li>
+<li><b>B.</b> 动态结构和静态结构</li>
+<li><b>C.</b> 线性结构和非线性结构</li>
+<li><b>D.</b> 内部结构和外部结构</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　线性表的顺序存储结构是一种（）的存储结构，线性表的链式存储结构是一种（）的存储结构。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 随机存取</li>
+<li><b>B.</b> 顺序存取</li>
+<li><b>C.</b> 索引存取</li>
+<li><b>D.</b> HASH存取</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　算法分析的目的是（），算法分析的两个主要方面是（①A.找出数据结构的合理性</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>B.</b> 研究算法中的输入和输出的关系</li>
+<li><b>C.</b> 分析算法的效率以求改进</li>
+<li><b>D.</b> 分析算法的易懂性和文档性</li>
+</ul>
+</div></details>
+<h3>课时二 · 线性表的顺序表示和实现 <span class="tag must">2 考点 · 5 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.线性表的类型定义</td><td>0～3</td><td>★★★</td><td>选择、填空</td></tr>
+<tr><td>2.线性表的顺序表示和实现</td><td>10 ～15</td><td>★★★★</td><td>填空、程序设计</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　线性表的两种存储结构为表。</summary><div class="a">
+<p><b>答案：</b>顺序；链</p>
+</div></details>
+<details class="qa"><summary>题2　线性表是具有n个（）的有限序列(n&gt;）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 表元素</li>
+<li><b>B.</b> 字符</li>
+<li><b>C.</b> 数据元素</li>
+<li><b>D.</b> 数据项</li>
+</ul>
+<p><b>答案：</b>C2.线性表的顺序表示和实现</p>
+</div></details>
+<details class="qa"><summary>题1　如果一个顺序表中第1个元素的存储地址为1000，每个元素占4个地址单元，那么第6个元素的存储地址应是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1020</li>
+<li><b>B.</b> 1010</li>
+<li><b>C.</b> 1016</li>
+<li><b>D.</b> 1024</li>
+</ul>
+<p><b>答案：</b>A解析：利用计算存储地址的公式计算为0z0l=(-9)×+ 000 :(-!)*+(I)0=(1)0T</p>
+</div></details>
+<details class="qa"><summary>题2　当需要随机查找线性表的元素时，宜采用（）作存储结构。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 双向链表</li>
+<li><b>B.</b> 循环链表</li>
+<li><b>C.</b> 顺序表</li>
+<li><b>D.</b> 单链表</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题1　在一个长度为n的顺序表中，在第i个元素(1≤i≤n十1)之前插入一个新元素时须向后移动（）个元素。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n-i</li>
+<li><b>B.</b> n-i＋l</li>
+<li><b>C.</b> n-i-l</li>
+<li><b>D.</b> i</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<h4>课时二 练习题（7 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　下面哪个不是线性表的特性（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 除第一个元素外，每个元素都有前驱。</li>
+<li><b>B.</b> 除最后一个元素外，每个元素都有后继。</li>
+<li><b>C.</b> 线性表是数据的有限序列</li>
+<li><b>D.</b> 线性表的长度为n，并且n不等于0。</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　下面关于线性表的叙述中，错误的是哪个？（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 线性表采用顺序存储，必需占用一片持续的存储单元</li>
+<li><b>B.</b> 线性表采用顺序存储，便于进行插入和删除操作。</li>
+<li><b>C.</b> 线性表采用链接存储，没必要占用一片持续的存储单元</li>
+<li><b>D.</b> 线性表采用链接存储，便于插入和删除操作。</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　若某线性表最常常利用的操作是存取任一指定序号的元素和在最后进行插入和删除运算，则利用（）存储方式最节省时间。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 顺序表</li>
+<li><b>B.</b> 双链表</li>
+<li><b>C.</b> 带头结点的双循环链表</li>
+<li><b>D.</b> 单循环链表</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　对于顺序存储的线性表，访问结点和增加、删除结点的时间复杂度为（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> O(n),O(n)</li>
+<li><b>B.</b> O(n),O(1)</li>
+<li><b>C.</b> 0(1),0(n)</li>
+<li><b>D.</b> 0(1),0(1)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　线性表的静态链表存储结构与顺序存储结构相比优点是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 所有的操作算法实现简单</li>
+<li><b>B.</b> 便于随机存储</li>
+<li><b>C.</b> 便于插入和删除</li>
+<li><b>D.</b> 便于利用零散的存储器空间</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　若长度为n的线性表采用顺序存储结构，在其第i个位置插入一个新元素算法的时间复杂度为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> O(log2n)</li>
+<li><b>B.</b> 0(1)</li>
+<li><b>C.</b> O(n)</li>
+<li><b>D.</b> 0(n²)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　假设有两个按元素值非递增有序排列的线性表LA 和LB，请编写算法将LA表和LB表合并成一个按元素值非递增有序排列的线性表LC。假设线性表的存储结构描述如下：#define LIST INIT SIZE 1O0#define LISTINCREMENT 1Otypedef structElemType*elem;//存储空间基址int length;//当前长度int listsize;//当前分配的存储容量以一数据元素存储长度为单位+ SqList;请使用类C写出实现算法的函数，并加以适当的注解。13</summary><div class="a">
+</div></details>
+<h3>课时三 · 线性表的链式表示和实现 <span class="tag must">3 考点 · 5 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.单链表</td><td>6～8</td><td>必考</td><td>选择、程序设计</td></tr>
+<tr><td>2.双向链表</td><td>5～8</td><td>★★★★★</td><td>选择、填空</td></tr>
+<tr><td>3.循环链表</td><td>5～8</td><td>★★★★★</td><td>选择</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　若线性表采用链式存储，则表中各元素的存储地址（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 必须是连续的</li>
+<li><b>B.</b> 部分地址是连续的</li>
+<li><b>C.</b> 一定是不连续的</li>
+<li><b>D.</b> 不一定是连续的</li>
+</ul>
+<p><b>答案：</b>D。14</p>
+</div></details>
+<details class="qa"><summary>题2　在一个单链表中，已知q结点是p结点的前驱结点，若在q和p之间插入S结点则执行（）s=ixau&lt;-d'ixau&lt;-d =ixau&lt;- s':d = ixau&lt; sxau&lt;-s= ixau&lt;-d ':d =ixau&lt;- ss=ixau&lt;- b '</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>D.</b> p - &gt; next = s;s - &gt; next =q;</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题3　从一个具有n个结点的单链表中查找其值等于x结点时，在查找成功的情况下，需平均比较个结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> n/2</li>
+<li><b>C.</b> (n - 1)/2</li>
+<li><b>D.</b> (n +1)/2</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题1　在双向链表存储结构中，删除p所指的结点时须修改指针（ixau&lt;d = iau&lt;-od &lt;-dod&lt;-d =od&lt; ixau&lt;-dd =od ix&lt;-dsxau&lt;-ixa&lt;d = ixau&lt;- dod &lt;-od -d =od &lt;- did = x&lt;od&lt;-dmod-od&lt;d =xa&lt;dixa&lt;-ixa&lt;-d =od&lt;-d</summary><div class="a">
+<p><b>答案：</b>A193．循环链表单链表中，只能向后，不能向前。如果从当前节点开始，无法访问该节点前面的节点，而最后一个节点的指针指向头节点，形成一个环，就可以从任何一个节点出发，访问所有的节点，这就是循环链表。循环链表和普通链表的区别就是最后一个节点的后继指向了头节点。头指针Lan1p图3单项循环链表</p>
+</div></details>
+<details class="qa"><summary>题1　假设用循环单链表实现队列，若队列非空，且队尾指针为R，则将新结点S加入队列时，需执行下面语句：; R=S</summary><div class="a">
+<p><b>答案：</b>S－&gt; next =R－&gt; nextR-&gt;next =S20</p>
+</div></details>
+<h4>课时三 练习题（7 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　在双向链表存储结构中，删除p所指的结点时须修改指针（)。ixa&lt;-d =ix&lt;-od-d d-d =od&lt;-ixa&lt;-dd = od  ixa&lt;- d xa&lt;- xa&lt;-d = ia&lt;- d'd&lt;od&lt;d =od&lt;-dd=ix&lt;-od&lt;-dd-od-d =ixa&lt;-dxa-ixa-d =od-d</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　在双向循环链表中，在p指针所指的结点后插入q所指向的新结点，其修改指针的操作是（）。:b= ixau&lt;- b:b= od&lt;ixau&lt;-d:d = od&lt; b:b= ixau&lt;- dd =momd&lt;- b:b=omd&lt;-ixau&lt;-d:b= ixau&lt;- d'q一&gt;next = p一&gt;next;b=omd&lt;- ixa&lt;dixau&lt;- d = ixa&lt;- b:d = od&lt;- b'p 一&gt;next = q;:b= ixau&lt;-d:b= ixa&lt; d:d = omd&lt;- b:xau&lt; d = ixau&lt;- b</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　以下说法错误的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 对循环链表来说，从表中任一结点出发都能通过前后移操作扫描整个循环链</li>
+<li><b>B.</b> 对单链表来说，只有从头结点开始才能扫描表中全部结点</li>
+<li><b>C.</b> 双链表的特点是找结点的前趋和后继都很容易</li>
+<li><b>D.</b> 对双链中来说，结点*p存储位置既存放在其前趋结点的后继指针域中，也</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　以下说法错误的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 求表长、定位这两种运算在采用顺序存储结构时实现的效率不比采用链式</li>
+<li><b>B.</b> 序存储的线性表可以随机存取</li>
+<li><b>C.</b> 由于顺序存储要求连续的存储区域，所以在存储管理上不够灵活</li>
+<li><b>D.</b> 线性表的链式存储结构优于顺序存储结构</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　单链表中中删除值为x的结点</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　．单链表中实现单链表的逆转</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　单链表中实现将两个已排序的单链表归并成一个链表（值可重复）22</summary><div class="a">
+</div></details>
+<h3>课时四 · 线性表的应用 <span class="tag must">0 考点 · 1 题</span></h3>
+<details class="qa"><summary>题1　将两个有序（非递减）顺序表Lα和Lb合并为一个新的有序（非递减）顺序表。</summary><div class="a">
+<p><b>答案：</b>void MergeSqlist(SqList La,SqList Lb,SgList &amp;LC)// 有序顺序表的合并//已知有序顺序表La 和Lb 的元素按值非递减排列//La 和 Lb 合并得到新的有序顺序表 Lc，Lc 的元素也按值非递减排列int i,j,k;i-j-k=0;Lc.length=La.length+Lb.length;//新表长度为待合并两表的长度之和Lc.elem=new int[Lc.length];//为合并后的新表分配一段空间while (i&lt;La.length&amp;&amp;j&lt;Lb.length)//两个表都非空if(La.elem[i]&lt;=Lb.elem[i])//依次取出两表中较小值放入 Lc 表中Lc.elem[k++]=La.elem[i++];elseLc.elem[k++]=Lb.elem[j++];while(i&lt;La.length)//La 有剩余，依次将 La 的剩余元素放入 Lc 表的尾部Lc.elem[k++]=La.elem[i++];while(j&lt;Lb.length)//Lb 有剩余，依次将 Lb 的剩余元素放入 Lc 表的尾部Lc.elem[k++]=Lb.elem[j++];23</p>
+</div></details>
+<h4>课时四 练习题（4 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　给定一个带表头结点的单链表A分解为两个带头结点的单链表A和B，使得A表中含有原表中序号为奇数的元素，而B表中含有原表中序号为偶数的元素，且保持其相对顺序不变</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　．设计一个递归算法，删除不带头结点的单链表L中所有值为x的结点（统计值等于x 的数目）intCountX(Lnode ＊ HL,ElemType x)</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　有一个带头结点的单链表L，设计一个算法使其元素递增有序</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　给定两个单链表，编写算法找出两个链表的公共结点28</summary><div class="a">
+</div></details>
+<h3>课时五 · （原书此节无独立标题） <span class="tag must">2 考点 · 10 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.顺序栈的定义和操作</td><td>6 ～10</td><td>必考</td><td>选择、填空</td></tr>
+<tr><td>2.链栈的定义和操作</td><td>4～6</td><td>必考</td><td>选择、填空</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　一个栈的入栈顺序是a,b,c,d,e，则栈的不可能的出栈顺序是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> abcde</li>
+<li><b>B.</b> decba</li>
+<li><b>C.</b> edcba</li>
+<li><b>D.</b> dceab</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题2　一个栈的输入序列为ABCD，则可能的出栈序列不包括（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> ABCD</li>
+<li><b>B.</b> DCBA</li>
+<li><b>C.</b> ACBD</li>
+<li><b>D.</b> DABC</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题3　一个栈的入栈序列是1,2,3,4,5，则栈的不可能输出序列是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 43512</li>
+<li><b>B.</b> 54321</li>
+<li><b>C.</b> 45321</li>
+<li><b>D.</b> 12345</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题4　下面程序段的功能实现数据x进栈，要求在下划线处填上正确语句。Typedef struct (int S[100];int top;} SqStack;Void push(SaStack&amp;stack,int x)if(stack.top==m-1)printf(°overflow');else?</summary><div class="a">
+<p><b>答案：</b>* stack.top = X;stack.top ＋ +;</p>
+</div></details>
+<details class="qa"><summary>题5　用S表示入栈操作，X表示出栈操作，若元素入栈顺序为1234，为了得到1324出栈顺序，相应的S和X操作串为</summary><div class="a">
+<p><b>答案：</b>SXSSXXSX31</p>
+</div></details>
+<details class="qa"><summary>题6　依次读入数据元素序列(a,b,c,d,e,f,g}进栈，每进一个元素，机器可要求下一个元素进栈或出栈，如此进行，则栈空时弹出的元素构成的序列可能是以下哪个序列？（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> (d,e,c,f,b,g,a)</li>
+<li><b>B.</b> (f,e,g,d,a,c,b)</li>
+<li><b>C.</b> (e,f,d,g,b,c,a)</li>
+<li><b>D.</b> (c,d,a,e,b,g)</li>
+</ul>
+<p><b>答案：</b>A32</p>
+</div></details>
+<details class="qa"><summary>题1　设用链表作为栈的存储结构则退栈操作（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 必须判别栈是否为满</li>
+<li><b>B.</b> 必须判别栈是否为空</li>
+<li><b>C.</b> 判别栈元素的类型</li>
+<li><b>D.</b> 对栈不作任何判别</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题2　在一个栈顶指针为S的链栈中插入一个P所指节点时，则插入时修改链的语句序列是：1），2)</summary><div class="a">
+<p><b>答案：</b>p－&gt;next= s;s=p</p>
+</div></details>
+<details class="qa"><summary>题3　设有一空栈，现有输入序列1，2，3，4，5，经过push，push，pop，push，pop，push，push后，输出序列是</summary><div class="a">
+<p><b>答案：</b>2,336</p>
+</div></details>
+<details class="qa"><summary>题4　该算法被调用后得到的输出结果为:VoidAE(Stack &amp;s)(Init Stack(s);Push (s,3);Push (s,4);int x=Pop(s)+2*Pop(s);Push (s,x);int i,a[5]={1,5,8,12,15];for(i=0;i&lt;5;i++)Push(s,2*a[i]);While(!StackEmpty(s))Cout&lt;&lt;Pop(s)&lt;&lt; " ;</summary><div class="a">
+<p><b>答案：</b>30 24　16 10 2 1037</p>
+</div></details>
+<h4>课时五 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　一个栈的输入序列为：a,b,c,d,e，则栈的不可能输出的序列是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> a,b,c,d,e</li>
+<li><b>B.</b> d,e,c,b,a</li>
+<li><b>C.</b> d,c,e,a,b</li>
+<li><b>D.</b> e,d,c,b,a</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　一个栈的输入序列为：1,2,3,4，则栈的不可能输出的序列是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1243</li>
+<li><b>B.</b> 2134</li>
+<li><b>C.</b> 1432</li>
+<li><b>D.</b> 4312</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　一个顺序栈S，其栈顶指针为top，则将元素e入栈的操作是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> *S-&gt;top=e;S&gt;top ++</li>
+<li><b>C.</b> *S-&gt;top =e;</li>
+<li><b>D.</b> S-&gt;top =e;</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　将递归算法转换成对应的非递归算法时，通常需要使用（）来保存中间结果。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 队列</li>
+<li><b>B.</b> 栈</li>
+<li><b>C.</b> 链表</li>
+<li><b>D.</b> 树</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　栈的插入和删除操作在（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 栈底</li>
+<li><b>B.</b> 栈顶</li>
+<li><b>C.</b> 任意位置</li>
+<li><b>D.</b> 指定位置</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　五节车厢以编号1,2,4,3,5顺序进入铁路调度站（栈）可以得到（）的编组。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3,4,5,1,2</li>
+<li><b>B.</b> 2,4,1,3,5</li>
+<li><b>C.</b> 3,5,4,2,1</li>
+<li><b>D.</b> 1,3,5,2,4</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　判定一个顺序栈S（栈空间大小为n）为空的条件是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> S-&gt; top ==0</li>
+<li><b>B.</b> S- &gt; top! = 0</li>
+<li><b>C.</b> S-&gt; top = =n</li>
+<li><b>D.</b> S- &gt; top! = n</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　正常情况下，删除非空的顺序存储结构的堆栈的栈顶元素，栈顶指针top的变化是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> top 不变</li>
+<li><b>B.</b> top = 0</li>
+<li><b>C.</b> top = top + 1</li>
+<li><b>D.</b> top = top - 1</li>
+</ul>
+</div></details>
+<h3>课时六 · 队列 <span class="tag must">3 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.顺序队列的定义和操作</td><td>0～3</td><td>★★★★★</td><td>选择</td></tr>
+<tr><td>2.循环队列的定义和操作</td><td>3～6</td><td>必考</td><td>选择、填空</td></tr>
+<tr><td>3.链队列的定义和操作</td><td>0～3</td><td>★★★★★</td><td>选择</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　队列也是一种操作受限的线性表，他与栈不同的是，队列中所有的插入操作均限制在表的一端进行，而所有的删除操作都限制在表的另一端进行，允许，队列具有插入的一端称为，允许删除的一端称为特点。</summary><div class="a">
+<p><b>答案：</b>队尾、队头、先进先出</p>
+</div></details>
+<details class="qa"><summary>题2　设一个队列的入队顺序为1,2,3,4，则出队顺序为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4321</li>
+<li><b>B.</b> 2341</li>
+<li><b>C.</b> 1234</li>
+<li><b>D.</b> 2134</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题3　简述栈和队列的异同点。</summary><div class="a">
+<p><b>答案：</b>相同点：都是线性表不同点：区别在于不同的读写方式，队列：按先进先出原则，出队入队操作发生在存储区的两端 堆栈：按后进先出原则，进栈出栈操作发生在存储区同一端。39</p>
+</div></details>
+<details class="qa"><summary>题4　一个队列的入队序列是α,b,c,d，则队列的输出序列是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> a,b,c,d</li>
+<li><b>B.</b> a,d,c,b</li>
+<li><b>C.</b> c,b,d,a</li>
+<li><b>D.</b> d,c,b,a</li>
+</ul>
+<p><b>答案：</b>A402．循环队列的定义和操作</p>
+</div></details>
+<details class="qa"><summary>题2　循环队列Q的数据元素值存放在长度为㎡的数组中，且此数组最多只能存放m一l个数据元素。已知兴尾指针分别是Qfront和Q.rear，则判断Q为满队列的条件是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> Q.front = = Q.rear</li>
+<li><b>B.</b> Q.front = = (Q.rear + 1)%m</li>
+<li><b>C.</b> Q.front! = Q.rear</li>
+<li><b>D.</b> Q.front! =(Q.rear + 1)%m</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题3　栈和队列的共同点是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 都是先进先出</li>
+<li><b>B.</b> 都是先进后出</li>
+<li><b>C.</b> 只允许在端点处插入和删除元素</li>
+<li><b>D.</b> 没有共同点</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题4　假设为循环队列分配的向量空间为Q[20］（下标从0开始），若队列的长度和队头指针值分别为13和17，则当前队尾指针的值为</summary><div class="a">
+<p><b>答案：</b>10解析：（队尾-队头 ＋ maxsize）%max= 队长(x -17 + 20)%20 =13x=10443．链队列的定义和操作顺序队列是分配一段连续的空间，用两个整型下标front和rear分别指向队头和队尾。而链队列类似一个单链表，需要两个指针front 和rear分别指向队头和队尾。从队头出队，从队尾入队，为了出队时删除元素方便，可以增加一个头节点。</p>
+</div></details>
+<details class="qa"><summary>题1　在一个链队列中，假定,front和rear分别为队首指针和队尾指针，则删除一个结点的操作为（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> front = front → next</li>
+<li><b>B.</b> rear = rear → next</li>
+<li><b>C.</b> rear = front → next</li>
+<li><b>D.</b> front = rear → next</li>
+</ul>
+<p><b>答案：</b>A46</p>
+</div></details>
+<h4>课时六 练习题（10 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　判断一个循环队列O（最多n个元素）为满的条件是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> Q-&gt;rear ==Q&gt; front</li>
+<li><b>B.</b> Q-&gt; rear ==Q-&gt; front +1</li>
+<li><b>C.</b> Q- &gt; front = =(Q-&gt; rear +1)%n</li>
+<li><b>D.</b> Q - &gt; front = =(Q- &gt; rear -1)%n</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　若用一个大小为6 的数组来实现循环队列，且当rear和 front 的值分别为，3。当从队列中删除一个元素，再加入两个元素后，rear和front的值分别为（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1和5</li>
+<li><b>B.</b> 2和4</li>
+<li><b>C.</b> 4和2</li>
+<li><b>D.</b> 5和 1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　．队列的插入操作是在（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 队尾</li>
+<li><b>B.</b> 队头</li>
+<li><b>C.</b> 队列任意位置</li>
+<li><b>D.</b> 队头元素后</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　循环队列的队头和队尾指针分别为front和rear，则判断循环队列为空的条件是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> front = = rear</li>
+<li><b>B.</b> front = = 0</li>
+<li><b>C.</b> rear = = 0</li>
+<li><b>D.</b> front = rear + 1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　在一个链队列中，front 和rear分别为头指针和尾指针，则插入一个结点s的操作为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> front = front - &gt; next</li>
+<li><b>B.</b> s - &gt; next = rear;rear= s</li>
+<li><b>C.</b> rear - &gt; next = s;rear = s</li>
+<li><b>D.</b> s - &gt; next = front;front = s</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　一个队列的入队序列是1,2,3,4，则队列的出队序列是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1,2,3,4</li>
+<li><b>B.</b> 4,3,2,1</li>
+<li><b>C.</b> 1,4,3,2</li>
+<li><b>D.</b> 3,4,1,2</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　依次在初始为空的队列中插入元素a,b,c,d 以后，紧接着做了两次删除操作，此时的队头元素是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> a</li>
+<li><b>B.</b> b</li>
+<li><b>C.</b> c</li>
+<li><b>D.</b> d</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　判断一个循环队列Q（空间大小为M）为空的条件是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> Q-&gt; front ==Q-&gt; rear</li>
+<li><b>C.</b> Q-&gt; front +l=Q-&gt;rear</li>
+<li><b>D.</b> Q-&gt;rear+l=Q-&gt; front</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　阅读算法f2，并回答下列问题：（1）设队列Q=（1，3，5，2，4，6）。写出执行算法f2后的队列Q;（2）简述算法f2 的功能。voidf2(Queue *Q)DataTypee;if (!QueueEmpty(Q))e=DeQueue(Q);f2(Q);EnQueue(Q,e);</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题10　假设以带头结点的循环链表表示队列，并且只设一个指针指向队尾结点，但不设头指针，请写出相应的入队列算法（用函数实现）。48</summary><div class="a">
+</div></details>
+<h3>课时七 · 栈和队列的应用 <span class="tag must">0 考点 · 4 题</span></h3>
+<details class="qa"><summary>题1　中缀算法(3＋ 4X)－2Y/3 对应的后缀算式为</summary><div class="a">
+<p><b>答案：</b>34X＊ ＋2Y＊ 3／－</p>
+</div></details>
+<details class="qa"><summary>题2　表达式f＋(α＋b)/(d－e）＊ 2对应的后缀表达式是</summary><div class="a">
+<p><b>答案：</b>fab 十de一/2 ＊ ＋</p>
+</div></details>
+<details class="qa"><summary>题3　表达式α＊（b＋c)一d的后缀表达式是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> abcd + -</li>
+<li><b>B.</b> abc * ＋d -</li>
+<li><b>C.</b> abc + * d -</li>
+<li><b>D.</b> - + * abcd</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题4　已知一算术表达式的中缀形式为A十B ＊ C一D/E，后缀形式为ABC ＊ 十DE/一，其前缀形式为</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> - A + B * C/DE</li>
+<li><b>B.</b> - A + B * CD/E</li>
+<li><b>C.</b> - + * ABCIDE</li>
+<li><b>D.</b> - ＋ A * BCIDE</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<h4>课时七 练习题（6 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　设计一个判别表达式中括号是否配对的算法，采用（）数据结构最佳。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 顺序表</li>
+<li><b>B.</b> 链表</li>
+<li><b>C.</b> 队列</li>
+<li><b>D.</b> 栈</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　表达式a＊（b十c）一d 的后缀表达式是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> abcd + -</li>
+<li><b>B.</b> abc +* d -</li>
+<li><b>C.</b> abc * + d -</li>
+<li><b>D.</b> -＋ * abcd</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　有算术表达式((a＋b)一c/(d＋e)＋f）＊（g ＋h)，其前缀和后缀表达式分别为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> *＋一＋ab/c＋def+gh、 ab ＋ cde＋/-f＋gh ＋*</li>
+<li><b>B.</b> *＋一ab ＋ /c ＋def+＋gh、 ab ＋cde＋/-f＋ gh ＋*</li>
+<li><b>C.</b> *＋一＋ ablc ＋ def+ gh、 ab ＋ cde ＋/-＋ fgh ＋*</li>
+<li><b>D.</b> *＋一＋ablc +edf＋gh、a＋bcde＋/-f＋gh ＋*</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　表达式α＊（b十c)一d的后缀表达形式为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> abcd * +-</li>
+<li><b>B.</b> abc ＋* d -</li>
+<li><b>C.</b> abc * + d -</li>
+<li><b>D.</b> -＋ * abcd</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　递归过程或函数调用时，处理参数及返回地址，要用一种称为（）的数。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 队列</li>
+<li><b>B.</b> 多维数组</li>
+<li><b>C.</b> 栈</li>
+<li><b>D.</b> 线性表</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　写出下列中缀表达式的后缀形式：(1)A＊B＊C(2） -A＋B－C＋D(3） A*-B＋C(4）(A＋B)*D＋E/(F＋A *D)+C（5）A&amp;&amp;BI!（E&gt;F）[注：按C＋＋的优先级}(6) !(A&amp;&amp;! ((B&lt;C)II(C &gt; D)))I(C&lt; E)53</summary><div class="a">
+</div></details>
+<h3>课时八 · 串的定义和基本操作 <span class="tag must">3 考点 · 4 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.串的定义</td><td>0～2</td><td>★★★★</td><td>选择、填空、判断</td></tr>
+<tr><td>2.串的存储方式</td><td>0～3</td><td>★★★★</td><td>填空、填空、判断</td></tr>
+<tr><td>3.串的基本操作</td><td>0～3</td><td>★★★★★</td><td>选择、填空、判断</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　下面关于串的叙述中,是不正确的。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 空串是由空格构成的串</li>
+<li><b>B.</b> 串是字符的有限序列</li>
+<li><b>C.</b> 模式匹配是串的一种重要运算</li>
+<li><b>D.</b> 串既可以采用顺序存储，也可以采用链式存储</li>
+</ul>
+<p><b>答案：</b>A解析：长度为零的串，即“”，叫空串；而空格组成的串叫空格串。</p>
+</div></details>
+<details class="qa"><summary>题2　若串S='software'，其子串的数目是</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 8</li>
+<li><b>B.</b> 37</li>
+<li><b>C.</b> 36</li>
+<li><b>D.</b> 9</li>
+</ul>
+<p><b>答案：</b>B解析：子串：n(n＋1)/2 ＋1非空子串：n(n＋1)/2非空真子串n(n十1)/2一l</p>
+</div></details>
+<details class="qa"><summary>题3　串的长度是指（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 串中所含不同字母的个数</li>
+<li><b>B.</b> 串中所含字符的个数</li>
+<li><b>C.</b> 串中所含不同字符的个数</li>
+<li><b>D.</b> 串中所含非空格字符的个数</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题4　两个串相等必有串长度相等且</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 串的各位置字符任意</li>
+<li><b>B.</b> 串中各位置字符均对应相等</li>
+<li><b>C.</b> 两个串含有相同的字符</li>
+<li><b>D.</b> 两个所含字符任意</li>
+</ul>
+<p><b>答案：</b>B58</p>
+</div></details>
+<h4>课时八 练习题（13 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　串是每个结点仅由一个字符组成的</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　在串中，SubString（“student",5,O）的结果是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　假设S=“abcaabcaaabca”，T=“bca"，V=“x"，Replace(S,T,V)结果是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　在串中，对于StrCompare(S,T)基本操作，若S&lt;T，返回值</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　在串顺序存储结构中，实现串操作的原操作为</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　．串与线性表在逻辑结构上极为相似，区别仅在于；在基本操作上差别很大，线性表的基本操作大多数以单个元素作为操作对象，而串的基本操作通常以串的整体作为操作对象。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　两个串相等的充分必要条件是8．空串是指_，空格串是指</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题9　空串是由空白字符组成的串。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题10　串的定长顺序结构是用一组地址连续的存储单元存储串值的字符序列，按照预定义的大小，为每个定义的串变量分配一个固定长度的存储区。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题11　．串的堆分配存储表示是用一组地址连续的存储单元存储串值的字符序列，但它们的存储空间是在程序执行过程中动态分配得到的</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题12　串中 StrInsert(S,pos,T)基本操作是最小的操作子集。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题13　串是由有限个字符构成的连续序列，串长度为串中字符的个数，子串是主中字符构成的有限序列。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题14　如果一个串中的所有字符均在另一串中出现，那么则说明前者是后者的子串。59</summary><div class="a">
+</div></details>
+<h3>课时九 · 串的模式匹配算法 <span class="tag must">1 考点 · 3 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.串的模式匹配算法</td><td>0～4</td><td>★★★★★</td><td>选择、填空、判断</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　设字符串 S1"ABCDEFG"，S2 ="PORST"，则运算：S一</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> BCDEF</li>
+<li><b>B.</b> BCDEFG</li>
+<li><b>C.</b> BCDPORST</li>
+<li><b>D.</b> BCDEFEF</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题2　已知串S'aaab'，其Next数组值为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 0123</li>
+<li><b>B.</b> 0113</li>
+<li><b>C.</b> 0111</li>
+<li><b>D.</b> 0121</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题3　串"ababaaababaa"的next数组为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 011234223456</li>
+<li><b>B.</b> 011121111212</li>
+<li><b>C.</b> 011345678999</li>
+<li><b>D.</b> 012301232234</li>
+</ul>
+<p><b>答案：</b>A64</p>
+</div></details>
+<h4>课时九 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　下面关于串的叙述中，正确的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 串是一种特殊的线性表</li>
+<li><b>B.</b> 串中元素只能是字母</li>
+<li><b>C.</b> 空串就是空白串</li>
+<li><b>D.</b> 串的长度必须大于零</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　两个字符串相等的条件是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 串的长度相等</li>
+<li><b>B.</b> 含有相同的字符集</li>
+<li><b>C.</b> 都是非空串</li>
+<li><b>D.</b> 两个串的长度相等且对应位置的字符相同</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　若串str =“Software”，其子串的个数是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 8</li>
+<li><b>B.</b> 9</li>
+<li><b>C.</b> 36</li>
+<li><b>D.</b> 37</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　串采用节点大小为1的链表作为其存储结构，是指（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 链表的长度为1</li>
+<li><b>B.</b> 链表中只存放一个字符</li>
+<li><b>C.</b> 链表中每个节点的数据域中只存放一个字符</li>
+<li><b>D.</b> 以上都不对</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　对于一个链串S，查找第一个字符值为x的算法的时间复杂度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 0(1)</li>
+<li><b>B.</b> O(n)</li>
+<li><b>C.</b> O(n)</li>
+<li><b>D.</b> 以上都不对</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　设有两个串p和q，其中q是p的子串，则求q在p中首次出现位置的算法称为（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 求子串</li>
+<li><b>B.</b> 串联接</li>
+<li><b>C.</b> 模式匹配</li>
+<li><b>D.</b> 求串长</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　在串的简单模式匹配中，当模式串位i与目标串位i比较时，两字符不相等,则i的位移方式是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> i+ +</li>
+<li><b>B.</b> i=j＋l</li>
+<li><b>C.</b> i=i-j+l</li>
+<li><b>D.</b> i=j-i+l</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　在KMP模式匹配中，用next数组存放模式串的部分匹配信息。当模式串位j与目标串位i比较时，两字符不相等，则i的位移方式是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> i = next[j]</li>
+<li><b>B.</b> i不变</li>
+<li><b>C.</b> j不变</li>
+<li><b>D.</b> j = next [j]</li>
+</ul>
+</div></details>
+<h3>课时十 · 数组定义和存储结构 <span class="tag must">2 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.数组的定义</td><td>0～2</td><td>★★★★</td><td>选择、填空</td></tr>
+<tr><td>2.数组的存储结构</td><td>0～4</td><td>★★★★★</td><td>选择、填空</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　数组是同类型值得集合（)。</summary><div class="a">
+<p><b>答案：</b>错</p>
+</div></details>
+<details class="qa"><summary>题2　数组属于（）存储结构。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 链式</li>
+<li><b>B.</b> 动态</li>
+<li><b>C.</b> 顺序</li>
+<li><b>D.</b> 随机</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题1　按二维数组A[110，120]按行优先顺序存储，每个元素占4个存储单元，A[1，1]的存储地址是1000，A[5,6]的存储地址是</summary><div class="a">
+<p><b>答案：</b>1340</p>
+</div></details>
+<details class="qa"><summary>题2　数组A中，每个元素A[］［］的长度为3个字节，行下标I从1到8，列下标从1到10，从首地址SA开始连续存放在存储内，该数组按行存放，元素A[8]］[5]的起始地址为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> SA +141</li>
+<li><b>B.</b> SA +144</li>
+<li><b>C.</b> SA + 222</li>
+<li><b>D.</b> SA + 225</li>
+</ul>
+<p><b>答案：</b>C67解析：本题数组是从A[1][1]开始的，和数组下标从0开始并没有关系。题目已知从首地址SA开始连续存放在存储内，因此：A[1][1]的起始地址为SA，那么A[1][2]为SA ＋3，A[2][1]为SA ＋3×10。通过归纳，我们得出了通项公式:A[］［j]的起始地址为SA＋（(i－1)×10 ＋j－1)×3将i8,i=5代入通项公式中，我们得到:A[8][5]的起始地址是SA ＋（7×10 ＋4)×3= SA 十222。</p>
+</div></details>
+<details class="qa"><summary>题3　设有数组A[］［］]，数组的每个元素长度为3字节，i的值为1到8，i的值为1到10，数组从内存首地址BA开始顺序存放，当用以行位主序存放时，元素A[5][8]的存储地址为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> BA +141</li>
+<li><b>B.</b> BA + 180</li>
+<li><b>C.</b> BA + 222</li>
+<li><b>D.</b> BA + 225</li>
+</ul>
+<p><b>答案：</b>A2个存储单元，基地址A[0][0]为10，则A[5][5]的地址为（)。B. 818A. 1020C. 808D. 1010A解析：根据公式：基地址十(n(i一1)十j－1)=10 十(100 ×5十5)×2=1020</p>
+</div></details>
+<details class="qa"><summary>题5　已知二维数组A[20][10]采用行序为主方式存储，每个元素占2个存储单元,并且A[10］[5]的存储地址是1000，则A[18］[9]的存储地址是</summary><div class="a">
+<p><b>答案：</b>1168解析：数组A[N］［M]，A[O][O]是数组中地址最小的元素。如果A[O]］[O]存放地址为n，那么A[i］［j]存放的地址就是n＋i＊ M＊ sizeof(T)＋j＊ sizeof(T)，sizeof(T)是每个元素所占的存储单元。故可知道A[18][9]的存储地址是:1000 +(18 －10) * 10 * 2 +(9－5) * 2 =116868</p>
+</div></details>
+<details class="qa"><summary>题6　若对数组A[18，110]，数组的每个元素长度为3字节，数组从内存首地址1000开始顺序存放，当用以列为主存放时，元素A[5,8]的存储首地址为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1117</li>
+<li><b>B.</b> 1180</li>
+<li><b>C.</b> 1222</li>
+<li><b>D.</b> 1225</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题7　二维数组A中，每个元素A的长度为3个字节，行下标i从0到7，列下标j从0到9，从首地址SA开始连续存放在存储器内，该数组按列存放时，元素A[4]［7]的起始地址为</summary><div class="a">
+<p><b>答案：</b>LI+ VS= * (+8 * L)+ VS=* (1+ u *)+(OO)OOT=()OOT69</p>
+</div></details>
+<h4>课时十 练习题（9 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　已知二维数组A[3][5]，其每个元素占3个存储单元，并且A[0][0]的存储地址为1200。求元素A[1][3]的存储地址（分别对以行序和列序为主序存储进行讨论），该数组共占用多少个存储单元？</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　有一个10阶的对称矩阵A，采用压缩存储方式以行序为主序存储，A[1][1]为第一元素，其存储地址为1，每个元素占一个地址空间，求A[7][5]和A[5][6]的地址。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　设有一个二维数组A[m][n]，设A[0][0]存放位置在644，A[2][2]存放位置在676，每个元素占一个空间，问A[3][3]存放在什么位置？</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　二维数组A[9][10]的元素都是6个字符组成的串，请回答下列问题：（1）存放A至少需要()个字节;（2）A的第7列和第4行共占()个字节;（3）若A按行存放，元素A[7]［4]的起始地址与A按列存放时哪一个元素的起始地址一致。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　以下正确的定义语句是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> int a[1] [4]=(1, 2,3,4, 5};</li>
+<li><b>B.</b> float x[3] ［ ］=((1)，(2)，(3)};</li>
+<li><b>C.</b> long b[2] [3] =((1),(1, 2},(1, 2, 3}}; D. double y[ ］ [3] =(0};</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　．以下各组选项中，均能正确定义二维实型数组α的选项是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> float a[3] [4];float a［ ] [4];float a[3] ［ ]=((1],(0}};</li>
+<li><b>B.</b> float a(3,4);float a[3] [4];float a［ ］ ［ ]=((0}， {0}};</li>
+<li><b>C.</b> float a[3] [4];static float a[ ] [4] =((0}, (0}};auto float a[ ] [4] =((0),{0),(0)}};</li>
+<li><b>D.</b> float a[3] [4];float a[3] [ ];float a[ ］ [4];</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　定义如下变量和数组：则下面语句的输出结果是（int k;int a[3][3]=[1,2,3,4,5,6,7,8,9,];for(k=0;k&lt;3;k++)printf("%d",a[k][2-k]);</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 357</li>
+<li><b>B.</b> 369</li>
+<li><b>C.</b> 159</li>
+<li><b>D.</b> 147</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　下面程序段的运行结果是（char c[5]={'a',b',\0',c','"10'];printf("%s",c);</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 'a"b'</li>
+<li><b>B.</b> ab</li>
+<li><b>C.</b> ab c</li>
+<li><b>D.</b> abc</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　．若有说明：int α［］[3]={1,2,3,4,5,6,7};则α数组第一维的大小是</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2</li>
+<li><b>B.</b> 3</li>
+<li><b>C.</b> 4</li>
+<li><b>D.</b> 无确定值</li>
+</ul>
+</div></details>
+<h3>课时十一 · 矩阵的压缩存储和广义表 <span class="tag must">4 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.压缩矩阵的定义</td><td>0～2</td><td>★★★</td><td>填空</td></tr>
+<tr><td>2.对称矩阵</td><td>0～3</td><td>★★★★</td><td>填空</td></tr>
+<tr><td>3.三角矩阵</td><td>0～3</td><td>★★★★</td><td>填空</td></tr>
+<tr><td>4.广义表</td><td>0～5</td><td>★★★★★</td><td>选择、填空</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　设A是nXn的对称矩阵，将A的对角线及对角线上方的元素以列为主的次序存放在一维数组B[1（n十1)n/2]中，对上述任一元素ai(l≤i，j≤n且i≤j)在B中的位置为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> i(i-1)/2 ＋ j</li>
+<li><b>B.</b> j(j-1)/2 ＋i</li>
+<li><b>C.</b> j(j-l)/2+i-1</li>
+<li><b>D.</b> i(i-l)/2 +j-1</li>
+</ul>
+<p><b>答案：</b>B解析：因为是以列为主，所以存储的序列个数为1,2,3，，j，对于αi，就应该存在（注意：i，j都是大于等于1的）1十2十十j一1十i（最后一列只有i个）=jj－1)/2＋i733.三角矩阵三角矩阵比较特殊，分为下三角矩阵和上三角矩阵，下三角矩阵是指矩阵的下三角有数据，而其余的都是常数c或者为0，如图1所示。上三角矩阵也是如此，如图2所示。常数c或0上三角下三角常数c或04×44×4图1下三角矩阵图2上三角矩阵在下三角矩阵存储时，只需要存储其下三角中的元素，最后一个空间存储常数c即可。如果上面全为0，则不需要存储；下三角也是如此。例如图1中所示的下三角矩阵按行存储在一维数组s［］中，如图3所示,10常数下三角中的元素n(n＋1)/2个图3下三角矩阵存储下三角矩阵如果按行序存储，怎么找到ai的存储位置呢？先看看存储αi之前，前面已经存储了多少个元素，如图4所示。共i(i一1)/2个元素a21a22&gt;i-1行aij1个·an1an2amn -nxn图4下三角矩阵（按行存储下三角）74如果一维数组的下标从零开始，那么下三角中αi的下标就是i(i一1)/2十j一1。而上三角的元素因为全是常数c或者为0，最后一个空间（下标为n(n十1)/2）存储常数c即可，如果是0，则不需要存储。因此下三角矩阵按行序存储时，αi;的下标为：i(i-l)+j-l,i≥jn(n + 1),i&lt;j先看看存储αi之前，前面已经存储了多少个元素，如图5所示i－1行n－i＋2共(i－1)(2n一i＋2)/2个元素dijj-1个ann -nXn图5上三角矩阵（按行存储上三角）如果一维数组的下标从0开始，那么上三角中αi的下标就是(i一1)（2n一i十2)/2十i一i。而下三角的元素全是常数c或者为0，最后一个空间（下标为n(n十1)/2）存储常数c即可。因此上三角矩阵按行存储时，αi的下标为:(i-l)(2n-i+2)+j-ii≤jn(n + 1),i&gt;j</p>
+</div></details>
+<details class="qa"><summary>题1　若将n阶上三角矩阵A按列优先顺序压缩存放在一维数组B中，第一个非零元素αu 存放在B[O] 中，则应放在B[k] 中的非零元素αi;的下标i，i与k的对应关系为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> i(i+1)/2 ＋ j</li>
+<li><b>B.</b> i(i一1)/2 + j一1</li>
+<li><b>C.</b> j(j-l)/2 +i-l</li>
+</ul>
+<p><b>答案：</b>C754.广义表广义表是线性表的推广，也称为列表。它是n(n≥0)个表元素组成的有限序列，记作LS=（αo,ai,a²，,an-1）。LS是表名，α;是表元素，它可以是表（称为子表），也可以是数据元素（称为原子）。n为表的长度，n=0的广义表为空表。表头：对于非空的广义表，第一个元素就是表头元素，就像上边的α，就是广义表L, 的表头元素;表尾：对于L,来说，表尾元素就是除了α外的全部元素组成的元素序列(α2,3,α4,as,a)，是L 的一个子表;长度：就是广义表的元素个数，L长度为6;深度：广义表里嵌套的最大层数，简单来说就是所有原子元素套的括号层数最多的，那个层数就是这里所说的深度;广义表最常见的操作就是求表头和表尾。表头GetHead(L）：非空广义表的第一个元素，可以是一个单元素，也可以是一个子表表尾GetTail(L）：删除表头元素后余下的元素所构成的表。表尾一定是一个表。例如，D=(a,(b),(a,(b,c,d))，表长为3，表头为a，表尾为((b),(a,(b,c,d))，如图1所示。表尾表头删除表头D = @)(b),(a, (b,c,d)))D = ((b),(a, (b,c,d))) → D =((b),(a, (b,c,d)))图1广义表76题 l.广义表((a,b),c,d)的表尾是A. CC. (a,b)B. dD. (c,d)D</p>
+</div></details>
+<details class="qa"><summary>题2　设有广义表O二(a,b,D)，其长度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 无穷大</li>
+<li><b>B.</b> 3</li>
+<li><b>C.</b> 2</li>
+<li><b>D.</b> 5</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题3　广义表(a,（(b,（）),c),(d,（e)）)的深度是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 5</li>
+<li><b>B.</b> 4</li>
+<li><b>C.</b> 3</li>
+<li><b>D.</b> 2</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题4　设广义表L二（（），（）），则head(L)是_； tail(L)是;L的长度_；深度是</summary><div class="a">
+<p><b>答案：</b>（）；（（）)；2；2</p>
+</div></details>
+<details class="qa"><summary>题5　广义表D=（（）,(e),(a,(b,c,d))），则D的长度是一，D的表头head(D)是_，D的表尾tail(D)是</summary><div class="a">
+<p><b>答案：</b>3；（)；((e),(a,(b,c,d)))</p>
+</div></details>
+<details class="qa"><summary>题6　取出广义表A=（(a,x,y,z),(b,c)）中的元素c的Tail（）和Head（）组成的复合函数是</summary><div class="a">
+<p><b>答案：</b>Head(Tail(Head(Tail(A))))</p>
+</div></details>
+<details class="qa"><summary>题7　广义表(a,(b,c),d,e)的表头和表尾分别是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> a 和(b,c),d,e</li>
+<li><b>B.</b> (a)和(b,c),d,e</li>
+<li><b>C.</b> a和((b,c),d,e)</li>
+<li><b>D.</b> (a)和((b,c),d,e)</li>
+</ul>
+<p><b>答案：</b>C77</p>
+</div></details>
+<h4>课时十一 练习题（9 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　什么是广义表？请简述广义表和线性表的主要区别。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　求广义表D=(a,(b,（),c),((d),e))的长度和深度。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　设广义表L=（（），（）），试问GetHead(L)，GetTail(L)的值，求L的长度和深度各为多少?</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　求下列广义表运算的结果:(1) GetHead((p,h,w))(2) GetTail((b,k,p,h))(3) GetHead(GetTail(((a,b),(c,d))))(4) GetTail(GetHead(((a, b),(c,d))))</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　对矩阵压缩存储是为了（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 方便运算</li>
+<li><b>B.</b> 方便存储</li>
+<li><b>C.</b> 提高运算速度</li>
+<li><b>D.</b> 减少存储空间</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　下面说法不正确的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 广义表的表头总是一个广义表</li>
+<li><b>B.</b> 广义表的表尾总是一个广义表</li>
+<li><b>C.</b> 广义表难以用顺序存储结构</li>
+<li><b>D.</b> 广义表可以是一个多层次的结构</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　设C/C十十二维数组α每个数组元素占用k个存储单元，第一个数组元素的存储地址是LOC(a[0］[0]),求按行优先顺序存放的数组元素(Ow.wm-,Ow,w-)的存储地址为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> LOC(a[O] [O])+[(jl)Xm +i-1]Xk</li>
+<li><b>B.</b> LOC(a[O] [O])+[iXn + j] Xk</li>
+<li><b>C.</b> LOC(a[O] [O])+[(i-l)Xn + j-1]Xk</li>
+<li><b>D.</b> LOC(a[O] [O])+[jXm +i］]X</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　设二维数组若按行优先的顺序存放数组的元素，则α[4][6] 元素的前面有）个元素。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 6</li>
+<li><b>B.</b> 40</li>
+<li><b>C.</b> 28</li>
+<li><b>D.</b> 29</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　．设C/C十十二维数组aα[6][10]，每个数组元素占用4个存储单元，若按行优先顺序存放所有数组元素，α[3][5]的存储地址为1000，则α[0][0] 的存储地址是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 864</li>
+<li><b>B.</b> 868</li>
+<li><b>C.</b> 860</li>
+<li><b>D.</b> 872</li>
+</ul>
+</div></details>
+<h3>课时十二 · 树的基本概念 <span class="tag must">3 考点 · 9 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.树的定义</td><td>0～2</td><td>★★★★</td><td>选择、填空</td></tr>
+<tr><td>2.树的名词解释</td><td>0～3</td><td>★★★★★</td><td>选择、填空</td></tr>
+<tr><td>3. 树的存储方式解答题1.树的定义</td><td>0～5</td><td>必考</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　树中所有结点的度等于所有结点数加</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1</li>
+<li><b>B.</b> 0</li>
+<li><b>C.</b> -1</li>
+<li><b>D.</b> 2</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题2　在一棵度为3的树中，度为3的结点个数为2，度为2的结点个数为1，则度为0的结点个数为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4</li>
+<li><b>B.</b> 5</li>
+<li><b>C.</b> 6</li>
+<li><b>D.</b> 7</li>
+</ul>
+<p><b>答案：</b>C解析：设该树总共有n个节点，则n= no＋ni＋n²＋n3。该树中除了根节点没有前驱以外，每个节点有且只有一个前驱，因此有n个节点的树的总边数为n一1条。根据度的定义，总边数与度之间的关系为：n－l=０×no＋1×ni＋２×n²＋3×n。联立两个方程求解，可以得到no=6。</p>
+</div></details>
+<details class="qa"><summary>题3　假设用&lt;x,J&gt;表示树的边（其中x是的双亲），已知一棵树的边缘为(&lt;b,d&gt;,&lt;a,b&gt;,&lt;c,g&gt;,&lt;c,f&gt;,&lt;c,h&gt;,a,c}，该树的度是</summary><div class="a">
+<p><b>答案：</b>3</p>
+</div></details>
+<details class="qa"><summary>题4　有一棵三又树，度为1,2,3的结点数分别为ni,n2,n3，则该三又树叶子结点数no为</summary><div class="a">
+<p><b>答案：</b>no= n² ＋ 2n3 ＋ 1</p>
+</div></details>
+<details class="qa"><summary>题5　设一棵度为3的树中有2个度数为1的结点，2个度数为2的结点，2个度数为3的结点，则该树中有（）个度数为0的结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 5</li>
+<li><b>B.</b> 6</li>
+<li><b>C.</b> 7</li>
+<li><b>D.</b> 8</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题6　对一棵n个结点的树，则该树中结点的度之和为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> n 一 1</li>
+<li><b>C.</b> n + 1</li>
+<li><b>D.</b> 不确定</li>
+</ul>
+<p><b>答案：</b>B81</p>
+</div></details>
+<details class="qa"><summary>题7　设一棵树的度是4，其中度为0,1,2,3和4的结点个数分别是8,4,2,1和x，x是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4</li>
+<li><b>B.</b> 3</li>
+<li><b>C.</b> 2</li>
+<li><b>D.</b> 1</li>
+</ul>
+<p><b>答案：</b>D3.树的存储方式一对多的逻辑关系，不仅要存储数据元素，还要存储它们之间的逻辑关系。顺序存储分为双亲表示法、孩子表示法和双亲孩子表示法，图182</p>
+</div></details>
+<details class="qa"><summary>题1　在一棵度为3的树中，度为3的结点个数为2，度为2的结点个数为1，则度为0的结点个数为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4</li>
+<li><b>B.</b> 5</li>
+<li><b>C.</b> 6</li>
+<li><b>D.</b> 7</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题2　若一棵二又树具有10个度为2的结点，5个度为1的结点，则度为0的结点个数是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 9</li>
+<li><b>B.</b> 11</li>
+<li><b>C.</b> 15</li>
+<li><b>D.</b> 不能确定</li>
+</ul>
+<p><b>答案：</b>B85</p>
+</div></details>
+<h4>课时十二 练习题（6 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　设有一棵树，如下图所示，回答下列问题：（1）哪个是此树的根结点？（2）树的度和树的深度是多少？（3）写出结点G的双亲，祖先，孩子。（4）写出结点E的子孙，兄弟和结点E所在的层次。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　在一棵度为3的树中，度为3的结点数为2个，度为2的结点数为1个，度为1的结点数为2个，则度为0的结点数为（）个。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4</li>
+<li><b>B.</b> 5</li>
+<li><b>C.</b> 6</li>
+<li><b>D.</b> 7</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　用顺序存储的方法将完全二又树中的所有结点逐层存放在数组中R[1n],结点R[若有左孩子，其左孩子的编号为结点（）。（若存放在R[On一1]则左孩子R[2i＋1]】</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> R[2i＋1]</li>
+<li><b>B.</b> R[2i］]</li>
+<li><b>C.</b> R[i2]</li>
+<li><b>D.</b> R[2iT]</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　写出如图所示的树的叶子结点、非终端结点、每个结点的度及树深度。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　一颗度为2的树与一颗二又树有什么区别？</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　树与二又树有什么区别?86</summary><div class="a">
+</div></details>
+<h3>课时十三 · 二叉树的定义 <span class="tag must">2 考点 · 4 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.二又树的定义</td><td>0～2</td><td>★★★★</td><td>选择</td></tr>
+<tr><td>2.二叉树的性质</td><td>0～3</td><td>★★★★★</td><td>选择</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　拥有100个结点的完全二又树中，叶子结点的数目是</summary><div class="a">
+<p><b>答案：</b>50</p>
+</div></details>
+<details class="qa"><summary>题2　若10个结点的完全二又树采用顺序存储，下标范围0～9，根结点下标为0，则下标为3的结点做孩子的下标是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 5</li>
+<li><b>B.</b> 6</li>
+<li><b>C.</b> 7</li>
+<li><b>D.</b> 8</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题3　一个具有n个结点的完全二又树的树高度（深度）是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> (logn)＋1</li>
+<li><b>B.</b> logn + 1</li>
+<li><b>C.</b> logn</li>
+<li><b>D.</b> logn - 1</li>
+</ul>
+<p><b>答案：</b>A个结点，左孩子是第</p>
+</div></details>
+<details class="qa"><summary>题4　完全二又树的第4个结点的父结点是第个结点，如果该二又树有10层，则共有个结点。</summary><div class="a">
+<p><b>答案：</b>2、8、210－188</p>
+</div></details>
+<h4>课时十三 练习题（9 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若一颗二又树具有10个度为2的结点，5个度为1的结点，则度为1的结点的个数是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 9</li>
+<li><b>B.</b> 11</li>
+<li><b>C.</b> 15</li>
+<li><b>D.</b> 不能确定</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　．设某二又树中有2000个结点，则该二又树的最小高度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 9</li>
+<li><b>B.</b> 10</li>
+<li><b>C.</b> 11</li>
+<li><b>D.</b> 12</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　一个具有1025个结点的二叉树的高h为（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 11</li>
+<li><b>B.</b> 10</li>
+<li><b>C.</b> 11～1025</li>
+<li><b>D.</b> 12～1025</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　．设某二又树中只有度为0和度为2的结点，且度为0的结点数为n，则这颗二叉树中共有（）个结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2n</li>
+<li><b>B.</b> n+1</li>
+<li><b>C.</b> 2n -1</li>
+<li><b>D.</b> 2n +1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　．若一棵二又树有2个度为2的结点，1个度为1的结点，则度为0的结点个数</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　关于二又树的下列说法正确的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 二又树的度为2</li>
+<li><b>B.</b> 二叉树的度可以小于2</li>
+<li><b>C.</b> 每一个结点的度都为2</li>
+<li><b>D.</b> 至少有一个结点的度为2</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　在树中，若结点A有4个兄弟，而且B是A的双亲，B的度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3</li>
+<li><b>B.</b> 4</li>
+<li><b>C.</b> 5</li>
+<li><b>D.</b> 6</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　．若一棵完全二又树中某结点无左孩子，则该结点一定是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 度为1的结点</li>
+<li><b>B.</b> 度为2的结点</li>
+<li><b>C.</b> 分支结点</li>
+<li><b>D.</b> 叶子结点</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　．深度为k的完全二又树至多有（）个结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2k-1-1</li>
+<li><b>B.</b> 2k-1</li>
+<li><b>C.</b> 2k -1</li>
+<li><b>D.</b> 2k</li>
+</ul>
+</div></details>
+<h3>课时十四 · 二叉树的遍历 <span class="tag must">2 考点 · 3 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.遍历的概念</td><td>0～2</td><td>★★★</td><td>选择</td></tr>
+<tr><td>2.树的四种遍历方式及其实现</td><td>10 ～15</td><td>★★★★★</td><td>应用题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　一颗二又树为如下图，则后序序列为，中序序列为_，先序序列为</summary><div class="a">
+<p><b>答案：</b>后序：DECBHGFA中序：BDCEAFGH先序：ABCDEFGH</p>
+</div></details>
+<details class="qa"><summary>题2　已知一颗二叉树的先序遍历结果为ABCDEF，中序遍历结果为CBAEDF，则后序遍历的结果为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> CBEFDA</li>
+<li><b>B.</b> FEDCBA</li>
+<li><b>C.</b> CBEDFA</li>
+<li><b>D.</b> 不定</li>
+</ul>
+<p><b>答案：</b>A94</p>
+</div></details>
+<details class="qa"><summary>题3　假设一棵二叉树的先序序列为EBADCFHGIKJ和中序序列为ABCDEFGHIJK，请画出该树并给出其后序序列。</summary><div class="a">
+<p><b>答案：</b>后序序列为ACDBGJKIHFE解析：1）先序序列［E]BADCFHGIKJ中序序列ABCD［E]FGHIJK2】先序序列［E]［B]ADCFHGIKJ中序序列A[B]CD[E]FGHIJK</p>
+</div></details>
+<h4>课时十四 练习题（5 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　已知某二又树的后序遍历序列是dabec，中序遍历序列是debac，他的前序遍历序列是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> acbed</li>
+<li><b>B.</b> decab</li>
+<li><b>C.</b> deabc</li>
+<li><b>D.</b> cedba</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　已知二叉树的前序序列是ABCDEFGH，中序序列是CBEDFAGH，其后序序列是?</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　编写对二又树进行中序遍历的非递归算法，并对算法执行题图1所示的二又树的情况进行跟踪（即给出各阶段栈的变化及输出的结点序列）。栈已经定义：InitStack(S）（初始化）、Empty(S）（判栈空）、Push(S,p）（入栈）、Pop(S,p）（出栈）等操作。图197</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　对下面的树进行前中后序遍历：</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　对下面的树进行前中后序遍历：98</summary><div class="a">
+</div></details>
+<h3>课时十五 · 树和森林及其应用 <span class="tag must">3 考点 · 0 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.树和森林</td><td>0～5</td><td>★★★★★</td><td>选择、应用题</td></tr>
+<tr><td>2.哈夫曼树</td><td>10～15</td><td>必考</td><td>应用题</td></tr>
+<tr><td>3.二叉排序树</td><td>5～10</td><td>必考</td><td>应用题</td></tr>
+</tbody></table></div>
+<h4>课时十五 练习题（7 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　已知某系统在通讯联络种只可能出现8种字符设为(A,B,C,D,E,F,G,H)，其频率分别为0.05，0.29，0.07，0.08，0.14，0.23，0.03，0.11，试构造一棵哈夫曼树并设计其哈夫曼编码（构造哈夫曼树，设计哈夫曼编码）注意1：哈夫曼树要求树中左孩子结点的权值不大于右孩子结点的权值；编码原则：左分支为0，右分支为1）。注意2：设权w=(5，29，7，8，14，23，3，11)，n=8，m=15，首先按照哈夫曼树的构造过程构造一棵哈夫曼树，然后按照编码原则进行编码。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　设BT是二又树根结点的指针，编写递归算法求二又树BT的高度</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　写出一颗二又树的叶子结点个数的算法，二又树的存储结构为二又链表，要求写出二又链表的类型定义。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　写出一颗二又树的高度算法。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　实现求二又树中的叶子结点的个数。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　代码实现交换所有结点的左右子树。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　删除所有以元素x为根的子树。</summary><div class="a">
+</div></details>
+<h3>课时十六 · 图的概念和存储结构 <span class="tag must">3 考点 · 5 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.图的基本概念</td><td>0～3</td><td>★★★★</td><td>选择</td></tr>
+<tr><td>2.邻接矩阵</td><td>10 ～15</td><td>必考</td><td>应用题</td></tr>
+<tr><td>3.邻接表</td><td>10 ～15</td><td>必考</td><td>应用题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　在一个图中，所有顶点的度数之和等于边数的（）倍。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> </li>
+<li><b>B.</b> 1</li>
+<li><b>C.</b> 2</li>
+<li><b>D.</b> 4</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题2　n个顶点的有向图中含有向边的数目最多为（108</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n一1</li>
+<li><b>B.</b> n</li>
+<li><b>C.</b> n(n - 1) /2</li>
+<li><b>D.</b> n(n -1)</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题3　n(n0)个顶点的无向图最多有条边，最少有条边。</summary><div class="a">
+<p><b>答案：</b>n(n一1)/2,n 12.邻接矩阵邻接矩阵是表示顶点之间关系的矩阵。邻接矩阵存储方法，需要用一个一维数组存储图中顶点的信息，用一个二维数组存储图中顶点之间的邻接关系，存储顶点之间邻接关系的二维数组称为邻接矩阵。</p>
+</div></details>
+<details class="qa"><summary>题1　使用邻接矩阵的方法表示下面的有向图。有向图</summary><div class="a">
+<p><b>答案：</b>顶点的入度M [i] [ji] =vex有向图的邻接矩阵1113.邻接表</p>
+</div></details>
+<details class="qa"><summary>题1　如下图所示是一个无向图，试分别给出它的邻接矩阵和邻接表。</summary><div class="a">
+<p><b>答案：</b>邻接矩阵：邻接表:data first115</p>
+</div></details>
+<h4>课时十六 练习题（12 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　有下列几种用二元组边上的数据结构，画出他们分别对应的逻辑结构图，并指出他们分别以属于何种结构。（1）A=(K,R)，其中:K =(a,b,c,d,e,f,g,h)R=(r)r=(&lt;a,b&gt;,&lt;b,c&gt;,&lt;c,d&gt;,&lt;d,e&gt;,&lt;e,f&gt;,&lt;f,g&gt;,&lt;g,h&gt;)(2）B=(K,R)，其中:K =(a,b,c,d,e,f,g,h)R=(r)r =(&lt;d,b&gt;,&lt;d,g&gt;,&lt;d,a&gt;,&lt;b,c&gt;,&lt;g,e&gt;,&lt;g,h&gt;,&lt;e,f&gt;)(3）B=(K,R)，其中:K=(1,2,3,4,5,6)R=(r)r =&lt;(1, 2),(2,3),(2, 4),(3, 4),(3, 5),(3, 6),(4, 5),(4,6))</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　设有6个结点的无向图，该图至少有（）条边才能确保是一个通透图。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 5</li>
+<li><b>B.</b> 6</li>
+<li><b>C.</b> 7</li>
+<li><b>D.</b> 8</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　．在有向图中每个顶点的度等于该顶点的（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 入度</li>
+<li><b>B.</b> 出度</li>
+<li><b>C.</b> 入度与出度之和</li>
+<li><b>D.</b> 入度与出度之差</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　在无向图中定义顶点v;与V,之间的路径为从V;到v;的一个（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 顶点序列</li>
+<li><b>B.</b> 边序列</li>
+<li><b>C.</b> 权值总和</li>
+<li><b>D.</b> 边的条数</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　图G=(V,E)，其中V=(1,2,3,4,5,6),E =(&lt;1, 2&gt;,&lt;1,3&gt;,&lt;1, 4&gt;,&lt;2, 5&gt;,&lt;3, 2&gt;,&lt;3, 5&gt;,&lt;3,6&gt;,&lt;4, 6&gt;,&lt;5,6&gt;),请画出图G，并写出其邻接矩阵和邻接表表示，</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　已知一个无向图的邻接表如下图所示，要求：（1）画出该无向图;（2）根据邻接表，分别写出用DFS（深度优先搜索）和BFS（广度优先搜索）算法从顶点Vo开始遍历该图后所得到的遍历序列。VoV2V3V4V6</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　对于下图所示的带权无向图，用图示说明：（1）利用Prim算法从顶点α开始构造最小生成树的过程;（2）利用Kruskal 算法构造最小生成树的过程;带权无向图117</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　在一个具有n个顶点和e条边的有向图的邻接表中，保存顶点单链表的表头指针向量的大小至少为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> 2n</li>
+<li><b>C.</b> e</li>
+<li><b>D.</b> 2e</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　在一个无权图的邻接表表示中，每个边结点至少包含（）域。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1</li>
+<li><b>B.</b> 2</li>
+<li><b>C.</b> 3</li>
+<li><b>D.</b> 4</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题10　对于一个有向图，若一个顶点的度为ki，出度为k²，则对应邻接表中该顶点单链表中的边结点数为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> ki</li>
+<li><b>B.</b> k2</li>
+<li><b>C.</b> ki  k2</li>
+<li><b>D.</b> ki + k2</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题11　对于一个有向图，若一个顶点的度为kj，出度为k²，则对应逆邻接表中该顶点单链表中的边结点数为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> ki</li>
+<li><b>B.</b> k2</li>
+<li><b>C.</b> ki - k2</li>
+<li><b>D.</b> ki + k2</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题12　对于一个无向图，下面（）种说法是正确的。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 每个顶点的入度等于出度</li>
+<li><b>B.</b> 每个顶点的度等于其入度与出度之和</li>
+<li><b>C.</b> 每个顶点的入度为0</li>
+<li><b>D.</b> 每个顶点的出度为0</li>
+</ul>
+</div></details>
+<h3>课时十七 · 图的遍历和应用 <span class="tag must">5 考点 · 3 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.广度优先搜索</td><td>8～10</td><td>必考</td><td>应用题</td></tr>
+<tr><td>2.深度优先搜索</td><td>8～10</td><td>必考</td><td>应用题</td></tr>
+<tr><td>3.单元最短路径</td><td>10 ～15</td><td>必考</td><td>应用题</td></tr>
+<tr><td>4.最小生成树</td><td>8～12</td><td>必考</td><td>应用题</td></tr>
+<tr><td>5.拓扑排序</td><td>8～12</td><td>必考</td><td>应用题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　求下图的深度优先遍历序列。图5无向图</summary><div class="a">
+<p><b>答案：</b>深度优先遍历序列：12456378图6深度优先生成树120</p>
+</div></details>
+<details class="qa"><summary>题2　无向图如下所示，要求：写出该图从顶点1开始的广度优先和深度优先搜索序列。</summary><div class="a">
+<p><b>答案：</b>广度优先：个个深度优先：121</p>
+</div></details>
+<details class="qa"><summary>题1　计算机专业的学生必须完成一系列规定的基础课和专业课才能毕业。学生按照怎样的顺序来学习这些课程呢？表‧图的4种存储方法比较课程编号课程名称先修课程Co程序设计基础数据结构Co，C2C2离散数学CoC3高级程序设计Co，CsC4数值分析C2，C3，C5Cs高等数学129图13课程之间关系解题思路：</summary><div class="a">
+<p><b>答案：</b>拓扑序列为：Co,Cs,C3,C2,C1,C4</p>
+</div></details>
+<h4>课时十七 练习题（9 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若一个图的边集为((A,B),(A,C),(B,D),(C,F),(D,E),(D,F))，则从顶点A开始对该图进行深度优先搜索，得到的顶点序列可能为（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> A,B,C,F,D,E</li>
+<li><b>B.</b> A,C,F,D,E,B</li>
+<li><b>C.</b> A,B,D,C,F,E</li>
+<li><b>D.</b> A,B,D,F,E, C</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　若一个图的边集为((A,B),(A,C),(B,D),(C,F),(D,E),(D,F))，则从顶点A开始对该图进行广度优先搜索，得到的顶点序列可能为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> A,B,C,D,E,F</li>
+<li><b>B.</b> A,B,C,F,D,E</li>
+<li><b>C.</b> A,B,D,C,E, F</li>
+<li><b>D.</b> A, C,B,F,D,E</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　若一个图的边集为&lt;1,2&gt;,&lt;1,4&gt;,&lt;2,5&gt;,&lt;3,1&gt;,&lt;3,5&gt;,&lt;4,3&gt;}，则从顶点1开始对该图进行深度优先搜索，得到的顶点序列可能为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1,2,5,4,3</li>
+<li><b>B.</b> 1,2,3,4,5</li>
+<li><b>C.</b> 1,2,5,3,4</li>
+<li><b>D.</b> 1,4,2,5,3</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　若一个图的边集为(&lt;1,2&gt;,&lt;1,4&gt;,&lt;2,5&gt;,&lt;3,1&gt;,&lt;3,5&gt;,&lt;4,3&gt;}，则从顶点1开始对该图进行广度优先搜索，得到的顶点序列可能为()。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1,2,5,4,3</li>
+<li><b>B.</b> 1,2,3,4,5</li>
+<li><b>C.</b> 1,2,5,3,4</li>
+<li><b>D.</b> 1,4,2,5,3</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　由一个具有n个顶点的连通图生成的最小生成树中，具有（）条边。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> n -1</li>
+<li><b>C.</b> n +1</li>
+<li><b>D.</b> 2n</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　已知一个有向图的边集为&lt;a,b&gt;,&lt;a,c&gt;,&lt;a,d&gt;,&lt;b,d&gt;,&lt;b,e&gt;,&lt;d,e&gt;}，则由该图产生的一种可能的拓扑序列为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> a,b,c,d,e</li>
+<li><b>B.</b> a,b,d,e,b</li>
+<li><b>C.</b> a,c,b,e,d</li>
+<li><b>D.</b> a,c,d,b,e</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　对下面的树进行广度优先遍历13图17 一颗二又树</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　．对下面的连通图进行广度优先遍历图18134</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题9　利用prim方法做出下图的最小生成树图19连通网G135</summary><div class="a">
+</div></details>
+<h3>课时十八 · 查找 <span class="tag must">4 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.顺序查找</td><td>0～5</td><td>★★★★</td><td>选择、程序设计</td></tr>
+<tr><td>2.折半查找</td><td>10 ～15</td><td>必考</td><td>选择、程序设计</td></tr>
+<tr><td>3.二叉查找树</td><td>10 ～15</td><td>必考</td><td>程序设计</td></tr>
+<tr><td>4.哈希表</td><td>10 ～15</td><td>必考</td><td>应用题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　序列(8，12,5，16,55,24,20，18,36,6,50），用顺序查找法查找55</summary><div class="a">
+<p><b>答案：</b>代码实现：int SqSearch(int r[ l,int n,int x)/ /顺序查找for(int i=O;i&lt;n,i++)//要判断i是否超过范围nif(r[i]==x)// r [］ 和x 比较return i;//返回下标136return -l;时间复杂度：顺序查找最好的情况是一次查找成功，最坏的情况是n次查找成功假设查找每个关键字的概率均等，即查找概率p;二1 /n，查找第i个关键字需要比较i次成功，则查找成功的平均查找长度如下：n+lASL =i=1=1如果查找的关键字不存在，则每次都会比较n次，时间复杂度也为O(n）2.折半查找</p>
+</div></details>
+<details class="qa"><summary>题1　例如，在有序序列(5,8，15，17,25,30,34,39,45,52,60)中查找17。</summary><div class="a">
+<p><b>答案：</b>使用折半查找，选取中间数据域目标数据比较，然后确定下一次的数据的比较范围，然后递归查询。用BinarySearch（int n,int s［］,int x）函数实现折半查找算法，其中n为元素个数，s［］为有序数组，x为待查找元素。low指向数组的第一个元素，high指向数组的最后一个元素。如果low≤high,middle =（low 十high)/2，即指向查找范围的中间元素。如果x =S［middle]，搜索成功，算法结束；如果x&gt;S[middle]，则令low= middle 十1，去后半部分搜索；否则令high = middle一1，去前半部分搜索。</p>
+</div></details>
+<details class="qa"><summary>题1　例如，一棵二又查找树，如图所示，查找关键字32。25186920324518202532 4569中序遍历投影序列</summary><div class="a">
+<p><b>答案：</b>首先根节点比较，然后确定是左子树还是右子树，直到查询成功，当查询完成之后没有找到目标数据，则表示查询失败。140代码实现：BSTree Search(BSTree T,ElemType key)/二叉排序树的递归查找/若查找成功，则返回指向该元素结点的指针，否则返回空指针if(!T)lkey==T-&gt;data)return T;else if(key&lt;T-&gt;data)return SearchBST(T-&gt;lchild,key);//在左子树中查找elsereturn SearchBST(t-rchild,key);//在右子树中查找</p>
+</div></details>
+<details class="qa"><summary>题2　例如，一棵二又查找树，如图所示，插入关键字30。251869203245二叉查找树</summary><div class="a">
+<p><b>答案：</b>当我们插入数据的时候，根据查询二又树的特点，将比根节点大的数据放在有字树的位置，将比根节点数据小的放在左子树的位置，直到找到根节点进行数据的插入。代码实现：void InsertBST(BSTree &amp;T,ElemType e)//二叉排序树的插入/当二又排序树T中不存在关键字等于e的数据元素时，则插入该元素if(!T)BSTree S=new BSTNode;//生成新结点S-&gt;data=e;//新结点 S 的数据域置为eS-&gt;lchild=S-&gt;rchild=NULL;//新结点 S 座位叶子结点T=S://把新结点S链接到已找到的插入位置else if(e&lt;T-&gt;data)InsertBST(T-&gt;lchild,e);//插入左子树142else if(e&gt;T-&gt;data)InsertBST(T-&gt;rchild,e)//插入右子树</p>
+</div></details>
+<details class="qa"><summary>题3　一棵平衡二又树，如图，在该树中插入元素2025height 41632901978平衡二又树146</summary><div class="a">
+<p><b>答案：</b>先按照二又树的插入的知识点进行插入数据，找到目标位置之后，放到二又树中，当左右子树高度相差大于1时候，确定类型，进行调整。</p>
+</div></details>
+<details class="qa"><summary>题4　例如，依次输入关键字(25，18,5，10，15，17)，创建一棵二又查找树</summary><div class="a">
+<p><b>答案：</b>15旋转1825先按照二又树的创建的知识点进行插入数据，找到目标位置之后，放到二又树中，当左右子树高度相差大于1时候，确定类型，进行调整4.哈希表存储地址的函数。记为hash(key) Addr。设计散列函数时需要遵循以下2个原则。</p>
+</div></details>
+<details class="qa"><summary>题1　例如，一组关键字(14,36,42,38,40，15,19,12,51,65,34,25），若表长为15，散列函数为hash（key）=key%13，采用线性探测法处理冲突，构造散列表</summary><div class="a">
+<p><b>答案：</b>首先确定每一个数据应该散列的位置，当发生冲突的时候将数据往后移动，直到所有的数据都放在散列表中即可。散列地址101112131419关键字6525341440421536381251比较次数查找成功的平均查找长度。假设查找的概率均等12个关键字，每个关键字查找概率为1/12，查找成功的平均查找长度等于所有关键字查找成功的比较次数ci乘以查找概率p;之和。查找失败的平均查找长度。本题中散列函数为hash(key）=key%13，计算得到的散列地址为0，1，，12一共有13种情况。那么就有13种失败的情况，查找失败的平均查找长度等于所有关键字查找失败的比较次数c;乘以查找概率p;之和。</p>
+</div></details>
+<details class="qa"><summary>题2　例如，一组关键字(14,36,42,38,40,15,19,12,51,65,34,25），若表长为15，散列函数为hash（key）=key%13，采用链地址法处理冲突，构造该散列表</summary><div class="a">
+<p><b>答案：</b>1次比较成功2次比较成功14401542103次比较成功4次比较成功1212513825</p>
+</div></details>
+<h4>课时十八 练习题（18 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　静态查找表和动态查找表的区别是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 所包含的数据元素的类型不同</li>
+<li><b>B.</b> 施加其上的操作不同</li>
+<li><b>C.</b> 它们的逻辑结构相同</li>
+<li><b>D.</b> 以上都不对</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　顺序查找法适合于存储结构为（）的线性表。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 索引存储</li>
+<li><b>B.</b> 压缩存储</li>
+<li><b>C.</b> 顺序存储或链式存储</li>
+<li><b>D.</b> 哈希存储</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　采用顺序查找方法查找长度为n的顺序表时，在等概率时成功查找的平均查找长度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> (n -1)/2</li>
+<li><b>B.</b> n</li>
+<li><b>C.</b> n/2</li>
+<li><b>D.</b> (n + 1)/2</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　采用顺序查找方法查找长度为n的顺序表时，在等概率时不成功查找的平均查找长度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> (n -1)/2</li>
+<li><b>B.</b> n</li>
+<li><b>C.</b> n/2</li>
+<li><b>D.</b> (n + 1)/2</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　．适合于折半查找的数据组织方式是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 以链表存储的有序线性表</li>
+<li><b>B.</b> 以顺序表存储的有序线性表</li>
+<li><b>C.</b> 以链表存储的线性表</li>
+<li><b>D.</b> 以顺序表存储的线性表</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　采用折半查找方法查找长度为n的线性表，当n很大时，在等概率时不成功查找的平均查找长度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> O(nlog2n)</li>
+<li><b>B.</b> O(n²)</li>
+<li><b>C.</b> O(n)</li>
+<li><b>D.</b> O(log2n)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　设有100个元素的有序表，采用折半查找方法，在等概率时成功时最大的比较次数是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 50</li>
+<li><b>B.</b> 25</li>
+<li><b>C.</b> 10</li>
+<li><b>D.</b> 7</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　已知一个长度为16的顺序表，其元素按关键字有序排序，若采用折半查找法查找一个存在的元素，则比较的次数最多是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 6</li>
+<li><b>B.</b> 5</li>
+<li><b>C.</b> 4</li>
+<li><b>D.</b> 7</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题10　二又排序中，按（）遍历二又排序得到的序列是一个有序序列。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 后序</li>
+<li><b>B.</b> 先序</li>
+<li><b>C.</b> 中序</li>
+<li><b>D.</b> 层次</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题11　在含有27个节点的二又排序树上，查找关键字为35的节点，则依次比较的关键字有可能是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 46，36，18，28，35</li>
+<li><b>B.</b> 18，36， 28，46， 35</li>
+<li><b>C.</b> 28， 36，18，46，35</li>
+<li><b>D.</b> 46，28，18，36，35</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题12　以下关于二叉排序树的叙述中正确的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 二又排序树是动态树表，在插入新节点时会引起树的重新分裂和合并</li>
+<li><b>B.</b> 在二又排序树中进行查找，关键字的比较次数不超过节点数的一半</li>
+<li><b>C.</b> 对二又排序树进行层次遍历可以得到一个有序序列</li>
+<li><b>D.</b> 在构造二又排序树时，若关键字序列有序，则二又排序树的高度最大</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题13　以下关于哈希查找的叙述中错误的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 哈希函数选得好可以减少冲突现象</li>
+<li><b>B.</b> 哈希函数H(k)=k× MOD × p，p通常取小于等于表长的素数</li>
+<li><b>C.</b> 用拉链法解决冲突易引起堆积现象</li>
+<li><b>D.</b> 用线性探测法解决冲突易引起堆积现象</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题14　以下关于哈希查找的叙述中正确的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 哈希表的装填因子等于表中填入的记录数除以哈希表的长度</li>
+<li><b>B.</b> 采用拉链法解决冲突时，查找一个元素的时间是相同的</li>
+<li><b>C.</b> 哈希表在查找成功时的平均查找长度仅仅与表长有关</li>
+<li><b>D.</b> 哈希香查找中不需要任何关键字的比较</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题15　为提高哈希(Hash)表的查找效率，可以采取的正确措施是（I.增大装填（载）因子II.设计冲突（碰撞）少的哈希函数III.处理冲突（碰撞）时避免产生堆积（堆积）现象</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 仅I</li>
+<li><b>B.</b> 仅II</li>
+<li><b>C.</b> 仅II、III</li>
+<li><b>D.</b> 仅I、II</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题16　对于查找表(13,27,38,49,50,65,76,97)采用顺序查找，在等概率情况下查找成功的平均查找长度是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4.5</li>
+<li><b>B.</b> 9</li>
+<li><b>C.</b> 4</li>
+<li><b>D.</b> 8</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题17　在关键字序列(10,20,30,40,50)中采用折半查找20，依次与（）关键字进行了比较。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 30,10,20</li>
+<li><b>B.</b> 20</li>
+<li><b>C.</b> 30, 20</li>
+<li><b>D.</b> 40, 20</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题18　在关键字序列(8,12,20,25,33)中，采用二分查找25，关键字之间比较需要（）次。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2</li>
+<li><b>B.</b> 1</li>
+<li><b>C.</b> 3</li>
+<li><b>D.</b> 4</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题20　折半查找有序表(5,15,25,35,40,65,70,75,80,85,88,90)，若查找元素75，与表中元素进行了（）次比较。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4</li>
+<li><b>B.</b> 2</li>
+<li><b>C.</b> 1</li>
+<li><b>D.</b> 3</li>
+</ul>
+</div></details>
+<h3>课时十九 · 排序概念和插入排序 <span class="tag must">2 考点 · 2 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.排序的基本概念</td><td>0～3</td><td>★★★★</td><td>选择、填空</td></tr>
+<tr><td>2.插入排序</td><td>10 ～15</td><td>必考</td><td>填空、程序设计</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　外排序是指（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 在外存上进行的排序方法</li>
+<li><b>B.</b> 不需要使用内存的排序方法</li>
+<li><b>C.</b> 数据量很大，需要人工干预的排序方法</li>
+<li><b>D.</b> 排序前后数据在外存，排序时数据调入内存的排序方法</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题2　如果某种排序算法是不稳定的，则该方法没有实际意义（）。</summary><div class="a">
+<p><b>答案：</b>X2.插入排序插入排序的思想是每次将一个待排序的记录，按其关键字大小插入已经排好序的数据序列中，保持数据序列仍然有序。将待排序记录插入有序序列的过程中，需要查找插入位置。根据查找方法不同，分为直接插入排序、希尔排序。</p>
+</div></details>
+<h4>课时十九 练习题（6 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若对n个元素进行直接插入排序，在进行第i趟排序时，假定元素r[i十1]的插入位置为r［，则需要移动元素的次数为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> j-i</li>
+<li><b>B.</b> i-j＋l</li>
+<li><b>C.</b> i-j</li>
+<li><b>D.</b> j-一i+1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　在对n个元素进行直接插入排序的过程中，共需要进行（）趟。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> n +1</li>
+<li><b>C.</b> n -1</li>
+<li><b>D.</b> 2n</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　假设一组成绩的关键字序列如下(24,15,32,28,19,10,40)采用直接插入排序时，当插入记录19到有序表时，为找插入位置的需要比较次数为</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　已知一组记录为(46,74,53,14,26,38,86,65,27,34)，给出采用直接插入排序法进行排序时每一趟的排序结果</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　编写一个程序，用简单插入排序方法将输入的N个整数按从小到大的顺序排列输出。输入格式:第一行是一个正整数N(1≤N≤100000)，代表数组中元素的个数。第二行有N个整数，表示待排序的N个数组元素。输出格式:一行有N个整数，这N个整数按从小到大的顺序排列输出输入样式:1072549631018输出样例：12345678910</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　编写一个程序，用直接选择排序的方法将输入的十个整数按从小到大的顺序排列输出。164</summary><div class="a">
+</div></details>
+<h3>课时二十 · 交换和选择排序 <span class="tag must">3 考点 · 0 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.冒泡排序</td><td>10 ～15</td><td>必考</td><td>选择、程序设计</td></tr>
+<tr><td>2.快速排序</td><td>10 ～15</td><td>必考</td><td>选择、应用题</td></tr>
+<tr><td>4.堆排序</td><td>10 ～12</td><td>必考</td><td>选择、程序设计</td></tr>
+</tbody></table></div>
+<h4>课时二十 练习题（9 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　在对n个元素进行冒泡排序的过程中，最好情况下的时间复杂度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 0(1)</li>
+<li><b>B.</b> O(log2n)</li>
+<li><b>C.</b> O(n²)</li>
+<li><b>D.</b> O(n)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　在对n个元素进行快速排序的过程中，若每次划分得到的左、右两个子区间中元素的个数相等或只差一个，则排序的时间复杂度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 0(1)</li>
+<li><b>B.</b> O(nlog2n)</li>
+<li><b>C.</b> O(n?)</li>
+<li><b>D.</b> 0(n)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　在对n个元素进行直接插入排序的过程中，算法的空间复杂度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 0(1)</li>
+<li><b>B.</b> O(log2n)</li>
+<li><b>C.</b> O(n²)</li>
+<li><b>D.</b> O(n log2n)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　设一组初始记录关键字序列（5，2，6，3，8），利用冒泡排序进行升序排序，且排序中从后往前进行比较，则第一趟冒泡排序的结果为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2,5,3,6,8</li>
+<li><b>B.</b> 2,5,6,3,8</li>
+<li><b>C.</b> 2,3,5,6,8</li>
+<li><b>D.</b> 2,3,6,5,8</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　对下列四个序列进行快速排序，各以第一个元素为基准进行第一次划分，则在该次划分过程中需要移动元素次数最多的序列为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1,3,5,7,9</li>
+<li><b>B.</b> 9,7,5,3,1</li>
+<li><b>C.</b> 5,1,3,7,9</li>
+<li><b>D.</b> 5,7,9,3,1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　在对n个元素进行堆排序的过程中，时间复杂度为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> O(1)</li>
+<li><b>B.</b> O(log2n)</li>
+<li><b>C.</b> O(n²)</li>
+<li><b>D.</b> O(nlog2n)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　已知一组记录为（46，74,53，14,26,38,86,65,27,34），给出采用冒泡排序法进行排序时每一趟的排序结果，</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　编写一个双向起泡的排序算法，即相邻两趟向相反方向起泡。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题9　试以单链表为存储结构实现简单选择排序的算法。180</summary><div class="a">
+</div></details>
+<h3>课时二十一 · 归并排序和基数排序及其排序方法比较 <span class="tag must">1 考点 · 0 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.归并排序和基数排序</td><td>0～5</td><td>★★★★★</td><td>选择、填空</td></tr>
+</tbody></table></div>
+<h4>课时二十一 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　以下序列不可以构成小跟堆的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 12,9,7,5,3,1</li>
+<li><b>B.</b> 1,3,5,9,7,12</li>
+<li><b>C.</b> 1,5,3,7,9,12</li>
+<li><b>D.</b> 1,5,3,9,12,7</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　设一组初始记录关键字序列（5，8，6，3，2），以第一个记录关键字5为基准进行一趟从大到小快速排序的结果为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2，3，5，8，6</li>
+<li><b>B.</b> 2，3，5，6，8</li>
+<li><b>C.</b> 3，2，5，8，6</li>
+<li><b>D.</b> 3， 2，5，8，6</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　假定对元素序列（7，3，5，9，1，12）进行堆排序，并且采用小根堆，则由初始数据构成的初始堆为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1,3,5,7,9,12</li>
+<li><b>B.</b> 1,3,5,9,7,12</li>
+<li><b>C.</b> 1,5,3,7,9,12</li>
+<li><b>D.</b> 1,5,3,9,12,7</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　假定一个初始堆为(1，5，3，9，12，7，15，10)，则进行第一趟堆排序后，再重新建堆得到的结果为（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3,5,7,9,12,10,15,1</li>
+<li><b>B.</b> 3,5,9,7,12,10,15,1</li>
+<li><b>C.</b> 3,7,5,9,12,10,15,1</li>
+<li><b>D.</b> 3,5,7,12,9,10,15,1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　若对n个元素进行归并排序，则进行归并的趟数为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> n -1</li>
+<li><b>C.</b> n/2</li>
+<li><b>D.</b> log2 n</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　若要从1000个元素中10个最小值元素，最好采用（）方法。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 直接插入排序</li>
+<li><b>B.</b> 归并排序</li>
+<li><b>C.</b> 堆排序</li>
+<li><b>D.</b> 快速排序</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　若要1000个元素排序，要求既快又稳定，则最好采用（）方法。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 直接插入排序</li>
+<li><b>B.</b> 归并排序</li>
+<li><b>C.</b> 堆排序</li>
+<li><b>D.</b> 快速排序</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　已知一组记录(46,74,53，14,26,38,86,65,27,34)，给出采用归并排序法进行排序时每一趟的排序结果。190恭喜你完成本课程学习！丰富校园资讯精彩大学生活更多课程和学习资料请关注公众号【蜂考】一起学习，答疑解惑请加蜂考学习微信群</summary><div class="a">
+</div></details>
+
+  <h2>15. 蜂考速成课 · 考点权重表 + 全部原题（6 小时速成主线）</h2>
+<p class="sub">《蜂考 · 数据结构 6 小时速成课》103 页的<b>考点权重表 + 全部原题</b>。<b>这张考点表就是"时间不够时该背什么"的官方答案</b> —— ★越多占分越高。<br>⚠️ 速成课的<b>练习题答案</b>做成了扫码领取，纸上没有；但<b>正文里每道例题的答案都直接印着</b>，所以下面这些带答案的题尽管刷。</p>
+<h3>课时一 · 数据结构和算法 <span class="tag must">1 考点 · 10 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.数据结构</td><td>2～4</td><td>★★★</td><td>选择、填空、判断</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　以下说法正确的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 数据项是数据的基本单位</li>
+<li><b>B.</b> 数据元素是数据的最小单位</li>
+<li><b>C.</b> 数据结构是带结构的数据项的集合</li>
+<li><b>D.</b> 数据元素可由若干数据项组成</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题2　数据的逻辑结构从形式上可用二元组(D,R)表示，其中R是（）的有限集。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 算法</li>
+<li><b>B.</b> 数据元素</li>
+<li><b>C.</b> 数据项</li>
+<li><b>D.</b> 数据关系</li>
+</ul>
+<p><b>答案：</b>D扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　以下数据结构中，不是线性结构的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 栈</li>
+<li><b>B.</b> 队列</li>
+<li><b>C.</b> 串</li>
+<li><b>D.</b> 二叉树</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题2　根据数据元素之间关系的不同特性，通常由四类基本结构，即：集合、线性结构、树形结构和结构。</summary><div class="a">
+<p><b>答案：</b>图形或网状存储结构（物理结构）是指数据结构在计算机中的表示，它包括数据元素的表示和关系的表示。顺序存储链式存储存储结构索引存储散列存储扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　在顺序存储、链式存储、索引存储和散列存储这4种存储方式中，最基本、最常用的两种存储结构是</summary><div class="a">
+<p><b>答案：</b>顺序存储，链式存储</p>
+</div></details>
+<details class="qa"><summary>题2　以下与数据的存储结构无关的术语是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 有序表</li>
+<li><b>B.</b> 链表</li>
+<li><b>C.</b> 顺序队列</li>
+<li><b>D.</b> 哈希表</li>
+</ul>
+<p><b>答案：</b>A2．算法算法是对特定问题求解步骤的一种描述，它是指令的有限序列，其中的每条指令表示一个或多个操作。此外，一个算法还具有下列5个重要特性:</p>
+</div></details>
+<details class="qa"><summary>题1　以下不属于算法特性的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 可行性</li>
+<li><b>B.</b> 输入</li>
+<li><b>C.</b> 确定性</li>
+<li><b>D.</b> 健壮性</li>
+</ul>
+<p><b>答案：</b>D扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　算法分析的目的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 找出数据结构的合理性</li>
+<li><b>B.</b> 研究算法中的输入和输出</li>
+<li><b>C.</b> 分析算法的效率以求改进</li>
+<li><b>D.</b> 分析算法的易懂性</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题2　若一个算法中的语句频度之和为T(n)=n十4nlog2n，则算法的时间复杂度为</summary><div class="a">
+<p><b>答案：</b>O(nlog2n)加法规则: T(n)= Ti(n)+ T2(n)=O(f(n))+O(g(n))=O(max(f(n),g(n)))乘法规则: T(n)= Ti(n)× T2(n)=O(f(n))XO(g(n))=O(f(n)X g(n))常见的渐近时间复杂度为0(1)&lt;0(log2n)&lt;0(n)&lt;0(nlog2n)&lt;0(n²)&lt;0(n3)&lt;0(2")&lt;0(n!)&lt;0(n")</p>
+</div></details>
+<details class="qa"><summary>题3　下面两段程序的时间复杂度是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> O(n²), O(log2 n)</li>
+<li><b>B.</b> O(n²),O(n²)</li>
+<li><b>C.</b> 0(n),O(n)</li>
+<li><b>D.</b> O(n), O(log2 n)</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<h4>课时一 练习题（10 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　数据结构被形式的定义为（K,R)，其中K是（）的有限集合，R是K上关系的有限集合。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 算法</li>
+<li><b>B.</b> 数据元素</li>
+<li><b>C.</b> 数据操作</li>
+<li><b>D.</b> 逻辑结构</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　数据元素是数据的最小单位。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　存储数据时，通常不仅需要存储各数据元素的值，而且还要存储（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 数据的处理方法</li>
+<li><b>B.</b> 数据元素的类型</li>
+<li><b>C.</b> 数据元素之间的关系</li>
+<li><b>D.</b> 数据的存储方法</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　逻辑上可以将数据结构分为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 动态结构和静态结构</li>
+<li><b>B.</b> 线性结构和非线性结构</li>
+<li><b>C.</b> 顺序结构和链式结构</li>
+<li><b>D.</b> 初等结构和组合结构</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　按数据元素的逻辑关系来说，数据结构可分为四种：线性表、集合、树和图，其中树形结构中的数据元素之间存在“”的关系。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　有向图是一种非线性结构。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　以下属于逻辑结构的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 顺序表</li>
+<li><b>B.</b> 哈希表</li>
+<li><b>C.</b> 有序表</li>
+<li><b>D.</b> 单链表</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　以下是4个算法的时间复杂度函数表达式，其中时间复杂度最小的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> T(n)= 2n3 ＋ 3n² +1000</li>
+<li><b>B.</b> T(n)= n3  2000</li>
+<li><b>C.</b> T(n)= n?log2n + n2</li>
+<li><b>D.</b> T(n)= n² +1000</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　算法是对特定问题求解步骤的一种描述，它具有、可行性、输入和输出五个重要的特性。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题10　求下列程序段的时间复杂度。(1) for(i=0;i&lt;=m;i++)for(j=O; j&lt;n; j++)A[i］［j]=O;扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395(2) y=0;while((y+1)*(y+1)&lt;=n)y=y+l;(3) i=l;while(i&lt;=n)i=i*3;扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时二 · 顺序表 <span class="tag must">2 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.线性表的定义</td><td>0～3</td><td>★★★</td><td>选择、填空</td></tr>
+<tr><td>2.顺序表的结构</td><td>４～6</td><td>必考</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　线性表是具有n个（）的有限序列。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 表元素</li>
+<li><b>B.</b> 字符</li>
+<li><b>C.</b> 数据元素</li>
+<li><b>D.</b> 数据项</li>
+</ul>
+<p><b>答案：</b>C线性表的基本操作：</p>
+</div></details>
+<details class="qa"><summary>题1　线性表采用顺序存储结构表示时，必须占用一片连续的存储单元。</summary><div class="a">
+<p><b>答案：</b>正确</p>
+</div></details>
+<details class="qa"><summary>题2　如果一个顺序表中第一个元素的存储地址为1000，每个元素占4个地址单元，那么第6个元素的存储地址应是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1020</li>
+<li><b>B.</b> 1010</li>
+<li><b>C.</b> 1016</li>
+<li><b>D.</b> 1024</li>
+</ul>
+<p><b>答案：</b>A1000 +(6 -1)*4 =1020假定线性表的元素类型为 ElemType，则线性表的顺序存储类型描述为#define MaxSize 50/定义线性表的最大长度typedef struct{ElemType data[MaxSize];//顺序表的元素int length;//顺序表的当前长度ISqList;//顺序表的类型定义上述一维数组是属于静态分配，由于数组的大小和空间事先已经固定，一旦空间占满，再加入新的数据将会产生溢出，进而导致程序崩溃。扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题3　当需要随机查找线性表的元素时，宜采用（）作存储结构。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 双向链表</li>
+<li><b>B.</b> 循环链表</li>
+<li><b>C.</b> 顺序表</li>
+<li><b>D.</b> 单链表</li>
+</ul>
+<p><b>答案：</b>C扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　在长度为n的顺序表的第i个位置上插入一个元素(1≤i≤n十1)，元素的移动次数为</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n-i＋l</li>
+<li><b>B.</b> n-i</li>
+<li><b>C.</b> i</li>
+<li><b>D.</b> i-1</li>
+</ul>
+<p><b>答案：</b>A10扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　设顺序线性表中有n个数据元素，则删除表中第i个元素需要移动（）个元素。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n-i</li>
+<li><b>B.</b> n-i-l</li>
+<li><b>C.</b> n-i+l</li>
+<li><b>D.</b> i</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题3　对于顺序存储的线性表，访问结点和增加、删除结点的时间复杂度为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> O(n),O(n)</li>
+<li><b>B.</b> O(n),O(1)</li>
+<li><b>C.</b> 0(1),0(n)</li>
+<li><b>D.</b> 0(1),0(1)</li>
+</ul>
+<p><b>答案：</b>C11扫码领答案6小时速成课</p>
+</div></details>
+<h4>课时二 练习题（9 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　线性表的特点是每个元素都有一个前驱和一个后继。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　线性表的顺序存储结构是一种（）的存储结构。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 随机存取</li>
+<li><b>B.</b> 顺序存取</li>
+<li><b>C.</b> 索引存取</li>
+<li><b>D.</b> 散列存取</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　下述（）是顺序存储结构的优点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 存储密度大</li>
+<li><b>B.</b> 插入运算方便</li>
+<li><b>C.</b> 删除运算方便</li>
+<li><b>D.</b> 无需大片连续存储空间</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　两个有序顺序表分别是具有n个元素与m个元素且n≤m，现将其归并成一个有序表，其最少的比较次数是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> m</li>
+<li><b>C.</b> n-1</li>
+<li><b>D.</b> m +n</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　删除顺序表中第1个数据元素αo的时间复杂度是O(n)。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　在n个结点的顺序表中，算法的时间复杂度是0(1)的操作是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 访问第i个结点(l≤i≤n)和求第i个结点的直接前驱(2≤i≤n)</li>
+<li><b>B.</b> 在第i个结点后插入一个新结点(l≤i≤n)</li>
+<li><b>C.</b> 删除第i个结点(l≤i≤n)</li>
+<li><b>D.</b> 将n个结点从小到大排序</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　下面（）不是线性表的特性。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 除第一个元素外，每一个元素都有前驱</li>
+<li><b>B.</b> 除最后一个元素外，每一个元素都有后继</li>
+<li><b>C.</b> 线性表是数据元素的有限序列</li>
+<li><b>D.</b> 线性表的长度等于n，并且n不等于0</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　二维数组A[10][20]按行优先顺序存储，每个元素占4个存储单元，A[1][1] 的存储地址是1000，A[5][6]的存储地址是9. E已知长度为n的线性表采用顺序存储结构。写一算法，删除线性表中所有值为x的元素。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题10　设计一个高效算法，将顺序表L的所有元素逆置。14扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时三 · （原书此节无独立标题） <span class="tag must">3 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.单链表的结构</td><td>6 ～10</td><td>必考</td><td>选择、算法</td></tr>
+<tr><td>2.单链表的实现</td><td>4～10</td><td>★★</td><td>—</td></tr>
+<tr><td>3. 双链表</td><td>0～2</td><td>★★★★</td><td>选择、填空、判断</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　若线性表采用链式存储，则表中各元素的存储地址（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 必须是连续的</li>
+<li><b>B.</b> 部分地址是连续的</li>
+<li><b>C.</b> 一定是不连续的</li>
+<li><b>D.</b> 不一定是连续的</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题2　单链表中，增加一个头结点的目的是为了（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 使单链表至少有一个结点</li>
+<li><b>B.</b> 标识表结点中首结点的位置</li>
+<li><b>C.</b> 方便运算的实现</li>
+<li><b>D.</b> 说明单链表是线性表的链式存储</li>
+</ul>
+<p><b>答案：</b>C弓入头结点后，可以带来两个优点：①由于第一个数据结点的位置被存放在头结点的指针域中，所以在链表的第一个位置上的操作和在表的其他位置上的操作一致，无需进行特殊处理。②无论链表是否为空，其头指针都指向头结点的非空指针（空表中头结点的指针域为空)。2.单链表的实现</p>
+</div></details>
+<details class="qa"><summary>题1　从一个具有n个结点的单链表中查找其值等于x的结点时，在查找成功的情况下，平均需比较（）个元素结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n/2</li>
+<li><b>B.</b> n</li>
+<li><b>C.</b> (n + 1) /2</li>
+<li><b>D.</b> (n - 1) /2</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题2　在单链表中，已知p,q,s是指向结点的指针，且q是p的直接前驱，若在q和p之间插入S，则需执行（）。:s= ixau&lt;-d ixau&lt;-d =ixau&lt;-sd =ixau&lt;-s xau&lt;-s=ixau&lt;-d</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>B.</b> q -&gt; next = s; s -&gt; next = p;</li>
+<li><b>D.</b> p-&gt; next = s; s - &gt; next =q;</li>
+</ul>
+<p><b>答案：</b>B18扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　在双向链表中，每个结点含有两个指针域，一个指向结点，另一个指向结点。</summary><div class="a">
+<p><b>答案：</b>前驱，后继19扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　循环链表中每一个元素都有后继。</summary><div class="a">
+<p><b>答案：</b>正确</p>
+</div></details>
+<details class="qa"><summary>题3　有一个含头结点的双向循环链表，头指针为head，则其为空的条件是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> head - &gt; prior = = NULL</li>
+<li><b>B.</b> head - &gt; next = = NULL</li>
+<li><b>C.</b> head - &gt; next = = head</li>
+<li><b>D.</b> head - &gt; next - &gt; prior = = NULL</li>
+</ul>
+<p><b>答案：</b>C</p>
+</div></details>
+<details class="qa"><summary>题4　在以下的叙述中，正确的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 线性表的顺序存储结构优于链式存储结构</li>
+<li><b>B.</b> 线性表的顺序存储结构适用于频繁插入或删除数据元素的情况</li>
+<li><b>C.</b> 线性表的链式存储结构适用于频繁插入或删除数据元素的情况</li>
+<li><b>D.</b> 线性表的链式存储结构优于顺序存储结构</li>
+</ul>
+<p><b>答案：</b>C21扫码领答案6小时速成课</p>
+</div></details>
+<h4>课时三 练习题（9 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　线性表采用链式存储时，其地址（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 必须是连续的</li>
+<li><b>B.</b> 一定是不连续的</li>
+<li><b>C.</b> 部分地址必须是连续的</li>
+<li><b>D.</b> 连续与否都可以</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　顺序存储方式插入和删除数据元素效率太低，因此它不如链式存储方式好。（）</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　在双向链表中，若要求在p指针所指的结点之前插入指针为S所指的结点，则需执行下列语句：s-&gt;next=p; s&gt;prior== s; p-&gt; prior= s;</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　链表不具有的特点是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 插入不需要移动元素</li>
+<li><b>B.</b> 可随机访问任一元素</li>
+<li><b>C.</b> 不必事先估计存储空间</li>
+<li><b>D.</b> 删除不需要移动元素</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　在一个单链表中，已知q结点是p结点的前驱结点，若在q和p之间插入S结点，则执行（)。s = ixau&lt;- d xau&lt;-d = ixa&lt;- s ':d = ixau&lt;- s ixau&lt;s= ixau&lt;-d'd = ixau&lt;-s :s=ixau&lt; b '</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>D.</b> p- &gt; next = s; s -&gt; next =q;</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　将长度为n的单链表A链接在长度为m的单链表B之后的算法时间复杂度为</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　对于在表的首、尾两端进行插入操作的线性表，宜采用的存储结构是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 顺序表</li>
+<li><b>B.</b> 用头指针表示的单循环链表</li>
+<li><b>C.</b> 用尾指针表示的单循环链表</li>
+<li><b>D.</b> 单链表</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　链表的删除算法很简单，因为当删除链中某个结点后，计算机会自动地将后续的各个单元向前移动。22扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题10　阅读下列算法，并补充所缺语句。从头指针为la的带表头结点的有序顺序表中删除所有值相同的多余元素，并释放被删除结点的空间。void purge_linkst(ListLink &amp;la){ListNode *p,*q,*t;ElemType temp;p=la-&gt;link;while(p!=NULL)(:d-btemp=p-&gt;data;p=p-&gt;1link;if(p!=NULL&amp;&amp;p=p-&gt;link;else{while(p!=NULL&amp;&amp;t=p;p=p-&gt;link;free(t);p=q-&gt;link;23扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时四 · 栈和队列 <span class="tag must">3 考点 · 13 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.栈的基本概念</td><td>2～4</td><td>★★★★★</td><td>—</td></tr>
+<tr><td>2.栈的存储结构3. 队列的基本概念</td><td>4～8</td><td>★★★★</td><td>选择、填空、判断</td></tr>
+<tr><td>4.队列的存储结构</td><td>4～8</td><td>★★★★★</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　限定仅在表尾进行插入和删除操作的线性表称为，它的修改是按的原则进行的。</summary><div class="a">
+<p><b>答案：</b>栈，先进后出</p>
+</div></details>
+<details class="qa"><summary>题2　若进栈序列为a,b,C，则通过入栈操作可能得到的a,b,c出栈的不同排列个数（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4</li>
+<li><b>B.</b> 5</li>
+<li><b>C.</b> 6</li>
+<li><b>D.</b> 7</li>
+</ul>
+<p><b>答案：</b>Bn不同元素进栈，出栈元素不同排列的个数为2nn+1栈的基本操作:InitStack(&amp;S)：初始化一个空栈S。StackEmpty(S)：判断一个栈是否为空，若栈S 为空则返回true，否则返回 false。Push(&amp;S,x):进栈，若栈 S未满，则将x加入使之成为新栈顶。Pop(&amp;S,&amp;x)：出栈，若栈S非空，则弹出栈顶元素，并用x返回。GetTop(S,&amp;x)：读栈顶元素，若栈S非空，则用x返回栈顶元素。DestroyStack(&amp;S)：销毁栈，并释放栈S占用的存储空间（"&amp;"表示引用调用）。24扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　向顺序栈中压入新元素，应当（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 先移动栈顶指针，再存入元素</li>
+<li><b>B.</b> 先存入元素，再移动栈顶指针</li>
+<li><b>C.</b> 先后次序无关紧要</li>
+<li><b>D.</b> 同时进行</li>
+</ul>
+<p><b>答案：</b>A④出栈bool Pop(SqStack &amp;S,ElemType &amp;x) {if (S. top==-1)//栈空，报错return false;x=S. data[S. top--] ;//先出栈，指针再减1return true;③读栈顶元素bool GetTop(SqStack S,ElemType &amp;x){if (S. top==-1)//栈空，报错return false;x=S. data[S. top] ;//x记录栈顶元素returntrue;</p>
+</div></details>
+<details class="qa"><summary>题2　一个栈的入栈序列是1,2,3,4,5，则栈的不可能输出序列是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 43512</li>
+<li><b>B.</b> 54321</li>
+<li><b>C.</b> 45321</li>
+<li><b>D.</b> 12345</li>
+</ul>
+<p><b>答案：</b>A26扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题3　对于声明： ListStack myStack;myStack.push ("A");myStack.push ("K") ;myStack.push ("D");myStack.pop( );myStack.push ("H");myStack.push ("K");myStack.pop( );myStack.pop( );myStack.push ("D");此时，栈内元素从栈底向栈顶依次为</summary><div class="a">
+<p><b>答案：</b>AKD</p>
+</div></details>
+<details class="qa"><summary>题1　若栈采用顺序存储方式存储，现两栈共享空间V[1m],top1,top2分别代表第一和第二个栈的栈顶，栈1的底在V[1]，栈2的底在V[m]，则栈满的条件是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> Itop2 - top1I = 0</li>
+<li><b>B.</b> top1 +1 = top2</li>
+<li><b>C.</b> top1 + top2 = m</li>
+<li><b>D.</b> top1 = top2</li>
+</ul>
+<p><b>答案：</b>B27扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　链栈对比顺序栈主要优点在于（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 通常不会出现栈满的情况</li>
+<li><b>B.</b> 通常不会出现栈空的情况</li>
+<li><b>C.</b> 插入操作更加方便</li>
+<li><b>D.</b> 删除操作更加方便</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题2　将一个递归算法改为对应的非递归算法时，通常需要使用（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 栈</li>
+<li><b>B.</b> 队列</li>
+<li><b>C.</b> 循环队列</li>
+<li><b>D.</b> 优先队列</li>
+</ul>
+<p><b>答案：</b>A栈能适用于递归算法，表达式求值以及括号匹配等问题中。3. 队列的基本概念队列(Queue)简称队，也是一种操作受限的线性表，只允许在表的一端进行插入，而在表的另一端进行删除。向队列中插入元素称为入队或进队；删除元素称为出队或离队。队列操作的特性是先进先出(First In First Out,FIFO)。队头：允许删除的一端，又称队首。队尾：允许插入的一端。出队列— ai,a2,a3,a4,as —入队列队头/队首队尾28扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　队列是一种操作受限的线性表，它与栈不同的是，队列中所有的插入操作均限制在表的一段进行，而所有的删除操作都限制在表的另一端进行，允许插入的一端称为一,队列具有允许删除的一端称为的特点。</summary><div class="a">
+<p><b>答案：</b>队尾，队首，先进先出</p>
+</div></details>
+<details class="qa"><summary>题2　一个队列的入队序列是a,b,c,d,则队列的输出序列是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> a,b,c,d</li>
+<li><b>B.</b> a,d,c,b</li>
+<li><b>C.</b> c,b,d,a</li>
+<li><b>D.</b> d,c,b,a</li>
+</ul>
+<p><b>答案：</b>A队列的基本操作：InitQueue(&amp;Q):初始化队列，构造一个空队列Q。QueueEmpty(Q):判队列空，若队列Q为空返回 true，否则返回 false 。EnQueue(&amp;Q,x)：入队，若队列Q未满，将x加入，使之成为新的队尾。DeQueue(&amp;Q,&amp;x)：出队，若队列Q非空，删除队头元素，并用x返回。GetHead(Q,&amp;x)：读队头元素，若队列Q非空，则将队头元素赋值给x。需要注意的是，栈和队列是操作受限的线性表，因此不是任何对线性表的操作都可以作为栈和队列的操作。比如，不可以随便读取栈或队列中间的某个数据。4.队列的存储结构</p>
+</div></details>
+<details class="qa"><summary>题1　循环队列用数组A[O..m 一l] 存放其元素值，已知其头尾指针分别是front和rear，则当前队列的元素个数是</summary><div class="a">
+<p><b>答案：</b>(rear 十m一 front)%m</p>
+</div></details>
+<details class="qa"><summary>题2　循环队列Q的数据元素值存放在长度为m的数组中，且此数组最多只能存放m一1个数据元素.已知头尾指针分别是Q.front和Q.rear，则判断Q为满队列的条件是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> Q.front = = Q.rear</li>
+<li><b>B.</b> Q.front = =(Q.rear + 1)%m</li>
+<li><b>C.</b> Q.front! = Q.rear</li>
+<li><b>D.</b> Q.front! =(Q.rear + 1)%m</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题1　在一个链队列中，假定front和rear分别为队首指针和队尾指针，则删除一个结点的操作为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> front = front - &gt; next</li>
+<li><b>B.</b> rear = rear 一 &gt; next</li>
+<li><b>C.</b> rear = front - &gt; next</li>
+<li><b>D.</b> front = rear - &gt; next</li>
+</ul>
+<p><b>答案：</b>A31扫码领答案6小时速成课</p>
+</div></details>
+<h4>课时四 练习题（7 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　栈的push和pop操作均在（）进行。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 栈顶位置</li>
+<li><b>B.</b> 栈底位置</li>
+<li><b>C.</b> 任意位置</li>
+<li><b>D.</b> 中间位置</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　栈又称先进先出的线性表。3. 未若已知一个栈的入栈序列是1,2,3,….,n，其输出序列为Pi,P2,P3...Pn，若Pi= n，则P;为</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> i</li>
+<li><b>B.</b> n-i</li>
+<li><b>C.</b> n-i+l</li>
+<li><b>D.</b> 不确定</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　由两个栈共享一个向量空间的好处是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 减少存取时间，降低下溢发生的概率</li>
+<li><b>B.</b> 节省存储空间，降低上溢发生的概率</li>
+<li><b>C.</b> 减少存取时间，降低上溢发生的概率</li>
+<li><b>D.</b> 节省存储空间，降低下溢发生的概率</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　在循环顺序队列中，假设以设置一个计数变量num的方法来区分队列判满和判空的条件,front和rear分别为队首和队尾指针，它们分别指向队首元素和队尾元素的下一个存储单元。队列的最大存储容量为MaxSize，则下面不是队列判满或判空条件是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> front = = rear</li>
+<li><b>B.</b> front = = rear &amp;&amp;num = = 0</li>
+<li><b>C.</b> front = = rear &amp;&amp;num &gt; 0</li>
+<li><b>D.</b> num = = MaxSize</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　设栈S和队列Q的初始状态为空，元素el,e2,e3,e4,e5,e6依次通过栈S，一个元素进栈后即进队列Q，若六个元素出栈的序列是e2,e4,e3,e6,e5,el，则栈S的容量至少应该</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　在具有n个单元的循环队列中，队满时共有个元素。栈和队列的共同点是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 都是先进先出</li>
+<li><b>B.</b> 都是先进后出</li>
+<li><b>C.</b> 只允许在端点处插入和删除元素</li>
+<li><b>D.</b> 没有共同点</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　解决括号匹配问题，最适合使用（）数据结构。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 堆</li>
+<li><b>B.</b> 栈</li>
+<li><b>C.</b> 队列</li>
+<li><b>D.</b> 二叉树</li>
+</ul>
+</div></details>
+<h3>课时五 · （原书此节无独立标题） <span class="tag must">2 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.串的基本概念</td><td>2～4</td><td>★★★</td><td>—</td></tr>
+<tr><td>2.串的简单模式匹配算法</td><td>0～2</td><td>★★★★★</td><td>选择、填空、判断</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　串中任意个字符组成的子序列称为该串的子串。（）</summary><div class="a">
+<p><b>答案：</b>错误33扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　从数据结构来看，串是一种特殊的线性表，其特殊性体现在（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 可以顺序存储</li>
+<li><b>B.</b> 数据元素可以是一个字符</li>
+<li><b>C.</b> 可以链式存储</li>
+<li><b>D.</b> 数据元素可以是多个字符</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题3　字符串t='child'，s='cake'，请写出下列函数的结果：StrLength(t)=Concat(&amp;T, SubString(&amp;l1, S, 3, 1), SubString(&amp;l2,t, 2, 2))=</summary><div class="a">
+<p><b>答案：</b>5，'khi'2．串的简单模式匹配算法子串的定位操作通常称为串的模式匹配，它求的是子串在主串中的位置。i=3第一趟匹配abbcabcacbababTj=3vi=2第二趟匹配ababcbcacbab第三趟匹配abcacj=5第四趟匹配abcabcacbabj=li=5第五趟匹配abcacbabi=11第六趟匹配ababbab34扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　设有两个串p和q，求q在p中首次出现的位置的运算称作（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 连接</li>
+<li><b>B.</b> 模式匹配</li>
+<li><b>C.</b> 求串长</li>
+<li><b>D.</b> 求子串</li>
+</ul>
+<p><b>答案：</b>B3.矩阵的压缩存储压缩存储：指为多个值相同的元素只分配一个存储空间，对零元素不分配存储空间。其目的是为了节省存储空间。特殊矩阵：指具有许多相同矩阵元素或零元素，并且这些相同矩阵元素或零元素的分布有一定规律性的矩阵。常见的特殊矩阵有对称矩阵、上（下）三角矩阵、稀疏矩阵等。</p>
+</div></details>
+<details class="qa"><summary>题1　设有一个10阶的对称矩阵A，采用压缩存储方式，以行序为主存储，αl1 为第一个元素，其存储地址为1，每个元素占1个地址空间，存储下三角区元素，则α75的地址为7 (7-1)</summary><div class="a">
+<p><b>答案：</b>26+ 5 = 2635扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　已知n*n的下三角矩阵A，矩阵元素的行、列下标1,2，,n，将其下三角区元素存储在一维数组s中（从0号单元开始存储），则矩阵元素αi在数组s中对应元素的下标为</summary><div class="a">
+<p><b>答案：</b>i(i十1)/2 一11+2+..+i-136扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题3　稀疏矩阵一般的压缩存储方法有（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 二维数组和三维数组</li>
+<li><b>B.</b> 三元组顺序表和散列表</li>
+<li><b>C.</b> 三元组顺序表和十字链表</li>
+<li><b>D.</b> 散列表和十字链表</li>
+</ul>
+<p><b>答案：</b>C扫码领答案6小时速成课</p>
+</div></details>
+<h4>课时五 练习题（10 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　下面关于串的叙述中，（）是不正确的。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 空串是由空格构成的串</li>
+<li><b>B.</b> 串是学符的有限序列</li>
+<li><b>C.</b> 模式匹配是串的一种重要运算</li>
+<li><b>D.</b> 串既可以采用顺序存储，也可以采用链式存储</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　串的长度指的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 串中所含不同字母的个数</li>
+<li><b>B.</b> 串中所含字符的个数</li>
+<li><b>C.</b> 串中所含不同字符的个数</li>
+<li><b>D.</b> 串中所含非空格字符的个数</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　两个串相等必有串长度相等且（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 串的各位置字符任意</li>
+<li><b>B.</b> 串中各位置字符均对应相等</li>
+<li><b>C.</b> 两个串含有不同的字符</li>
+<li><b>D.</b> 两个所含学符任意</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　字符串t ='a very cute child',s =T like coffee and cake'，请写出下列函数的结果:StrLength (s) =Concat(SubString(&amp;l1,S, 3, 15), SubString(&amp;l2,t, 12, 6))=</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　与线性表相比，串的插入和删除操作的特点是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 通常以串整体作为操作对象</li>
+<li><b>B.</b> 需要更多的辅助空间</li>
+<li><b>C.</b> 算法的时间复杂度较高</li>
+<li><b>D.</b> 涉及移动的元素更多</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　设有两个串p和q，其中q是p的子串，求q在p中首次出现的位置的算法称为</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　若将n阶上三角矩阵A按列优先顺序压缩存放在一维数组B 中，第一个非零元素α11 存放在B[O]中，则应放在B[k]中的非零元素ai;的下标i,j与k的对应关系为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> i(i+1)/2 ＋ j</li>
+<li><b>B.</b> i(i1)/2 ＋j-1</li>
+<li><b>C.</b> j(j＋1)/2 ＋i</li>
+<li><b>D.</b> j(j-1)/2 +i-1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　．设有一个10 阶的对称矩阵A[10][10]，采用压缩存储方式按行将矩阵中下三角部分的元素存入一维数组中，A[0][0]存入B[0] 中，则A[8][5] 在B中（）位置。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 32</li>
+<li><b>B.</b> 33</li>
+<li><b>C.</b> 41</li>
+<li><b>D.</b> 65</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　采用带辅助向量的三元组形式实现稀疏矩阵的转置运算，主要是为了（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 增加时间复杂度</li>
+<li><b>B.</b> 提高算法效率</li>
+<li><b>C.</b> 降低空间复杂度</li>
+<li><b>D.</b> 节省存储空间</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题10　下列（）是稀疏矩阵的一种压缩存储方法。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 顺序表</li>
+<li><b>B.</b> 单链表</li>
+<li><b>C.</b> 双向链表</li>
+<li><b>D.</b> 三元组的顺序表</li>
+</ul>
+</div></details>
+<h3>课时六 · 树和二叉树（1) <span class="tag must">2 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.．树的基本概念</td><td>0～2</td><td>★★★★</td><td>选择、填空</td></tr>
+<tr><td>2.二叉树</td><td>2～4</td><td>必考</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　如果在数据结构中每个数据元素只可能有一个直接前驱，但可有多个直接后继，则该结构是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 栈</li>
+<li><b>B.</b> 队列</li>
+<li><b>D.</b> 图</li>
+</ul>
+<p><b>答案：</b>C第1层第2层高度为4第3层第4层40扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　对一棵n个结点的树，则该树中结点的度数之和为（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n</li>
+<li><b>B.</b> n -1</li>
+<li><b>C.</b> n+1</li>
+<li><b>D.</b> 不确定</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<details class="qa"><summary>题3　设一棵度为3的树中有2个度数为1的结点，2个度数为2的结点，2个度数为3的结点，则该树中有（）个度数为0的结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 5</li>
+<li><b>B.</b> 6</li>
+<li><b>C.</b> 7</li>
+<li><b>D.</b> 8</li>
+</ul>
+<p><b>答案：</b>C41扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　一棵二叉树有67个结点，这些结点的度要么是0，要么是2。这棵二叉树中度为2的结点有个。</summary><div class="a">
+<p><b>答案：</b>33(67 — 1) /2 = 33</p>
+</div></details>
+<details class="qa"><summary>题2　将一棵有100 个结点的完全二叉树，从根这一层开始，每一层从左到右依次对结点编号，根结点的编号为1，则编号为49的结点的双亲编号为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 23</li>
+<li><b>B.</b> 25</li>
+<li><b>C.</b> 24</li>
+<li><b>D.</b> 无法确定</li>
+</ul>
+<p><b>答案：</b>C[49/2]= 2443扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题4　若二叉树用二叉链表作存储结构，则在n个结点的二叉树链表中只有n－1个非空指针</summary><div class="a">
+<p><b>答案：</b>正确在含有n个结点的二又链表中，含有n十1个空链域，含有n一1个非空链域。3.二叉树的遍历二叉树的遍历是指按某条搜索路径访问树中每个结点，使得每个结点均被访问一次，而且仅被访间一次。由二叉树的递归定义可知，遍历一颗二叉树便要决定对根结点N，左子树L，右子树R的访问顺序。按照先遍历左子树再遍历右子树的原则，常见的遍历次序有先序（NLR）、中序（LNR)和后序（LRN）三种遍历算法，其中“序”指的是根结点在何时被访问。</p>
+</div></details>
+<details class="qa"><summary>题1　已知一棵二叉树的先序遍历结果为ABCDEF，中序遍历结果为CBAEDF，则后序遍历的结果为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> CBEFDA</li>
+<li><b>B.</b> FEDCBA</li>
+<li><b>C.</b> CBEDFA</li>
+<li><b>D.</b> 不定</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题2　某二又树结点的中序序列为：ABCDEFG，后序序列为：BDCAFGE，则其左子树中结点数目为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3</li>
+<li><b>B.</b> 2</li>
+<li><b>C.</b> 4</li>
+<li><b>D.</b> 5</li>
+</ul>
+<p><b>答案：</b>C47扫码领答案6小时速成课</p>
+</div></details>
+<h4>课时六 练习题（10 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　设一棵树的度是4，其中度为0,1,2,3,4的结点个数分别是8,4,2,1和（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 4</li>
+<li><b>B.</b> 3</li>
+<li><b>C.</b> 2</li>
+<li><b>D.</b> 1</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　设一棵m叉树中有Ni个度数为1的结点，N²个度数为2的结点，,Nm个度数为m的结点，则该树中共有（）个叶子结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> Z(i-1) N;</li>
+<li><b>B.</b> Z1</li>
+<li><b>D.</b> 1 +</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　树最适合用来表示（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 有序数据元素</li>
+<li><b>B.</b> 无序数据元素</li>
+<li><b>C.</b> 元素之间具有分支层次关系的数据</li>
+<li><b>D.</b> 元素之间无联系的数据</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　设T是一棵二叉树，T中有n个叶子结点，且非叶子结点都是具有两个孩子的结点，那么T中共有（）个结点。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2n -1</li>
+<li><b>B.</b> 2n</li>
+<li><b>C.</b> 2n +1</li>
+<li><b>D.</b> 2(n + 1)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　深度为h的完全二叉树至少有个结点，至多有个结点。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　一个具有1025个结点的二叉树的高h为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 11</li>
+<li><b>B.</b> 10</li>
+<li><b>C.</b> 11 ～1025</li>
+<li><b>D.</b> 12 ～1025</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　若10个结点的完全二叉树采用顺序表存储，下标范围0～9，根结点下标为0，则下标为3的结点的左孩子的下标是</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 5</li>
+<li><b>B.</b> 6</li>
+<li><b>C.</b> 7</li>
+<li><b>D.</b> 8</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　一棵二叉树为下图，则后序序列为，先序序列为48扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题9　已知某二叉树的后序遍历序列是dabec，中序遍历序列是debac，它的前序遍历序列为（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> acbed</li>
+<li><b>B.</b> decab</li>
+<li><b>C.</b> deabc</li>
+<li><b>D.</b> cedba</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题10　已知一棵二叉树的先序遍历为：ABDCEF，中序遍历为：DBAECF，要求：（1）画出这棵二叉树;（2）写出这棵二叉树的后序遍历序列。49扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时七 · 树和二叉树(2) <span class="tag must">2 考点 · 5 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.树和森林</td><td>4～6</td><td>★★★★★</td><td>—</td></tr>
+<tr><td>2.二叉排序树解答3. 哈夫曼树</td><td>6～10</td><td>必考</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题2　由树转换成二叉树，其根结点的右子树总是空的。</summary><div class="a">
+<p><b>答案：</b>正确50扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题4　设森林F中有三棵树，第一、第二、第三棵树上的结点个数分别为 Mi,M2,M3，则与森林F对应的二叉树根结点的右子树上的结点个数为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> Mi</li>
+<li><b>B.</b> Mi+ M2</li>
+<li><b>C.</b> M3</li>
+<li><b>D.</b> M2 + M3</li>
+</ul>
+<p><b>答案：</b>D51扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　若对一棵二叉排序树构成的序列采用中序遍历，可得到（）结果。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 降序</li>
+<li><b>B.</b> 升序</li>
+<li><b>C.</b> 无序</li>
+<li><b>D.</b> 不确定</li>
+</ul>
+<p><b>答案：</b>B二叉树的插入:若原二叉排序树为空，则直接插入结点；否则，若关键字k小于根结点值，则插入到左子树，若关键字k大于根结点值，则插入到右子树。54542066205420665840407979284028</p>
+</div></details>
+<details class="qa"><summary>题2　向二又排序树插入一个新结点时，新结点一定会成为二叉排序树的一个叶子结点。（</summary><div class="a">
+<p><b>答案：</b>正确二叉排序树的构造：从一棵空树出发，依次输入元素，将它们插入二叉排序树的合适位置。54扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　有一电文使用五种字符a,b,c,d,e，其出现频率依次为4,7,5,2,9。</summary><div class="a">
+<p><b>答案：</b>（1)</p>
+</div></details>
+<h4>课时七 练习题（10 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　由树转换成二叉树，其根的右孩子指针总是空的。（）</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　画出下列二叉树对应的森林。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　设森林F对应的二叉树为B，它有m个结点，B的根为P，P的右子树的结点个数为n，森林F中第一棵树的结点的个数是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> m-n</li>
+<li><b>B.</b> m-nl</li>
+<li><b>C.</b> n +1</li>
+<li><b>D.</b> 不能确定</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　在下列存储形式中，（）不是树的存储形式。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 双亲表示法</li>
+<li><b>B.</b> 孩子链表表示法</li>
+<li><b>C.</b> 孩子兄弟表示法</li>
+<li><b>D.</b> 顺序存储表示法</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　如果F是由有序树T转换而来的二又树,那么T中结点的后根序列就是F中结点的(序列。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 前序</li>
+<li><b>B.</b> 中序</li>
+<li><b>C.</b> 后序</li>
+<li><b>D.</b> 层次</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　假设一棵二叉树的层次序列（按层次递增顺序排列，同一层次自左向右）为ABECFGDHI，中序序列为BCDAFEHIG。请画出该二叉树，并将其转换成对应的森林。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　设用于通信的电文仅由7个字母a，b，c，d,e,f，g组成，字母在电文中出现的频率分别是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题0　07,0.19,0.06,0.34,0.03,0.21,0.10（1）请为这7个字母构建Huffman树，写出每个字母的Huffman编码。(2）求该哈夫曼树的带权路径长度WPL。（要求左子树根结点的权小于等于右子树根结58扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395点的权)</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　依次输入一个关键字序列(60,27,76,66,80,22,70,62)（1）按输入次序构造并画出此二叉排序树;（2）画出该树在删除关键字“76”后的二叉排序树。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题9　如下图所示是一棵二叉排序树，现对它做如下插入和删除操作。（1）插入2;（2）删除13；（3）插入34;25（4）插入26;13（5）删除4;（6）删除8;59扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时八 · （原书此节无独立标题） <span class="tag must">2 考点 · 11 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.图的基本概念</td><td>2～4</td><td>★★★★</td><td>选择、填空、判断</td></tr>
+<tr><td>2.图的存储结构3.图的遍历</td><td>4～6</td><td>★★★★★</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　设有6个结点的无向图，该图至少应有（）条边才能确保是一个连通图。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 5</li>
+<li><b>B.</b> 6</li>
+<li><b>C.</b> 7</li>
+<li><b>D.</b> 8</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题2　在一个图中，所有顶点的度数之和等于边数的（）倍。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1/2</li>
+<li><b>B.</b> 1</li>
+<li><b>C.</b> 2</li>
+<li><b>D.</b> 4</li>
+</ul>
+<p><b>答案：</b>C2．图的存储结构图的存储结构有四种：邻接矩阵法、邻接表法、十字链表法、邻接多重表法。</p>
+</div></details>
+<details class="qa"><summary>题1　n个顶点的无向连通图用邻接矩阵表示时，该矩阵至少有个非零元素。</summary><div class="a">
+<p><b>答案：</b>2(n 一1)</p>
+</div></details>
+<details class="qa"><summary>题2　带权有向图G用邻接矩阵A存储，则顶点i的入度等于A中（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 第i行非无穷元素之和</li>
+<li><b>B.</b> 第i列非无穷元素之和</li>
+<li><b>C.</b> 第i行非零非无穷元素之和</li>
+<li><b>D.</b> 第i列非零非无穷元素之和</li>
+</ul>
+<p><b>答案：</b>D62扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题3　用邻接矩阵存储一个图时，在不考虑压缩存储的情况下，所占用的存储空间大小只与图中顶点的个数有关，而与图的边数无关。（）</summary><div class="a">
+<p><b>答案：</b>正确</p>
+</div></details>
+<details class="qa"><summary>题4　n个结点，e条边的无向图邻接表中，有个头结点和个表结点。</summary><div class="a">
+<p><b>答案：</b>n，2e63扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题5　在有向图的邻接表表示中，下面（）最费时间。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 求某顶点的出度</li>
+<li><b>B.</b> 求某顶点的入度</li>
+<li><b>C.</b> 求图中顶点的个数</li>
+<li><b>D.</b> 求从某顶点出发的弧</li>
+</ul>
+<p><b>答案：</b>B3．图的遍历图的遍历是指从图中的某一顶点出发，按照某种搜索方法沿着图中的边对图中的所有顶点访问一次且仅访问一次。图的遍历算法主要有两种：广度优先搜索和深度优先搜索。</p>
+</div></details>
+<details class="qa"><summary>题1　如下图，从顶点1出发，按照广度优先规则遍历，可能得到的序列是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1352467</li>
+<li><b>B.</b> 1423756</li>
+<li><b>C.</b> 1234576</li>
+<li><b>D.</b> 1354672</li>
+</ul>
+<p><b>答案：</b>C64扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　若无向图G中的边的集合E二((a,b),(a,e),(a,c),(b,e),(e,d),(d,f),(f,c)），则从顶点a出发进行深度优先遍历，可以得到的一种顶点序列为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> aedfcb</li>
+<li><b>B.</b> acfebd</li>
+<li><b>C.</b> aebcfd</li>
+<li><b>D.</b> aedfbc</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题3　深度优先搜索遍历类似于树的遍历，广度优先搜索遍历类似于树的遍历，它们可以用两种数据结构来实现。</summary><div class="a">
+<p><b>答案：</b>先序，层次，栈，队列</p>
+</div></details>
+<details class="qa"><summary>题4　如果从一个无向图的任意顶点出发进行一次深度优先搜索即可访问所有顶点，则该图-定是</summary><div class="a">
+<p><b>答案：</b>连通图65扫码领答案6小时速成课</p>
+</div></details>
+<h4>课时八 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　n(n&gt;0)个顶点的无向图最多有条边。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　在一个有向图中，所有顶点的入度之和等于所有顶点的出度之和的倍。下列关于无向连通图特性的叙述中，正确的是（）。(1)所有顶点的度数之和为偶数(2)边数小于顶点个数减1(3)至多有一个顶点的度数为1</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> (1)</li>
+<li><b>B.</b> (2)</li>
+<li><b>C.</b> (1)(2)</li>
+<li><b>D.</b> (1)(3)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　下面关于图的存储结构中正确的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 用邻接表法存储图，占用的存储空间大小只与图中边数有关，而与结点个数无关</li>
+<li><b>B.</b> 用邻接表法存储图，占用的存储空间大小与图中边数和结点个数都有关</li>
+<li><b>C.</b> 用邻接矩阵法存储图，占用的存储空间大小与图中边数和结点个数都有关</li>
+<li><b>D.</b> 用邻接矩阵法存储图，占用的存储空间大小只与图中边数有关，而与结点个数无关</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　邻接矩阵适用于稀疏图的存储，邻接表适用于稠密图的存储。（）</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　如下图所示一个无向图，试分别给出它的邻接矩阵和邻接表。66扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　如图所示是一个无向连通网的邻接矩阵，试画出该网。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　对任意一个图，从它的某个顶点出发进行一次深度优先或广度优先搜索遍历可访问到该图的各个顶点。（）9.已知有向图的邻接表存储结构如下图所示，则按深度优先遍历算法从顶点V出发，所得到的顶点序列为（V2V34+5&gt;V44-&gt;</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> V1, V5, V3, V4, V2</li>
+<li><b>B.</b> V1, V3, V2, V5, V4</li>
+<li><b>C.</b> V1, V3, V4, V5, V2</li>
+<li><b>D.</b> V1, V3, V2, V4, V5</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题10　已知图的邻接矩阵如下：试给出邻接表结构，并给出从顶点1出发进行深度优先和广度优先的搜索结果。67扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时九 · 图的应用 <span class="tag must">3 考点 · 2 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.最小生成树</td><td>4～8</td><td>必考</td><td>—</td></tr>
+<tr><td>2.最短路径3.拓扑排序</td><td>4～8</td><td>★★★★★</td><td>选择、填空、</td></tr>
+<tr><td>4.关键路径</td><td>—</td><td>★★★★★</td><td>判断、解答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　下图的一个拓序排序序列为</summary><div class="a">
+<p><b>答案：</b>1523644．关键路径在带权有向图中，以顶点表示事件，以有向边表示活动，以边上的权值表示完成该活动的开销（如完成活动所需的时间），称之为用边表示活动的网络，简称AOE网。AOE网和AOV网都是有向无环图，不同之处在于它们的边和顶点所代表的含义是不同的，AOE网中的边有权值；而AOV网中的边无权值，仅表示顶点之间的前后关系。关键路径上的活动称为关键活动。</p>
+</div></details>
+<details class="qa"><summary>题1　关键路径是事件网络中（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 从源点到汇点的最短路径</li>
+<li><b>B.</b> 从源点到汇点的最长路径</li>
+<li><b>C.</b> 最长的回路</li>
+<li><b>D.</b> 最短的回路</li>
+</ul>
+<p><b>答案：</b>B寻找关键活动时所用到的几个参量：</p>
+</div></details>
+<h4>课时九 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　任何一个带权的无向连通图的最小生成树（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 只有一棵</li>
+<li><b>B.</b> 有一棵或多棵</li>
+<li><b>C.</b> 一定有多棵</li>
+<li><b>D.</b> 可能不存在</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　一个赋权网络如下图所示。从顶点α开始，用Prim算法求出一棵最小生成树。74扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官徽学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　请对下图的无向带权图按克鲁斯卡尔算法求其最小生成树。（要求使用图画出每一步过程)。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　用dijkstra标号法求下图中从vi到其余顶点的最短路径和距离。V2V6V4V8V5V3VT5．已给下图，（）是该图的拓扑排序序列。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1,2,3,4</li>
+<li><b>B.</b> 1,3,2,4</li>
+<li><b>C.</b> 1, 2, 4, 3</li>
+<li><b>D.</b> 1,4,2,3</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　为判别有向图是否存在回路，可利用（）算法。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 最短路径</li>
+<li><b>B.</b> 深度优先遍历</li>
+<li><b>C.</b> 拓扑排序</li>
+<li><b>D.</b> 最小生成树</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　下列关于AOE网的叙述中，不正确的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 关键活动不按期完成就会影响整个工程的完成时间。</li>
+<li><b>B.</b> 任何一个关键活动提前完成，那么整个工程将会提前完成。</li>
+<li><b>C.</b> 所有的关键活动提前完成，那么整个工程将会提前完成。</li>
+<li><b>D.</b> 某些关键活动提前完成，那么整个工程将会提前完成。</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　．下列AOE网表示一项包含8个活动的工程，通过同时加快若干活动的进度可以缩短整个工程的工期，下列选项中，加快其进度就可以缩短工程工期的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> c和e</li>
+<li><b>B.</b> d和e</li>
+<li><b>C.</b> f和d</li>
+<li><b>D.</b> f和h</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　已知一个AOE网采用邻接矩阵存储，其邻接矩阵的三元组表示为(1,2,1)，(1,3,3),(2, 4, 4),(2, 5, 10),(3, 5,3),(4, 6, 6),(5, 7,6),(5, 8, 7),(6, 8, 5),(7, 8, 6) 。（1）画出该AOE网。（2）分别求出各事件的最早和最迟发生时间。（3）分别求出各活动的最早和最迟发生时间。（4）求出关键活动。76扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时十 · 查找 <span class="tag must">4 考点 · 3 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.查找</td><td>0～2</td><td>★★</td><td>选择</td></tr>
+<tr><td>2.顺序查找</td><td>4～8</td><td>★★★★★</td><td>选择、填空</td></tr>
+<tr><td>3.折半查找</td><td>4～8</td><td>必考</td><td>选择、填空</td></tr>
+<tr><td>4.散列表解答1.查找的基本概念</td><td>6～10</td><td>★★★★★</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　二分查找要求结点（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 有序、顺序存储</li>
+<li><b>B.</b> 有序、链式存储</li>
+<li><b>C.</b> 无序、顺序存储</li>
+<li><b>D.</b> 无序、链式存储</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题2　采用对分查找序列数据(6,15,30,37,65,78,89,90,97），若查找元素89时比较次数为</summary><div class="a">
+<p><b>答案：</b>2651589307890(6, 15)(15, 30)37- 80, 6)65, 78)(89, 90)78, 89)97(30, 37)(37, 65)(90, 97)(97, + 00)4. 散列表散列函数：一个把检查表中的关键字映射成该关键字对应的地址的函数，记为Hash(key) = Addr 。散列函数可能会把两个或两个以上的不同关键字映射到同一地址，称这些情况为冲突，这些发生碰撞的不同关键字称为同义词。散列表建立了关键字和存储地址之间的一种直接映射关系。常见的散列函数:</p>
+</div></details>
+<details class="qa"><summary>题1　关键字序列为(19,14,23,01,68,20,84,27,55,11，10,79}，按散列函数H(key)= key%13 和线性探测处理冲突构造散列表，其中散列表长度为16。</summary><div class="a">
+<p><b>答案：</b>H(19)= 19%13 = 61012111314关键字19比较次数H(14)=14%13 = 1345８９910 1112 13 14 15关键字1419比较次数H(23)= 23%13 =101011121314 15关键字141923比较次数81扫码领答案6小时速成课</p>
+</div></details>
+<h4>课时十 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若在线性表中采用折半查找法查找元素，该线性表应该（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 元素按值有序</li>
+<li><b>B.</b> 采用顺序存储结构</li>
+<li><b>C.</b> 元素按值有序，且采用链式存储结构</li>
+<li><b>D.</b> 元素按值有序，且采用顺序存储结构</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　折半查找有序表(4,6,10,12,20,30,50,70,88,100)。若查找表中元素58，则它将依次与表中（）比较大小，查找结果是失败。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 20, 70,30,50</li>
+<li><b>B.</b> 30, 88, 70,50</li>
+<li><b>C.</b> 20, 50</li>
+<li><b>D.</b> 30, 88,50</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　．请完成折半查找算法的相关填空。int Binary_Search(SeqList L,ElemType key) {int low=0,high=L. TableLen-1,mid;while(mid=if(L.elem[mid]==key)return mid;else if(L.elemLmid]&gt;key)else</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　具有12个关键字的有序表，折半查找的平均查找长度为（).</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3.1</li>
+<li><b>B.</b> 4</li>
+<li><b>C.</b> 2.5</li>
+<li><b>D.</b> 5</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　顺序查找法适合于存储结构为（）的线性表。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 散列存储</li>
+<li><b>B.</b> 顺序存储或链式存储</li>
+<li><b>C.</b> 压缩存储</li>
+<li><b>D.</b> 索引存储</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　在HASH函数H(key)=key%p 中，p的值应取（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 最接近该HASH表长（设为m，下同）</li>
+<li><b>B.</b> 奇数</li>
+<li><b>C.</b> 小于或等于m的最大质数</li>
+<li><b>D.</b> 偶数</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　已知散列表长度为13，散列函数为H(key)=key%11，处理冲突的方法为线性探测法,请画出插入关键字(10,8,40,27,21,57,46,23，19,56)以后的散列表，并计算查找成功和不成功时的平均查找长度。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　．对给定的关键字序列19，14,23，1,68,20,84,27,55，11，给定哈希函数为H(key)=key%13，使用拉链法解决冲突建立哈希表，并给出查找成功的平均查找长度。85扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时十一 · 排序 (1) <span class="tag must">2 考点 · 4 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.排序的基本概念</td><td>2～4</td><td>★★★</td><td>选择</td></tr>
+<tr><td>2.插入排序解答3.交换排序</td><td>6～10</td><td>★★★★★</td><td>—</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　内部排序方法的稳定性是指该排序算法不允许有相同的关键字记录。（）</summary><div class="a">
+<p><b>答案：</b>错误2.插入排序基本思想是每次将一个待排序的记录按其关键字大小插入到前面已排好序的子序列中，直到全部记录插入完成。</p>
+</div></details>
+<details class="qa"><summary>题1　（）方法是从未排序的序列中挑选元素，并将其放入已排序序列的一种。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 归并排序</li>
+<li><b>B.</b> 插入排序</li>
+<li><b>C.</b> 快速排序</li>
+<li><b>D.</b> 选择排序</li>
+</ul>
+<p><b>答案：</b>B88扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　用希尔排序法对关键字序列(20,25,12,47,15,83,30,76)进行排序时，增量为3的一趟排序结果是</summary><div class="a">
+<p><b>答案：</b>20 15 12 30 25 83 47 76154783[初始关键字]：76d=320122515308347763.交换排序交换，是指根据序列中两个元素关键字的比较结果来对换这两个记录在序列中的位置。</p>
+</div></details>
+<details class="qa"><summary>题1　对n个不同的关键字由小到大进行冒泡排序，在下列（）情况下交换的次数最多。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 从小到大排列好的</li>
+<li><b>B.</b> 从大到小排列好的</li>
+<li><b>C.</b> 元素无序</li>
+<li><b>D.</b> 元素基本有序</li>
+</ul>
+<p><b>答案：</b>B</p>
+</div></details>
+<h4>课时十一 练习题（10 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　在待排序的记录集中，存在多个具有相同键值的记录，这些记录的相对次序仍然保持不变，称这种排序是稳定排序。（）</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　若数据元素序列(11，12,13,7,8,9,23,4,5)，是采用下列排序方法之一得到的第二趟排序后的结果，则该排序算法只能是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 冒泡排序</li>
+<li><b>B.</b> 直接插入排序</li>
+<li><b>C.</b> 简单选择排序</li>
+<li><b>D.</b> 二路归并排序</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　设一组初始记录关键字序列为49,38,65,97,76,13,27,50)，则以d=4 为增量的一趟希尔排序结束后的结果为</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　在对一组记录(18,6,27,12,52,15,47,29)进行直接插入排序时，当把第6个记录15插入到有序表时，为寻导找插入位置需比较次。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　直接插入排序算法在平均情况下的时间复杂度为，在最好情况下的时间复杂度为92扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　用直接插入排序对下面四个序列进行递增排序，元素比较次数最少的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 94,32,40,90, 80, 46, 21, 69</li>
+<li><b>B.</b> 32, 40, 21,46,69,94,90, 80</li>
+<li><b>C.</b> 21,32,46,40, 80,69,90, 94</li>
+<li><b>D.</b> 90,69, 80, 46, 21, 32, 94, 40</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　从未排序序列中选择一个元素，该元素将未排序序列分成前后两个部分，前一部分中所有元素都小于等于所选元素；后一部分中所有元素都大于等于所选元素，而所选元素处在排序的最终位置，这种排序方法称作（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 插入排序</li>
+<li><b>B.</b> 希尔排序</li>
+<li><b>C.</b> 快速排序</li>
+<li><b>D.</b> 堆排序</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　已知待排序记录的关键字序列(77,71,52,22,15,30,3)，用冒泡排序法按从小到大顺序写出每趟排序的结果，直到排序结束。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题9　用某种排序方法对关键字序列(25,84,21,47,15,27,68,35,20)进行排序时，序列的变化情况如下：20, 15,21,25,47,27,68,35,8415,20,21,25,35,27,47,68,8415,20, 21,25, 27,35,47,68, 84则所采用的排序方法是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 选择排序</li>
+<li><b>B.</b> 希尔排序</li>
+<li><b>C.</b> 归并排序</li>
+<li><b>D.</b> 快速排序</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题10　给出一组关键学(29，18,25,47,58，12,51，10)，写出快速排序方法（第1个元素为枢轴）进行排序的每一趟排序。93扫码领答案6小时速成课蜂考速成课官方公众号：蜂考官微学习交流加QQ群：975047395</summary><div class="a">
+</div></details>
+<h3>课时十二 · 排序 (2) <span class="tag must">3 考点 · 8 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>2.归并排序</td><td>4~ 6</td><td>★★★★</td><td>选择、填空、解答</td></tr>
+<tr><td>3.基数排序</td><td>2~4</td><td>★★★★</td><td>—</td></tr>
+<tr><td>4.各种排序算法的比较</td><td>—</td><td>★★★★</td><td>1.选择排序</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　给定关键字序列{87,45,78,32,17,65,53,09}，用简单选择排序算法进行排序。</summary><div class="a">
+<p><b>答案：</b>87781765534509457832176553[09]第一趟排序87[09171456553第二趟排序7887[09531732]784565第三趟排序87[097865533245]第四趟排序87[091745653253]78第五趟排序87[094553173265]78第六趟排序871765[09324578]第七趟排序87</p>
+</div></details>
+<details class="qa"><summary>题1　下面的序列中，（）是堆。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 1,2,8,4,3,9,10,5</li>
+<li><b>B.</b> 1,5,10,6,7,8,9,2</li>
+<li><b>C.</b> 9,8,7,6,4,8,2, 1</li>
+<li><b>D.</b> 9,8,7,6,5,4,3,7</li>
+</ul>
+<p><b>答案：</b>A1096扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题2　设有5000个待排序的记录关键字，如果需要用最快的方法选出其中最小的10个记录关键字，则用下列（）方法可以达到目的。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 快速排序</li>
+<li><b>B.</b> 堆排序</li>
+<li><b>C.</b> 归并排序</li>
+<li><b>D.</b> 直接插入排序</li>
+</ul>
+<p><b>答案：</b>B2.归并排序“归并”的含义是将两个或两个以上的有序表组合成一个新的有序表。假定待排序表含有n个记录，则可将其视为n个有序的子表，每个子表的长度为1，然后两两归并，得到「n/21个长度为1或2的有序表；继续两两归并如此反复，直到合并成一个长度为n的有序表为止，这种排序方法称为2路归并排序。初始关键字[49][65][97][76][13][38][27]一次归并后49][65761[38[13[27]两次归并后[386597127[1376J三次归并后27496576[1338空间效率：O(n)时间效率：O(nlog2n)稳定性：稳定。</p>
+</div></details>
+<details class="qa"><summary>题1　一组记录值为(12,38,35,25,74,50,63,90)，按2路归并排序方法对序列进行一趟归并后的结果是（）。98扫码领答案6小时速成课</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 12,38,25,35,50,74,63,90</li>
+<li><b>B.</b> 12,38,35,25,74,50,63,90</li>
+<li><b>C.</b> 12,25,35,38,50,74,63,90</li>
+<li><b>D.</b> 12,35, 38, 25,63, 50, 74, 90</li>
+</ul>
+<p><b>答案：</b>A</p>
+</div></details>
+<details class="qa"><summary>题1　如果将所有中国人的按照生日（不考虑年份，只考虑月、日）来排序，那么使用下列排序算法中的（）算法最快。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 归并排序</li>
+<li><b>B.</b> 希尔排序</li>
+<li><b>C.</b> 快速排序</li>
+<li><b>D.</b> 基数排序</li>
+</ul>
+<p><b>答案：</b>D4.各种排序算法的比较由于希尔排序的时间复杂度依赖于增量函数，所以无法准确给出其时间复杂度。时间复杂度算法种类空间复杂度是否稳定最好情况平均情况最坏情况O(n²)(u)0(u)00(1)直接插入排序0(1)希尔排序(u)0O(n²)(zu)00(1)冒泡排序O(n²)O(n log2n)O(n log2 n)O(log2n)快速排序O(n²)(u)0O(n²)0(1)简单选择排序O(n log2n)O(n log2 n)O(n log2n)0(1)堆排序(u)0O(n log2n)O(n log2n)O(n log2n)2路归并排序O(d(n +r))(u)0((μ+u)p)O((μ + u)p)基数排序100扫码领答案6小时速成课</p>
+</div></details>
+<details class="qa"><summary>题1　在直接插入排序和快速排序中，若初始数据基本有序，则选用；在冒泡排序和堆排序中，若要求数据的稳定性，则选用</summary><div class="a">
+<p><b>答案：</b>直接插入排序；冒泡排序</p>
+</div></details>
+<details class="qa"><summary>题2　以下四种排序方法中，需要附加的内存空间最大的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 插入排序</li>
+<li><b>B.</b> 选择排序</li>
+<li><b>C.</b> 快速排序</li>
+<li><b>D.</b> 归并排序</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<details class="qa"><summary>题3　一趟排序结束后不一定能够选出一个元素放在其在最终位置上的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 简单选择排序</li>
+<li><b>B.</b> 冒泡排序</li>
+<li><b>C.</b> 快速排序</li>
+<li><b>D.</b> 希尔排序</li>
+</ul>
+<p><b>答案：</b>D</p>
+</div></details>
+<h4>课时十二 练习题（10 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　对具有n个元素的任意序列采用选择排序，排序趟数为（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> n-1</li>
+<li><b>B.</b> n</li>
+<li><b>C.</b> n +1</li>
+<li><b>D.</b> [log2n]</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　堆是完全二叉树，完全二叉树不一定是堆。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　以下序列不是堆（大根堆或小根堆）的是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> (100,85,98,77,80,60,82,40,20,10,66)</li>
+<li><b>B.</b> (100,98,85,82,80,77,66,40,20, 10)</li>
+<li><b>C.</b> (10,20,40,60,66,77,80,82,85,98, 100)</li>
+<li><b>D.</b> (100,85,40,77,80,60,66,98,82,10,20)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　已知关键字序列(5,8,12,19,28,20,15,22)是小根堆，插入关键字3，调整后得到的小根堆是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3,5,12,8,28,20,15,22,19</li>
+<li><b>B.</b> 3,5,12,19,20,15,22,8,28</li>
+<li><b>C.</b> 3,8, 12,5,20, 15,22,28,19</li>
+<li><b>D.</b> 3,12,5,8,28,20,15,22,19</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　已知序列(21,41,7,43,58,63,29,8)，判断该序列是否为堆。若不是，将其调整为小根堆，画出调整完的小根堆。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　将初始关键字序列(51，12,55,23,49,07,60,36,72,12'），写出归并排序算法的每一趟结果。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　给出关键字序列(112,204,312,902,156,712,451,623,643,834)进行基数排序时每一趟的结果。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　在最好和最坏情况下的时间复杂度均为O(nlog2n)且稳定的排序方法是（)。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 快速排序</li>
+<li><b>B.</b> 堆排序</li>
+<li><b>C.</b> 归并排序</li>
+<li><b>D.</b> 基数排序</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题9　在直接插入排序、希尔排序、冒泡排序和快速排序中，平均情况下最快，其时间复杂度为</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题10　下列排序算法中，第一趟排序结束后，其最大或最小元素一定在其最终位置上的算法是</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 归并排序</li>
+<li><b>B.</b> 直接插入排序</li>
+<li><b>C.</b> 快速排序</li>
+<li><b>D.</b> 冒泡排序</li>
+</ul>
+</div></details>
+
   
 </section>
 
@@ -5155,6 +8205,747 @@ DELIMITER ;</code></pre>
       实验二（基本查询 20 题）→ <a href="#p6-db2" data-goto="6">实验二答案</a><br>
       实验三（综合查询 20 题）→ <a href="#p6-db3" data-goto="6">实验三答案</a>
     </div>
+
+  <h2>11. 蜂考讲义原题（考点表 + 全部题目 + 答案）</h2>
+<p class="sub">《蜂考 · 数据库》113 页讲义的<b>考点权重表 + 全部原题</b>，选项和答案同样是从原书 OCR 还原的。<br>注意：这份讲义的部分题是<b>大题（画 ER 图、写 SQL、范式判断）</b>，答案在题后直接给出。</p>
+<h3>课时一 · 数据库系统绪论 <span class="tag must">3 考点 · 6 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.数据模型</td><td>1～2</td><td>★★</td><td>选择</td></tr>
+<tr><td>2.数据库系统的三级模式结构</td><td>1～2</td><td>★★★★</td><td>选择、填空</td></tr>
+<tr><td>3.数据库的二级映像功能与数据独立性</td><td>1～2</td><td>★★★★</td><td>选择、填空</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　概念模型是现实世界的第一层抽象，这一类模型最著名的模型是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 层次模型</li>
+<li><b>B.</b> 关系模型</li>
+<li><b>C.</b> 网状模型</li>
+<li><b>D.</b> 实体-联系模型</li>
+</ul>
+<p><b>答案：</b>D解析：概念模型是对信息世界建模，所以概念模型能够方便的、准确的表示上述信息世界中的常用概念，最长是1976 年提出的实体-联系模型，也称E一R模型。2.数据库系统的三级模式结构为了有效地组织、管理数据库中的数据，提高数据库的逻辑独立性和物理独立性，人们为数据库设计了三级模式结构，即外模式（External Schema）、模式（Schema）和内模式(Internal Schema )用户外模式外模式外部层映射 1概念模式概念层映射2内模式内部层DBMS模式：也称为逻辑模式（Logic Schema），它是由数据库设计者综合所有的数据需求，从全局的角度对数据库中全部数据的逻辑结构和特征的总体描述，是所有用户的公共数据视图即全局视图。它是数据库模式结构的中间层，既不涉及数据的物理存储细节和硬件环境，也与具体的应用程序、所使用的应用开发工具及高级程序设计语言无关。定义模式时不仅要定义数据的逻辑结构（如数据的型、数据类型、取值范围等），而且要定义与数据有关的安全性、完整性要求，定义这些数据之间的联系。外模式：也称为子模式（Subschema）或用户模式（User Schema），是程序员和最终用户能看见和使用的局部数据的逻辑结构和特征的描述，是与某一应用有关的数据的逻辑表示。外模式通常是模式的子集。由于外模式是面向程序员和最终用户的，因此又称为用户数据视图。可以有多个外模式。另一方面，同一外模式也可以为某一用户的多个应用系统所使用，但一个应用程序只能使用一个外模式。使用外模式可以带来几点好处：①数据库设计者和用户不必关心整个数据库的数据，而只关心与自已的局部应用有关的一部分数据，并且不需了解它们的物理存储结构，这就使得程序设计和数据使用工作都得到了简化。②用户只能操作与其有关的数据，而不能操作与其无关的数据，这有利于数据的安全保密。③由于同一模式可以派生出多个外模式，故有利于数据独立性和数据共享。内模式，又叫做存储模式（Storage Schema）或物理模式（Physical Schema），它是数据物理结构和存储方式的底层描述，包括记录的存储方式、索引组织方式、数据是否压缩和加密。</p>
+</div></details>
+<details class="qa"><summary>题1　对数据库物理存储方式的描述称为（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 外模式</li>
+<li><b>B.</b> 内模式</li>
+<li><b>C.</b> 概念模式</li>
+<li><b>D.</b> 逻辑模式</li>
+</ul>
+<p><b>答案：</b>B解析：内模式也称存储模式，一个数据库只有一个内模式。它是数据物理结构和存储方式的描述，是数据在数据库内部的表示方式。</p>
+</div></details>
+<details class="qa"><summary>题2　在数据库的三级结构中，描述数据库中的全体数据的全局逻辑结构和特征是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 外模式</li>
+<li><b>B.</b> 内模式</li>
+<li><b>C.</b> 存储模式</li>
+<li><b>D.</b> 模式</li>
+</ul>
+<p><b>答案：</b>D解析：模式（Schema）：也称逻辑模式，是数据库中全体数据的逻辑结构和特征的描述，是所有用户的公共数据视图。3.数据库的二级映像功能与数据独立性为了能够在内部数据库的三个抽象层次的联系和转换，数据库系统在这三级模式之间提供二级映像，即外模式/模式映像和模式/内模式映像。示意图如下。用户级数据库外模式A外模式B用户视图外模式外模式一概念模式映射概念级数据库概念模式DBA视图概念模式概念模式一内模式映射物理级数据库内模式内部视图内模式操作系统物理数据库外模式/模式映像对每一个外模式，有一个外模式/模式映像，定义外模式与模式之间的对应关系，映像定义通常包含在各外模式的描述中，从而保证数据的逻辑独立性。当模式改变时，数据库管理员对外模式/模式映像作相应改变，使外模式不变。应用程序是依据数据的外模式编写的，应用程序不必修改，保证了数据与程序的逻辑独立性，简称数据的逻辑独立性。模式/内模式映像定义了数据全局逻辑结构与存储结构之间的对应关系。数据库中模式/内模式映像是唯一的。该映像定义通常包含在模式描述中，从而保证数据的物理独立性。当数据库的存储结构改变了（例如选用了另一种存储结构），数据库管理员修改模式/内模式映像，使模式保持不模式不变，则应用程序不变。保证了数据与程序的物理独立性，简称数据的物理独立性。数据库的二级映像功能保证了应用程序的稳定性，除非应用需求本身发生变化，否则应用程序一般不需要修改。以程序为中心发展为以数据为中心，具有了数据与程序之间的独立性，使得数据的定义和描述可以从应用程序中分离出去。数据的存取由数据库管理系统管理，简化了应用程序的编制，大大减少了应用程序的维护和修改。</p>
+</div></details>
+<details class="qa"><summary>题1　在数据库三级模式间引入二级映像的主要作用是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 提高数据与程序的独立性</li>
+<li><b>B.</b> 提高数据与程序的安全性</li>
+<li><b>C.</b> 保持数据与程序的一致性</li>
+<li><b>D.</b> 提高数据与程序的可移植性</li>
+</ul>
+<p><b>答案：</b>A解析：二级映像的主要作用是保证数据库系统中数据的独立性，即数据的物理组织改变与逻辑概念级改变相互独立，使得只要调整映射方式而不必改变用户模式。</p>
+</div></details>
+<details class="qa"><summary>题2　要保证数据库物理数据独立性，需要修改的是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 模式</li>
+<li><b>B.</b> 模式与内模式的映射</li>
+<li><b>C.</b> 模式与外模式的映射</li>
+<li><b>D.</b> 内模式</li>
+</ul>
+<p><b>答案：</b>B解析：数据的物理独立性是指当数据的存储结构改变时，应用程序不必修改。要达到此目的，必须由数据库管理员对模式/内模式映像做相应的修改，而模式保持不变，从而使应用程序不必修改。</p>
+</div></details>
+<details class="qa"><summary>题3　数据独立性分为</summary><div class="a">
+<p><b>答案：</b>数据逻辑独立性、数据物理独立性解析：1）数据逻辑独立性：当模式改变时，由数据库管理员对各个外模式/模式映象作相应改变，能够使外模式维持不变。应用程序是依据数据的外模式编写的，从而应用程序没必要修改，保证了数据与程序的逻辑独立性，简称为数据逻辑独立性。</p>
+</div></details>
+<h4>课时一 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　外模式/模式映像可以保证数据和应用程序之间的</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　模式/内模式映像可以保证数据和应用程序之间的</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　在关系数据库中，表是三级模式结构中的（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 外模式</li>
+<li><b>B.</b> 模式</li>
+<li><b>C.</b> 存储模式</li>
+<li><b>D.</b> 内模式</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　要保证数据库的数据独立性，需要修改的是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 三层模式之间的两种映射</li>
+<li><b>B.</b> 模式与内模式</li>
+<li><b>C.</b> 模式与外模式</li>
+<li><b>D.</b> 三层模式</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　在数据库技术中，E一R模型是一种（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 概念数据模型</li>
+<li><b>B.</b> 结构数据模型</li>
+<li><b>C.</b> 物理数据模型</li>
+<li><b>D.</b> 逻辑数据模型</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　数据的逻辑独立性是指（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 内模式改变，模式不变</li>
+<li><b>B.</b> 模式改变，内模式不变</li>
+<li><b>C.</b> 模式改变，外模式和应用程序不变</li>
+<li><b>D.</b> 内模式改变，外模式和应用程序不变</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　描述数据库全体数据的全局逻辑结构和特性的是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 模式</li>
+<li><b>B.</b> 内模式</li>
+<li><b>C.</b> 外模式</li>
+<li><b>D.</b> 模式和外模式</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　三级模式存在两种映像，他们是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 模式与子模式间，模式与内模式间</li>
+<li><b>B.</b> 子模式与内模式间，外模式与内模式</li>
+<li><b>C.</b> 子模式与外模式间，模式与内模式间</li>
+<li><b>D.</b> 模式与子模式间，模式与内模式间</li>
+</ul>
+</div></details>
+<h3>课时二 · 关系代数 <span class="tag must">2 考点 · 5 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.传统集合运算</td><td>1～2</td><td>★★★</td><td>选择</td></tr>
+<tr><td>2.专门的关系运算</td><td>2～10</td><td>★★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　设关系 R，S，W各有10个元祖，那么这3个关系的笛卡尔积的元祖个数为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 10</li>
+<li><b>B.</b> 30</li>
+<li><b>C.</b> 1000</li>
+<li><b>D.</b> 不确定（与计算结果有关）</li>
+</ul>
+<p><b>答案：</b>C解析：R、S、W三个关系，每个关系中有10个元组，那么其笛卡尔积就是10 X10 X10 =1000 。</p>
+</div></details>
+<details class="qa"><summary>题2　：假设有关系 R 和 S，关系代数表达式 R-(R-S)表示的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> RNS</li>
+<li><b>B.</b> RU S</li>
+<li><b>C.</b> R- S</li>
+<li><b>D.</b> R ×S</li>
+</ul>
+<p><b>答案：</b>A解析：R－S表示属于R但不属于S，R一（R－S)表示属于R但不属于(R－S)，即相当于RNS.2.专门的关系运算专门的关系运算包括选择、投影、连接、除运算等。假定有学生-课程数据库，包括如下三张数据库表，即学生关系Student、课程关系Course和选修关系SC。Student性别学号姓名年龄所在系SnoSsexSageSnameSdept李勇20201215121CS刘晨19201215122CS王敏18201215123MA张立19201215125ISCourse课程号课程名先行课学分CnoCnameCpnoCcredit数据库数学信息系统操作系统数据结构数据处理PASCAL语言SC学号课程号成绩SnoCnoGrade2012151219220121512185201215121882012151229020121512280</p>
+</div></details>
+<details class="qa"><summary>题3　：查询学生表年龄为19岁的全体学生。</summary><div class="a">
+<p><b>答案：</b>即求sage=19（Student）SnoSsexSageSnameSdept张立19201215125IS刘晨201215122</p>
+</div></details>
+<details class="qa"><summary>题4　：查询学生表年龄小于20岁的全体学生。</summary><div class="a">
+<p><b>答案：</b>即求sage&lt;20（Student）10SnoSsexSageSnameSdept刘晨19201215122CS王敏18201215123MA张立19201215125IS(2）投影（projection）关系R上的投影是从R中选择出若干属性列组成新的关系，记作：πA(R)=t[A]It ER其中A为R中的属性列。投影操作是从列的角度进行的运算。例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即: πs name, Sdept(Student) 。SnameSdept李勇CS刘晨CS王敏MA张立IS例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即π s dept (Student) 。SdeptCSISMA(3）连接（join）连接也称为连接。它是从两个关系的笛卡尔积中选取属性间满足一定条件的元组。记作：RβS=It,t,It,ERAt,ESAt,[A]Ot,[S]]其中，A和B分别为R和S上列数相等且可比的属性组，θ是比较运算符。连接运算从R11和S的笛卡尔积R×S中选取R关系在A属性组上的值与S关系在B属性组上的值满足比较关系日的元组。连接运算中有两种最为重要也最常用的连接，一种是等值连接（equijoin），另一种是自然连接（natural join）。举例：有关系R和关系S。关系R关系S12笛卡尔积：S.BS.CR.AR.CR.BS.D4474等值连接（equijoin）θ在“”时的连接为等值连接。它是从关系R和S的广义笛卡尔积中选取A、B属性值相等的那些元组，即等值连接为：R β S={t,t,It,ER^t,ES^t,[A]=t,[B]]A= B自然连接（natural join）自然连接是一种特殊的等值链接，它要求两个关系中进行比较的分量必须是相同的属性组，并且在结果中把属性重复的列去掉。即若R和S中具有相同的属性组B，U为R和S的全体属性集合，则自然连接可记作：RβS={t,t,[U - B] It, ERAt, ES ^t,[B] =t,[B] ]一般的连接操作是从行的角度进行运算，但自然连接还需取消重复列，所以是同时从行和列的角度进行运算。例：求R与S的自然连接。关系 R和关系 S 中的共同属性组为 B和C，找出笛卡尔积中 B与 C对应相等的元组，去掉13其中重复的属性值。左连接（left join）在自然连接的基础上加上左边表上不包含自然连接中所含元组(行)的元组。例：求R与S的左连接。对照关系R中，元组3、7、5不包含在自然连接中，在自然连接的基础上加上该元组，没有属性的列补空值。null右连接（right join）在自然连接的基础上加上右边表上不包含自然连接中所含元组(行)的元组。例：求R与S的右连接。null14外连接（outer join）外连接二左连接十右连接。例：求R与S的外连接。nullnull</p>
+</div></details>
+<details class="qa"><summary>题5　：查询至少选修1号课程和3号课程的学生号码。</summary><div class="a">
+<p><b>答案：</b>（1）首先建立一个临时关系K：Cno15(2）求IIsnoCno（SC）-k(3）结果为(201215121)。</p>
+</div></details>
+<h4>课时二 练习题（5 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　关系数据库管理系统应能实现的专门关系运算包括（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 排序、索引、统计</li>
+<li><b>B.</b> 选择、投影、连接</li>
+<li><b>C.</b> 关联、更新、排序</li>
+<li><b>D.</b> 显示、打印、制表</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　等值连接与自然连接的区别是什么？</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　．关系R和S如下图所示，试计算R-S。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　．设有下列四个关系模式:S （SNO， SNAME， CITY)P （PNO，PNAME， COLOR，WEIGHT)J （JNO， JNAME，CITY)SPJ （SNO， PNO， JNO， QTY)17其中，供应商表S由供应商号（SNO）、供应商姓名（SNAME）、供应商所在城市（CITY）组成，记录各个供应商的情况；零件表P由零件号（PNO）、零件名称（PNAME）、零件颜色（COLOR）、零件重量（WEIGHT）组成，记录各种零件的情况；工程项目表J由项目号（JNO）、项目名（JNAME）、项目所在城市（CITY）组成，记录各个工程项目的情况；供应情况表SPJ由供应商号（SNO）、零件号（PNO）、项目号（JNO）、供应数量（QTY）组成，记录各供应商供应各种零件给各工程项目的数量。分别用关系代数完成下列查询：1）求供应工程项目号为J1工程零件的供应商号SNO2）求供应工程项目号为J1工程零件号为P1的供应商号SNO3）求供应工程项目号为J1工程红色零件的供应商号SNO4）求至少使用天津供应商生产的红色零件的工程号JNO5）求至少用了S1供应商所供应的全部零件的工程号JNO</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　．现有如下关系模式：雇员（员工姓名，居住城市，居住街道）工作（员工姓名，公司名，工资）公司（公司名，公司所在城市）主管（员工姓名，主管姓名）用关系代数完成下列查询：1）找出所有在公司名为“firstbank”的公司工作的员工，显示员工姓名。2）显示为“firstbank”公司工作的员工姓名和居住城市。3）找出所有为“firstbank”公司工作且工资在1000元以上的员工，显示员工姓名和工资。4）找出每个员工工资都在1000元以上的公司，显示公司名。5）找出主管人员Smith领导的员工姓名及员工居住的城市。6．设有3个关系:S （S#， SNAME， AGE， SEX)SC （S#，C#，CNAME）C （C#， CNAME， TEACHER)试用关系代数表达式表示下列查询语句：1）检索LIU老师所授课程的课程号和课程名。182）检索年龄大于23岁的男学生的学号和姓名。3）检索学号为S3学生所学课程的课程名与任课教师名。4）检索至少选修LIU老师所授课程中一门课的女学生姓名。5）检索WANG同学不学的课程的课程名。6）检索全部学生都选修的课程的课程号与课程名。7）检索选修课程包含LIU老师所授全部课程的学生学号。19</summary><div class="a">
+</div></details>
+<h3>课时三 · 数据定义与数据更新 <span class="tag must">2 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.数据定义</td><td>2～10</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>2.数据更新</td><td>5～10</td><td>★★★★★</td><td>选择题、简答题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　：下列 SQL语句命令，属于DDL语言的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> SELECT</li>
+<li><b>B.</b> CREATE</li>
+<li><b>C.</b> UPDATE</li>
+<li><b>D.</b> DELETE</li>
+</ul>
+<p><b>答案：</b>B解析：DDL（data definition language）是数据定义语言：DDL 比 DML 要多，主要的命令有CREATE、ALTER、DROP 等，DDL 主要是用在定义或改变表（TABLE）的结构，数据类型，表之间的链接和约束等初始化工作上，他们大多在建立表时使用。</p>
+</div></details>
+<details class="qa"><summary>题2　：在 Student 表的 Sname 列上建立一个唯一索引的 SQL语句为：CREATEStusname ON student(Sname);</summary><div class="a">
+<p><b>答案：</b>UNIQUE解析：UNIQUE(唯一性)约束唯一标识数据库表中的每条记录。</p>
+</div></details>
+<details class="qa"><summary>题3　：设有一个工程供应数据库系统，包括如下四个关系模式：S(Sno,Sname, Status, City) ;P(Pno,Pname,Color ， Weight) ;J(Jno， Jname， City) ;22SPJ(Sno，Pno， Jno， Qty) ;供应商表S由供应商号、供应商名、状态、城市组成;零件表P由零件号、零件名、颜色、重量组成;工程项目表J由项目号、项目名、城市组成;供应情况表SPJ由供应商号、零件号、项目号、供应数量组成;用T-SQL语句建立“供应商”S表（主码必须定义）</summary><div class="a">
+<p><b>答案：</b>CREATE TABLE S(Sno CHAR(6) PRIMARY KEY,Sname CHAR(10),Status INT,City CHAR(20))解析：语法：CREATE SCHEMA&lt;模式名〉AUTHORIZATION&lt;用户名〉［&lt;表定义子句&gt;&lt;视图定义子句&gt;|&lt;授权定义子句&gt;]；其中 Sno 为主键，用 PRIMARY KEY。</p>
+</div></details>
+<details class="qa"><summary>题1　：用下面的 T-SQL语句建立一个基本表：CREATE TABLE Student （Sno CHAR(4) PRIMARY KEY， Sname CHAR(8) NOT NULL,SexChar(2），Age INT）可以插入到表中的元祖是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> ’5021’，’刘洋’，男,21</li>
+<li><b>B.</b> ’5021’，’刘洋’,NULL,21</li>
+<li><b>C.</b> ’5021’,NULL,男,21</li>
+<li><b>D.</b> ’5021’，’刘洋’,NULL,NULL</li>
+</ul>
+<p><b>答案：</b>D解析：Sno 为主键，要求非空，Sname 为 NOT NULL 非空，不选择C，同样 Char（2）、Age INT无法插入男和21，故选择D。</p>
+</div></details>
+<details class="qa"><summary>题2　：基于题1，用SQL语句将（S2,P4,J6,400）插入供应情况关系。</summary><div class="a">
+<p><b>答案：</b>INSERT INTO SPJ VALUES （'S2'，'P4'，'J6',400)</p>
+</div></details>
+<details class="qa"><summary>题3　：基于题2数据，用SQL语句将全部红色零件改为蓝色。</summary><div class="a">
+<p><b>答案：</b>UPDATE P SET Color='蓝’WHERE Color=’红';</p>
+</div></details>
+<details class="qa"><summary>题4　：给定 DEPT表，若执行下面列出的操作，哪个操作不能成功执行？（）。27EMPDEPT部门名部门号工资雇员名雇员号部门号地址业务部张山010010220001号楼销售部02010王宏达0112003号楼服务部马林生030560210002号楼赵敏财务部1010415004号楼</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 从 DEPT 中删除部门号=’03’的行</li>
+<li><b>B.</b> 在DEPT 中插入行（‘06’，’计划部’，’6号楼’）</li>
+<li><b>C.</b> 在DEPT 中部门号=’02’的部门号改为’10’</li>
+<li><b>D.</b> 将 DEPT 中部门号=’01’的地址改为5号楼</li>
+</ul>
+<p><b>答案：</b>C解析：因为在EMP中存在部门号为＇02'的记录，所以不能将 DEPT 中部门号＇02＇的部门号改为10'。28</p>
+</div></details>
+<h4>课时三 练习题（6 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若要在基本表S 中增加一列 CN(课程名)，可用（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> ADD TABLES (CN CHAR (8))</li>
+<li><b>B.</b> ADD TABLES ALTER (CN CHAR (8))</li>
+<li><b>C.</b> ALTER TABLES ADD (CN CHAR (8))</li>
+<li><b>D.</b> ALTER TABLES ADD(CN CHAR (8))</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　在基本SQL语言中，下列不能实现的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 定义基本表</li>
+<li><b>B.</b> 修改基本表</li>
+<li><b>C.</b> 查询和修改视图</li>
+<li><b>D.</b> 并发控制</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　SQL语句中，添加表属性的命令是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> DELETE</li>
+<li><b>B.</b> UPDATE</li>
+<li><b>C.</b> ALTER TABLE</li>
+<li><b>D.</b> REMOVE</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　下题是一个创建表的代码，请根据上下语句及提示完成填空，其中学号（Sid）为主键，定长为8位,姓名为非空，性别需要约束只能输入男或者女，生日为日期类型Create Table SoftStudentSidSname varchar(20) not null,Ssex char(2)Sbrithday</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　删除数据库 company，需要执行的 T-SQL语句是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　根据员工人事表employee，完成如下题目。29列名是否为空数据类型主外键约束列含义char (5)Not nullprimary keyemp_no员工编号char (10)Not nullemp name员工姓名char (1)Not null性别sexdeptchar (4)Not null所属部门char (6)titleNot null职称Not nulldatehireddatetime到职日birthdaynulldatetime生日salaryintNot null薪水char (50)nulladdr住址Mod datedatetimeDefault (getdate()操作者（1）写出创建employee 表的 T-SQL语句。（2）向 employee 表中插入一条记录数据（“0081”，’王华’，’男’，’技术’，’工程师’）。（3）删除表employee 中所有姓“陈”的员工数据。30</summary><div class="a">
+</div></details>
+<h3>课时四 · 数据查询 <span class="tag must">4 考点 · 4 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.单表查询</td><td>5～10</td><td>★★★★★</td><td>选择、简答</td></tr>
+<tr><td>2. 连接查询</td><td>5～10</td><td>★★★★★</td><td>选择、简答</td></tr>
+<tr><td>3.嵌套查询</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+<tr><td>4.集合查询</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　SELECT语句查询中的谓词“!=ALL”与运算符等价。</summary><div class="a">
+<p><b>答案：</b>NOT IN解析：与 IN 相对的谓词是 NOT IN，用于查找属性值不属于指定集合的元组。④字符匹配[ESCAPE‘&lt;换码字符&gt;’」;其含义是查找指定的属性列值与&lt;匹配串&gt;相匹配的元组。&lt;匹配串&gt;可以是一个完整的字符串，也可以含有通配符%和_。其中:%(百分号)代表任意长度（长度可以为0)的字符串;例如 a%b 表示以 a开头，以 b 结尾的任意长度的字符串。如 acb、addgb、ab 等都满足该匹配串。_(下划线)代表单个字符;例如 a_b 表示以 a开头，以 b 结尾的长度为 3的任意字符串。如 acb、afb 等都满足该匹配串。例8：查询名字中第二个字为"阳"的学生的姓名和学号SELECT SnameFROM StudentWHERE Sname LIKE‘_阳%’;如果LIKE后面的匹配串中不含通配符，则可以用=(等于)运算符取代 LIKE谓词，用！=或&lt;&gt;(不等于)运算符取代 NOT LIKE 谓词。数据库字符集为 ASCII 时，一个汉字需要两个_；当字符集为 GBK 时，只需要一个_。如果用户要查询的字符串本身就含有通配符%或_，这时就要使用 ESCAPE‘&lt;换码字符&gt;’久短语对通配符进行转义了。例 9：查询 DB_Design 课程的课程号和学分34SELECT Cno,CcreditFROM CourseWHERE Sname LIKE‘DB_Design’ESCAPE通配符的含有，转义为普通的”一"字符。涉及空值的查询例10：某些学生选修课程后没有参加考试，所以有选课记录，但没有考试成绩，查询缺少成绩的学生的学号和相应的课程号SELECT Sno,CnoFROM SCWHERE Grade IS NULL;注意这里的"IS"不能用等号(-)代替③多重条件查询逻辑运算符 AND和 OR 可用来连接多个查询条件。AND 的优先级高于 OR，但用户可以用括号改变优先级；在 IN谓词实际上是多个OR运算符的缩写，也可以用 OR运算符写成如下等价形式：SELECT Sname,SsexFROM StudentWHERE Sdept= ‘CS’OR Sdept= ‘MA’OR Sdept= ‘IS’ ;ORDER BY 子句用户可以用 ORDER BY 子句对查询结果按照一个或多个属性列的升序(ASC)或降序(DESC)排序，默认值为升序例11：查询全体学生情况，查询结果按所在系的系号升序排序，同一系中的学生按年龄降序排列SELECT *35FROM StudentORDER BY Sdept,Sage DESC;聚集函数为了进一步方便用户，增强检索功能，SQL提供了许多聚集函数，主要有:COUNT(*）统一元组个数COUNT([DISTINCT|ALL」&lt;列名&gt;)统计一列中值的个数SUM([DISTINCT|ALL」&lt;列名&gt;）计算一列值的总和（此列必须是数值型)AVG（[DISTINCT|ALL」&lt;列名&gt;）计算一列值的平均值（此列必须是数值型）MAX（[DISTINCT|ALL」&lt;列名&gt;）求一列值中的最大值MIN（[DISTINCT|ALL]&lt;列名&gt;）求一列值中的最小值如果指定 DISTINCT 短语，则表示在计算时要取消列中的重复值。如果不指定 DISTINCT短语或指定ALL短语（ALL为默认值），则表示不取消重复值。例12：查询学生201215012选修课程的总学分数SELECT SUM(Ccredit)FROM SC,CourseWHERE Sno= ‘201215012’AAND SC. Cno=Course. Cno;当聚集函数遇到空值时，除COUNT(*)外，都跳过空值而只处理非空值。COUNT(*)是对元组进行计数，某个元组的一个或部分列取空值不影响 COUNT的统计结果。WHERE子句中是不能用聚集函数作为条件表达式的。聚集函数只能用于 SELECT子句和GROUP BY 中的 HAVING 子句。GROUP BY 子句GROUP BY 子句将查询结果按某一列或多列的值分组，值相等的为一组。对查询结果分组的目的是为了细化聚集函数的作用对象。如果未对查询结果分组，聚集函数将作用于整个查询结果。分组后聚集函数将作用于每一个组，即每一个组都有一个函数值。如果分组后还要求按一定的条件对这些组进行筛选，最终只输出满足指定条件的组，则36可以使用HAVING短语指定筛选条件。</p>
+</div></details>
+<details class="qa"><summary>题2　下列聚合函数中不忽略控制（null）的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> SUM(列名)</li>
+<li><b>B.</b> MAX(列名)</li>
+<li><b>C.</b> COUNT(*)</li>
+<li><b>D.</b> AVG(列名)</li>
+</ul>
+<p><b>答案：</b>C解析：在聚合函数中遇到空值时，除了COUNT(*)外，都跳过空值而去处理非空值。例13：查询选修了三门以上课程的学生学号SELECT SnoFROM SCGROUP BY SnoHAVING COUNT(*) &gt;3;先用 GROUP BY 子句按 SnO 进行分组，再用聚集函数 COUNT 对每一组计数；HAVING 短语给出了选择组的条件，只有满足条件（即元组个数&gt;3，表示此学生选修的课超过3门)的组才会被选出来。WHERE 子句与 HAVING 短语的区别在于作用对象不同。WHERE子句作用于基本表或视图，从中选择满足条件的元组。HAVING短语作用于组，从中选择满足条件的组。</p>
+</div></details>
+<details class="qa"><summary>题3　在分组检索中，要去掉不满足条件的分组和不满足条件的记录，应当</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 使用 WHERE 子句</li>
+<li><b>B.</b> 使用 HAVING 子句</li>
+<li><b>C.</b> 先使用 HAVING 子句，再使用 WHERE 子句</li>
+<li><b>D.</b> 先使用 WHERE 子句，再使用 HAVING 子句</li>
+</ul>
+<p><b>答案：</b>D37解析：用 WHERE 子句去掉不满足条件的记录，再用HAVING 子句进行分组。</p>
+</div></details>
+<details class="qa"><summary>题4　如下关系数据库：学生（学号，姓名，性别，专业、奖学金），课程（课程号，名称，学分），学习（学号，课程号，分数）。用SQL语言完成下列操作：</summary><div class="a">
+<p><b>答案：</b>1）SELECT 学号，姓名，专业 FROM 学生 WHERE 学号 NOT IN （SELECT 学号FROM 学习</p>
+</div></details>
+<h4>课时四 练习题（6 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　SQL中，下列涉及空值的操作，不正确的是（）.</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> AGE IS NULL</li>
+<li><b>B.</b> AGE IS NOT NULI</li>
+<li><b>C.</b> AGE = NULL</li>
+<li><b>D.</b> NOT (AGE IS NULL)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　已知学生关系（学号，姓名，年龄，班级），要检索班级为空值的学生姓名，其SQL查询语句中 WHERE子句的表达式是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　设有学生选课关系SC（学号，课程号，成绩），使用SQL语句检索每门课程的最高分</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　已知一个教学管理数据库 JXGL，包含以下三张数据表：学生表、课程表以及学生成绩表。它们的结构如下：学生表（学号，姓名，性别，年龄，专业)；课程表（课程号，课程名)；学生成绩表（学号，课程号，成绩）；请按照要求写出相应的SQL语句：（1）查询和苗舟同学同一个专业的学生信息（子查询)，按年龄降序;2）查询平均成绩大于70的学生学号，平均成绩.</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　现有关系数据库如下：学生(学号,姓名，性别，专业、奖学金)；课程(课程号,名称,学分)；学习（学号,课程号,分数)；用 SQL实现：（1）查询没有获得奖学金、同时至少有一门课程成绩在95分以上的学生信息，包括学号、姓名和专业;(2）查询没有任何一门课程成绩在80分以下的所有学生的信息，包括学号、姓名和专业。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　数据库中有如下关系：学生表 student(stuId,stuName,stuAge,stuSex)课程表 Course(courseId,courseName,teacherId)成绩表 Scores(stuId,courseId,score)教师表 Teacher(teacherId,teacherName)请完成以下查询：查询所有学生的选课情况，输出学号，姓名，课程号，课程名。44</summary><div class="a">
+</div></details>
+<h3>课时五 · 视图 <span class="tag must">3 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.定义视图</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+<tr><td>2.查询视图</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+<tr><td>3.更新视图</td><td>2～5</td><td>★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　设某工厂数据库中有两个基本表：试建立一个有关女车间主任的职工号和姓名的视图其结构如下：VIEW6(ENO，ENAME），试写出创建视图VIEW6 的 SQL 语句。车间基本表：DEPT(DNO,DNAME,MGR_NO)，其属性分别表示车间编号、车间名和车间主任的职工号;职工基本表：EMP(ENO,ENAME,AGE,SEX,SALARY,DNO），其属性分别表示职工号、姓名、年龄性别、工资和所在车间的编号；</summary><div class="a">
+<p><b>答案：</b>CREATE VIEW VIEW6AS SELECT ENO,ENAMEFROM DEPT,EMPWHERE MRG_ENO=ENO AND SEX= ‘女'；解析：创建视图语法，CREATE VIEW&lt;视图名&gt;［（&lt;列名&gt;[&lt;列名&gt;]」AS&lt;子查询&gt;［WITH CHECKOPTIONJ 。</p>
+</div></details>
+<details class="qa"><summary>题2　视图能够对机密数据提供安全保护（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 正确</li>
+<li><b>B.</b> 错误</li>
+</ul>
+<p><b>答案：</b>A解析：视图是关系数据库系统提供给用户的以多种角度观察数据库中数据的重要机制。视图是从一个或几个基本表(或视图)导出的表，它与基本表不同，是一个虚表。视图可以对机密数据提供安全保护，同时视图提供了一定程度的数据逻辑独立性。对视图的一切操作最终要转换为对基本表的操作。</p>
+</div></details>
+<details class="qa"><summary>题3　采用定义视图的机制在数据控制方法要解决的问题是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 数据安全性</li>
+<li><b>B.</b> 数据完整性</li>
+<li><b>C.</b> 数据库恢复</li>
+<li><b>D.</b> 数据库并发控制</li>
+</ul>
+<p><b>答案：</b>A解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。2.查询视图视图定义后，用户就可以像对基本表一样对视图进行查询了。例1：在信息系学生的视图中找出年龄小于20岁的学生。SELECT Sno,SageFROM IS_StudentWHERE Sage&lt;20;关系数据库管理系统执行对视图的查询时，首先进行有效性检查，检查查询中涉及的表、视图等是否存在。如果存在，则从数据字典中取出视图的定义，把定义中的子查询和用户的查询结合起来，转换成等价的对基本表的查询，然后再执行修正了的查询。这一转换过程称为视图消解(View Resolution）。本例转换后的查询语句为：SELECT Sno,SageFROM StudentWHERE Sdept='ISAND Sage&lt;20;例2：查询选修了1号课程的信息系学生。SELECT IS_Student. Sno,SnameFROM IS_Student,SCWHERE SC.Cno='1’ANDIS_Student. Sno=SC. Sno;本查询涉及视图 IS_Student（虚表)和基本表 SC，通过这两个表的连接来完成用户请求。在一般情况下，视图查询的转换是直截了当的。但有些情况下，这种转换不能直接进行，查询时就会出现问题。例3：在S_G视图中查询平均成绩在90分以上的学生学号和平均成绩，语句为：SELECT *FROM S_GWHERE Gavg&gt;=90;例 2 中定义 S_G视图的子查询为SELECT Sno. AVG(Grade)FROM SCGROUP BY Sno;将本例中的查询语句与定义S_G视图的子查询结合，形成下列查询语句：SELECT Sno,AVG (Grade)FROM SCWHERE AVG(Grade)&gt;=90GROUP BY Sno;因为 WHERE子句中是不能用聚集函数作为条件表达式的，因此执行此修正后的查询将会出现语法错误。正确转换的查询语句应该是：SELECT Sno, AVG(Grade)FROM SCGROUP BY SnoHAVING AVG(Grade)&gt;=90;目前多数关系数据库系统对行列子集视图的查询均能进行正确转换。但对非行列子集视图的查询就不一定能做转换了，因此这类查询应该直接对基本表进行。</p>
+</div></details>
+<details class="qa"><summary>题1　在视图上不能完成的操作是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 更新视图</li>
+<li><b>B.</b> 在视图上定义新的表</li>
+<li><b>C.</b> 查询</li>
+<li><b>D.</b> 在视图上定义新的视图</li>
+</ul>
+<p><b>答案：</b>B解析：视图是从一个或几个基本表（或其他视图）导出的表，它与基本表不同，是一个虚表。数据库中只存放视图的定义，而不存放视图对应的数据，这些数据仍存放在原来的基本表中。基本表中的数据发生变化，从视图中查询得出的数据也随之改变。视图一经定义，就可以和基本表一样被查询、删除，也可以在一个视图之上再定义新的视图，但对视图的修改(插入、删除、更新)操作则有一定的限制。所以不能在视图上定义基本表。50</p>
+</div></details>
+<details class="qa"><summary>题2　视图是一种常用的数据对象，它是提供（）和（）数据的另一种途径，可以简化数据库操作。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 查看，存放</li>
+<li><b>B.</b> 查看，检索</li>
+<li><b>C.</b> 插入，更新</li>
+<li><b>D.</b> 检索，插入</li>
+</ul>
+<p><b>答案：</b>B3.更新视图UPDATE IS_Student SET Sname='刘辰＇WHERE Sno='201215122';转换后的更新语句为：UPDATE Student SET Sname='刘辰’ WHERE Sno='201215122' AND Sdept='IS';例2：向信息系学生视图IS_Student中插入一个新的学生记录，其中学号为“201215129”，姓名为“赵新”，年龄为20岁。INSERT INT0 IS_Student VALUES('201215129'，'赵新',20);转换后的插入语句为：INSERT INTO Student(Sno,Sname,Sage,Sdept)VALUES('201215129'，'赵新',20,'IS');例3：删除信息系学生视图IS_Student中学号为“201215129”的记录。DELETE FROM IS_Student WHERE Sno='201215129';转换后的删除语句为：DELETE FROM Student WHERE Sno='201215129' AND Sdept='IS';在关系数据库中，并不是所有的视图都是可更新的，因为有些视图的更新不能唯一地有意义地转换成对相应基本表的更新。例如，定义视图S_G是由学号和平均成绩两个属性列组成的，其中平均成绩一项是由Student 表中对元组分组后计算平均值得来的。如果想把视图S_G中学号为“201215121”的学生的平均成绩改成 90分，SQL语句如下：UPDATE S_GSET Gavg=90 WHERE Sno='201215121';但对这个视图的更新无法转换成对基本表SC的更新，因为系统无法修改各科成绩，以使平均成绩为 90，所以S_G视图是不可更新的。51一般地，行列子集视图是可更新的。目前，各个关系数据库管理系统一般都只允许对行列子集视图进行更新，而且各个系统对视图的更新还有更进一步的规定，这些规定也不尽相同。注：不可更新的视图与不允许更新的视图是两个不同的概念。前者指理论上已证明其是不可更新的视图。后者指实际系统中不支持其更新，但它本身有可能是可更新的视图。</p>
+</div></details>
+<details class="qa"><summary>题1　修改视图使用的命令格式的关键字是</summary><div class="a">
+<p><b>答案：</b>ALTER VIEW。</p>
+</div></details>
+<details class="qa"><summary>题2　在视图中插入一个元组，该元组会同时插入到基本表中。</summary><div class="a">
+<p><b>答案：</b>√解析：视图是虚拟表，向虚拟表中插入数据实际是插入到基本表中。52</p>
+</div></details>
+<h4>课时五 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　试述视图的作用。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　试述视图与基本表的区别和联系。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　视图是一个“虚表”，我们可以基于（）来构造视图。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 基本表或视图</li>
+<li><b>B.</b> 视图</li>
+<li><b>C.</b> 基本表</li>
+<li><b>D.</b> 数据字典</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　对视图的一切操作最终要转换为对基本表的操作（）.</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 正确</li>
+<li><b>B.</b> 错误</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　SQL 中的视图提高了数据库系统的（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 完整性</li>
+<li><b>B.</b> 并发控制</li>
+<li><b>C.</b> 隔离性</li>
+<li><b>D.</b> 安全性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　视图是一个虚表，它是从一个或几个基本表中导出的表。在数据库中，只存放视图的不存放与视图对应的数据.</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　设有一个顾客商品关系数据库，有三个基本表，表结构如下：商品表：Article（商品号，商品名，单价，库存量）客户表：Customer（顾客号，顾客名，性别，年龄，电话)订单表：OrderItem（顾客号，商品号，数量，购买价，日期）创建一个名为S_VIEW视图，检索库存量低于Smin（临界库存）的商品信息.</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　设学生---社团数据库有三个基本表:学生（学号，姓名，年龄，性别）;社团（编号，名称，负责人，办公地点）;参加（学号，编号，参加日期）;其中：学生表的主码为学号；社团表的主码为编号；外码为负责人，被参照表为学生表，对应属性为学号；参加表的学号和编号为主码；学号为外码，其被参照表为职工表，对应属性为学号；编号为外码，其被参照表为社团表，对应属性为编号。试用SQL语句表达：建立视图：社团负责人（社团编号，名称，负责人学号，负责人姓名，负责人性别）：53</summary><div class="a">
+</div></details>
+<h3>课时六 · 数据库安全性 <span class="tag must">3 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.自主存取控制方法</td><td>1～5</td><td>★★</td><td>选择、填空</td></tr>
+<tr><td>2. 授权与回收</td><td>2～10</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>3.视图机制</td><td>1～3</td><td>★★★</td><td>选择题、简答题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　：在SQL中授权语句中使用“ALLPRIVILEGES”，表示（）参考答案：B参考解析：ALL PRIVILEGES 代表所有的操作权限。2、授权与回收SQL 中使用 GRANT 和 REVOKE语句向用户授权或收回对数据的操作权限。GRANT 语句向用户授予权限，REVOKE语句收回已授予用户的权限。54</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 授权所有用户</li>
+<li><b>B.</b> 所有的操作权限</li>
+<li><b>C.</b> 对所有的数据集合</li>
+<li><b>D.</b> 允许再授权</li>
+</ul>
+<p><b>答案：</b>GRANT SELECTGRANT ALL PRIVILIGESGRANT SELECTGRANT UPDATE(Sno），SELECTGRANT INSERTGRANT INSERTGRANT INSERT</p>
+</div></details>
+<details class="qa"><summary>题2　：把对关系 SPJ 的属性QTY 的修改权授予用户李勇的 T-SQL 语句是（）‘李勇’56</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> GRANT QTY ON SPJ TO‘李勇’</li>
+<li><b>B.</b> GRANT UPDATE(QTY) ON SPJ TO</li>
+<li><b>C.</b> GRANT UPDATE(QTY） ON SPJ TO 李 勇</li>
+<li><b>D.</b> GRANT UPDATE ON SPJ(QTY） TO 李勇</li>
+</ul>
+<p><b>答案：</b>C解析：GRANT XXX ON 表名 TO 用户</p>
+</div></details>
+<details class="qa"><summary>题3　：今有两个关系模式：教师（教工号，姓名，职称，职务，工资)系别（系别号，系名，办公地址，电话号）请用SQL的 GRANT 语句完成以下授权定义或者存取控制功能：</summary><div class="a">
+<p><b>答案：</b>GRANT SELECT,UPDATE（工资）ON 教师 TO 李勇；REVOKE UPDATE(Sno）ON TABLE Student FROM U4;REVOKE SELECT ON TABLE SC FROM PUBLIC;REVOKE INSERT ON TABLE SC FROM U5 CASCADE ;</p>
+</div></details>
+<details class="qa"><summary>题4　：今有两个关系模式：教师（教工号，姓名，职称，职务，工资）系别（系别号，系名，办公地址，电话号）请用 SQL 的 GRANT 语句完成以下授权定义或者存取控制功能：</summary><div class="a">
+<p><b>答案：</b>REVOKE SELECT,UPDATE（工资）ON 教师 FROM 李勇；</p>
+</div></details>
+<details class="qa"><summary>题5　：SQL中一组具有相同权限的用户称为（）</summary><div class="a">
+<p><b>答案：</b>角色解析：角色是权限的集合，可以为一组具有相同权限的用户创建一个角色。</p>
+</div></details>
+<details class="qa"><summary>题6　：DBMS 通常提供授权功能来控制不同用户访问数据的权限，这主要是为了实现数据库的（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 可靠性</li>
+<li><b>B.</b> 一致性</li>
+<li><b>C.</b> 完整性</li>
+<li><b>D.</b> 安全性</li>
+</ul>
+<p><b>答案：</b>D解析：DBMS对数据安全控制主要是通过存取控制来实现的，也就是规定不同用户对不同数据对象所允许执行的操作，并控制各用户只能存取权限所允许的数据。例11：请写出完成如下操作的步骤：创建一个角色 R1，并使 R1 拥有 Student表的 SELECT、UPDATE、INSERT 权限，并将这个角色授予王平，张明，赵玲。步骤如下：1、首先创建一个角色R1CREATE ROLE R1;2、然后使用 GRANT 语句，使角色 R1 拥有 Student 表的 SELECT、UPDATE、INSERT 权限GRANT SELECT， UPDATE， INSERT ON TABLE Student TO Rl;3、将这个角色授予王平，张明，赵玲。使他们具有角色R1所包含的全部权限GRANTR1 TO 王平，张明，赵玲;例12：从角色 R1 收回对 Student表的查询权限REVOKE SELECT ON TABLE Student FROMRl;3、视图机制把要保密的数据对无权存取这些数据的用户隐藏起来，对数据提供一定程度的安全保护。59主要功能是提供数据独立性，无法完全满足要求间接实现了支持存取谓词的用户权限定义例13：建立计算机系学生的视图，把对该视图的SELECT 权限授于王平，把该视图上的所有操作权限授于张明先建立计算机系学生的视图 CS_Student:CREATE VIEW CS_Student ASSELECT * FROM StudentWHERE Sdept='CS';在视图上进一步定义存取权限：GRANT SELECT ON CS_Student TO 王平 ;GRANT ALL PRIVILIGES ON CS_Student TO张明;</p>
+</div></details>
+<details class="qa"><summary>题7　：采用定义视图的机制在数据控制方面要解决的问题是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 数据安全性</li>
+<li><b>B.</b> 数据完整性</li>
+<li><b>C.</b> 数据库恢复</li>
+<li><b>D.</b> 数据库并发控制</li>
+</ul>
+<p><b>答案：</b>A解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。60</p>
+</div></details>
+<h4>课时六 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　访问控制是防止对数据库进行非法访问的主要方法。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　SQL语言中，用于授权的语句是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　在 SQL语言中，允许获得某种权限的用户把这种权限再转授给其他用户，可以在GRANT语句中指定子句。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　用于实现数据存取安全性的SQL语句是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> CREATE TABLE</li>
+<li><b>B.</b> COMMIT</li>
+<li><b>C.</b> GRANT 和 REVOKE</li>
+<li><b>D.</b> ROLLBACK</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　“授权”和“撤权”是DBS 采用的（）措施。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 安全性</li>
+<li><b>B.</b> 完整性</li>
+<li><b>C.</b> 并发控制</li>
+<li><b>D.</b> 恢复控制</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　设学生-社团数据库有三个基本表:学生（学号，姓名，年龄，性别）;社团（编号，名称，负责人，办公地点）；;参加（学号，编号，参加日期)请用 SQL来进行描述：把对社会团体和参加两个表的数据查看、插入和删除数据的权力赋给用户李平，并允许他再将此权力授予其他用户。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　试述实现数据库安全性控制的常用方法和技术。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　请用 SQL 语言表述。建立计算机系学生的视图，把对该视图的 SELECT权限授于王平，把该视图上的所有操作权限授于张明。61</summary><div class="a">
+</div></details>
+<h3>课时七 · 数据库完整性 <span class="tag must">4 考点 · 4 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.实体完整性</td><td>2～5</td><td>★★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>2.参照完整性</td><td>2～5</td><td>★★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>3.用户定义的完整性</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>4.触发器</td><td>5～10</td><td>★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题3　：设属性A是关系R的主属性，则属性A不能取空值（NULL），这是（）。63</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 实体完整性规则</li>
+<li><b>B.</b> 参照完整性规则</li>
+<li><b>C.</b> 用户定义完整性规则</li>
+<li><b>D.</b> 域完整性规则</li>
+</ul>
+<p><b>答案：</b>A.解析：实体完整性规则：这条规则要求关系中元组在组成主键的属性上不能有空值。如果出现空值，那么主键值就起不了唯一标识元组的作用。2.参照完整性</p>
+</div></details>
+<details class="qa"><summary>题3　：在关系数据库中，表与表之间的联系是通过（）实现。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 实体完整性规则</li>
+<li><b>B.</b> 参照完整性规则</li>
+<li><b>C.</b> 用户自定义完整性规则</li>
+<li><b>D.</b> 主键</li>
+</ul>
+<p><b>答案：</b>B.解析：个参照完整性将两个表中的相应元组联系起来了。因此，对被参照表和参照表进行增删改操作时有可能破坏参照完整性，必须进行检查。</p>
+</div></details>
+<details class="qa"><summary>题10　：关系的完整性包括：、用户自定义完整性和域完整性。</summary><div class="a">
+<p><b>答案：</b>实体完整性、参照完整性。</p>
+</div></details>
+<details class="qa"><summary>题11　：有一个关系，学生（学号，姓名，系列），规定学号的值域的8个数字组成的字符串：这一规模属于（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 实体完整性约束</li>
+<li><b>B.</b> 参照完整性约束</li>
+<li><b>C.</b> 用户自定义完整性约束</li>
+<li><b>D.</b> 关键字完整性约束</li>
+</ul>
+<p><b>答案：</b>C.解析：用户定义完整性：由用户根据实际情况，对数据库中数据的内容所作的规定称为用户定义的完整性规则。通过这些限制数据库中接受符合完整性约束条件的数据值，不接受违反约束条件的数据，从而保证数据库的数据合理可靠。4.触发器触发器是用户定义在关系表上的一类由事件驱动的特殊过程，这些事件包括INSERT、UPDATE、DELETE 事件。70</p>
+</div></details>
+<h4>课时七 练习题（7 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若属性A是基本关系R的主属性，则属性A不能取空值，这是（）规则。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 参照完整性</li>
+<li><b>B.</b> 用户定义完整性</li>
+<li><b>C.</b> 实体完整性</li>
+<li><b>D.</b> 主码不能取空值</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　在SQL语言中PRIMARY KEY 的作用是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 定义主码</li>
+<li><b>B.</b> 定义外部码</li>
+<li><b>C.</b> 定义外部码的参照表</li>
+<li><b>D.</b> 确定主码类型</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　实体完整性要求主属性值不能取空值，这一点可以通过（）来保证。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 定义外码</li>
+<li><b>B.</b> 定义主码</li>
+<li><b>C.</b> 用户定义的完整性</li>
+<li><b>D.</b> 由关系系统自动</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　在创建谋数据库表时，给表指定了主索引。该主索引可以实现数据库完整性中的（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 参照完整性</li>
+<li><b>B.</b> 域完整性</li>
+<li><b>C.</b> 实体完整性</li>
+<li><b>D.</b> 用户自定义完整性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　通过 T-SQL 语句修改表约束，在表 employee 加入 CEHCK 约束：输入的员工编号必须为 E开头的5位数编号，性别只能为 M/F。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　创建一个触发器，实现级联更新：当更新 employee 表中的 emp_no 列的值时，同时更新sales 表中的 sale_id 列的值，并且只更新一次。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　举例说明关系参照完整性的含义。</summary><div class="a">
+</div></details>
+<h3>课时八 · 1.若关系模式R中只包含两个属性，则（） <span class="tag must">4 考点 · 6 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>常用题型1.函数依赖</td><td>2~5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>2.码</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>3.函数范式（范式、2NF3NF、BCNF）</td><td>2～10</td><td>★★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>4.多值依赖</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　：在函数依赖，学号→姓名中，（）是决定因素。</summary><div class="a">
+<p><b>答案：</b>学号。解析：X函数确定Y或Y函数依赖于X，记作X→Y，题中学号→姓名，学号则是决定因2.码码是关系模式中的一个重要概念。定义：设K为R&lt;U，F&gt;中的属性的集合，若U对K完全函数依赖，则K为R的候选码。75若候选码多于一个，则选定其中的一个为主码。包含在任何一个候选码中的属性称为主属性;不包含在任何一个候选码中的属性称为非主属性或者非码属性。最简单的情况，单个属性是码。最极端的情况，整个属性组是码，称为全码。主码或者候选码都简称码。定义：关系模式R中的属性或属性组X并非R的码，但X是另一个关系模式的码，则称X是R的外部码，也称外码。的侯选码是什么？关系R的候选码是(A,B,C)。解析： L:(A,B,C)R:(E)LR: (D)故：（A,B,C)为候选码。</p>
+</div></details>
+<details class="qa"><summary>题2　在数据库中，码（又称为关键字、主键），候选码是关系的一个或一组属性，它的值能唯一地标识一个</summary><div class="a">
+<p><b>答案：</b>元组解析：元组：表中的行；元组的集合构成关系；每个元组就是一个记录。3.函数范式</p>
+</div></details>
+<details class="qa"><summary>题1　设有关系R(S1,S2,X1,X2），其主码为（S1,S2），函数依赖关系集为(S1→X1，（S1,S2）→X2），则此关系满足范式要求。</summary><div class="a">
+<p><b>答案：</b>第一</p>
+</div></details>
+<details class="qa"><summary>题2　设有关系R(S1,S2,X1,X2），其主码为（S1,S2)，函数依赖关系集为两个满足更高一级范式要求的范式。</summary><div class="a">
+<p><b>答案：</b>R2(S1,X1)解析：根据第二范式的定义，每一个非主属性完全函数依赖于任何一个候选码，则RC2NF，则将其分为R1(S1,S2,X2)和R2(S1,X1)满足第二范式的要求。</p>
+</div></details>
+<details class="qa"><summary>题3　若要求分解保持函数依赖，那么模式分解一定能够达到（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2NF</li>
+<li><b>B.</b> 3NF</li>
+<li><b>C.</b> BCNF</li>
+<li><b>D.</b> 1NF</li>
+</ul>
+<p><b>答案：</b>B解析：根据3NF定义，若要求分解保持函数依赖，则每一个非主属性既不传递依赖于码，也不部分依赖于码。</p>
+</div></details>
+<details class="qa"><summary>题6　关系模式由3NF转换为BCNF是消除了主属性对码的</summary><div class="a">
+<p><b>答案：</b>部分函数依赖、传递函数依赖4.多值依赖</p>
+</div></details>
+<h3>课时九 · 数据库设计 <span class="tag must">0 考点 · 5 题</span></h3>
+<details class="qa"><summary>题1　某个工厂物资管理的概念模型。物资管理涉及的实体有：①仓库：属性有仓库号、面积、电话号码;②零件：属性有零件号、名称、规格、单价、描述;③供应商：属性有供应商号、姓名、地址、电话号码、账号;④项目：属性有项目号、预算、开工日期;③职工：属性有职工号、姓名、年龄、职称;这些实体之间的联系如下：①一个仓库可以存放多种零件，一种零件可以存放在多个仓库中，因此仓库和零件具有多对多的联系。用库存量来表示某种零件在某个仓库中的数量。②一个仓库有多个职工当仓库保管员，一个职工只能在一个仓库工作，因此仓库和职工之间是一对多的联系。③职工之间具有领导与被领导关系。即仓库主任领导若干人。④保管员，因此职工实体型中具有一对多的联系。③供应商、项目和零件三者之间具有多对多的联系。即一个供应商可以供给若干项目多种零件，每个项目可以使用不同供应商供应的零件，每种零件可由不同供应商供给。设计该模型系统的E一R图。</summary><div class="a">
+<p><b>答案：</b>其E一R图表示如下图：姓名电话号码供应商号地址账号仓库号)面积职工号)(姓名)电话号码(年龄工作仓库职工供应商职称库存供应供应量库存量领导项目零件规格预算零件号项目号)开工日期描述)名称单价</p>
+</div></details>
+<details class="qa"><summary>题2　某医院病房计算机管理中需要如下信息：科室：科名、科地址、科电话、医生姓名;病房：病房号、床位号、所属科室名；医生：姓名、职称、所属科室名、年龄、工作证号;病人：病历号、姓名、性别、诊断、主管医生、病房号。其中：一个科室由多个病房、多个医生、一个病房只能属于一个科室、一个医生只属于一个科室，但可负责多个病人的诊治、一个病人的主管医生只有一个。试完成如下设计：</summary><div class="a">
+<p><b>答案：</b>其该计算机管理系统的E一R图表示如下：</p>
+</div></details>
+<details class="qa"><summary>题3　分E一R图之间的冲突主要有属性冲突、结构冲突三种。</summary><div class="a">
+<p><b>答案：</b>命名冲突</p>
+</div></details>
+<details class="qa"><summary>题1　将如下图的E一R图进行转换。92部门供应商天数领导属于供应参加供应量产品职工零件负责参照2库存库存量折扣规则参照1订单细节仓库组成订单订货支付应付账款顾客</summary><div class="a">
+<p><b>答案：</b>部门（部门号，部门名，经理的职工号，）职工（职工号、部门号，职工名，职务，）产品（产品号，产品名，产品组长的职工号，）供应商（供应商号，姓名，）零件（零件号，零件名，）职工工作（职工号，产品号，工作天数，)供应（产品号，供应商号，零件号，供应量)</p>
+</div></details>
+<details class="qa"><summary>题2　如题1，请将E一R图转换为关系表。</summary><div class="a">
+<p><b>答案：</b>科室（科名，科地址，科电话)医生（姓名，职称，年龄，工作证号，科名）93病人（病历号，姓名，性别，工作证号，病房号）病房（病房号，床位号，科名)94</p>
+</div></details>
+<h4>课时九 练习题（5 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　试述E一R图转换关系模型的转换原则。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　E一R模型用于数据库涉及的哪个阶段（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 需求分析</li>
+<li><b>B.</b> 概念结构设计</li>
+<li><b>C.</b> 逻辑结构设计</li>
+<li><b>D.</b> 物理结构设计</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　当局部E一R图合并成全局E一R图可能会出现冲突，下列不属于合并冲突的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 属性冲突</li>
+<li><b>B.</b> 概念冲突</li>
+<li><b>C.</b> 语法冲突</li>
+<li><b>D.</b> 命名冲突</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　从E一R模型关系向关系模型转换时，一个m：n联系转换为关系模式时，该关系模式的关键字为</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> N端实体的关键字</li>
+<li><b>B.</b> M端实体的关键字</li>
+<li><b>C.</b> 重新选取其他属性</li>
+<li><b>D.</b> M端实体的关键字和N端实体的关键字组合</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　企业集团有若干工厂，每个工厂生产多种产品，且每一种产品可以在多个工厂生产，每个工厂按照固定的计划数量生产产品；每个工厂聘用多名职工，且每名职工只能在一个工厂工作，工厂聘用职工有聘期和工资。工厂的属性有工厂编号、厂名、地址，产品的属性有产品编号、产品名、规格，职工的属性有职工号、姓名。(1）根据上述语义画出E一R图;2）将该E一R模型转换为关系模型95</summary><div class="a">
+</div></details>
+<h3>课时十 · 并发控制 <span class="tag must">6 考点 · 9 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>常用题型1.事务</td><td>2～10</td><td>★★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>2.封锁和封锁协议</td><td>2～5</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>3.活锁与死锁</td><td>2～5</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>4.并发调度的可串行性</td><td>2～4</td><td>★★</td><td>选择题</td></tr>
+<tr><td>5.两段锁协议</td><td>2～4</td><td>★★★</td><td>选择题</td></tr>
+<tr><td>6.封锁的粒度</td><td>2~4</td><td>★★★★</td><td>选择题、简答题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　（判断）事务是数据库的最小逻辑单元（一个原子单位）。（）</summary><div class="a">
+<p><b>答案：</b>正确。解析：事务是数据库操作的最小工作单元，是作为单个逻辑工作单元执行的一系列操作；这些操作作为一个整体一起向系统提交，要么都执行、要么都不执行；事务是一组不可再分割的操作集合（工作逻辑单元）。</p>
+</div></details>
+<details class="qa"><summary>题2　事务的四大特性</summary><div class="a">
+<p><b>答案：</b>原子性（Atomicity）、一致性（Consistency））、隔离性（Isolation）、持续性（Durability）</p>
+</div></details>
+<details class="qa"><summary>题3　关于事务的故障与恢复，下列描述正确的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 事务日志用来记录事务执行的频度</li>
+<li><b>B.</b> 采用增量备份，数据的恢复可以不使用事务日志文件</li>
+<li><b>C.</b> 系统故障的恢复只需进行重做(Redo)操作</li>
+<li><b>D.</b> 对日志文件设立检查点目的是为了提高故障恢复的效率</li>
+</ul>
+<p><b>答案：</b>D解析：数据库系统出现故障的主要几大类：（1)事务内部的故障。(2)系统故障。(3)介质故建立亢余数据最常用的技术是数据转储和登录日志文件。事务日志主要是用来记录事务对数据库的更新操作的文件。转储可以分为海量转储和增量转储两种方式。海量转97储是指每次转储全部数据库。增量转储则指每次只转储上一次转储后更新过的数据，从恢复的角度来看，使用海量转储得到的后备副本进行恢复一般说来会更方便些。但如果数据库很大，事务处理又十分频繁，则增量转储方式更实用更有效。不过它恢复是要联用事务日志文件一起来恢复。在恢复技术中，为了解决浪费大量时间在系统恢复中，于是就产生了具有检查点的恢复技术。这种技术在日志文件中增加一类新的记录一一检查点记录，增加一个重新开始文件，并让恢复子系统在登录日志文件期间动态维护日志。2.封锁和封锁协议</p>
+</div></details>
+<details class="qa"><summary>题1　事务T已在数据R上加了S锁，则其他事务在数据R上（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 可以加S锁不能加X锁</li>
+<li><b>B.</b> 不能加S锁可以加X锁</li>
+<li><b>C.</b> 可以加S锁也可以加X锁</li>
+<li><b>D.</b> 不能加任何锁</li>
+</ul>
+<p><b>答案：</b>A解析：在数据库中有两种基本的锁类型：排它锁（VExclusiveLocks，即X锁）和共享锁（ShareLocks，即S锁）。当数据对象被加上排它锁时，其他的事务不能对它读取和修改；加了共享锁的数据对象可以被其他事务读取，但不能修改。</p>
+</div></details>
+<details class="qa"><summary>题2　解决并发操作带来的数据不一致问题普通采用（）技术。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 封锁</li>
+<li><b>B.</b> 存取控制</li>
+<li><b>C.</b> 恢复</li>
+<li><b>D.</b> 协商</li>
+</ul>
+<p><b>答案：</b>A3.活锁与死锁一个问题的解决必然会导致另一个问题的出现。封锁技术可以有效地解决并发操作的一致性问题，但是会带来新的问题：活锁与死锁。</p>
+</div></details>
+<details class="qa"><summary>题1　若系统中存在一个等待事务集(To,Ti,T2，,T,)，其中T。正等待被Ti锁住的数据项Al，Ti正等待被T²锁住的数据项A²，，Tn-1：正等待被T,锁住的数据项An，T,正等待被T。锁住的数据项Ao，则系统处于（）的工作状态</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 并发处理</li>
+<li><b>B.</b> 封锁</li>
+<li><b>C.</b> 循环</li>
+<li><b>D.</b> 死锁</li>
+</ul>
+<p><b>答案：</b>D100解析：D与操作系统中的进程调度类似，在数据库系统中，若系统中存在一个等待事务集{To,Ti,T2,,Tn)，其中T。正等待被Ti锁住的数据项Ai，Ti正等待被T²锁住的数据项A2，·，Tn-1正等待被T,锁住的数据项An，T,正等待被T。锁住的数据项Ao，则系统处于死锁的工作状态。</p>
+</div></details>
+<details class="qa"><summary>题1　如果总是将事务为两个阶段，一个是加锁期，一个是解锁期，在加锁期不允许解锁，在解锁期不允许加锁，则将该规定称为（）。</summary><div class="a">
+<p><b>答案：</b>两段锁协议。6.锁的粒度</p>
+</div></details>
+<details class="qa"><summary>题1　SIX锁的中文全称是</summary><div class="a">
+<p><b>答案：</b>共享意向排它锁。</p>
+</div></details>
+<details class="qa"><summary>题2　在并发控制的技术中，最常用的是封锁方法。对于共享锁（S）和排他锁（X）来说，下面列出的相容关系中，哪一个是不正确的。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> X/X:TRUE</li>
+<li><b>B.</b> S/S:TRUE</li>
+<li><b>C.</b> S/X:FALSE</li>
+<li><b>D.</b> X/S:FALSE</li>
+</ul>
+<p><b>答案：</b>A105解析：为了避免发生并发操作引起的数据不一致性问题，则采用数据封锁技术实现并发控制。封锁是防止存取同一资源的用户之间相互干扰的机制，即当一个用户对数据库某个数据对象执行修改操作时，对该部分数据加锁，拒绝其他用户对该部分的并发访问要求，直至该事务执行完毕才释放数据对象。所以X/X:TRUE是不对的。106</p>
+</div></details>
+<h4>课时十 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　1级封锁协议加上T要读取的数据R加S锁，这是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3级封锁协议</li>
+<li><b>B.</b> 4级封锁协议</li>
+<li><b>C.</b> 2级封锁协议</li>
+<li><b>D.</b> 1级封锁协议</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　事务的并发执行不会破坏DB的完整性，这个性质称为事务的（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 原子性</li>
+<li><b>B.</b> 隔离性</li>
+<li><b>C.</b> 持久性</li>
+<li><b>D.</b> 一致性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　如果事务Ti封锁了数据R，T2封锁了数据R2，然后Ti又请求封锁R2，因T²已封锁了R2，于是Ti等待T2释放R2上的锁。接着T2又申请封锁Ri，因Ti已封锁了Ri，T2也只能等待T释放Ri上的锁。这样就出现了T在等待T2，而T2又在等待Ti的局面，T和T2两个事务永远不能结束，形成（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 并发处理</li>
+<li><b>B.</b> 封锁</li>
+<li><b>C.</b> 循环</li>
+<li><b>D.</b> 死锁</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　事务的持续性是指（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 事务中包括的所有操作要么都做，要么都不做</li>
+<li><b>B.</b> 事务一旦提交，对数据库的改变是永久</li>
+<li><b>C.</b> 一个事务内部的操作及使用的数据对并发的其他事务是隔离的</li>
+<li><b>D.</b> 事务必须是使数据库从一个一致性状态变到另一个一致状态</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　对并发操作若不加以控制，可能会带来数据的问题。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 不安全</li>
+<li><b>B.</b> 死锁</li>
+<li><b>C.</b> 死机</li>
+<li><b>D.</b> 不一致</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　设有两个事务Ti，T2，其并发操作如下表所示，T2①读A=10读A=10③A=A5写回A=A－8写回107下面评价正确的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 该操作不存在问题</li>
+<li><b>B.</b> 该操作丢失修改</li>
+<li><b>C.</b> 该操作不能重复读</li>
+<li><b>D.</b> 读操作读脏数据</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　一个事务中所有对数据库操作是一个不可分割的操作序列，这称为事务的（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 原子性</li>
+<li><b>B.</b> 一致性</li>
+<li><b>C.</b> 隔离性</li>
+<li><b>D.</b> 持久性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　简述什么是事务以及事务的四个基本特征。108恭喜你完成本课程学习！丰富校园资讯精彩大学生活更多课程和学习资料请关注公众号【蜂考】一起学习，答疑解惑请加蜂考学习微信群</summary><div class="a">
+</div></details>
 
   
 </section>

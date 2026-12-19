@@ -948,6 +948,747 @@ DELIMITER ;</code></pre>
       实验三（综合查询 20 题）→ <a href="labs.html#db3">实验三答案</a>
     </div>
 
+  <h2>11. 蜂考讲义原题（考点表 + 全部题目 + 答案）</h2>
+<p class="sub">《蜂考 · 数据库》113 页讲义的<b>考点权重表 + 全部原题</b>，选项和答案同样是从原书 OCR 还原的。<br>注意：这份讲义的部分题是<b>大题（画 ER 图、写 SQL、范式判断）</b>，答案在题后直接给出。</p>
+<h3>课时一 · 数据库系统绪论 <span class="tag must">3 考点 · 6 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.数据模型</td><td>1～2</td><td>★★</td><td>选择</td></tr>
+<tr><td>2.数据库系统的三级模式结构</td><td>1～2</td><td>★★★★</td><td>选择、填空</td></tr>
+<tr><td>3.数据库的二级映像功能与数据独立性</td><td>1～2</td><td>★★★★</td><td>选择、填空</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　概念模型是现实世界的第一层抽象，这一类模型最著名的模型是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 层次模型</li>
+<li><b>B.</b> 关系模型</li>
+<li><b>C.</b> 网状模型</li>
+<li><b>D.</b> 实体-联系模型</li>
+</ul>
+<p><b>答案：</b>D解析：概念模型是对信息世界建模，所以概念模型能够方便的、准确的表示上述信息世界中的常用概念，最长是1976 年提出的实体-联系模型，也称E一R模型。2.数据库系统的三级模式结构为了有效地组织、管理数据库中的数据，提高数据库的逻辑独立性和物理独立性，人们为数据库设计了三级模式结构，即外模式（External Schema）、模式（Schema）和内模式(Internal Schema )用户外模式外模式外部层映射 1概念模式概念层映射2内模式内部层DBMS模式：也称为逻辑模式（Logic Schema），它是由数据库设计者综合所有的数据需求，从全局的角度对数据库中全部数据的逻辑结构和特征的总体描述，是所有用户的公共数据视图即全局视图。它是数据库模式结构的中间层，既不涉及数据的物理存储细节和硬件环境，也与具体的应用程序、所使用的应用开发工具及高级程序设计语言无关。定义模式时不仅要定义数据的逻辑结构（如数据的型、数据类型、取值范围等），而且要定义与数据有关的安全性、完整性要求，定义这些数据之间的联系。外模式：也称为子模式（Subschema）或用户模式（User Schema），是程序员和最终用户能看见和使用的局部数据的逻辑结构和特征的描述，是与某一应用有关的数据的逻辑表示。外模式通常是模式的子集。由于外模式是面向程序员和最终用户的，因此又称为用户数据视图。可以有多个外模式。另一方面，同一外模式也可以为某一用户的多个应用系统所使用，但一个应用程序只能使用一个外模式。使用外模式可以带来几点好处：①数据库设计者和用户不必关心整个数据库的数据，而只关心与自已的局部应用有关的一部分数据，并且不需了解它们的物理存储结构，这就使得程序设计和数据使用工作都得到了简化。②用户只能操作与其有关的数据，而不能操作与其无关的数据，这有利于数据的安全保密。③由于同一模式可以派生出多个外模式，故有利于数据独立性和数据共享。内模式，又叫做存储模式（Storage Schema）或物理模式（Physical Schema），它是数据物理结构和存储方式的底层描述，包括记录的存储方式、索引组织方式、数据是否压缩和加密。</p>
+</div></details>
+<details class="qa"><summary>题1　对数据库物理存储方式的描述称为（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 外模式</li>
+<li><b>B.</b> 内模式</li>
+<li><b>C.</b> 概念模式</li>
+<li><b>D.</b> 逻辑模式</li>
+</ul>
+<p><b>答案：</b>B解析：内模式也称存储模式，一个数据库只有一个内模式。它是数据物理结构和存储方式的描述，是数据在数据库内部的表示方式。</p>
+</div></details>
+<details class="qa"><summary>题2　在数据库的三级结构中，描述数据库中的全体数据的全局逻辑结构和特征是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 外模式</li>
+<li><b>B.</b> 内模式</li>
+<li><b>C.</b> 存储模式</li>
+<li><b>D.</b> 模式</li>
+</ul>
+<p><b>答案：</b>D解析：模式（Schema）：也称逻辑模式，是数据库中全体数据的逻辑结构和特征的描述，是所有用户的公共数据视图。3.数据库的二级映像功能与数据独立性为了能够在内部数据库的三个抽象层次的联系和转换，数据库系统在这三级模式之间提供二级映像，即外模式/模式映像和模式/内模式映像。示意图如下。用户级数据库外模式A外模式B用户视图外模式外模式一概念模式映射概念级数据库概念模式DBA视图概念模式概念模式一内模式映射物理级数据库内模式内部视图内模式操作系统物理数据库外模式/模式映像对每一个外模式，有一个外模式/模式映像，定义外模式与模式之间的对应关系，映像定义通常包含在各外模式的描述中，从而保证数据的逻辑独立性。当模式改变时，数据库管理员对外模式/模式映像作相应改变，使外模式不变。应用程序是依据数据的外模式编写的，应用程序不必修改，保证了数据与程序的逻辑独立性，简称数据的逻辑独立性。模式/内模式映像定义了数据全局逻辑结构与存储结构之间的对应关系。数据库中模式/内模式映像是唯一的。该映像定义通常包含在模式描述中，从而保证数据的物理独立性。当数据库的存储结构改变了（例如选用了另一种存储结构），数据库管理员修改模式/内模式映像，使模式保持不模式不变，则应用程序不变。保证了数据与程序的物理独立性，简称数据的物理独立性。数据库的二级映像功能保证了应用程序的稳定性，除非应用需求本身发生变化，否则应用程序一般不需要修改。以程序为中心发展为以数据为中心，具有了数据与程序之间的独立性，使得数据的定义和描述可以从应用程序中分离出去。数据的存取由数据库管理系统管理，简化了应用程序的编制，大大减少了应用程序的维护和修改。</p>
+</div></details>
+<details class="qa"><summary>题1　在数据库三级模式间引入二级映像的主要作用是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 提高数据与程序的独立性</li>
+<li><b>B.</b> 提高数据与程序的安全性</li>
+<li><b>C.</b> 保持数据与程序的一致性</li>
+<li><b>D.</b> 提高数据与程序的可移植性</li>
+</ul>
+<p><b>答案：</b>A解析：二级映像的主要作用是保证数据库系统中数据的独立性，即数据的物理组织改变与逻辑概念级改变相互独立，使得只要调整映射方式而不必改变用户模式。</p>
+</div></details>
+<details class="qa"><summary>题2　要保证数据库物理数据独立性，需要修改的是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 模式</li>
+<li><b>B.</b> 模式与内模式的映射</li>
+<li><b>C.</b> 模式与外模式的映射</li>
+<li><b>D.</b> 内模式</li>
+</ul>
+<p><b>答案：</b>B解析：数据的物理独立性是指当数据的存储结构改变时，应用程序不必修改。要达到此目的，必须由数据库管理员对模式/内模式映像做相应的修改，而模式保持不变，从而使应用程序不必修改。</p>
+</div></details>
+<details class="qa"><summary>题3　数据独立性分为</summary><div class="a">
+<p><b>答案：</b>数据逻辑独立性、数据物理独立性解析：1）数据逻辑独立性：当模式改变时，由数据库管理员对各个外模式/模式映象作相应改变，能够使外模式维持不变。应用程序是依据数据的外模式编写的，从而应用程序没必要修改，保证了数据与程序的逻辑独立性，简称为数据逻辑独立性。</p>
+</div></details>
+<h4>课时一 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　外模式/模式映像可以保证数据和应用程序之间的</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　模式/内模式映像可以保证数据和应用程序之间的</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　在关系数据库中，表是三级模式结构中的（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 外模式</li>
+<li><b>B.</b> 模式</li>
+<li><b>C.</b> 存储模式</li>
+<li><b>D.</b> 内模式</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　要保证数据库的数据独立性，需要修改的是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 三层模式之间的两种映射</li>
+<li><b>B.</b> 模式与内模式</li>
+<li><b>C.</b> 模式与外模式</li>
+<li><b>D.</b> 三层模式</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　在数据库技术中，E一R模型是一种（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 概念数据模型</li>
+<li><b>B.</b> 结构数据模型</li>
+<li><b>C.</b> 物理数据模型</li>
+<li><b>D.</b> 逻辑数据模型</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　数据的逻辑独立性是指（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 内模式改变，模式不变</li>
+<li><b>B.</b> 模式改变，内模式不变</li>
+<li><b>C.</b> 模式改变，外模式和应用程序不变</li>
+<li><b>D.</b> 内模式改变，外模式和应用程序不变</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　描述数据库全体数据的全局逻辑结构和特性的是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 模式</li>
+<li><b>B.</b> 内模式</li>
+<li><b>C.</b> 外模式</li>
+<li><b>D.</b> 模式和外模式</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题8　三级模式存在两种映像，他们是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 模式与子模式间，模式与内模式间</li>
+<li><b>B.</b> 子模式与内模式间，外模式与内模式</li>
+<li><b>C.</b> 子模式与外模式间，模式与内模式间</li>
+<li><b>D.</b> 模式与子模式间，模式与内模式间</li>
+</ul>
+</div></details>
+<h3>课时二 · 关系代数 <span class="tag must">2 考点 · 5 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.传统集合运算</td><td>1～2</td><td>★★★</td><td>选择</td></tr>
+<tr><td>2.专门的关系运算</td><td>2～10</td><td>★★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　设关系 R，S，W各有10个元祖，那么这3个关系的笛卡尔积的元祖个数为（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 10</li>
+<li><b>B.</b> 30</li>
+<li><b>C.</b> 1000</li>
+<li><b>D.</b> 不确定（与计算结果有关）</li>
+</ul>
+<p><b>答案：</b>C解析：R、S、W三个关系，每个关系中有10个元组，那么其笛卡尔积就是10 X10 X10 =1000 。</p>
+</div></details>
+<details class="qa"><summary>题2　：假设有关系 R 和 S，关系代数表达式 R-(R-S)表示的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> RNS</li>
+<li><b>B.</b> RU S</li>
+<li><b>C.</b> R- S</li>
+<li><b>D.</b> R ×S</li>
+</ul>
+<p><b>答案：</b>A解析：R－S表示属于R但不属于S，R一（R－S)表示属于R但不属于(R－S)，即相当于RNS.2.专门的关系运算专门的关系运算包括选择、投影、连接、除运算等。假定有学生-课程数据库，包括如下三张数据库表，即学生关系Student、课程关系Course和选修关系SC。Student性别学号姓名年龄所在系SnoSsexSageSnameSdept李勇20201215121CS刘晨19201215122CS王敏18201215123MA张立19201215125ISCourse课程号课程名先行课学分CnoCnameCpnoCcredit数据库数学信息系统操作系统数据结构数据处理PASCAL语言SC学号课程号成绩SnoCnoGrade2012151219220121512185201215121882012151229020121512280</p>
+</div></details>
+<details class="qa"><summary>题3　：查询学生表年龄为19岁的全体学生。</summary><div class="a">
+<p><b>答案：</b>即求sage=19（Student）SnoSsexSageSnameSdept张立19201215125IS刘晨201215122</p>
+</div></details>
+<details class="qa"><summary>题4　：查询学生表年龄小于20岁的全体学生。</summary><div class="a">
+<p><b>答案：</b>即求sage&lt;20（Student）10SnoSsexSageSnameSdept刘晨19201215122CS王敏18201215123MA张立19201215125IS(2）投影（projection）关系R上的投影是从R中选择出若干属性列组成新的关系，记作：πA(R)=t[A]It ER其中A为R中的属性列。投影操作是从列的角度进行的运算。例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即: πs name, Sdept(Student) 。SnameSdept李勇CS刘晨CS王敏MA张立IS例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即π s dept (Student) 。SdeptCSISMA(3）连接（join）连接也称为连接。它是从两个关系的笛卡尔积中选取属性间满足一定条件的元组。记作：RβS=It,t,It,ERAt,ESAt,[A]Ot,[S]]其中，A和B分别为R和S上列数相等且可比的属性组，θ是比较运算符。连接运算从R11和S的笛卡尔积R×S中选取R关系在A属性组上的值与S关系在B属性组上的值满足比较关系日的元组。连接运算中有两种最为重要也最常用的连接，一种是等值连接（equijoin），另一种是自然连接（natural join）。举例：有关系R和关系S。关系R关系S12笛卡尔积：S.BS.CR.AR.CR.BS.D4474等值连接（equijoin）θ在“”时的连接为等值连接。它是从关系R和S的广义笛卡尔积中选取A、B属性值相等的那些元组，即等值连接为：R β S={t,t,It,ER^t,ES^t,[A]=t,[B]]A= B自然连接（natural join）自然连接是一种特殊的等值链接，它要求两个关系中进行比较的分量必须是相同的属性组，并且在结果中把属性重复的列去掉。即若R和S中具有相同的属性组B，U为R和S的全体属性集合，则自然连接可记作：RβS={t,t,[U - B] It, ERAt, ES ^t,[B] =t,[B] ]一般的连接操作是从行的角度进行运算，但自然连接还需取消重复列，所以是同时从行和列的角度进行运算。例：求R与S的自然连接。关系 R和关系 S 中的共同属性组为 B和C，找出笛卡尔积中 B与 C对应相等的元组，去掉13其中重复的属性值。左连接（left join）在自然连接的基础上加上左边表上不包含自然连接中所含元组(行)的元组。例：求R与S的左连接。对照关系R中，元组3、7、5不包含在自然连接中，在自然连接的基础上加上该元组，没有属性的列补空值。null右连接（right join）在自然连接的基础上加上右边表上不包含自然连接中所含元组(行)的元组。例：求R与S的右连接。null14外连接（outer join）外连接二左连接十右连接。例：求R与S的外连接。nullnull</p>
+</div></details>
+<details class="qa"><summary>题5　：查询至少选修1号课程和3号课程的学生号码。</summary><div class="a">
+<p><b>答案：</b>（1）首先建立一个临时关系K：Cno15(2）求IIsnoCno（SC）-k(3）结果为(201215121)。</p>
+</div></details>
+<h4>课时二 练习题（5 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　关系数据库管理系统应能实现的专门关系运算包括（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 排序、索引、统计</li>
+<li><b>B.</b> 选择、投影、连接</li>
+<li><b>C.</b> 关联、更新、排序</li>
+<li><b>D.</b> 显示、打印、制表</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　等值连接与自然连接的区别是什么？</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　．关系R和S如下图所示，试计算R-S。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　．设有下列四个关系模式:S （SNO， SNAME， CITY)P （PNO，PNAME， COLOR，WEIGHT)J （JNO， JNAME，CITY)SPJ （SNO， PNO， JNO， QTY)17其中，供应商表S由供应商号（SNO）、供应商姓名（SNAME）、供应商所在城市（CITY）组成，记录各个供应商的情况；零件表P由零件号（PNO）、零件名称（PNAME）、零件颜色（COLOR）、零件重量（WEIGHT）组成，记录各种零件的情况；工程项目表J由项目号（JNO）、项目名（JNAME）、项目所在城市（CITY）组成，记录各个工程项目的情况；供应情况表SPJ由供应商号（SNO）、零件号（PNO）、项目号（JNO）、供应数量（QTY）组成，记录各供应商供应各种零件给各工程项目的数量。分别用关系代数完成下列查询：1）求供应工程项目号为J1工程零件的供应商号SNO2）求供应工程项目号为J1工程零件号为P1的供应商号SNO3）求供应工程项目号为J1工程红色零件的供应商号SNO4）求至少使用天津供应商生产的红色零件的工程号JNO5）求至少用了S1供应商所供应的全部零件的工程号JNO</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　．现有如下关系模式：雇员（员工姓名，居住城市，居住街道）工作（员工姓名，公司名，工资）公司（公司名，公司所在城市）主管（员工姓名，主管姓名）用关系代数完成下列查询：1）找出所有在公司名为“firstbank”的公司工作的员工，显示员工姓名。2）显示为“firstbank”公司工作的员工姓名和居住城市。3）找出所有为“firstbank”公司工作且工资在1000元以上的员工，显示员工姓名和工资。4）找出每个员工工资都在1000元以上的公司，显示公司名。5）找出主管人员Smith领导的员工姓名及员工居住的城市。6．设有3个关系:S （S#， SNAME， AGE， SEX)SC （S#，C#，CNAME）C （C#， CNAME， TEACHER)试用关系代数表达式表示下列查询语句：1）检索LIU老师所授课程的课程号和课程名。182）检索年龄大于23岁的男学生的学号和姓名。3）检索学号为S3学生所学课程的课程名与任课教师名。4）检索至少选修LIU老师所授课程中一门课的女学生姓名。5）检索WANG同学不学的课程的课程名。6）检索全部学生都选修的课程的课程号与课程名。7）检索选修课程包含LIU老师所授全部课程的学生学号。19</summary><div class="a">
+</div></details>
+<h3>课时三 · 数据定义与数据更新 <span class="tag must">2 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.数据定义</td><td>2～10</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>2.数据更新</td><td>5～10</td><td>★★★★★</td><td>选择题、简答题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　：下列 SQL语句命令，属于DDL语言的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> SELECT</li>
+<li><b>B.</b> CREATE</li>
+<li><b>C.</b> UPDATE</li>
+<li><b>D.</b> DELETE</li>
+</ul>
+<p><b>答案：</b>B解析：DDL（data definition language）是数据定义语言：DDL 比 DML 要多，主要的命令有CREATE、ALTER、DROP 等，DDL 主要是用在定义或改变表（TABLE）的结构，数据类型，表之间的链接和约束等初始化工作上，他们大多在建立表时使用。</p>
+</div></details>
+<details class="qa"><summary>题2　：在 Student 表的 Sname 列上建立一个唯一索引的 SQL语句为：CREATEStusname ON student(Sname);</summary><div class="a">
+<p><b>答案：</b>UNIQUE解析：UNIQUE(唯一性)约束唯一标识数据库表中的每条记录。</p>
+</div></details>
+<details class="qa"><summary>题3　：设有一个工程供应数据库系统，包括如下四个关系模式：S(Sno,Sname, Status, City) ;P(Pno,Pname,Color ， Weight) ;J(Jno， Jname， City) ;22SPJ(Sno，Pno， Jno， Qty) ;供应商表S由供应商号、供应商名、状态、城市组成;零件表P由零件号、零件名、颜色、重量组成;工程项目表J由项目号、项目名、城市组成;供应情况表SPJ由供应商号、零件号、项目号、供应数量组成;用T-SQL语句建立“供应商”S表（主码必须定义）</summary><div class="a">
+<p><b>答案：</b>CREATE TABLE S(Sno CHAR(6) PRIMARY KEY,Sname CHAR(10),Status INT,City CHAR(20))解析：语法：CREATE SCHEMA&lt;模式名〉AUTHORIZATION&lt;用户名〉［&lt;表定义子句&gt;&lt;视图定义子句&gt;|&lt;授权定义子句&gt;]；其中 Sno 为主键，用 PRIMARY KEY。</p>
+</div></details>
+<details class="qa"><summary>题1　：用下面的 T-SQL语句建立一个基本表：CREATE TABLE Student （Sno CHAR(4) PRIMARY KEY， Sname CHAR(8) NOT NULL,SexChar(2），Age INT）可以插入到表中的元祖是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> ’5021’，’刘洋’，男,21</li>
+<li><b>B.</b> ’5021’，’刘洋’,NULL,21</li>
+<li><b>C.</b> ’5021’,NULL,男,21</li>
+<li><b>D.</b> ’5021’，’刘洋’,NULL,NULL</li>
+</ul>
+<p><b>答案：</b>D解析：Sno 为主键，要求非空，Sname 为 NOT NULL 非空，不选择C，同样 Char（2）、Age INT无法插入男和21，故选择D。</p>
+</div></details>
+<details class="qa"><summary>题2　：基于题1，用SQL语句将（S2,P4,J6,400）插入供应情况关系。</summary><div class="a">
+<p><b>答案：</b>INSERT INTO SPJ VALUES （'S2'，'P4'，'J6',400)</p>
+</div></details>
+<details class="qa"><summary>题3　：基于题2数据，用SQL语句将全部红色零件改为蓝色。</summary><div class="a">
+<p><b>答案：</b>UPDATE P SET Color='蓝’WHERE Color=’红';</p>
+</div></details>
+<details class="qa"><summary>题4　：给定 DEPT表，若执行下面列出的操作，哪个操作不能成功执行？（）。27EMPDEPT部门名部门号工资雇员名雇员号部门号地址业务部张山010010220001号楼销售部02010王宏达0112003号楼服务部马林生030560210002号楼赵敏财务部1010415004号楼</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 从 DEPT 中删除部门号=’03’的行</li>
+<li><b>B.</b> 在DEPT 中插入行（‘06’，’计划部’，’6号楼’）</li>
+<li><b>C.</b> 在DEPT 中部门号=’02’的部门号改为’10’</li>
+<li><b>D.</b> 将 DEPT 中部门号=’01’的地址改为5号楼</li>
+</ul>
+<p><b>答案：</b>C解析：因为在EMP中存在部门号为＇02'的记录，所以不能将 DEPT 中部门号＇02＇的部门号改为10'。28</p>
+</div></details>
+<h4>课时三 练习题（6 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若要在基本表S 中增加一列 CN(课程名)，可用（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> ADD TABLES (CN CHAR (8))</li>
+<li><b>B.</b> ADD TABLES ALTER (CN CHAR (8))</li>
+<li><b>C.</b> ALTER TABLES ADD (CN CHAR (8))</li>
+<li><b>D.</b> ALTER TABLES ADD(CN CHAR (8))</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　在基本SQL语言中，下列不能实现的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 定义基本表</li>
+<li><b>B.</b> 修改基本表</li>
+<li><b>C.</b> 查询和修改视图</li>
+<li><b>D.</b> 并发控制</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　SQL语句中，添加表属性的命令是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> DELETE</li>
+<li><b>B.</b> UPDATE</li>
+<li><b>C.</b> ALTER TABLE</li>
+<li><b>D.</b> REMOVE</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　下题是一个创建表的代码，请根据上下语句及提示完成填空，其中学号（Sid）为主键，定长为8位,姓名为非空，性别需要约束只能输入男或者女，生日为日期类型Create Table SoftStudentSidSname varchar(20) not null,Ssex char(2)Sbrithday</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　删除数据库 company，需要执行的 T-SQL语句是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　根据员工人事表employee，完成如下题目。29列名是否为空数据类型主外键约束列含义char (5)Not nullprimary keyemp_no员工编号char (10)Not nullemp name员工姓名char (1)Not null性别sexdeptchar (4)Not null所属部门char (6)titleNot null职称Not nulldatehireddatetime到职日birthdaynulldatetime生日salaryintNot null薪水char (50)nulladdr住址Mod datedatetimeDefault (getdate()操作者（1）写出创建employee 表的 T-SQL语句。（2）向 employee 表中插入一条记录数据（“0081”，’王华’，’男’，’技术’，’工程师’）。（3）删除表employee 中所有姓“陈”的员工数据。30</summary><div class="a">
+</div></details>
+<h3>课时四 · 数据查询 <span class="tag must">4 考点 · 4 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.单表查询</td><td>5～10</td><td>★★★★★</td><td>选择、简答</td></tr>
+<tr><td>2. 连接查询</td><td>5～10</td><td>★★★★★</td><td>选择、简答</td></tr>
+<tr><td>3.嵌套查询</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+<tr><td>4.集合查询</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　SELECT语句查询中的谓词“!=ALL”与运算符等价。</summary><div class="a">
+<p><b>答案：</b>NOT IN解析：与 IN 相对的谓词是 NOT IN，用于查找属性值不属于指定集合的元组。④字符匹配[ESCAPE‘&lt;换码字符&gt;’」;其含义是查找指定的属性列值与&lt;匹配串&gt;相匹配的元组。&lt;匹配串&gt;可以是一个完整的字符串，也可以含有通配符%和_。其中:%(百分号)代表任意长度（长度可以为0)的字符串;例如 a%b 表示以 a开头，以 b 结尾的任意长度的字符串。如 acb、addgb、ab 等都满足该匹配串。_(下划线)代表单个字符;例如 a_b 表示以 a开头，以 b 结尾的长度为 3的任意字符串。如 acb、afb 等都满足该匹配串。例8：查询名字中第二个字为"阳"的学生的姓名和学号SELECT SnameFROM StudentWHERE Sname LIKE‘_阳%’;如果LIKE后面的匹配串中不含通配符，则可以用=(等于)运算符取代 LIKE谓词，用！=或&lt;&gt;(不等于)运算符取代 NOT LIKE 谓词。数据库字符集为 ASCII 时，一个汉字需要两个_；当字符集为 GBK 时，只需要一个_。如果用户要查询的字符串本身就含有通配符%或_，这时就要使用 ESCAPE‘&lt;换码字符&gt;’久短语对通配符进行转义了。例 9：查询 DB_Design 课程的课程号和学分34SELECT Cno,CcreditFROM CourseWHERE Sname LIKE‘DB_Design’ESCAPE通配符的含有，转义为普通的”一"字符。涉及空值的查询例10：某些学生选修课程后没有参加考试，所以有选课记录，但没有考试成绩，查询缺少成绩的学生的学号和相应的课程号SELECT Sno,CnoFROM SCWHERE Grade IS NULL;注意这里的"IS"不能用等号(-)代替③多重条件查询逻辑运算符 AND和 OR 可用来连接多个查询条件。AND 的优先级高于 OR，但用户可以用括号改变优先级；在 IN谓词实际上是多个OR运算符的缩写，也可以用 OR运算符写成如下等价形式：SELECT Sname,SsexFROM StudentWHERE Sdept= ‘CS’OR Sdept= ‘MA’OR Sdept= ‘IS’ ;ORDER BY 子句用户可以用 ORDER BY 子句对查询结果按照一个或多个属性列的升序(ASC)或降序(DESC)排序，默认值为升序例11：查询全体学生情况，查询结果按所在系的系号升序排序，同一系中的学生按年龄降序排列SELECT *35FROM StudentORDER BY Sdept,Sage DESC;聚集函数为了进一步方便用户，增强检索功能，SQL提供了许多聚集函数，主要有:COUNT(*）统一元组个数COUNT([DISTINCT|ALL」&lt;列名&gt;)统计一列中值的个数SUM([DISTINCT|ALL」&lt;列名&gt;）计算一列值的总和（此列必须是数值型)AVG（[DISTINCT|ALL」&lt;列名&gt;）计算一列值的平均值（此列必须是数值型）MAX（[DISTINCT|ALL」&lt;列名&gt;）求一列值中的最大值MIN（[DISTINCT|ALL]&lt;列名&gt;）求一列值中的最小值如果指定 DISTINCT 短语，则表示在计算时要取消列中的重复值。如果不指定 DISTINCT短语或指定ALL短语（ALL为默认值），则表示不取消重复值。例12：查询学生201215012选修课程的总学分数SELECT SUM(Ccredit)FROM SC,CourseWHERE Sno= ‘201215012’AAND SC. Cno=Course. Cno;当聚集函数遇到空值时，除COUNT(*)外，都跳过空值而只处理非空值。COUNT(*)是对元组进行计数，某个元组的一个或部分列取空值不影响 COUNT的统计结果。WHERE子句中是不能用聚集函数作为条件表达式的。聚集函数只能用于 SELECT子句和GROUP BY 中的 HAVING 子句。GROUP BY 子句GROUP BY 子句将查询结果按某一列或多列的值分组，值相等的为一组。对查询结果分组的目的是为了细化聚集函数的作用对象。如果未对查询结果分组，聚集函数将作用于整个查询结果。分组后聚集函数将作用于每一个组，即每一个组都有一个函数值。如果分组后还要求按一定的条件对这些组进行筛选，最终只输出满足指定条件的组，则36可以使用HAVING短语指定筛选条件。</p>
+</div></details>
+<details class="qa"><summary>题2　下列聚合函数中不忽略控制（null）的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> SUM(列名)</li>
+<li><b>B.</b> MAX(列名)</li>
+<li><b>C.</b> COUNT(*)</li>
+<li><b>D.</b> AVG(列名)</li>
+</ul>
+<p><b>答案：</b>C解析：在聚合函数中遇到空值时，除了COUNT(*)外，都跳过空值而去处理非空值。例13：查询选修了三门以上课程的学生学号SELECT SnoFROM SCGROUP BY SnoHAVING COUNT(*) &gt;3;先用 GROUP BY 子句按 SnO 进行分组，再用聚集函数 COUNT 对每一组计数；HAVING 短语给出了选择组的条件，只有满足条件（即元组个数&gt;3，表示此学生选修的课超过3门)的组才会被选出来。WHERE 子句与 HAVING 短语的区别在于作用对象不同。WHERE子句作用于基本表或视图，从中选择满足条件的元组。HAVING短语作用于组，从中选择满足条件的组。</p>
+</div></details>
+<details class="qa"><summary>题3　在分组检索中，要去掉不满足条件的分组和不满足条件的记录，应当</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 使用 WHERE 子句</li>
+<li><b>B.</b> 使用 HAVING 子句</li>
+<li><b>C.</b> 先使用 HAVING 子句，再使用 WHERE 子句</li>
+<li><b>D.</b> 先使用 WHERE 子句，再使用 HAVING 子句</li>
+</ul>
+<p><b>答案：</b>D37解析：用 WHERE 子句去掉不满足条件的记录，再用HAVING 子句进行分组。</p>
+</div></details>
+<details class="qa"><summary>题4　如下关系数据库：学生（学号，姓名，性别，专业、奖学金），课程（课程号，名称，学分），学习（学号，课程号，分数）。用SQL语言完成下列操作：</summary><div class="a">
+<p><b>答案：</b>1）SELECT 学号，姓名，专业 FROM 学生 WHERE 学号 NOT IN （SELECT 学号FROM 学习</p>
+</div></details>
+<h4>课时四 练习题（6 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　SQL中，下列涉及空值的操作，不正确的是（）.</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> AGE IS NULL</li>
+<li><b>B.</b> AGE IS NOT NULI</li>
+<li><b>C.</b> AGE = NULL</li>
+<li><b>D.</b> NOT (AGE IS NULL)</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　已知学生关系（学号，姓名，年龄，班级），要检索班级为空值的学生姓名，其SQL查询语句中 WHERE子句的表达式是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　设有学生选课关系SC（学号，课程号，成绩），使用SQL语句检索每门课程的最高分</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　已知一个教学管理数据库 JXGL，包含以下三张数据表：学生表、课程表以及学生成绩表。它们的结构如下：学生表（学号，姓名，性别，年龄，专业)；课程表（课程号，课程名)；学生成绩表（学号，课程号，成绩）；请按照要求写出相应的SQL语句：（1）查询和苗舟同学同一个专业的学生信息（子查询)，按年龄降序;2）查询平均成绩大于70的学生学号，平均成绩.</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题5　现有关系数据库如下：学生(学号,姓名，性别，专业、奖学金)；课程(课程号,名称,学分)；学习（学号,课程号,分数)；用 SQL实现：（1）查询没有获得奖学金、同时至少有一门课程成绩在95分以上的学生信息，包括学号、姓名和专业;(2）查询没有任何一门课程成绩在80分以下的所有学生的信息，包括学号、姓名和专业。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　数据库中有如下关系：学生表 student(stuId,stuName,stuAge,stuSex)课程表 Course(courseId,courseName,teacherId)成绩表 Scores(stuId,courseId,score)教师表 Teacher(teacherId,teacherName)请完成以下查询：查询所有学生的选课情况，输出学号，姓名，课程号，课程名。44</summary><div class="a">
+</div></details>
+<h3>课时五 · 视图 <span class="tag must">3 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.定义视图</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+<tr><td>2.查询视图</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
+<tr><td>3.更新视图</td><td>2～5</td><td>★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　设某工厂数据库中有两个基本表：试建立一个有关女车间主任的职工号和姓名的视图其结构如下：VIEW6(ENO，ENAME），试写出创建视图VIEW6 的 SQL 语句。车间基本表：DEPT(DNO,DNAME,MGR_NO)，其属性分别表示车间编号、车间名和车间主任的职工号;职工基本表：EMP(ENO,ENAME,AGE,SEX,SALARY,DNO），其属性分别表示职工号、姓名、年龄性别、工资和所在车间的编号；</summary><div class="a">
+<p><b>答案：</b>CREATE VIEW VIEW6AS SELECT ENO,ENAMEFROM DEPT,EMPWHERE MRG_ENO=ENO AND SEX= ‘女'；解析：创建视图语法，CREATE VIEW&lt;视图名&gt;［（&lt;列名&gt;[&lt;列名&gt;]」AS&lt;子查询&gt;［WITH CHECKOPTIONJ 。</p>
+</div></details>
+<details class="qa"><summary>题2　视图能够对机密数据提供安全保护（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 正确</li>
+<li><b>B.</b> 错误</li>
+</ul>
+<p><b>答案：</b>A解析：视图是关系数据库系统提供给用户的以多种角度观察数据库中数据的重要机制。视图是从一个或几个基本表(或视图)导出的表，它与基本表不同，是一个虚表。视图可以对机密数据提供安全保护，同时视图提供了一定程度的数据逻辑独立性。对视图的一切操作最终要转换为对基本表的操作。</p>
+</div></details>
+<details class="qa"><summary>题3　采用定义视图的机制在数据控制方法要解决的问题是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 数据安全性</li>
+<li><b>B.</b> 数据完整性</li>
+<li><b>C.</b> 数据库恢复</li>
+<li><b>D.</b> 数据库并发控制</li>
+</ul>
+<p><b>答案：</b>A解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。2.查询视图视图定义后，用户就可以像对基本表一样对视图进行查询了。例1：在信息系学生的视图中找出年龄小于20岁的学生。SELECT Sno,SageFROM IS_StudentWHERE Sage&lt;20;关系数据库管理系统执行对视图的查询时，首先进行有效性检查，检查查询中涉及的表、视图等是否存在。如果存在，则从数据字典中取出视图的定义，把定义中的子查询和用户的查询结合起来，转换成等价的对基本表的查询，然后再执行修正了的查询。这一转换过程称为视图消解(View Resolution）。本例转换后的查询语句为：SELECT Sno,SageFROM StudentWHERE Sdept='ISAND Sage&lt;20;例2：查询选修了1号课程的信息系学生。SELECT IS_Student. Sno,SnameFROM IS_Student,SCWHERE SC.Cno='1’ANDIS_Student. Sno=SC. Sno;本查询涉及视图 IS_Student（虚表)和基本表 SC，通过这两个表的连接来完成用户请求。在一般情况下，视图查询的转换是直截了当的。但有些情况下，这种转换不能直接进行，查询时就会出现问题。例3：在S_G视图中查询平均成绩在90分以上的学生学号和平均成绩，语句为：SELECT *FROM S_GWHERE Gavg&gt;=90;例 2 中定义 S_G视图的子查询为SELECT Sno. AVG(Grade)FROM SCGROUP BY Sno;将本例中的查询语句与定义S_G视图的子查询结合，形成下列查询语句：SELECT Sno,AVG (Grade)FROM SCWHERE AVG(Grade)&gt;=90GROUP BY Sno;因为 WHERE子句中是不能用聚集函数作为条件表达式的，因此执行此修正后的查询将会出现语法错误。正确转换的查询语句应该是：SELECT Sno, AVG(Grade)FROM SCGROUP BY SnoHAVING AVG(Grade)&gt;=90;目前多数关系数据库系统对行列子集视图的查询均能进行正确转换。但对非行列子集视图的查询就不一定能做转换了，因此这类查询应该直接对基本表进行。</p>
+</div></details>
+<details class="qa"><summary>题1　在视图上不能完成的操作是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 更新视图</li>
+<li><b>B.</b> 在视图上定义新的表</li>
+<li><b>C.</b> 查询</li>
+<li><b>D.</b> 在视图上定义新的视图</li>
+</ul>
+<p><b>答案：</b>B解析：视图是从一个或几个基本表（或其他视图）导出的表，它与基本表不同，是一个虚表。数据库中只存放视图的定义，而不存放视图对应的数据，这些数据仍存放在原来的基本表中。基本表中的数据发生变化，从视图中查询得出的数据也随之改变。视图一经定义，就可以和基本表一样被查询、删除，也可以在一个视图之上再定义新的视图，但对视图的修改(插入、删除、更新)操作则有一定的限制。所以不能在视图上定义基本表。50</p>
+</div></details>
+<details class="qa"><summary>题2　视图是一种常用的数据对象，它是提供（）和（）数据的另一种途径，可以简化数据库操作。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 查看，存放</li>
+<li><b>B.</b> 查看，检索</li>
+<li><b>C.</b> 插入，更新</li>
+<li><b>D.</b> 检索，插入</li>
+</ul>
+<p><b>答案：</b>B3.更新视图UPDATE IS_Student SET Sname='刘辰＇WHERE Sno='201215122';转换后的更新语句为：UPDATE Student SET Sname='刘辰’ WHERE Sno='201215122' AND Sdept='IS';例2：向信息系学生视图IS_Student中插入一个新的学生记录，其中学号为“201215129”，姓名为“赵新”，年龄为20岁。INSERT INT0 IS_Student VALUES('201215129'，'赵新',20);转换后的插入语句为：INSERT INTO Student(Sno,Sname,Sage,Sdept)VALUES('201215129'，'赵新',20,'IS');例3：删除信息系学生视图IS_Student中学号为“201215129”的记录。DELETE FROM IS_Student WHERE Sno='201215129';转换后的删除语句为：DELETE FROM Student WHERE Sno='201215129' AND Sdept='IS';在关系数据库中，并不是所有的视图都是可更新的，因为有些视图的更新不能唯一地有意义地转换成对相应基本表的更新。例如，定义视图S_G是由学号和平均成绩两个属性列组成的，其中平均成绩一项是由Student 表中对元组分组后计算平均值得来的。如果想把视图S_G中学号为“201215121”的学生的平均成绩改成 90分，SQL语句如下：UPDATE S_GSET Gavg=90 WHERE Sno='201215121';但对这个视图的更新无法转换成对基本表SC的更新，因为系统无法修改各科成绩，以使平均成绩为 90，所以S_G视图是不可更新的。51一般地，行列子集视图是可更新的。目前，各个关系数据库管理系统一般都只允许对行列子集视图进行更新，而且各个系统对视图的更新还有更进一步的规定，这些规定也不尽相同。注：不可更新的视图与不允许更新的视图是两个不同的概念。前者指理论上已证明其是不可更新的视图。后者指实际系统中不支持其更新，但它本身有可能是可更新的视图。</p>
+</div></details>
+<details class="qa"><summary>题1　修改视图使用的命令格式的关键字是</summary><div class="a">
+<p><b>答案：</b>ALTER VIEW。</p>
+</div></details>
+<details class="qa"><summary>题2　在视图中插入一个元组，该元组会同时插入到基本表中。</summary><div class="a">
+<p><b>答案：</b>√解析：视图是虚拟表，向虚拟表中插入数据实际是插入到基本表中。52</p>
+</div></details>
+<h4>课时五 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　试述视图的作用。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　试述视图与基本表的区别和联系。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　视图是一个“虚表”，我们可以基于（）来构造视图。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 基本表或视图</li>
+<li><b>B.</b> 视图</li>
+<li><b>C.</b> 基本表</li>
+<li><b>D.</b> 数据字典</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　对视图的一切操作最终要转换为对基本表的操作（）.</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 正确</li>
+<li><b>B.</b> 错误</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　SQL 中的视图提高了数据库系统的（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 完整性</li>
+<li><b>B.</b> 并发控制</li>
+<li><b>C.</b> 隔离性</li>
+<li><b>D.</b> 安全性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　视图是一个虚表，它是从一个或几个基本表中导出的表。在数据库中，只存放视图的不存放与视图对应的数据.</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　设有一个顾客商品关系数据库，有三个基本表，表结构如下：商品表：Article（商品号，商品名，单价，库存量）客户表：Customer（顾客号，顾客名，性别，年龄，电话)订单表：OrderItem（顾客号，商品号，数量，购买价，日期）创建一个名为S_VIEW视图，检索库存量低于Smin（临界库存）的商品信息.</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　设学生---社团数据库有三个基本表:学生（学号，姓名，年龄，性别）;社团（编号，名称，负责人，办公地点）;参加（学号，编号，参加日期）;其中：学生表的主码为学号；社团表的主码为编号；外码为负责人，被参照表为学生表，对应属性为学号；参加表的学号和编号为主码；学号为外码，其被参照表为职工表，对应属性为学号；编号为外码，其被参照表为社团表，对应属性为编号。试用SQL语句表达：建立视图：社团负责人（社团编号，名称，负责人学号，负责人姓名，负责人性别）：53</summary><div class="a">
+</div></details>
+<h3>课时六 · 数据库安全性 <span class="tag must">3 考点 · 7 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.自主存取控制方法</td><td>1～5</td><td>★★</td><td>选择、填空</td></tr>
+<tr><td>2. 授权与回收</td><td>2～10</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>3.视图机制</td><td>1～3</td><td>★★★</td><td>选择题、简答题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　：在SQL中授权语句中使用“ALLPRIVILEGES”，表示（）参考答案：B参考解析：ALL PRIVILEGES 代表所有的操作权限。2、授权与回收SQL 中使用 GRANT 和 REVOKE语句向用户授权或收回对数据的操作权限。GRANT 语句向用户授予权限，REVOKE语句收回已授予用户的权限。54</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 授权所有用户</li>
+<li><b>B.</b> 所有的操作权限</li>
+<li><b>C.</b> 对所有的数据集合</li>
+<li><b>D.</b> 允许再授权</li>
+</ul>
+<p><b>答案：</b>GRANT SELECTGRANT ALL PRIVILIGESGRANT SELECTGRANT UPDATE(Sno），SELECTGRANT INSERTGRANT INSERTGRANT INSERT</p>
+</div></details>
+<details class="qa"><summary>题2　：把对关系 SPJ 的属性QTY 的修改权授予用户李勇的 T-SQL 语句是（）‘李勇’56</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> GRANT QTY ON SPJ TO‘李勇’</li>
+<li><b>B.</b> GRANT UPDATE(QTY) ON SPJ TO</li>
+<li><b>C.</b> GRANT UPDATE(QTY） ON SPJ TO 李 勇</li>
+<li><b>D.</b> GRANT UPDATE ON SPJ(QTY） TO 李勇</li>
+</ul>
+<p><b>答案：</b>C解析：GRANT XXX ON 表名 TO 用户</p>
+</div></details>
+<details class="qa"><summary>题3　：今有两个关系模式：教师（教工号，姓名，职称，职务，工资)系别（系别号，系名，办公地址，电话号）请用SQL的 GRANT 语句完成以下授权定义或者存取控制功能：</summary><div class="a">
+<p><b>答案：</b>GRANT SELECT,UPDATE（工资）ON 教师 TO 李勇；REVOKE UPDATE(Sno）ON TABLE Student FROM U4;REVOKE SELECT ON TABLE SC FROM PUBLIC;REVOKE INSERT ON TABLE SC FROM U5 CASCADE ;</p>
+</div></details>
+<details class="qa"><summary>题4　：今有两个关系模式：教师（教工号，姓名，职称，职务，工资）系别（系别号，系名，办公地址，电话号）请用 SQL 的 GRANT 语句完成以下授权定义或者存取控制功能：</summary><div class="a">
+<p><b>答案：</b>REVOKE SELECT,UPDATE（工资）ON 教师 FROM 李勇；</p>
+</div></details>
+<details class="qa"><summary>题5　：SQL中一组具有相同权限的用户称为（）</summary><div class="a">
+<p><b>答案：</b>角色解析：角色是权限的集合，可以为一组具有相同权限的用户创建一个角色。</p>
+</div></details>
+<details class="qa"><summary>题6　：DBMS 通常提供授权功能来控制不同用户访问数据的权限，这主要是为了实现数据库的（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 可靠性</li>
+<li><b>B.</b> 一致性</li>
+<li><b>C.</b> 完整性</li>
+<li><b>D.</b> 安全性</li>
+</ul>
+<p><b>答案：</b>D解析：DBMS对数据安全控制主要是通过存取控制来实现的，也就是规定不同用户对不同数据对象所允许执行的操作，并控制各用户只能存取权限所允许的数据。例11：请写出完成如下操作的步骤：创建一个角色 R1，并使 R1 拥有 Student表的 SELECT、UPDATE、INSERT 权限，并将这个角色授予王平，张明，赵玲。步骤如下：1、首先创建一个角色R1CREATE ROLE R1;2、然后使用 GRANT 语句，使角色 R1 拥有 Student 表的 SELECT、UPDATE、INSERT 权限GRANT SELECT， UPDATE， INSERT ON TABLE Student TO Rl;3、将这个角色授予王平，张明，赵玲。使他们具有角色R1所包含的全部权限GRANTR1 TO 王平，张明，赵玲;例12：从角色 R1 收回对 Student表的查询权限REVOKE SELECT ON TABLE Student FROMRl;3、视图机制把要保密的数据对无权存取这些数据的用户隐藏起来，对数据提供一定程度的安全保护。59主要功能是提供数据独立性，无法完全满足要求间接实现了支持存取谓词的用户权限定义例13：建立计算机系学生的视图，把对该视图的SELECT 权限授于王平，把该视图上的所有操作权限授于张明先建立计算机系学生的视图 CS_Student:CREATE VIEW CS_Student ASSELECT * FROM StudentWHERE Sdept='CS';在视图上进一步定义存取权限：GRANT SELECT ON CS_Student TO 王平 ;GRANT ALL PRIVILIGES ON CS_Student TO张明;</p>
+</div></details>
+<details class="qa"><summary>题7　：采用定义视图的机制在数据控制方面要解决的问题是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 数据安全性</li>
+<li><b>B.</b> 数据完整性</li>
+<li><b>C.</b> 数据库恢复</li>
+<li><b>D.</b> 数据库并发控制</li>
+</ul>
+<p><b>答案：</b>A解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。60</p>
+</div></details>
+<h4>课时六 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　访问控制是防止对数据库进行非法访问的主要方法。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　SQL语言中，用于授权的语句是</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题3　在 SQL语言中，允许获得某种权限的用户把这种权限再转授给其他用户，可以在GRANT语句中指定子句。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题4　用于实现数据存取安全性的SQL语句是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> CREATE TABLE</li>
+<li><b>B.</b> COMMIT</li>
+<li><b>C.</b> GRANT 和 REVOKE</li>
+<li><b>D.</b> ROLLBACK</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　“授权”和“撤权”是DBS 采用的（）措施。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 安全性</li>
+<li><b>B.</b> 完整性</li>
+<li><b>C.</b> 并发控制</li>
+<li><b>D.</b> 恢复控制</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　设学生-社团数据库有三个基本表:学生（学号，姓名，年龄，性别）;社团（编号，名称，负责人，办公地点）；;参加（学号，编号，参加日期)请用 SQL来进行描述：把对社会团体和参加两个表的数据查看、插入和删除数据的权力赋给用户李平，并允许他再将此权力授予其他用户。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　试述实现数据库安全性控制的常用方法和技术。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题8　请用 SQL 语言表述。建立计算机系学生的视图，把对该视图的 SELECT权限授于王平，把该视图上的所有操作权限授于张明。61</summary><div class="a">
+</div></details>
+<h3>课时七 · 数据库完整性 <span class="tag must">4 考点 · 4 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>1.实体完整性</td><td>2～5</td><td>★★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>2.参照完整性</td><td>2～5</td><td>★★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>3.用户定义的完整性</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>4.触发器</td><td>5～10</td><td>★★★</td><td>选择、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题3　：设属性A是关系R的主属性，则属性A不能取空值（NULL），这是（）。63</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 实体完整性规则</li>
+<li><b>B.</b> 参照完整性规则</li>
+<li><b>C.</b> 用户定义完整性规则</li>
+<li><b>D.</b> 域完整性规则</li>
+</ul>
+<p><b>答案：</b>A.解析：实体完整性规则：这条规则要求关系中元组在组成主键的属性上不能有空值。如果出现空值，那么主键值就起不了唯一标识元组的作用。2.参照完整性</p>
+</div></details>
+<details class="qa"><summary>题3　：在关系数据库中，表与表之间的联系是通过（）实现。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 实体完整性规则</li>
+<li><b>B.</b> 参照完整性规则</li>
+<li><b>C.</b> 用户自定义完整性规则</li>
+<li><b>D.</b> 主键</li>
+</ul>
+<p><b>答案：</b>B.解析：个参照完整性将两个表中的相应元组联系起来了。因此，对被参照表和参照表进行增删改操作时有可能破坏参照完整性，必须进行检查。</p>
+</div></details>
+<details class="qa"><summary>题10　：关系的完整性包括：、用户自定义完整性和域完整性。</summary><div class="a">
+<p><b>答案：</b>实体完整性、参照完整性。</p>
+</div></details>
+<details class="qa"><summary>题11　：有一个关系，学生（学号，姓名，系列），规定学号的值域的8个数字组成的字符串：这一规模属于（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 实体完整性约束</li>
+<li><b>B.</b> 参照完整性约束</li>
+<li><b>C.</b> 用户自定义完整性约束</li>
+<li><b>D.</b> 关键字完整性约束</li>
+</ul>
+<p><b>答案：</b>C.解析：用户定义完整性：由用户根据实际情况，对数据库中数据的内容所作的规定称为用户定义的完整性规则。通过这些限制数据库中接受符合完整性约束条件的数据值，不接受违反约束条件的数据，从而保证数据库的数据合理可靠。4.触发器触发器是用户定义在关系表上的一类由事件驱动的特殊过程，这些事件包括INSERT、UPDATE、DELETE 事件。70</p>
+</div></details>
+<h4>课时七 练习题（7 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　若属性A是基本关系R的主属性，则属性A不能取空值，这是（）规则。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 参照完整性</li>
+<li><b>B.</b> 用户定义完整性</li>
+<li><b>C.</b> 实体完整性</li>
+<li><b>D.</b> 主码不能取空值</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　在SQL语言中PRIMARY KEY 的作用是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 定义主码</li>
+<li><b>B.</b> 定义外部码</li>
+<li><b>C.</b> 定义外部码的参照表</li>
+<li><b>D.</b> 确定主码类型</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　实体完整性要求主属性值不能取空值，这一点可以通过（）来保证。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 定义外码</li>
+<li><b>B.</b> 定义主码</li>
+<li><b>C.</b> 用户定义的完整性</li>
+<li><b>D.</b> 由关系系统自动</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　在创建谋数据库表时，给表指定了主索引。该主索引可以实现数据库完整性中的（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 参照完整性</li>
+<li><b>B.</b> 域完整性</li>
+<li><b>C.</b> 实体完整性</li>
+<li><b>D.</b> 用户自定义完整性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　通过 T-SQL 语句修改表约束，在表 employee 加入 CEHCK 约束：输入的员工编号必须为 E开头的5位数编号，性别只能为 M/F。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题6　创建一个触发器，实现级联更新：当更新 employee 表中的 emp_no 列的值时，同时更新sales 表中的 sale_id 列的值，并且只更新一次。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题7　举例说明关系参照完整性的含义。</summary><div class="a">
+</div></details>
+<h3>课时八 · 1.若关系模式R中只包含两个属性，则（） <span class="tag must">4 考点 · 6 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>常用题型1.函数依赖</td><td>2~5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>2.码</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>3.函数范式（范式、2NF3NF、BCNF）</td><td>2～10</td><td>★★★★</td><td>选择、填空、简答</td></tr>
+<tr><td>4.多值依赖</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　：在函数依赖，学号→姓名中，（）是决定因素。</summary><div class="a">
+<p><b>答案：</b>学号。解析：X函数确定Y或Y函数依赖于X，记作X→Y，题中学号→姓名，学号则是决定因2.码码是关系模式中的一个重要概念。定义：设K为R&lt;U，F&gt;中的属性的集合，若U对K完全函数依赖，则K为R的候选码。75若候选码多于一个，则选定其中的一个为主码。包含在任何一个候选码中的属性称为主属性;不包含在任何一个候选码中的属性称为非主属性或者非码属性。最简单的情况，单个属性是码。最极端的情况，整个属性组是码，称为全码。主码或者候选码都简称码。定义：关系模式R中的属性或属性组X并非R的码，但X是另一个关系模式的码，则称X是R的外部码，也称外码。的侯选码是什么？关系R的候选码是(A,B,C)。解析： L:(A,B,C)R:(E)LR: (D)故：（A,B,C)为候选码。</p>
+</div></details>
+<details class="qa"><summary>题2　在数据库中，码（又称为关键字、主键），候选码是关系的一个或一组属性，它的值能唯一地标识一个</summary><div class="a">
+<p><b>答案：</b>元组解析：元组：表中的行；元组的集合构成关系；每个元组就是一个记录。3.函数范式</p>
+</div></details>
+<details class="qa"><summary>题1　设有关系R(S1,S2,X1,X2），其主码为（S1,S2），函数依赖关系集为(S1→X1，（S1,S2）→X2），则此关系满足范式要求。</summary><div class="a">
+<p><b>答案：</b>第一</p>
+</div></details>
+<details class="qa"><summary>题2　设有关系R(S1,S2,X1,X2），其主码为（S1,S2)，函数依赖关系集为两个满足更高一级范式要求的范式。</summary><div class="a">
+<p><b>答案：</b>R2(S1,X1)解析：根据第二范式的定义，每一个非主属性完全函数依赖于任何一个候选码，则RC2NF，则将其分为R1(S1,S2,X2)和R2(S1,X1)满足第二范式的要求。</p>
+</div></details>
+<details class="qa"><summary>题3　若要求分解保持函数依赖，那么模式分解一定能够达到（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 2NF</li>
+<li><b>B.</b> 3NF</li>
+<li><b>C.</b> BCNF</li>
+<li><b>D.</b> 1NF</li>
+</ul>
+<p><b>答案：</b>B解析：根据3NF定义，若要求分解保持函数依赖，则每一个非主属性既不传递依赖于码，也不部分依赖于码。</p>
+</div></details>
+<details class="qa"><summary>题6　关系模式由3NF转换为BCNF是消除了主属性对码的</summary><div class="a">
+<p><b>答案：</b>部分函数依赖、传递函数依赖4.多值依赖</p>
+</div></details>
+<h3>课时九 · 数据库设计 <span class="tag must">0 考点 · 5 题</span></h3>
+<details class="qa"><summary>题1　某个工厂物资管理的概念模型。物资管理涉及的实体有：①仓库：属性有仓库号、面积、电话号码;②零件：属性有零件号、名称、规格、单价、描述;③供应商：属性有供应商号、姓名、地址、电话号码、账号;④项目：属性有项目号、预算、开工日期;③职工：属性有职工号、姓名、年龄、职称;这些实体之间的联系如下：①一个仓库可以存放多种零件，一种零件可以存放在多个仓库中，因此仓库和零件具有多对多的联系。用库存量来表示某种零件在某个仓库中的数量。②一个仓库有多个职工当仓库保管员，一个职工只能在一个仓库工作，因此仓库和职工之间是一对多的联系。③职工之间具有领导与被领导关系。即仓库主任领导若干人。④保管员，因此职工实体型中具有一对多的联系。③供应商、项目和零件三者之间具有多对多的联系。即一个供应商可以供给若干项目多种零件，每个项目可以使用不同供应商供应的零件，每种零件可由不同供应商供给。设计该模型系统的E一R图。</summary><div class="a">
+<p><b>答案：</b>其E一R图表示如下图：姓名电话号码供应商号地址账号仓库号)面积职工号)(姓名)电话号码(年龄工作仓库职工供应商职称库存供应供应量库存量领导项目零件规格预算零件号项目号)开工日期描述)名称单价</p>
+</div></details>
+<details class="qa"><summary>题2　某医院病房计算机管理中需要如下信息：科室：科名、科地址、科电话、医生姓名;病房：病房号、床位号、所属科室名；医生：姓名、职称、所属科室名、年龄、工作证号;病人：病历号、姓名、性别、诊断、主管医生、病房号。其中：一个科室由多个病房、多个医生、一个病房只能属于一个科室、一个医生只属于一个科室，但可负责多个病人的诊治、一个病人的主管医生只有一个。试完成如下设计：</summary><div class="a">
+<p><b>答案：</b>其该计算机管理系统的E一R图表示如下：</p>
+</div></details>
+<details class="qa"><summary>题3　分E一R图之间的冲突主要有属性冲突、结构冲突三种。</summary><div class="a">
+<p><b>答案：</b>命名冲突</p>
+</div></details>
+<details class="qa"><summary>题1　将如下图的E一R图进行转换。92部门供应商天数领导属于供应参加供应量产品职工零件负责参照2库存库存量折扣规则参照1订单细节仓库组成订单订货支付应付账款顾客</summary><div class="a">
+<p><b>答案：</b>部门（部门号，部门名，经理的职工号，）职工（职工号、部门号，职工名，职务，）产品（产品号，产品名，产品组长的职工号，）供应商（供应商号，姓名，）零件（零件号，零件名，）职工工作（职工号，产品号，工作天数，)供应（产品号，供应商号，零件号，供应量)</p>
+</div></details>
+<details class="qa"><summary>题2　如题1，请将E一R图转换为关系表。</summary><div class="a">
+<p><b>答案：</b>科室（科名，科地址，科电话)医生（姓名，职称，年龄，工作证号，科名）93病人（病历号，姓名，性别，工作证号，病房号）病房（病房号，床位号，科名)94</p>
+</div></details>
+<h4>课时九 练习题（5 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　试述E一R图转换关系模型的转换原则。</summary><div class="a">
+</div></details>
+<details class="qa"><summary>题2　E一R模型用于数据库涉及的哪个阶段（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 需求分析</li>
+<li><b>B.</b> 概念结构设计</li>
+<li><b>C.</b> 逻辑结构设计</li>
+<li><b>D.</b> 物理结构设计</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　当局部E一R图合并成全局E一R图可能会出现冲突，下列不属于合并冲突的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 属性冲突</li>
+<li><b>B.</b> 概念冲突</li>
+<li><b>C.</b> 语法冲突</li>
+<li><b>D.</b> 命名冲突</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　从E一R模型关系向关系模型转换时，一个m：n联系转换为关系模式时，该关系模式的关键字为</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> N端实体的关键字</li>
+<li><b>B.</b> M端实体的关键字</li>
+<li><b>C.</b> 重新选取其他属性</li>
+<li><b>D.</b> M端实体的关键字和N端实体的关键字组合</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　企业集团有若干工厂，每个工厂生产多种产品，且每一种产品可以在多个工厂生产，每个工厂按照固定的计划数量生产产品；每个工厂聘用多名职工，且每名职工只能在一个工厂工作，工厂聘用职工有聘期和工资。工厂的属性有工厂编号、厂名、地址，产品的属性有产品编号、产品名、规格，职工的属性有职工号、姓名。(1）根据上述语义画出E一R图;2）将该E一R模型转换为关系模型95</summary><div class="a">
+</div></details>
+<h3>课时十 · 并发控制 <span class="tag must">6 考点 · 9 题</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
+<tr><td>常用题型1.事务</td><td>2～10</td><td>★★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>2.封锁和封锁协议</td><td>2～5</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>3.活锁与死锁</td><td>2～5</td><td>★★★★</td><td>选择题、简答题</td></tr>
+<tr><td>4.并发调度的可串行性</td><td>2～4</td><td>★★</td><td>选择题</td></tr>
+<tr><td>5.两段锁协议</td><td>2～4</td><td>★★★</td><td>选择题</td></tr>
+<tr><td>6.封锁的粒度</td><td>2~4</td><td>★★★★</td><td>选择题、简答题</td></tr>
+</tbody></table></div>
+<details class="qa"><summary>题1　（判断）事务是数据库的最小逻辑单元（一个原子单位）。（）</summary><div class="a">
+<p><b>答案：</b>正确。解析：事务是数据库操作的最小工作单元，是作为单个逻辑工作单元执行的一系列操作；这些操作作为一个整体一起向系统提交，要么都执行、要么都不执行；事务是一组不可再分割的操作集合（工作逻辑单元）。</p>
+</div></details>
+<details class="qa"><summary>题2　事务的四大特性</summary><div class="a">
+<p><b>答案：</b>原子性（Atomicity）、一致性（Consistency））、隔离性（Isolation）、持续性（Durability）</p>
+</div></details>
+<details class="qa"><summary>题3　关于事务的故障与恢复，下列描述正确的是（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 事务日志用来记录事务执行的频度</li>
+<li><b>B.</b> 采用增量备份，数据的恢复可以不使用事务日志文件</li>
+<li><b>C.</b> 系统故障的恢复只需进行重做(Redo)操作</li>
+<li><b>D.</b> 对日志文件设立检查点目的是为了提高故障恢复的效率</li>
+</ul>
+<p><b>答案：</b>D解析：数据库系统出现故障的主要几大类：（1)事务内部的故障。(2)系统故障。(3)介质故建立亢余数据最常用的技术是数据转储和登录日志文件。事务日志主要是用来记录事务对数据库的更新操作的文件。转储可以分为海量转储和增量转储两种方式。海量转97储是指每次转储全部数据库。增量转储则指每次只转储上一次转储后更新过的数据，从恢复的角度来看，使用海量转储得到的后备副本进行恢复一般说来会更方便些。但如果数据库很大，事务处理又十分频繁，则增量转储方式更实用更有效。不过它恢复是要联用事务日志文件一起来恢复。在恢复技术中，为了解决浪费大量时间在系统恢复中，于是就产生了具有检查点的恢复技术。这种技术在日志文件中增加一类新的记录一一检查点记录，增加一个重新开始文件，并让恢复子系统在登录日志文件期间动态维护日志。2.封锁和封锁协议</p>
+</div></details>
+<details class="qa"><summary>题1　事务T已在数据R上加了S锁，则其他事务在数据R上（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 可以加S锁不能加X锁</li>
+<li><b>B.</b> 不能加S锁可以加X锁</li>
+<li><b>C.</b> 可以加S锁也可以加X锁</li>
+<li><b>D.</b> 不能加任何锁</li>
+</ul>
+<p><b>答案：</b>A解析：在数据库中有两种基本的锁类型：排它锁（VExclusiveLocks，即X锁）和共享锁（ShareLocks，即S锁）。当数据对象被加上排它锁时，其他的事务不能对它读取和修改；加了共享锁的数据对象可以被其他事务读取，但不能修改。</p>
+</div></details>
+<details class="qa"><summary>题2　解决并发操作带来的数据不一致问题普通采用（）技术。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 封锁</li>
+<li><b>B.</b> 存取控制</li>
+<li><b>C.</b> 恢复</li>
+<li><b>D.</b> 协商</li>
+</ul>
+<p><b>答案：</b>A3.活锁与死锁一个问题的解决必然会导致另一个问题的出现。封锁技术可以有效地解决并发操作的一致性问题，但是会带来新的问题：活锁与死锁。</p>
+</div></details>
+<details class="qa"><summary>题1　若系统中存在一个等待事务集(To,Ti,T2，,T,)，其中T。正等待被Ti锁住的数据项Al，Ti正等待被T²锁住的数据项A²，，Tn-1：正等待被T,锁住的数据项An，T,正等待被T。锁住的数据项Ao，则系统处于（）的工作状态</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 并发处理</li>
+<li><b>B.</b> 封锁</li>
+<li><b>C.</b> 循环</li>
+<li><b>D.</b> 死锁</li>
+</ul>
+<p><b>答案：</b>D100解析：D与操作系统中的进程调度类似，在数据库系统中，若系统中存在一个等待事务集{To,Ti,T2,,Tn)，其中T。正等待被Ti锁住的数据项Ai，Ti正等待被T²锁住的数据项A2，·，Tn-1正等待被T,锁住的数据项An，T,正等待被T。锁住的数据项Ao，则系统处于死锁的工作状态。</p>
+</div></details>
+<details class="qa"><summary>题1　如果总是将事务为两个阶段，一个是加锁期，一个是解锁期，在加锁期不允许解锁，在解锁期不允许加锁，则将该规定称为（）。</summary><div class="a">
+<p><b>答案：</b>两段锁协议。6.锁的粒度</p>
+</div></details>
+<details class="qa"><summary>题1　SIX锁的中文全称是</summary><div class="a">
+<p><b>答案：</b>共享意向排它锁。</p>
+</div></details>
+<details class="qa"><summary>题2　在并发控制的技术中，最常用的是封锁方法。对于共享锁（S）和排他锁（X）来说，下面列出的相容关系中，哪一个是不正确的。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> X/X:TRUE</li>
+<li><b>B.</b> S/S:TRUE</li>
+<li><b>C.</b> S/X:FALSE</li>
+<li><b>D.</b> X/S:FALSE</li>
+</ul>
+<p><b>答案：</b>A105解析：为了避免发生并发操作引起的数据不一致性问题，则采用数据封锁技术实现并发控制。封锁是防止存取同一资源的用户之间相互干扰的机制，即当一个用户对数据库某个数据对象执行修改操作时，对该部分数据加锁，拒绝其他用户对该部分的并发访问要求，直至该事务执行完毕才释放数据对象。所以X/X:TRUE是不对的。106</p>
+</div></details>
+<h4>课时十 练习题（8 题）</h4>
+<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，答案对照本节上面的知识点自己核</b>；实在不确定的，去对应知识点那节看公式。</div>
+<details class="qa"><summary>题1　1级封锁协议加上T要读取的数据R加S锁，这是（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 3级封锁协议</li>
+<li><b>B.</b> 4级封锁协议</li>
+<li><b>C.</b> 2级封锁协议</li>
+<li><b>D.</b> 1级封锁协议</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题2　事务的并发执行不会破坏DB的完整性，这个性质称为事务的（）。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 原子性</li>
+<li><b>B.</b> 隔离性</li>
+<li><b>C.</b> 持久性</li>
+<li><b>D.</b> 一致性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题3　如果事务Ti封锁了数据R，T2封锁了数据R2，然后Ti又请求封锁R2，因T²已封锁了R2，于是Ti等待T2释放R2上的锁。接着T2又申请封锁Ri，因Ti已封锁了Ri，T2也只能等待T释放Ri上的锁。这样就出现了T在等待T2，而T2又在等待Ti的局面，T和T2两个事务永远不能结束，形成（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 并发处理</li>
+<li><b>B.</b> 封锁</li>
+<li><b>C.</b> 循环</li>
+<li><b>D.</b> 死锁</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题4　事务的持续性是指（）</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 事务中包括的所有操作要么都做，要么都不做</li>
+<li><b>B.</b> 事务一旦提交，对数据库的改变是永久</li>
+<li><b>C.</b> 一个事务内部的操作及使用的数据对并发的其他事务是隔离的</li>
+<li><b>D.</b> 事务必须是使数据库从一个一致性状态变到另一个一致状态</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题5　对并发操作若不加以控制，可能会带来数据的问题。</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 不安全</li>
+<li><b>B.</b> 死锁</li>
+<li><b>C.</b> 死机</li>
+<li><b>D.</b> 不一致</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　设有两个事务Ti，T2，其并发操作如下表所示，T2①读A=10读A=10③A=A5写回A=A－8写回107下面评价正确的是（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 该操作不存在问题</li>
+<li><b>B.</b> 该操作丢失修改</li>
+<li><b>C.</b> 该操作不能重复读</li>
+<li><b>D.</b> 读操作读脏数据</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题6　一个事务中所有对数据库操作是一个不可分割的操作序列，这称为事务的（</summary><div class="a">
+<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
+<li><b>A.</b> 原子性</li>
+<li><b>B.</b> 一致性</li>
+<li><b>C.</b> 隔离性</li>
+<li><b>D.</b> 持久性</li>
+</ul>
+</div></details>
+<details class="qa"><summary>题7　简述什么是事务以及事务的四个基本特征。108恭喜你完成本课程学习！丰富校园资讯精彩大学生活更多课程和学习资料请关注公众号【蜂考】一起学习，答疑解惑请加蜂考学习微信群</summary><div class="a">
+</div></details>
+
   </main>
 </div>
 
