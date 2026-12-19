@@ -1,4 +1,4 @@
-/* ===========================================================
+﻿/* ===========================================================
    期末救急学习站 — 统一样式
    纯静态、离线可用、无外部依赖
    =========================================================== */
@@ -388,3 +388,45 @@ figure.fig figcaption{
   border-top:1px solid var(--line);background:var(--bg-soft);
 }
 figure.fig figcaption b{color:var(--ink-2)}
+
+
+/* ===== 讲义正文 / Java 补充代码 ===== */
+.lecture{margin:10px 0 4px}
+.lecture p{margin:8px 0;line-height:1.78}
+.lecture h4{margin:18px 0 7px;font-size:15.5px;color:var(--accent);font-weight:700;
+  border-left:3px solid var(--accent);padding-left:9px}
+.javabox{margin:10px 0 16px;border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  border-radius:11px;overflow:hidden;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.jb-t{padding:8px 12px;font-size:13px;font-weight:700;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 11%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 26%,transparent)}
+.javabox pre{margin:0;border-radius:0;background:none;padding:12px}
+details.cbox{margin:8px 0 14px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:10px;overflow:hidden}
+details.cbox>summary{cursor:pointer;padding:8px 12px;font-size:13px;color:var(--ink-dim);
+  background:color-mix(in srgb,var(--ink) 5%,transparent);user-select:none}
+details.cbox>summary:hover{color:var(--accent)}
+details.cbox pre{margin:0;border-radius:0;padding:12px}
+details.cbox[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,transparent)}
+@media (max-width:780px){
+  .javabox pre,details.cbox pre{font-size:11.4px;padding:9px;line-height:1.55}
+  .jb-t{font-size:12px;padding:7px 10px}
+  .lecture h4{font-size:14.5px;margin:15px 0 6px}
+  .lecture p{font-size:14px;line-height:1.75}
+}
+
+
+
+
+/* ===== 代码块横向溢出根治：pre 自己滚，绝不推宽页面 ===== */
+pre{max-width:100%;overflow-x:auto;overflow-y:auto}
+pre code{white-space:pre;display:inline}
+.javabox,details.cbox,.lecture,.tablewrap,.fml{min-width:0;max-width:100%}
+.javabox pre,details.cbox pre{max-width:100%;overflow-x:auto;margin:0}
+@media (max-width:780px){
+  pre{max-width:100%;overflow-x:auto}
+  .page-part,.wrap,.card,.box,.grid,.grid.g2,.grid.g3,
+  details,details.qa,details.cbox,.lecture,.javabox,.tablewrap{min-width:0;max-width:100%}
+}
+
+/* 讲义正文里的超长串（如 OCR 连成的 L.elem[i-1] 长串）必须能断行 */
+.lecture p,.lecture h4,.lecture li,.jb-t{overflow-wrap:anywhere;word-break:break-word}
+main p,main li,main td,.box,.box td{overflow-wrap:break-word}
