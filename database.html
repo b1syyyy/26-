@@ -67,6 +67,120 @@
       </div>
     </div>
 
+    <h2>1.5 关系代数（讲义课时二，理论必考） <span class="tag must">新增</span></h2>
+
+    <p class="sub">这一节是<a href="labs.html">讲义</a>课时二的内容，旧版页面完全没有——而它是<b>选择题、填空题、甚至 SQL 题的"标准答案写法"</b>。更关键的是：<b>关系代数和 SQL 是一一对应的</b>，学会换算，SQL 写不出来时可以先用关系代数想清楚。</p>
+
+    <h3>1.5.1 五种基本运算（必背符号）</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>运算</th><th>符号</th><th>读法</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><b>并</b></td><td>R ∪ S</td><td>并</td><td>两个表的行合并，<b>去掉重复</b></td></tr>
+          <tr><td><b>差</b></td><td>R − S</td><td>差</td><td>在 R 里但不在 S 里的行</td></tr>
+          <tr><td><b>笛卡尔积</b></td><td>R × S</td><td>乘</td><td>R 的每一行配 S 的每一行，行数 = m×n</td></tr>
+          <tr><td><b>选择</b></td><td>σ<sub>条件</sub>(R)</td><td>sigma</td><td><b>挑行</b>（横向筛）→ 对应 SQL 的 WHERE</td></tr>
+          <tr><td><b>投影</b></td><td>π<sub>列名</sub>(R)</td><td>pi</td><td><b>挑列</b>（纵向切）→ 对应 SQL 的 SELECT</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box warn">
+      <span class="t">⚠️ 并、差、交的三个前提（必考判断）</span>
+      参与运算的两个关系必须<b>① 属性个数相同 ② 对应属性取自同一个域</b>（即"并相容"）。<b>否则不能做并、差、交</b>，但<b>可以做笛卡尔积</b>。
+    </div>
+
+    <h3>1.5.2 导出运算：交、连接、除</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>运算</th><th>符号</th><th>等价定义</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>交</td><td>R ∩ S</td><td>R − (R − S)</td><td>两边都有的行</td></tr>
+          <tr><td><b>θ 连接</b></td><td>R ⋈<sub>θ</sub> S</td><td>σ<sub>θ</sub>(R × S)</td><td>先笛卡尔积再按条件筛</td></tr>
+          <tr><td><b>等值连接</b></td><td>R ⋈<sub>A=B</sub> S</td><td>θ 连接中 θ 为等号</td><td>结果<b>保留两列</b> A 和 B</td></tr>
+          <tr><td><b>自然连接</b></td><td>R ⋈ S</td><td>等值连接 + 去掉重复列</td><td><b>按同名属性自动连，重复列只留一个</b></td></tr>
+          <tr><td><b>除</b></td><td>R ÷ S</td><td>—</td><td>"对 S 中<b>所有</b>值都满足" → 对应 SQL 的<b>双重 NOT EXISTS</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box tip">
+      <span class="t">✅ 自然连接 vs 等值连接（最容易考的区别）</span>
+      <b>等值连接</b>：结果里 <code>A</code> 和 <code>B</code> 两列都留着（重复）。<br>
+      <b>自然连接</b>：同名属性只保留一列，且<b>必须属性同名、且值相等</b>。<br>
+      所以：<b>自然连接 = 等值连接 + 去重复列</b>。题目若说"按相同属性连接"就是自然连接。
+    </div>
+
+    <h3>1.5.3 关系代数 ↔ SQL 对照表（这张表能救命）</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>关系代数</th><th>SQL 对应</th><th>记忆</th></tr></thead>
+        <tbody>
+          <tr><td>σ<sub>条件</sub>(R)</td><td><code>SELECT * FROM R WHERE 条件</code></td><td>σ 选<b>行</b> → WHERE</td></tr>
+          <tr><td>π<sub>列</sub>(R)</td><td><code>SELECT DISTINCT 列 FROM R</code></td><td>π 选<b>列</b> → SELECT（注意投影自动去重）</td></tr>
+          <tr><td>R × S</td><td><code>FROM R, S</code>（不带 WHERE）</td><td>笛卡尔积</td></tr>
+          <tr><td>R ⋈ S</td><td><code>FROM R JOIN S ON R.x=S.x</code></td><td>自然连接 → JOIN</td></tr>
+          <tr><td>R ∪ S</td><td><code>UNION</code></td><td>并</td></tr>
+          <tr><td>R − S</td><td><code>EXCEPT</code>（MySQL 8 用 <code>NOT IN</code>）</td><td>差</td></tr>
+          <tr><td>R ∩ S</td><td><code>INTERSECT</code>（MySQL 8 用 <code>IN</code> 两次）</td><td>交</td></tr>
+          <tr><td>R ÷ S</td><td>双重 <code>NOT EXISTS</code></td><td>除 = "全部"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1.5.4 例题（考试就这个难度）</h3>
+
+    <p>设三个关系：</p>
+    <p class="sub"><b>Student</b>(sno 学号, sname 姓名, sdept 系, sage 年龄)<br>
+    <b>Course</b>(cno 课号, cname 课名)<br>
+    <b>SC</b>(sno 学号, cno 课号, grade 成绩)</p>
+
+    <details class="qa">
+      <summary>例 1-5-1：用关系代数表示「查询计算机系年龄小于 20 岁的学生姓名」。</summary>
+      <div class="a">
+        <div class="fml">π<sub>sname</sub>( σ<sub>sdept='计算机系' ∧ sage&lt;20</sub> (Student) )</div>
+        <p class="sub"><b>由内往外读</b>：先从 Student 里挑出符合两个条件的<b>行</b>（σ），再切出 sname 这一<b>列</b>（π）。<br>
+        对应 SQL：<code>SELECT DISTINCT sname FROM Student WHERE sdept='计算机系' AND sage&lt;20;</code></p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 1-5-2：用关系代数表示「查询选修了 1 号课程且成绩大于 90 的学生姓名」。</summary>
+      <div class="a">
+        <div class="fml">π<sub>sname</sub>( σ<sub>cno='1' ∧ grade&gt;90</sub> (Student ⋈ SC) )</div>
+        <p class="sub"><b>关键顺序</b>：先连接（拿到姓名+成绩在同一行），再选行，最后投影。<br>
+        <b>常见错误</b>：先 π<sub>sname</sub> 再连——那样就把 sno 丢了，连不上 SC。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 1-5-3：用关系代数表示「查询选修了全部课程的学生学号」。</summary>
+      <div class="a">
+        <div class="fml">π<sub>sno,cno</sub>(SC) ÷ π<sub>cno</sub>(Course)</div>
+        <p><b>除法的含义</b>：R ÷ S = 找出「在 R 中，<b>与 S 中每一个值都搭配出现</b>」的那些值。</p>
+        <p class="sub">这里 = 「在 SC 里，和 Course 里每一门课都搭配出现过的 sno」= 选修了全部课程的学生。这是除法的<b>唯一常见考法</b>，记住这一句就够。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 1-5-4：用关系代数表示「查询没有选修 1 号课程的学生姓名」。</summary>
+      <div class="a">
+        <div class="fml">π<sub>sname</sub>(Student) − π<sub>sname</sub>( σ<sub>cno='1'</sub>(Student ⋈ SC) )</div>
+        <p class="sub">「没有」用<b>差</b>：全部学生 − 选了 1 号课的学生。<br>
+        对应 SQL：<code>SELECT sname FROM Student WHERE sno NOT IN (SELECT sno FROM SC WHERE cno='1');</code></p>
+      </div>
+    </details>
+
+    <div class="box info">
+      <span class="t">💡 关系代数题的三个万能套路</span>
+      <b>「…的…」两步走</b>：先把涉及的表连起来（⋈），再筛行（σ），最后切列（π）。<b>顺序永远是 连→选→投</b>。<br>
+      <b>「全部 / 所有」→ 除（÷）</b>，SQL 里写双重 NOT EXISTS。<br>
+      <b>「没有 / 不存在」→ 差（−）</b>，SQL 里写 NOT IN / NOT EXISTS。
+    </div>
+
     <h2>2. SQL 的骨架：先背顺序，再谈技巧 <span class="tag must">地基</span></h2>
 
     <p>一条查询的<b>书写顺序</b>和<b>执行顺序</b>不一样，这是理解一切的关键：</p>
@@ -460,6 +574,86 @@ WHERE tno = (SELECT tno FROM teacher WHERE tname = '陈潇潇')
       </div>
     </details>
 
+    <h3>7.3 函数依赖闭包与最小函数依赖集 <span class="tag must">新增</span></h3>
+
+    <p class="sub">讲义课时八的核心内容，求候选码、判范式、做分解题都靠它。7.2 已经给了三步法，这里补上<b>闭包的标准求法</b>和<b>最小函数依赖集</b>——综合题常连着考。</p>
+
+    <h3>7.3.1 属性闭包 X⁺ 怎么算（机械算法，不会错）</h3>
+
+    <div class="box">
+      <span class="t">📐 算法：求属性集 X 的闭包 X⁺</span>
+      ① 结果集 <b>result = X</b>（先把 X 自己放进去）<br>
+      ② 扫描 F 中每一条函数依赖 <code>A → B</code>：<b>若 A ⊆ result，则把 B 加进 result</b><br>
+      ③ 重复 ②，<b>直到 result 不再变化</b><br>
+      ④ 这时 result 就是 X⁺
+    </div>
+
+    <details class="qa">
+      <summary>例 7-3：R(A,B,C,D,E)，F = {A→B, B→C, C→D, D→E}。求 A⁺、B⁺、(A,B)⁺。</summary>
+      <div class="a">
+        <p><b>A⁺</b>：result={A} → A→B 得 B → B→C 得 C → C→D 得 D → D→E 得 E → 停止</p>
+        <p><b>A⁺ = {A,B,C,D,E} = U</b>，所以 <b>A 是候选码</b>。</p>
+        <p><b>B⁺ = {B,C,D,E}</b>，不含 A，所以 B 不是候选码。</p>
+        <p><b>(A,B)⁺ = {A,B,C,D,E} = U</b>，但 A 单独就能决定全部，所以 (A,B) 是<b>超键但不是候选码</b>（候选码要求最小）。</p>
+      </div>
+    </details>
+
+    <div class="box tip">
+      <span class="t">✅ 判定候选码的两个条件（缺一不可）</span>
+      ① <b>X⁺ = U</b>（能决定所有属性）<br>
+      ② <b>X 的任何一个真子集都不能决定 U</b>（最小性）<br>
+      <span class="sub">只满足 ① 是<b>超键</b>，同时满足 ①② 才是<b>候选码</b>。主键是从候选码里挑一个。</span>
+    </div>
+
+    <h3>7.3.2 最小函数依赖集（最小覆盖）三步法</h3>
+
+    <div class="box">
+      <span class="t">📐 三步，按顺序做</span>
+      <b>第一步：右部单属性化</b><br>
+      把 <code>A → BC</code> 拆成 <code>A→B, A→C</code><br><br>
+      <b>第二步：去掉多余的函数依赖</b><br>
+      对每条 <code>X→A</code>，把它从 F 里临时拿掉，算 <b>X⁺</b>：<br>
+      · 若 X⁺ 里<b>仍有 A</b> → 这条是<b>多余的，删掉</b><br>
+      · 若 X⁺ 里<b>没有 A</b> → 这条<b>必需，保留</b><br><br>
+      <b>第三步：去掉左部多余的属性</b><br>
+      对每条 <code>XY→A</code>，看 Y 是否多余：算 <b>X⁺</b>，若 X⁺ 里有 A，则 Y 可删，改成 <code>X→A</code>。
+    </div>
+
+    <details class="qa">
+      <summary>例 7-4：F = {A→B, B→C, A→C, AB→C}，求最小函数依赖集。</summary>
+      <div class="a">
+        <p><b>第一步</b>：右部都已是单属性，不用拆。</p>
+        <p><b>第二步</b>：逐条试删。</p>
+        <p>· 试删 <b>A→C</b>：剩下 {A→B, B→C, AB→C}。算 A⁺ = {A,B} → B→C 得 C → A⁺={A,B,C}，<b>含 C</b>，所以 A→C 是<b>多余的，删掉</b>。</p>
+        <p>· 试删 <b>AB→C</b>：现在 F={A→B, B→C}。A⁺={A,B,C} 含 C；但要注意 AB→C 的左部是 AB，一个属性就能推出 C，说明左部有冗余。</p>
+        <p>· 试删 <b>B→C</b>：F={A→B}，B⁺={B} 不含 C → <b>必需，保留</b>。</p>
+        <p><b>第三步</b>：看 AB→C，试去掉 B：A⁺={A,B,C} 含 C → <b>B 多余</b>，AB→C 变成 A→C，但 A→C 第一步已删（因为它是推导出来的）……</p>
+        <p><b>最终最小依赖集 = {A→B, B→C}</b>（或等价的 {A→B, A→C}）</p>
+        <p class="sub">⚠️ <b>最小函数依赖集不唯一</b>，不同的删除顺序可能得到不同但等价的结果。考试只要写出一个正确的即可。</p>
+      </div>
+    </details>
+
+    <div class="box warn">
+      <span class="t">⚠️ 三个高频坑</span>
+      ① <b>最小依赖集不唯一</b>，但<b>属性闭包是唯一的</b>。<br>
+      ② 第二步删依赖时，<b>每删一条都要在"已删后的集合"基础上继续算</b>，不能回到原始 F。<br>
+      ③ 求候选码要先分 L/R/LR/N 四类，<b>L 类和 N 类必在候选码里</b>——这一步能省掉大量试算。
+    </div>
+
+    <h3>7.3.3 无损连接与保持函数依赖（了解，可能 1 道简答）</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>概念</th><th>含义</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td><b>无损连接</b></td><td>分解后自然连接回去，不多行也不少行（信息不丢）</td><td>两个子关系时：<b>R1∩R2 → (R1−R2)</b> 或 <b>R1∩R2 → (R2−R1)</b> 成立即无损</td></tr>
+          <tr><td><b>保持函数依赖</b></td><td>原来的每条函数依赖都能在某个子关系里被检查出来</td><td>把各子关系的依赖并起来，看是否等价于原 F</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub">口诀：<b>3NF 分解能做到「既无损又保持依赖」；BCNF 分解一定无损，但可能不保持依赖。</b></p>
+
     <h2>8. ER 图 → 关系模式（综合题）</h2>
     <div class="tablewrap">
     <table>
@@ -517,6 +711,225 @@ WHERE tno = (SELECT tno FROM teacher WHERE tname = '陈潇潇')
 
     <h3>9.4 视图</h3>
     <p>视图是<b>虚表</b>，只存定义不存数据。作用：简化复杂查询、控制列级权限、提供逻辑独立性。<b>可更新视图</b>的限制：不能含聚合函数、DISTINCT、GROUP BY、UNION 等。</p>
+
+    <h3>9.5 数据库安全性：授权与回收（讲义课时六） <span class="tag must">新增</span></h3>
+
+    <p class="sub">讲义课时六的内容，旧页面没有。这部分<b>必出一道 SQL 题或简答</b>（GRANT / REVOKE 语法背下来就是白送分）。</p>
+
+    <h3>9.5.1 自主存取控制 DAC（最常考）</h3>
+
+    <div class="box">
+      <span class="t">📐 授权：GRANT</span>
+<pre><code>-- 基本语法
+GRANT 权限列表 ON 对象类型 对象名 TO 用户 [WITH GRANT OPTION];
+
+-- 例：把 student 表的查询和插入权限给用户 U1
+GRANT SELECT, INSERT ON TABLE student TO U1;
+
+-- 例：把全部权限给 U2
+GRANT ALL PRIVILEGES ON TABLE student TO U2;
+
+-- 例：允许 U3 把权限再转授给别人（级联授权）
+GRANT SELECT ON TABLE student TO U3 WITH GRANT OPTION;
+
+-- 例：列级权限（只给 sname 这一列的查询权）
+GRANT SELECT(sname) ON TABLE student TO U4;
+
+-- 例：给角色授权，再把角色给用户
+CREATE ROLE R1;
+GRANT SELECT, UPDATE ON TABLE student TO R1;
+GRANT R1 TO U5;</code></pre>
+    </div>
+
+    <div class="box">
+      <span class="t">📐 回收：REVOKE</span>
+<pre><code>-- 基本语法
+REVOKE 权限列表 ON 对象类型 对象名 FROM 用户 [CASCADE | RESTRICT];
+
+-- 例：收回 U1 的插入权限
+REVOKE INSERT ON TABLE student FROM U1;
+
+-- 例：级联回收（U3 授出去的权限也一并收回）
+REVOKE SELECT ON TABLE student FROM U3 CASCADE;
+
+-- 例：只收回转授权，不收回本人权限（PostgreSQL 支持，MySQL 用 REVOKE GRANT OPTION）
+REVOKE GRANT OPTION FOR SELECT ON TABLE student FROM U3;</code></pre>
+    </div>
+
+    <div class="box warn">
+      <span class="t">⚠️ CASCADE vs RESTRICT（必考选择）</span>
+      <b>CASCADE（级联回收）</b>：把该用户转授出去的权限<b>一起收回</b>。<br>
+      <b>RESTRICT（受限回收）</b>：如果该用户已经把权限转授给别人，则<b>拒绝这次回收</b>（报错）。<br>
+      <span class="sub">默认行为多数 DBMS 是 RESTRICT。题目会明说。</span>
+    </div>
+
+    <h3>9.5.2 视图机制（安全性的一种手段）</h3>
+    <p>给用户授予<b>视图</b>而不是基表的权限，用户只能看到视图里那几列/几行，实现<b>行级、列级的安全控制</b>。</p>
+<pre><code>-- 只暴露"计算机系学生的姓名和年龄"，不给看学号、成绩
+CREATE VIEW cs_student AS
+SELECT sname, sage FROM student WHERE sdept = '计算机系';
+
+-- 只把这个视图的查询权给 U6
+GRANT SELECT ON cs_student TO U6;</code></pre>
+
+    <h3>9.5.3 三种安全性控制手段对比</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>手段</th><th>控制粒度</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><b>自主存取控制 DAC</b></td><td>表级 / 列级</td><td>GRANT / REVOKE，<b>最常考</b></td></tr>
+          <tr><td><b>强制存取控制 MAC</b></td><td>元组级</td><td>给数据打<b>密级标签</b>（绝密/机密/秘密/公开），按主体许可证比较，<b>不能由用户自主转授</b></td></tr>
+          <tr><td><b>视图机制</b></td><td>行 / 列</td><td>隐藏敏感列，配合 GRANT 使用</td></tr>
+          <tr><td>审计日志</td><td>事后追查</td><td>记录所有操作，事后发现非法访问</td></tr>
+          <tr><td>数据加密</td><td>存储/传输</td><td>防止物理窃取</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box tip">
+      <span class="t">✅ 一句话区分 DAC 和 MAC</span>
+      <b>DAC</b>：<b>数据的拥有者</b>决定谁能访问，可以转授。<br>
+      <b>MAC</b>：<b>系统</b>按密级强制决定，用户不能转授，密级低的不能读密级高的（"下读上写"规则）。
+    </div>
+
+    <h3>9.6 数据库完整性（讲义课时七） <span class="tag must">新增</span></h3>
+
+    <p class="sub">讲义课时七，含<b>触发器</b>——旧页面完全没有，而触发器是必考 SQL 题。</p>
+
+    <h3>9.6.1 三类完整性（必背）</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>类型</th><th>约束对象</th><th>实现方式</th><th>违约处理</th></tr></thead>
+        <tbody>
+          <tr><td><b>实体完整性</b></td><td>主码</td><td><code>PRIMARY KEY</code></td><td><b>拒绝</b>（插入/修改时报错）</td></tr>
+          <tr><td><b>参照完整性</b></td><td>外码</td><td><code>FOREIGN KEY … REFERENCES</code></td><td><b>拒绝 / 级联 / 设为空</b>（三选一）</td></tr>
+          <tr><td><b>用户定义完整性</b></td><td>具体业务规则</td><td><code>NOT NULL</code>、<code>UNIQUE</code>、<code>CHECK</code>、<code>DEFAULT</code></td><td><b>拒绝</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<pre><code>CREATE TABLE sc (
+    sno   CHAR(8),
+    cno   CHAR(4),
+    grade DECIMAL(5,1),
+
+    -- ① 实体完整性：复合主码，非空且唯一
+    PRIMARY KEY (sno, cno),
+
+    -- ② 参照完整性：外码 + 三种违约处理
+    FOREIGN KEY (sno) REFERENCES student(sno)
+        ON DELETE CASCADE        -- 级联删除：学生删了，选课记录跟着删
+        ON UPDATE CASCADE,       -- 级联更新
+    FOREIGN KEY (cno) REFERENCES course(cno)
+        ON DELETE SET NULL       -- 设为空：课程删了，选课记录的 cno 置 NULL
+        ON UPDATE RESTRICT,      -- 拒绝：有引用就不许改
+
+    -- ③ 用户定义完整性
+    CHECK (grade BETWEEN 0 AND 100)
+);</code></pre>
+
+    <div class="box warn">
+      <span class="t">⚠️ 参照完整性的三种违约处理（必考填空）</span>
+      <b>拒绝（RESTRICT / NO ACTION）</b>：有外码引用就不许删/改 → <b>默认</b><br>
+      <b>级联（CASCADE）</b>：主表删/改，子表跟着删/改<br>
+      <b>设为空（SET NULL）</b>：主表删/改，子表外码置 NULL（前提：该列允许 NULL）
+    </div>
+
+    <h3>9.6.2 触发器（CREATE TRIGGER）</h3>
+
+    <div class="box">
+      <span class="t">📐 语法骨架</span>
+<pre><code>CREATE TRIGGER 触发器名
+{BEFORE | AFTER} {INSERT | UPDATE | DELETE}
+ON 表名
+FOR EACH ROW
+BEGIN
+    -- 触发逻辑
+    -- NEW.列名  ：插入/更新后的新值（INSERT、UPDATE 可用）
+    -- OLD.列名  ：删除/更新前的旧值（DELETE、UPDATE 可用）
+END;</code></pre>
+    </div>
+
+    <div class="box tip">
+      <span class="t">✅ 四个关键点</span>
+      ① <b>BEFORE</b>：在操作<b>执行前</b>触发（可以改 NEW 的值来"拦截/修正"）<br>
+      ② <b>AFTER</b>：在操作<b>执行后</b>触发（常用于记录日志、级联更新其他表）<br>
+      ③ <b>FOR EACH ROW</b>：行级触发器，<b>每影响一行就执行一次</b>（不加则是语句级，只执行一次）<br>
+      ④ <b>NEW / OLD</b>：NEW 在新值里，OLD 在旧值里；<b>INSERT 没有 OLD，DELETE 没有 NEW</b>
+    </div>
+
+    <details class="qa">
+      <summary>例 9-1：为 sc 表建触发器——插入成绩时若超过 100 分，自动改成 100。</summary>
+      <div class="a">
+<pre><code>DELIMITER $$
+CREATE TRIGGER trg_grade_fix
+BEFORE INSERT ON sc
+FOR EACH ROW
+BEGIN
+    IF NEW.grade &gt; 100 THEN
+        SET NEW.grade = 100;      <span class="cm">-- BEFORE 才能改 NEW</span>
+    END IF;
+    IF NEW.grade &lt; 0 THEN
+        SET NEW.grade = 0;
+    END IF;
+END$$
+DELIMITER ;</code></pre>
+        <p class="sub"><b>为什么必须 BEFORE？</b>因为要修改待插入的值；AFTER 时数据已经写进去了，改 NEW 无效。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 9-2：建一个触发器，删除学生时自动删除他的所有选课记录（用触发器实现级联删除）。</summary>
+      <div class="a">
+<pre><code>DELIMITER $$
+CREATE TRIGGER trg_student_delete
+AFTER DELETE ON student
+FOR EACH ROW
+BEGIN
+    DELETE FROM sc WHERE sno = OLD.sno;   <span class="cm">-- DELETE 用 OLD</span>
+END$$
+DELIMITER ;</code></pre>
+        <p class="sub">这里用 <b>AFTER</b>：等 student 那行真正删掉了，再清理 sc。<br>
+        <b>注意</b>：如果建表时已经写了 <code>ON DELETE CASCADE</code>，就不需要这个触发器了——两种方式实现同一件事，考试可能问你区别（触发器更灵活，可加复杂逻辑；外码约束由 DBMS 内部保证，效率更高）。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>例 9-3：建一个触发器，记录每次成绩修改的日志（旧值、新值、时间）。</summary>
+      <div class="a">
+<pre><code><span class="cm">-- 先建日志表</span>
+CREATE TABLE grade_log (
+    id      INT AUTO_INCREMENT PRIMARY KEY,
+    sno     CHAR(8),
+    cno     CHAR(4),
+    old_g   DECIMAL(5,1),
+    new_g   DECIMAL(5,1),
+    changed TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+<span class="cm">-- 再建触发器：UPDATE 同时有 OLD 和 NEW</span>
+DELIMITER $$
+CREATE TRIGGER trg_grade_log
+AFTER UPDATE ON sc
+FOR EACH ROW
+BEGIN
+    IF OLD.grade &lt;&gt; NEW.grade THEN
+        INSERT INTO grade_log(sno, cno, old_g, new_g)
+        VALUES (OLD.sno, OLD.cno, OLD.grade, NEW.grade);
+    END IF;
+END$$
+DELIMITER ;</code></pre>
+        <p class="sub"><b>UPDATE 是唯一同时有 OLD 和 NEW 的操作</b>，这个点经常出填空。</p>
+      </div>
+    </details>
+
+    <div class="box info">
+      <span class="t">💡 触发器 vs 外码约束，怎么选（简答可能问）</span>
+      <b>能用外码约束就别用触发器</b>——外码由 DBMS 内部实现，效率高、不容易出错。<br>
+      <b>触发器适合</b>：外码表达不了的复杂业务规则（如"成绩超 100 自动截断"、"修改成绩要记日志"、"跨多表的联动更新"）。
+    </div>
 
     <h2>10. 数据库题型套路</h2>
     <div class="card">
