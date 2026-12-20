@@ -430,3 +430,57 @@ pre code{white-space:pre;display:inline}
 /* 讲义正文里的超长串（如 OCR 连成的 L.elem[i-1] 长串）必须能断行 */
 .lecture p,.lecture h4,.lecture li,.jb-t{overflow-wrap:anywhere;word-break:break-word}
 main p,main li,main td,.box,.box td{overflow-wrap:break-word}
+
+/* ===== 表格永不撑破页面：自己横向滚 ===== */
+.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border-radius:9px;display:block}
+.tablewrap>table{min-width:100%;margin:0}
+main table{max-width:100%}
+@media (max-width:780px){
+  .tablewrap{max-width:100%;overflow-x:auto}
+  main table,main .tablewrap>table{max-width:100%}
+}
+
+/* ===== 表格横向滚动：强制生效版 ===== */
+.tablewrap{display:block !important;width:100% !important;max-width:100% !important;
+  overflow-x:auto !important;overflow-y:hidden !important;
+  -webkit-overflow-scrolling:touch}
+.tablewrap>table{display:table;border-collapse:collapse}
+@media (max-width:780px){
+  .tablewrap{display:block !important;overflow-x:auto !important}
+  .tablewrap>table{min-width:520px}
+}
+
+/* ===== 工具条与卡片表：390 下不超出 ===== */
+.tools{max-width:100%;overflow-x:auto;flex-wrap:wrap}
+.tb-stack{max-width:100% !important}
+@media (max-width:780px){
+  .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+  .tools .btn{font-size:12px;padding:6px 10px;flex:0 0 auto}
+  table.tb-stack,table.tb-stack>tbody,table.tb-stack tr,table.tb-stack td{
+    width:100% !important;max-width:100% !important;box-sizing:border-box}
+}
+
+/* ===== 目录胶囊：超长标题截断，绝不撑破 ===== */
+.nav-l{max-width:100%;overflow:hidden}
+.nav-l a{max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;display:inline-block}
+@media (max-width:640px){
+  .nav-l a{max-width:calc(100vw - 60px)}
+}
+
+/* ===== 章节快捷条：横向滚动，不撑破页面 ===== */
+.partabs{max-width:100%;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;white-space:nowrap;
+  display:flex;flex-wrap:nowrap;gap:6px;scrollbar-width:none}
+.partabs::-webkit-scrollbar{display:none}
+.partabs>a{flex:0 0 auto;white-space:nowrap}
+
+
+/* ===== 顶栏页签：展开时横向滚动，不撑破 ===== */
+.pagenav{max-width:100%;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;white-space:nowrap;
+  flex-wrap:nowrap;gap:6px;scrollbar-width:none}
+.pagenav::-webkit-scrollbar{display:none}
+.pagenav>a{flex:0 0 auto;white-space:nowrap}
+.pagenav:not([hidden]){display:flex}

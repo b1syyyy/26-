@@ -51,887 +51,521 @@
       <b>如果字段名和你库里不一致，按你库里的改</b>——SQL 结构不变，只换名字。
     </div>
 
-    <h2>1. 三分钟搞懂"数据库"到底在讲什么</h2>
-    <div class="grid g3">
-      <div class="card">
-        <h4 style="margin-top:0">三级模式（必背）</h4>
-        <p class="sub" style="margin:0"><b>外模式</b>（用户视图/视图表）→ <b>模式</b>（全体表的结构，一个库一个）→ <b>内模式</b>（物理存储）。两级映像保证<b>逻辑独立性</b>和<b>物理独立性</b>。</p>
-      </div>
-      <div class="card">
-        <h4 style="margin-top:0">三类完整性</h4>
-        <p class="sub" style="margin:0"><b>实体完整性</b>：主键非空且唯一；<b>参照完整性</b>：外键要么为空、要么等于被参照表的主键；<b>用户定义完整性</b>：CHECK、NOT NULL、DEFAULT 等。</p>
-      </div>
-      <div class="card">
-        <h4 style="margin-top:0">关系模型三要素</h4>
-        <p class="sub" style="margin:0"><b>关系</b>（表）、<b>元组</b>（行）、<b>属性</b>（列）。键：超键 ⊃ 候选键 ⊃ 主键；候选键是"最小超键"。</p>
-      </div>
-    </div>
+    <h2>1. 数据库讲义（10 课时 · 考点 + SQL + 题目）</h2>
+<style>
+.navbox{background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin:0 0 30px}
+.nav-t{font-size:12.5px;font-weight:800;color:var(--acc);margin-bottom:10px}
+.nav-l{display:flex;flex-wrap:wrap;gap:7px}
+.nav-l a{font-size:12.5px;color:#374151;text-decoration:none;background:#f3f4f6;
+  border-radius:16px;padding:5px 11px;line-height:1.4;border:1px solid transparent}
+.nav-l a:hover{background:var(--acc-bg);color:var(--acc);border-color:var(--acc)}
+section.ls + section.ls{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
+@media (max-width:640px){
+  .nav-l a{font-size:12px;padding:4px 9px}
+  .navbox{padding:12px 13px}
+}
 
-    <h2>1.5 关系代数（讲义课时二，理论必考） <span class="tag must">新增</span></h2>
+:root{
+  --bg:#fbfbfd; --fg:#1a1f2b; --dim:#6b7280; --line:#e5e8ef;
+  --acc:#2563eb; --acc-bg:#eff4ff; --warn:#b45309; --warn-bg:#fff8eb;
+  --code-bg:#f6f8fc; --code-fg:#1f2937; --code-kw:#7c3aed; --code-cm:#8a94a6;
+  --code-st:#059669; --code-nm:#b45309;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+body{background:var(--bg);color:var(--fg);
+  font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
 
-    <p class="sub">这一节是<a href="labs.html">讲义</a>课时二的内容，旧版页面完全没有——而它是<b>选择题、填空题、甚至 SQL 题的"标准答案写法"</b>。更关键的是：<b>关系代数和 SQL 是一一对应的</b>，学会换算，SQL 写不出来时可以先用关系代数想清楚。</p>
+/* 唯一容器 */
+.ls{max-width:760px;margin:0 auto;padding:26px 18px 40px}
 
-    <h3>1.5.1 五种基本运算（必背符号）</h3>
+/* 课时头 */
+.ls-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding-bottom:12px;border-bottom:2px solid var(--fg)}
+.ls-n{font-size:12px;font-weight:700;color:#fff;background:var(--fg);
+  padding:3px 9px;border-radius:5px}
+.ls-t{font-size:21px;font-weight:800;line-height:1.35}
+.ls-s{font-size:13px;color:var(--warn);font-weight:700;margin-left:auto}
+.ls-on{margin:14px 0 26px;line-height:1.85;color:#374151;
+  background:var(--acc-bg);border-left:3px solid var(--acc);
+  border-radius:0 8px 8px 0;padding:13px 16px}
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>运算</th><th>符号</th><th>读法</th><th>作用</th></tr></thead>
-        <tbody>
-          <tr><td><b>并</b></td><td>R ∪ S</td><td>并</td><td>两个表的行合并，<b>去掉重复</b></td></tr>
-          <tr><td><b>差</b></td><td>R − S</td><td>差</td><td>在 R 里但不在 S 里的行</td></tr>
-          <tr><td><b>笛卡尔积</b></td><td>R × S</td><td>乘</td><td>R 的每一行配 S 的每一行，行数 = m×n</td></tr>
-          <tr><td><b>选择</b></td><td>σ<sub>条件</sub>(R)</td><td>sigma</td><td><b>挑行</b>（横向筛）→ 对应 SQL 的 WHERE</td></tr>
-          <tr><td><b>投影</b></td><td>π<sub>列名</sub>(R)</td><td>pi</td><td><b>挑列</b>（纵向切）→ 对应 SQL 的 SELECT</td></tr>
-        </tbody>
-      </table>
-    </div>
+/* 三大块 */
+.blk{margin:0 0 32px}
+.blk-t{font-size:12.5px;font-weight:800;color:var(--acc);letter-spacing:1px;
+  margin-bottom:14px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
 
-    <div class="box warn">
-      <span class="t">⚠️ 并、差、交的三个前提（必考判断）</span>
-      参与运算的两个关系必须<b>① 属性个数相同 ② 对应属性取自同一个域</b>（即"并相容"）。<b>否则不能做并、差、交</b>，但<b>可以做笛卡尔积</b>。
-    </div>
+/* 要点卡 */
+.pts{display:flex;flex-direction:column;gap:10px}
+.pt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.pt-k{display:inline-block;font-size:12.5px;font-weight:800;
+  background:var(--acc-bg);border-radius:6px;padding:2px 9px;margin-bottom:7px}
+.pt-v{font-size:14.5px;line-height:1.8;color:#374151;overflow-wrap:break-word}
+.pt-v b{color:var(--acc)}
 
-    <h3>1.5.2 导出运算：交、连接、除</h3>
+/* 代码：唯一关键 —— pre 自己横向滚，绝不撑父级 */
+.codeh{font-size:13px;font-weight:800;color:#fff;background:#334155;
+  display:inline-block;padding:4px 12px;border-radius:7px 7px 0 0;margin-top:18px}
+pre.jc{
+  display:block;position:relative;
+  background:var(--code-bg);color:var(--code-fg);
+  border:1px solid var(--line);border-left:4px solid var(--acc);
+  border-radius:0 9px 9px 9px;padding:14px 15px;margin:0;
+  font:12.6px/1.75 Consolas,"Courier New",monospace;
+  white-space:pre;tab-size:4;
+  overflow-x:auto;overflow-y:hidden;   /* ← 核心 */
+  max-width:100%;
+}
+pre.jc code{display:inline-block;min-width:max-content;
+  background:none;padding:0;font:inherit;color:inherit}
+pre.jc .c{color:var(--code-cm);font-style:italic}
+pre.jc .k{color:var(--code-kw);font-weight:600}
+pre.jc .s{color:var(--code-st)}
+pre.jc .n{color:var(--code-nm)}
+.swipe{font-size:11.5px;color:var(--dim);text-align:right;margin:5px 2px 0;display:none}
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>运算</th><th>符号</th><th>等价定义</th><th>说明</th></tr></thead>
-        <tbody>
-          <tr><td>交</td><td>R ∩ S</td><td>R − (R − S)</td><td>两边都有的行</td></tr>
-          <tr><td><b>θ 连接</b></td><td>R ⋈<sub>θ</sub> S</td><td>σ<sub>θ</sub>(R × S)</td><td>先笛卡尔积再按条件筛</td></tr>
-          <tr><td><b>等值连接</b></td><td>R ⋈<sub>A=B</sub> S</td><td>θ 连接中 θ 为等号</td><td>结果<b>保留两列</b> A 和 B</td></tr>
-          <tr><td><b>自然连接</b></td><td>R ⋈ S</td><td>等值连接 + 去掉重复列</td><td><b>按同名属性自动连，重复列只留一个</b></td></tr>
-          <tr><td><b>除</b></td><td>R ÷ S</td><td>—</td><td>"对 S 中<b>所有</b>值都满足" → 对应 SQL 的<b>双重 NOT EXISTS</b></td></tr>
-        </tbody>
-      </table>
-    </div>
+/* 坑 */
+ul.pits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+ul.pits li{background:var(--warn-bg);border-left:3px solid var(--warn);
+  border-radius:0 8px 8px 0;padding:11px 14px;font-size:14px;line-height:1.75}
+ul.pits li b{color:var(--warn)}
 
-    <div class="box tip">
-      <span class="t">✅ 自然连接 vs 等值连接（最容易考的区别）</span>
-      <b>等值连接</b>：结果里 <code>A</code> 和 <code>B</code> 两列都留着（重复）。<br>
-      <b>自然连接</b>：同名属性只保留一列，且<b>必须属性同名、且值相等</b>。<br>
-      所以：<b>自然连接 = 等值连接 + 去重复列</b>。题目若说"按相同属性连接"就是自然连接。
-    </div>
+@media (max-width:640px){
+  .ls{padding:20px 14px 34px}
+  .ls-t{font-size:18.5px}
+  .ls-s{margin-left:0;width:100%;font-size:12px}
+  .ls-on{font-size:14.5px;padding:12px 14px}
+  .pt{padding:12px 13px}
+  .pt-v{font-size:14px}
+  pre.jc{font-size:11.5px;padding:12px 11px;line-height:1.72}
+  .swipe{display:block}
+}
+</style>
+<div class="navbox"><div class="nav-t">目录 · 点课时直达</div><div class="nav-l">
+<a href="#db-1">一 数据库基本概念</a>
+<a href="#db-2">二 关系代数</a>
+<a href="#db-3">三 SQL 查询基础</a>
+<a href="#db-4">四 多表连接查询</a>
+<a href="#db-5">五 子查询与集合运算</a>
+<a href="#db-6">六 建表、约束、增删改</a>
+<a href="#db-7">七 范式与候选码</a>
+<a href="#db-8">八 ER 图转关系模式</a>
+<a href="#db-9">九 事务、并发、索引</a>
+<a href="#db-10">十 综合题型与套路</a>
+</div></div>
+<p class="sub">蜂考数据库讲义共 <b>10</b> 个课时。每课时三块：<b>① 要背的东西</b> → <b>② 要写的 SQL</b> → <b>③ 最容易丢分的地方</b>。</p>
+<section class="ls" id="db-1">
+<div class="ls-h"><span class="ls-n">课时一</span><span class="ls-t">数据库基本概念</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">这一课全是概念，简答题第一道就从这出。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">三个世界</div><div class="pt-v"><b>现实世界</b> → <b>信息世界</b>（概念模型，ER图）→ <b>数据世界</b>（关系模式）。</div></div>
+<div class="pt"><div class="pt-k">DB / DBMS / DBS</div><div class="pt-v"><b>DB</b>是数据本身；<b>DBMS</b>是管理软件（MySQL/Oracle）；<b>DBS</b>=DB+DBMS+人+硬件。</div></div>
+<div class="pt"><div class="pt-k">数据独立性</div><div class="pt-v"><b>物理独立性</b>：改存储方式不影响逻辑结构。<b>逻辑独立性</b>：改逻辑结构不影响应用程序。靠<b>三级模式两层映射</b>实现。</div></div>
+<div class="pt"><div class="pt-k">三级模式</div><div class="pt-v">外模式（用户视图）、模式（全局逻辑）、内模式（物理存储）。</div></div>
+<div class="pt"><div class="pt-k">两层映射</div><div class="pt-v">外模式/模式映射保障逻辑独立性；模式/内模式映射保障物理独立性。</div></div>
+<div class="pt"><div class="pt-k">数据模型三要素</div><div class="pt-v"><b>数据结构</b>、<b>数据操作</b>、<b>完整性约束</b>。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">SQL 建库建表</div><pre class="jc"><code><span class="c">-- 建库</span>
+<span class="k">CREATE</span> <span class="k">DATABASE</span> school;
 
-    <h3>1.5.3 关系代数 ↔ SQL 对照表（这张表能救命）</h3>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>关系代数</th><th>SQL 对应</th><th>记忆</th></tr></thead>
-        <tbody>
-          <tr><td>σ<sub>条件</sub>(R)</td><td><code>SELECT * FROM R WHERE 条件</code></td><td>σ 选<b>行</b> → WHERE</td></tr>
-          <tr><td>π<sub>列</sub>(R)</td><td><code>SELECT DISTINCT 列 FROM R</code></td><td>π 选<b>列</b> → SELECT（注意投影自动去重）</td></tr>
-          <tr><td>R × S</td><td><code>FROM R, S</code>（不带 WHERE）</td><td>笛卡尔积</td></tr>
-          <tr><td>R ⋈ S</td><td><code>FROM R JOIN S ON R.x=S.x</code></td><td>自然连接 → JOIN</td></tr>
-          <tr><td>R ∪ S</td><td><code>UNION</code></td><td>并</td></tr>
-          <tr><td>R − S</td><td><code>EXCEPT</code>（MySQL 8 用 <code>NOT IN</code>）</td><td>差</td></tr>
-          <tr><td>R ∩ S</td><td><code>INTERSECT</code>（MySQL 8 用 <code>IN</code> 两次）</td><td>交</td></tr>
-          <tr><td>R ÷ S</td><td>双重 <code>NOT EXISTS</code></td><td>除 = "全部"</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>1.5.4 例题（考试就这个难度）</h3>
-
-    <p>设三个关系：</p>
-    <p class="sub"><b>Student</b>(sno 学号, sname 姓名, sdept 系, sage 年龄)<br>
-    <b>Course</b>(cno 课号, cname 课名)<br>
-    <b>SC</b>(sno 学号, cno 课号, grade 成绩)</p>
-
-    <details class="qa">
-      <summary>例 1-5-1：用关系代数表示「查询计算机系年龄小于 20 岁的学生姓名」。</summary>
-      <div class="a">
-        <div class="fml">π<sub>sname</sub>( σ<sub>sdept='计算机系' ∧ sage&lt;20</sub> (Student) )</div>
-        <p class="sub"><b>由内往外读</b>：先从 Student 里挑出符合两个条件的<b>行</b>（σ），再切出 sname 这一<b>列</b>（π）。<br>
-        对应 SQL：<code>SELECT DISTINCT sname FROM Student WHERE sdept='计算机系' AND sage&lt;20;</code></p>
-      </div>
-    </details>
-
-    <details class="qa">
-      <summary>例 1-5-2：用关系代数表示「查询选修了 1 号课程且成绩大于 90 的学生姓名」。</summary>
-      <div class="a">
-        <div class="fml">π<sub>sname</sub>( σ<sub>cno='1' ∧ grade&gt;90</sub> (Student ⋈ SC) )</div>
-        <p class="sub"><b>关键顺序</b>：先连接（拿到姓名+成绩在同一行），再选行，最后投影。<br>
-        <b>常见错误</b>：先 π<sub>sname</sub> 再连——那样就把 sno 丢了，连不上 SC。</p>
-      </div>
-    </details>
-
-    <details class="qa">
-      <summary>例 1-5-3：用关系代数表示「查询选修了全部课程的学生学号」。</summary>
-      <div class="a">
-        <div class="fml">π<sub>sno,cno</sub>(SC) ÷ π<sub>cno</sub>(Course)</div>
-        <p><b>除法的含义</b>：R ÷ S = 找出「在 R 中，<b>与 S 中每一个值都搭配出现</b>」的那些值。</p>
-        <p class="sub">这里 = 「在 SC 里，和 Course 里每一门课都搭配出现过的 sno」= 选修了全部课程的学生。这是除法的<b>唯一常见考法</b>，记住这一句就够。</p>
-      </div>
-    </details>
-
-    <details class="qa">
-      <summary>例 1-5-4：用关系代数表示「查询没有选修 1 号课程的学生姓名」。</summary>
-      <div class="a">
-        <div class="fml">π<sub>sname</sub>(Student) − π<sub>sname</sub>( σ<sub>cno='1'</sub>(Student ⋈ SC) )</div>
-        <p class="sub">「没有」用<b>差</b>：全部学生 − 选了 1 号课的学生。<br>
-        对应 SQL：<code>SELECT sname FROM Student WHERE sno NOT IN (SELECT sno FROM SC WHERE cno='1');</code></p>
-      </div>
-    </details>
-
-    <div class="box info">
-      <span class="t">💡 关系代数题的三个万能套路</span>
-      <b>「…的…」两步走</b>：先把涉及的表连起来（⋈），再筛行（σ），最后切列（π）。<b>顺序永远是 连→选→投</b>。<br>
-      <b>「全部 / 所有」→ 除（÷）</b>，SQL 里写双重 NOT EXISTS。<br>
-      <b>「没有 / 不存在」→ 差（−）</b>，SQL 里写 NOT IN / NOT EXISTS。
-    </div>
-
-    <h2>2. SQL 的骨架：先背顺序，再谈技巧 <span class="tag must">地基</span></h2>
-
-    <p>一条查询的<b>书写顺序</b>和<b>执行顺序</b>不一样，这是理解一切的关键：</p>
-    <div class="fml sm">书写：SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</div>
-    <div class="fml sm">执行：FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</div>
-    <div class="box tip">
-      <span class="t">✅ 为什么这个顺序重要</span>
-      ① <b>WHERE 里不能写聚合函数</b>（那时还没分组），要用聚合条件就放 HAVING。<br>
-      ② <b>SELECT 里起的别名，WHERE 里不能用</b>（WHERE 先执行），但 ORDER BY 里可以用。<br>
-      ③ 知道"先 FROM 后 SELECT"，就不会把多表连接写错 —— 先把表连起来，再挑列。
-    </div>
-
-    <h3>2.1 单表查询的四个动作</h3>
-<pre><code><span class="cm">-- 1. 选列（投影）</span>
-SELECT sno, sname FROM student;
-
-<span class="cm">-- 2. 选行（选择）+ 去重</span>
-SELECT DISTINCT clno FROM stuinfo WHERE ssex = '女';
-
-<span class="cm">-- 3. 排序 + 限制条数</span>
-SELECT sname, score FROM sc ORDER BY score DESC LIMIT 5;
-
-<span class="cm">-- 4. 计算列 + 起别名（as 可省略）</span>
-SELECT sname, ROUND(weight / (height/100 * height/100), 1) AS bmi FROM stuinfo;</code></pre>
-
-    <h3>2.2 WHERE 里能写什么（考试就考这几类）</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:170px">需求</th><th>写法</th></tr></thead>
-      <tbody>
-        <tr><td>区间</td><td><code>BETWEEN 150 AND 159</code>（含两端）</td></tr>
-        <tr><td>枚举</td><td><code>IN ('广东','海南')</code></td></tr>
-        <tr><td>模糊匹配</td><td><code>LIKE '%数据%'</code>；<code>_</code> 匹配一个字符</td></tr>
-        <tr><td>空值</td><td><code>IS NULL</code> / <code>IS NOT NULL</code>（<b>不能用 = NULL</b>）</td></tr>
-        <tr><td>多个条件</td><td><code>AND</code> / <code>OR</code> / <code>NOT</code>，注意加括号</td></tr>
-        <tr><td>否定</td><td><code>NOT IN</code>、<code>NOT LIKE</code>、<code>&lt;&gt;</code>（不等于）</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h3>2.3 聚合函数与分组</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th>函数</th><th>作用</th><th>注意</th></tr></thead>
-      <tbody>
-        <tr><td>COUNT(*)</td><td>行数</td><td>COUNT(列) 会忽略 NULL；COUNT(*) 不会</td></tr>
-        <tr><td>SUM / AVG</td><td>求和 / 平均</td><td>AVG 自动忽略 NULL</td></tr>
-        <tr><td>MAX / MIN</td><td>最大 / 最小</td><td>可用于日期、字符串</td></tr>
-        <tr><td>GROUP_CONCAT</td><td>把一组值拼成字符串</td><td>MySQL 特有，展示用</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="box err">
-      <span class="t">❌ 分组题的黄金规则</span>
-      <b>SELECT 里出现的非聚合列，必须出现在 GROUP BY 里</b>。否则 MySQL 8 默认报错（ONLY_FULL_GROUP_BY）。<br>
-      "每个 X 的 Y" → GROUP BY X；"筛选分组后的结果" → HAVING。
-    </div>
-
-    <details class="qa">
-      <summary>例 2-1：查询每个班的选课人数，只显示人数超过 5 人的班级，按人数降序。</summary>
-      <div class="a">
-<pre><code>SELECT i.clno, COUNT(*) AS cnt
-FROM sc s JOIN stuinfo i ON s.sno = i.sno
-GROUP BY i.clno
-HAVING COUNT(*) &gt; 5
-ORDER BY cnt DESC;</code></pre>
-        <p class="sub">注意 HAVING 里可以写聚合函数，WHERE 里不行。ORDER BY 可以用别名 cnt。</p>
-      </div>
-    </details>
-
-    <h2>3. 多表连接：一切查询题的 80% <span class="tag must">必考</span></h2>
-
-    <h3>3.1 四种连接的差别（画个图就懂）</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:130px">类型</th><th>含义</th><th>语法</th></tr></thead>
-      <tbody>
-        <tr><td>内连接</td><td>只保留两边都匹配上的行</td><td><code>A JOIN B ON A.x=B.x</code></td></tr>
-        <tr><td>左外连接</td><td>保留 A 全部，B 没有的补 NULL</td><td><code>A LEFT JOIN B ON …</code></td></tr>
-        <tr><td>右外连接</td><td>保留 B 全部</td><td><code>A RIGHT JOIN B ON …</code></td></tr>
-        <tr><td>自连接</td><td>同一张表当成两张用，必须起两个别名</td><td><code>student a JOIN student b ON …</code></td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <div class="box tip">
-      <span class="t">✅ 看到这些词，就知道要用哪种连接</span>
-      "每个学生的选课情况<b>（包括没选课的）</b>" → <b>LEFT JOIN</b>，以学生为主表。<br>
-      "和某某<b>同一个</b>籍贯" → <b>自连接</b>。<br>
-      "选修了 A <b>且</b>选修了 B" → 两次 JOIN 或 <b>INTERSECT</b> / 两次 IN。<br>
-      "选修了 A <b>但没</b>选修 B" → <b>NOT IN</b> 或 <b>EXCEPT</b>。
-    </div>
-
-    <details class="qa">
-      <summary>例 3-1（三表连接）：查询"信息管理系"中来自"海南"的学生姓名及其专业名称。</summary>
-      <div class="a">
-<pre><code>SELECT s.sname, m.mname
-FROM student s
-JOIN stuinfo i ON s.sno = i.sno
-JOIN major   m ON i.mno = m.mno
-JOIN dept    d ON m.dno = d.dno
-WHERE d.dname = '信息管理系' AND i.native_place = '海南';</code></pre>
-        <p class="sub">做题顺序：<b>先在纸上把表的关系画成一条链</b>（学生→学生信息→专业→系），再一条条 JOIN 串起来。不要试图一次想清楚。</p>
-      </div>
-    </details>
-
-    <details class="qa">
-      <summary>例 3-2（自连接）：查询与"张凡"同籍贯、且年龄比她大的学生。</summary>
-      <div class="a">
-<pre><code>SELECT b.sname, b.native_place, b.birth
-FROM stuinfo a
-JOIN stuinfo b ON a.native_place = b.native_place
-WHERE a.sname = '张凡'
-  AND b.birth &lt; a.birth          <span class="cm">-- 出生更早 = 年龄更大</span>
-  AND b.sno &lt;&gt; a.sno;            <span class="cm">-- 排除自己</span></code></pre>
-        <p class="sub">自连接两个必写：① 两个不同别名 ② 排除自己（<code>b.sno &lt;&gt; a.sno</code>）。漏了第②点会被扣分。</p>
-      </div>
-    </details>
-
-    <details class="qa">
-      <summary>例 3-3（左连接）：查询每个学生的选课情况（包括没选课的），显示学号、姓名、开课号、成绩，优先显示没选课的。</summary>
-      <div class="a">
-<pre><code>SELECT s.sno, s.sname, sc.tcNo, sc.score
-FROM student s
-LEFT JOIN sc ON s.sno = sc.sno
-ORDER BY sc.tcNo IS NULL DESC, s.sno;</code></pre>
-        <p class="sub">"优先显示没选课的"= 让 tcNo 为 NULL 的排前面。<code>sc.tcNo IS NULL</code> 在 MySQL 里返回 0/1，DESC 就把 1（NULL 行）排前面。</p>
-      </div>
-    </details>
-
-    <h2>4. 子查询：把一句话拆成两句 <span class="tag must">必考</span></h2>
-
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:150px">类型</th><th>长什么样</th><th>用在哪</th></tr></thead>
-      <tbody>
-        <tr><td>标量子查询</td><td>返回一个值</td><td>WHERE score &gt; (SELECT AVG(score) …)</td></tr>
-        <tr><td>IN 子查询</td><td>返回一列值</td><td>WHERE sno IN (SELECT …)</td></tr>
-        <tr><td>EXISTS 子查询</td><td>只判断有没有</td><td>WHERE EXISTS (SELECT 1 …)</td></tr>
-        <tr><td>ANY / ALL</td><td>与集合比较</td><td>&gt; ALL(…) 大于所有；&gt; ANY(…) 大于某一个</td></tr>
-        <tr><td>FROM 子查询（内嵌视图）</td><td>把查询结果当表</td><td>FROM (SELECT …) t</td></tr>
-        <tr><td>相关子查询</td><td>内层引用外层的列</td><td>逐行执行，性能差但表达力强</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <div class="box info">
-      <span class="t">💡 "至少/所有/没有" 三类题的固定套路</span>
-      <b>"至少选修了 2 门"</b> → <code>GROUP BY sno HAVING COUNT(*) &gt;= 2</code><br>
-      <b>"选修了全部课程"</b> → 双重 NOT EXISTS（"不存在一门课，这个学生没选"）：<br>
-      <code>WHERE NOT EXISTS (SELECT * FROM course c WHERE NOT EXISTS (SELECT * FROM sc WHERE sno=s.sno AND cno=c.cno))</code><br>
-      <b>"一门都没选"</b> → <code>NOT EXISTS</code> 或 <code>sno NOT IN (SELECT sno FROM sc)</code>
-    </div>
-
-    <details class="qa">
-      <summary>例 4-1（标量子查询）：查询成绩高于自己所有课程平均分的学生姓名、课程名、成绩。</summary>
-      <div class="a">
-<pre><code>SELECT s.sname, c.cname, sc.score
-FROM sc
-JOIN student s ON sc.sno = s.sno
-JOIN tc t      ON sc.tcNo = t.tcNo
-JOIN course c  ON t.cno = c.cNo
-WHERE sc.score &gt; (
-    SELECT AVG(sc2.score) FROM sc sc2 WHERE sc2.sno = sc.sno
+<span class="c">-- 建表</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> student (
+    sno   <span class="k">CHAR</span>(<span class="n">8</span>)     <span class="k">PRIMARY</span> <span class="k">KEY</span>,      <span class="c">-- 主键</span>
+    sname <span class="k">VARCHAR</span>(<span class="n">20</span>) <span class="k">NOT</span> <span class="k">NULL</span>,         <span class="c">-- 非空</span>
+    sage  <span class="k">INT</span>,                          <span class="c">-- 可空</span>
+    ssex  <span class="k">CHAR</span>(<span class="n">2</span>)     <span class="k">CHECK</span> (ssex <span class="k">IN</span> ('男','女'))
 );</code></pre>
-        <p class="sub">这是<b>相关子查询</b>：内层的 <code>sc.sno</code> 来自外层当前行，所以每行都重算一次平均分。题目说"不要使用内嵌视图"时就用这个写法。</p>
-      </div>
-    </details>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>以为 DBMS 是数据本身（它是<b>软件</b>）</li>
+<li>逻辑独立性和物理独立性记反</li>
+<li>三级模式里「模式」是全局逻辑结构，不是外模式</li>
+</ul></div>
+</section>
+<section class="ls" id="db-2">
+<div class="ls-h"><span class="ls-n">课时二</span><span class="ls-t">关系代数</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">五种基本运算必考，特别是除法和自然连接。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">五种基本运算</div><div class="pt-v"><b>并 ∪、差 −、笛卡尔积 ×、选择 σ、投影 π</b>。其余都由这五个导出。</div></div>
+<div class="pt"><div class="pt-k">选择 σ</div><div class="pt-v">按<b>行</b>筛选，相当于 WHERE。σ<sub>条件</sub>(R)。</div></div>
+<div class="pt"><div class="pt-k">投影 π</div><div class="pt-v">按<b>列</b>筛选，相当于 SELECT。π<sub>列名</sub>(R)，<b>会自动去重</b>。</div></div>
+<div class="pt"><div class="pt-k">自然连接 ⋈</div><div class="pt-v">按<b>同名属性</b>相等连接，且结果里<b>同名属性只保留一个</b>。</div></div>
+<div class="pt"><div class="pt-k">除法 ÷</div><div class="pt-v">「查询选修了<b>全部</b>课程的学生」用除法。R÷S：找 R 中那些与 S 的<b>所有</b>值都相关的元组。</div></div>
+<div class="pt"><div class="pt-k">优先级</div><div class="pt-v">σ 和 π 最高，× 和 ⋈ 次之，∪ 和 − 最低。加括号最保险。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">关系代数示例</div><pre class="jc"><code><span class="c">-- 学生表 student(sno, sname, sage, sdept)</span>
+<span class="c">-- 课程表 course(cno, cname)</span>
+<span class="c">-- 选课表 sc(sno, cno, grade)</span>
 
-    <details class="qa">
-      <summary>例 4-2（双重 NOT EXISTS，全称量词变换）：查询至少选修了学号 2411650206 这位同学所选全部课程的学生学号和姓名。</summary>
-      <div class="a">
-<pre><code><span class="cm">-- 思路：不存在一门 206 选过的课，该生没选</span>
-SELECT s.sno, s.sname
-FROM student s
-WHERE NOT EXISTS (
-    SELECT 1 FROM sc x
-    WHERE x.sno = '2411650206'
-      AND NOT EXISTS (
-          SELECT 1 FROM sc y
-          WHERE y.sno = s.sno AND y.tcNo = x.tcNo
-      )
-);</code></pre>
-        <p class="sub">另一种写法（教材爱考的"计数法"）：该生选的课里，属于 206 课集的数目 = 206 选的课总数。</p>
-<pre><code>SELECT s.sno, s.sname
-FROM student s
-JOIN sc y ON y.sno = s.sno
-WHERE y.tcNo IN (SELECT tcNo FROM sc WHERE sno = '2411650206')
-GROUP BY s.sno, s.sname
-HAVING COUNT(DISTINCT y.tcNo) = (SELECT COUNT(DISTINCT tcNo) FROM sc WHERE sno = '2411650206');</code></pre>
-      </div>
-    </details>
+<span class="c">-- ① 选择：年龄大于 20 的学生</span>
+σ sage&gt;<span class="n">20</span> (student)
 
-    <h2>5. 集合运算与窗口函数 <span class="tag core">实验二、三考了</span></h2>
+<span class="c">-- ② 投影：只要学号和姓名（自动去重）</span>
+π sno, sname (student)
 
-    <h3>5.1 并、交、差</h3>
-<pre><code><span class="cm">-- UNION 并集（去重）；UNION ALL 不去重</span>
-SELECT * FROM stuinfo WHERE native_place = '广东'
-UNION
-SELECT * FROM stuinfo WHERE native_place = '海南';
+<span class="c">-- ③ 自然连接：学生 + 他们的成绩</span>
+student ⋈ sc
 
-<span class="cm">-- INTERSECT 交集（MySQL 8.0.31+ 支持；低版本用 IN 或 JOIN 代替）</span>
-SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据库原理与应用')
-INTERSECT
-SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据结构');
+<span class="c">-- ④ 除：选修了【全部】课程的学生</span>
+π sno, cno (sc) ÷ π cno (course)
 
-<span class="cm">-- EXCEPT 差集</span>
-SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据库原理与应用')
-EXCEPT
-SELECT sno FROM sc WHERE tcNo IN (SELECT tcNo FROM course WHERE cname='数据结构');</code></pre>
-    <div class="box warn">
-      <span class="t">⚠️ MySQL 版本坑</span>
-      如果你的 MySQL 低于 8.0.31，<code>INTERSECT</code>/<code>EXCEPT</code> 会报语法错误。考试要求"用交集"时，可以写 <code>INNER JOIN</code> 或 <code>IN</code> + <code>AND</code> 实现，并在旁边注明"等价于 INTERSECT"。
-    </div>
+<span class="c">-- ⑤ 查询选修了「数据库」的学生姓名</span>
+π sname ( student ⋈ ( π sno ( σ cname='数据库'(course) ⋈ sc ) ) )</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>投影忘了<b>自动去重</b>（关系代数结果永远是集合）</li>
+<li>自然连接写成笛卡尔积（重复属性没消）</li>
+<li>「全部/所有」不用除法，硬写子查询绕晕自己</li>
+</ul></div>
+</section>
+<section class="ls" id="db-3">
+<div class="ls-h"><span class="ls-n">课时三</span><span class="ls-t">SQL 查询基础</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">SQL 必考 SELECT，背熟语法顺序和执行顺序的区别。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">语法顺序</div><div class="pt-v">SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT。</div></div>
+<div class="pt"><div class="pt-k">执行顺序</div><div class="pt-v">FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT。<b>和书写顺序不同</b>。</div></div>
+<div class="pt"><div class="pt-k">WHERE vs HAVING</div><div class="pt-v"><b>WHERE</b> 在分组前过滤行，不能用聚合函数；<b>HAVING</b> 在分组后过滤组，可以用聚合。</div></div>
+<div class="pt"><div class="pt-k">聚合函数</div><div class="pt-v">COUNT、SUM、AVG、MAX、MIN。<b>COUNT(*)</b> 算所有行，<b>COUNT(列)</b> 不算 NULL。</div></div>
+<div class="pt"><div class="pt-k">LIKE</div><div class="pt-v">`%` 匹配任意多个字符，`_` 匹配一个字符。</div></div>
+<div class="pt"><div class="pt-k">NULL</div><div class="pt-v">NULL 不参与任何比较，判断要用 <b>IS NULL</b> / <b>IS NOT NULL</b>。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">基础查询</div><pre class="jc"><code><span class="c">-- ① 查全部</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student;
 
-    <h3>5.2 窗口函数（实验二 18/19 题必须用）</h3>
-    <p>窗口函数 = "<b>不合并行</b>的分组计算"。和 GROUP BY 的区别：GROUP BY 把多行压成一行，窗口函数<b>每行都保留</b>，只是多算一列。</p>
-    <div class="fml sm">函数() OVER (PARTITION BY 分组列 ORDER BY 排序列)</div>
+<span class="c">-- ② 条件 + 排序</span>
+<span class="k">SELECT</span> sno, sname, sage
+<span class="k">FROM</span>   student
+<span class="k">WHERE</span>  sage &gt; <span class="n">20</span>
+<span class="k">ORDER</span> <span class="k">BY</span> sage <span class="k">DESC</span>, sno <span class="k">ASC</span>;      <span class="c">-- 降序后升序</span>
 
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:150px">函数</th><th>作用</th></tr></thead>
-      <tbody>
-        <tr><td>ROW_NUMBER()</td><td>组内序号 1,2,3（不留空）</td></tr>
-        <tr><td>RANK() / DENSE_RANK()</td><td>并列名次（RANK 跳号，DENSE_RANK 不跳）</td></tr>
-        <tr><td>SUM() OVER</td><td>累计求和（累加交易量）</td></tr>
-        <tr><td>AVG() OVER (ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)</td><td>滑动平均（5 日均线）</td></tr>
-        <tr><td>LAG / LEAD</td><td>取上一行 / 下一行的值（算环比）</td></tr>
-      </tbody>
-    </table>
-    </div>
+<span class="c">-- ③ 模糊查询</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student <span class="k">WHERE</span> sname <span class="k">LIKE</span> '张%';   <span class="c">-- 姓张</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student <span class="k">WHERE</span> sname <span class="k">LIKE</span> '_明';   <span class="c">-- 第二个字是明</span>
 
-    <details class="qa">
-      <summary>例 5-1（实验二第 18 题）：所有股票 5 月份的 5 日收盘均价（滑动窗口）。</summary>
-      <div class="a">
-<pre><code>SELECT stock_code, trade_date, close_price,
-       ROUND(AVG(close_price) OVER (
-           PARTITION BY stock_code
-           ORDER BY trade_date
-           ROWS BETWEEN 4 PRECEDING AND CURRENT ROW
-       ), 2) AS ma5
-FROM stock
-WHERE trade_date &gt;= '2026-05-01' AND trade_date &lt; '2026-06-01'
-ORDER BY stock_code, trade_date;</code></pre>
-        <p class="sub"><code>ROWS BETWEEN 4 PRECEDING AND CURRENT ROW</code> = 当前行 + 前 4 行 = 5 日窗口。这是"5 日均线"的标准写法，背下来。</p>
-      </div>
-    </details>
+<span class="c">-- ④ 分组 + 聚合</span>
+<span class="k">SELECT</span> sdept, <span class="k">COUNT</span>(*) <span class="k">AS</span> 人数, <span class="k">AVG</span>(sage) <span class="k">AS</span> 平均年龄
+<span class="k">FROM</span>   student
+<span class="k">GROUP</span> <span class="k">BY</span> sdept
+<span class="k">HAVING</span> <span class="k">COUNT</span>(*) &gt;= <span class="n">5</span>;             <span class="c">-- 只要5人以上的系</span>
 
-    <details class="qa">
-      <summary>例 5-2（实验二第 19 题）：5 月份南方航空的累加交易量。</summary>
-      <div class="a">
-<pre><code>SELECT trade_date, volume,
-       SUM(volume) OVER (ORDER BY trade_date
-                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum_volume
-FROM stock
-WHERE stock_name = '南方航空'
-  AND trade_date &gt;= '2026-05-01' AND trade_date &lt; '2026-06-01'
-ORDER BY trade_date;</code></pre>
-        <p class="sub"><code>UNBOUNDED PRECEDING</code> = 从第一行开始，所以是"累计到当前行"。省略 ROWS 子句时默认就是 RANGE UNBOUNDED PRECEDING，也可以简写。</p>
-      </div>
-    </details>
+<span class="c">-- ⑤ NULL 判断</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student <span class="k">WHERE</span> sage <span class="k">IS</span> <span class="k">NULL</span>;</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>`WHERE COUNT(*) > 5` —— 聚合函数不能放 WHERE，要用 <b>HAVING</b></li>
+<li>`WHERE sage = NULL` —— 应该用 <b>IS NULL</b></li>
+<li>ORDER BY 写了 DESC 又写 ASC 搞混</li>
+</ul></div>
+</section>
+<section class="ls" id="db-4">
+<div class="ls-h"><span class="ls-n">课时四</span><span class="ls-t">多表连接查询</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">80% 的查询题都要连表。内连接、外连接的区别必考。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">内连接 INNER JOIN</div><div class="pt-v">只返回<b>两表都匹配上</b>的行。等价于 WHERE A.key = B.key。</div></div>
+<div class="pt"><div class="pt-k">左外连接 LEFT JOIN</div><div class="pt-v">左表<b>全保留</b>，右表没匹配上的填 NULL。</div></div>
+<div class="pt"><div class="pt-k">右外连接 RIGHT JOIN</div><div class="pt-v">右表全保留，左表没匹配填 NULL。</div></div>
+<div class="pt"><div class="pt-k">全外连接 FULL JOIN</div><div class="pt-v">两边都保留。MySQL 不直接支持，用 UNION 模拟。</div></div>
+<div class="pt"><div class="pt-k">三表连接</div><div class="pt-v">从主表出发，一个个 `JOIN ON` 挂上去。顺序按主键→外键。</div></div>
+<div class="pt"><div class="pt-k">自连接</div><div class="pt-v">同一张表取两个别名当两张表用。如「找比某人工资高的同事」。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">各类连接</div><pre class="jc"><code><span class="c">-- ① 内连接：只保留匹配上的</span>
+<span class="k">SELECT</span> s.sno, s.sname, sc.grade
+<span class="k">FROM</span>   student s
+<span class="k">JOIN</span>   sc <span class="k">ON</span> s.sno = sc.sno;
 
-    <h3>5.3 排名取第 N 名（思考题常考）</h3>
-<pre><code><span class="cm">-- 金融学成绩排名第 5 到第 10 名（用窗口函数，最标准）</span>
-SELECT * FROM (
-    SELECT s.sname, sc.score,
-           RANK() OVER (ORDER BY sc.score DESC) AS rk
-    FROM sc JOIN student s ON sc.sno = s.sno
-    JOIN tc ON sc.tcNo = tc.tcNo
-    JOIN course c ON tc.cno = c.cNo
-    WHERE c.cname = '金融学'
-) t
-WHERE rk BETWEEN 5 AND 10;
+<span class="c">-- ② 左外连接：左表全保留</span>
+<span class="k">SELECT</span> s.sno, s.sname, sc.grade
+<span class="k">FROM</span>   student s
+<span class="k">LEFT</span> <span class="k">JOIN</span> sc <span class="k">ON</span> s.sno = sc.sno;   <span class="c">-- 没选课的成绩为 NULL</span>
 
-<span class="cm">-- 不用窗口函数的经典写法：LIMIT 偏移</span>
-SELECT s.sname, sc.score
-FROM sc JOIN student s ON sc.sno = s.sno
-JOIN tc ON sc.tcNo = tc.tcNo JOIN course c ON tc.cno = c.cNo
-WHERE c.cname = '金融学'
-ORDER BY sc.score DESC
-LIMIT 5, 5;      <span class="cm">-- 跳过 5 条，取 5 条 → 第 6~10 名</span></code></pre>
-    <p class="sub">注意 <code>LIMIT 5,5</code> 与 <code>LIMIT 5 OFFSET 5</code> 等价，都是"跳过 5 行取 5 行"。要取第 5~10 名（共 6 人）就是 <code>LIMIT 4,6</code>——考题里"第 5 到第 10"通常是含两端，自己按题意调整。</p>
+<span class="c">-- ③ 三表连接</span>
+<span class="k">SELECT</span> s.sname, c.cname, sc.grade
+<span class="k">FROM</span>   student s
+<span class="k">JOIN</span>   sc <span class="k">ON</span> s.sno = sc.sno
+<span class="k">JOIN</span>   course c <span class="k">ON</span> sc.cno = c.cno
+<span class="k">WHERE</span>  sc.grade &gt;= <span class="n">90</span>;
 
-    <h2>6. 建表、约束、增删改 <span class="tag must">实验一就是这章</span></h2>
+<span class="c">-- ④ 自连接：比张三年龄大的学生</span>
+<span class="k">SELECT</span> a.sname
+<span class="k">FROM</span>   student a
+<span class="k">JOIN</span>   student b <span class="k">ON</span> a.sage &gt; b.sage
+<span class="k">WHERE</span>  b.sname = '张三';</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>外连接写 `JOIN` 忘了 `LEFT`（那是内连接，没选课的学生就不见了）</li>
+<li>三表连接漏了 `ON` 条件 → <b>笛卡尔积爆炸</b></li>
+<li>表别名忘了写，`sno` 达不明确报错</li>
+</ul></div>
+</section>
+<section class="ls" id="db-5">
+<div class="ls-h"><span class="ls-n">课时五</span><span class="ls-t">子查询与集合运算</span><span class="ls-s">★★★★☆</span></div>
+<p class="ls-on">子查询是「一句话拆两句话」。IN、EXISTS、ANY、ALL 四个关键字。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">标量子查询</div><div class="pt-v">子查询返回<b>一个值</b>，可直接用 `=` 比较。</div></div>
+<div class="pt"><div class="pt-k">IN 子查询</div><div class="pt-v">子查询返回<b>一列多行</b>，用 `IN`、`NOT IN`。</div></div>
+<div class="pt"><div class="pt-k">EXISTS</div><div class="pt-v">只判断子查询<b>有没有结果</b>，返回真/假。通常比 IN 快。</div></div>
+<div class="pt"><div class="pt-k">ANY / ALL</div><div class="pt-v">`> ANY` 大于任意一个（即大于最小值）；`> ALL` 大于所有（即大于最大值）。</div></div>
+<div class="pt"><div class="pt-k">UNION</div><div class="pt-v">并集，<b>自动去重</b>。UNION ALL <b>不去重</b>，速度快。</div></div>
+<div class="pt"><div class="pt-k">相关子查询</div><div class="pt-v">子查询里引用了外层的列，<b>逐行执行</b>，慢但灵活。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">子查询</div><pre class="jc"><code><span class="c">-- ① 标量子查询：比平均年龄大的学生</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student
+<span class="k">WHERE</span>  sage &gt; (<span class="k">SELECT</span> <span class="k">AVG</span>(sage) <span class="k">FROM</span> student);
 
-    <h3>6.1 建表语法骨架</h3>
-<pre><code>CREATE TABLE course (
-    cNo     CHAR(6)      PRIMARY KEY,
-    cName   VARCHAR(30)  NOT NULL,
-    chour   SMALLINT     CHECK (chour &gt;= 32)
+<span class="c">-- ② IN 子查询：选修了「数据库」的学生</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student
+<span class="k">WHERE</span>  sno <span class="k">IN</span> (
+    <span class="k">SELECT</span> sno <span class="k">FROM</span> sc
+    <span class="k">WHERE</span>  cno <span class="k">IN</span> (<span class="k">SELECT</span> cno <span class="k">FROM</span> course <span class="k">WHERE</span> cname = '数据库')
 );
 
-CREATE TABLE tc (
-    tcNo   CHAR(10) PRIMARY KEY,
-    tno    CHAR(6),
-    cno    CHAR(6)   NOT NULL,
-    tchour SMALLINT,
-    credit TINYINT,
-    term   CHAR(11),
-    CONSTRAINT fk_tc_course  FOREIGN KEY (cno) REFERENCES course(cNo),
-    CONSTRAINT fk_tc_teacher FOREIGN KEY (tno) REFERENCES teacher(tno)
-);</code></pre>
-
-    <h3>6.2 修改表（ALTER TABLE 四件套）</h3>
-<pre><code><span class="cm">-- 加列</span>
-ALTER TABLE sc ADD COLUMN nscore FLOAT(4,1) CHECK (nscore &gt;= 0 AND nscore &lt;= 100);
-ALTER TABLE sc ADD COLUMN escore FLOAT(4,1) CHECK (escore &gt;= 0 AND escore &lt;= 100);
-
-<span class="cm">-- 加约束（实验一第 4 题：score = nscore*0.4 + escore*0.6）</span>
-ALTER TABLE sc ADD CONSTRAINT ck_sc_score
-    CHECK (score = nscore * 0.4 + escore * 0.6);
-
-<span class="cm">-- 加外键</span>
-ALTER TABLE tc ADD CONSTRAINT fk_tc_cno FOREIGN KEY (cno) REFERENCES course(cNo);
-ALTER TABLE tc ADD CONSTRAINT fk_tc_tno FOREIGN KEY (tno) REFERENCES teacher(tno);
-
-<span class="cm">-- 删列 / 删约束 / 改类型</span>
-ALTER TABLE sc DROP COLUMN nscore;
-ALTER TABLE sc DROP CONSTRAINT ck_sc_score;
-ALTER TABLE sc MODIFY COLUMN score DECIMAL(5,1);</code></pre>
-
-    <div class="box warn">
-      <span class="t">⚠️ 加 CHECK 约束前先让数据合法</span>
-      MySQL 8 的 CHECK 会真正校验。如果表里已有不满足 <code>score = nscore*0.4+escore*0.6</code> 的行，加约束会失败。先把 nscore/escore 补上并让 score 跟上，或者先 <code>UPDATE</code> 再 <code>ALTER</code>。
-    </div>
-
-    <h3>6.3 数据编辑（实验一第（二）部分就是把业务翻成 SQL）</h3>
-<pre><code><span class="cm">-- 改职称</span>
-UPDATE teacher SET title = '副教授' WHERE tname = '陈潇潇';
-
-<span class="cm">-- 插新课程</span>
-INSERT INTO course (cNo, cName, chour) VALUES ('C251901', '金融数据挖掘', 32);
-
-<span class="cm">-- 插开课记录</span>
-INSERT INTO tc (tcNo, tno, cno, tchour, credit, term)
-VALUES ('TC25190001', (SELECT tno FROM teacher WHERE tname='陈潇潇'),
-        'C251901', 32, 2, '2026-2027-1');
-
-<span class="cm">-- 给整班学生选课（INSERT ... SELECT，一次搞定）</span>
-INSERT INTO sc (sno, tcNo, nscore, escore, score)
-SELECT s.sno, 'TC25190001', NULL, NULL, NULL
-FROM student s
-WHERE LEFT(s.sno, 8) = '25194101';
-
-<span class="cm">-- 换老师：先加新教师，再改开课表</span>
-INSERT INTO teacher (tno, tname, title, sex) VALUES ('110029', '李波', '讲师', '男');
-UPDATE tc SET tno = '110029' WHERE tcNo = 'TC25190001';
-
-<span class="cm">-- 陈潇潇本学期全部课程交给李波</span>
-UPDATE tc SET tno = '110029'
-WHERE tno = (SELECT tno FROM teacher WHERE tname = '陈潇潇')
-  AND term = '2026-2027-1';</code></pre>
-    <p class="sub">⚠️ MySQL 不允许在 UPDATE 的子查询里直接引用被更新的同一张表（会报 1093 错误）。上面最后一条如果报错，改成先用变量存 tno：<code>SET @t = (SELECT tno FROM teacher WHERE tname='陈潇潇'); UPDATE tc SET tno='110029' WHERE tno=@t AND term='2026-2027-1';</code></p>
-
-    <h2>7. 范式与候选码 <span class="tag must">综合题必考</span></h2>
-
-    <h3>7.1 四个范式，用人话讲</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:90px">范式</th><th>要求</th><th>违反的例子</th></tr></thead>
-      <tbody>
-        <tr><td>1NF</td><td>每个字段都是<b>不可再分的原子值</b>（不能一个格子里塞多个值）</td><td>电话 = "123,456"</td></tr>
-        <tr><td>2NF</td><td>1NF + <b>非主属性完全依赖候选码</b>（不能只依赖复合码的一部分）</td><td>选课表(学号,课号,课程名)，课程名只依赖课号 → 部分依赖</td></tr>
-        <tr><td>3NF</td><td>2NF + <b>非主属性不传递依赖</b>候选码</td><td>学生(学号,系名,系主任)，系主任依赖系名，系名依赖学号 → 传递</td></tr>
-        <tr><td>BCNF</td><td>所有函数依赖的<b>左边都包含候选码</b></td><td>仓库(仓库,物品,管理员)，管理员→仓库，左边不含候选码</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="box tip">
-      <span class="t">✅ 判断三连问</span>
-      ① 有非原子值？ → 不是 1NF。<br>
-      ② 候选码是复合的，且存在只依赖其中一部分的属性？ → 不是 2NF。<br>
-      ③ 存在"A→B，B→C"且 B 不是候选码？ → 不是 3NF。<br>
-      ④ 有"A→B"但 A 不含候选码？ → 不是 BCNF。<br>
-      <b>另外记：3NF 一定 2NF，2NF 一定 1NF；BCNF 一定 3NF。</b>
-    </div>
-
-    <h3>7.2 求候选码的三步法</h3>
-    <ol>
-      <li>把属性分四类：只出现在左边（L 类）、只出现在右边（R 类）、两边都出现（LR 类）、都不出现（N 类）。</li>
-      <li><b>L 类和 N 类属性一定在候选码里</b>。</li>
-      <li>求这些属性的闭包：如果闭包 = 全部属性 U，就是候选码；否则从 LR 类里逐个加入再试。</li>
-    </ol>
-    <details class="qa">
-      <summary>例 7-1：R(A,B,C,D)，F = {A→B, B→C, A→D}。求候选码并判断范式。</summary>
-      <div class="a">
-        <p>L 类：A（只出现在左边）。R 类：C, D。LR 类：B。</p>
-        <p>A 的闭包：A⁺ = {A} ∪ {B} ∪ {C} ∪ {D} = ABCD = U。所以 <b>候选码是 A</b>。</p>
-        <p>主属性 A，非主属性 B、C、D。存在 A→B→C（B 不是候选码）→ <b>有传递依赖，只满足 2NF</b>。</p>
-        <p>分解到 3NF：R1(A,B,D)、R2(B,C)。</p>
-      </div>
-    </details>
-
-    <h3>7.3 函数依赖闭包与最小函数依赖集 <span class="tag must">新增</span></h3>
-
-    <p class="sub">讲义课时八的核心内容，求候选码、判范式、做分解题都靠它。7.2 已经给了三步法，这里补上<b>闭包的标准求法</b>和<b>最小函数依赖集</b>——综合题常连着考。</p>
-
-    <h3>7.3.1 属性闭包 X⁺ 怎么算（机械算法，不会错）</h3>
-
-    <div class="box">
-      <span class="t">📐 算法：求属性集 X 的闭包 X⁺</span>
-      ① 结果集 <b>result = X</b>（先把 X 自己放进去）<br>
-      ② 扫描 F 中每一条函数依赖 <code>A → B</code>：<b>若 A ⊆ result，则把 B 加进 result</b><br>
-      ③ 重复 ②，<b>直到 result 不再变化</b><br>
-      ④ 这时 result 就是 X⁺
-    </div>
-
-    <details class="qa">
-      <summary>例 7-3：R(A,B,C,D,E)，F = {A→B, B→C, C→D, D→E}。求 A⁺、B⁺、(A,B)⁺。</summary>
-      <div class="a">
-        <p><b>A⁺</b>：result={A} → A→B 得 B → B→C 得 C → C→D 得 D → D→E 得 E → 停止</p>
-        <p><b>A⁺ = {A,B,C,D,E} = U</b>，所以 <b>A 是候选码</b>。</p>
-        <p><b>B⁺ = {B,C,D,E}</b>，不含 A，所以 B 不是候选码。</p>
-        <p><b>(A,B)⁺ = {A,B,C,D,E} = U</b>，但 A 单独就能决定全部，所以 (A,B) 是<b>超键但不是候选码</b>（候选码要求最小）。</p>
-      </div>
-    </details>
-
-    <div class="box tip">
-      <span class="t">✅ 判定候选码的两个条件（缺一不可）</span>
-      ① <b>X⁺ = U</b>（能决定所有属性）<br>
-      ② <b>X 的任何一个真子集都不能决定 U</b>（最小性）<br>
-      <span class="sub">只满足 ① 是<b>超键</b>，同时满足 ①② 才是<b>候选码</b>。主键是从候选码里挑一个。</span>
-    </div>
-
-    <h3>7.3.2 最小函数依赖集（最小覆盖）三步法</h3>
-
-    <div class="box">
-      <span class="t">📐 三步，按顺序做</span>
-      <b>第一步：右部单属性化</b><br>
-      把 <code>A → BC</code> 拆成 <code>A→B, A→C</code><br><br>
-      <b>第二步：去掉多余的函数依赖</b><br>
-      对每条 <code>X→A</code>，把它从 F 里临时拿掉，算 <b>X⁺</b>：<br>
-      · 若 X⁺ 里<b>仍有 A</b> → 这条是<b>多余的，删掉</b><br>
-      · 若 X⁺ 里<b>没有 A</b> → 这条<b>必需，保留</b><br><br>
-      <b>第三步：去掉左部多余的属性</b><br>
-      对每条 <code>XY→A</code>，看 Y 是否多余：算 <b>X⁺</b>，若 X⁺ 里有 A，则 Y 可删，改成 <code>X→A</code>。
-    </div>
-
-    <details class="qa">
-      <summary>例 7-4：F = {A→B, B→C, A→C, AB→C}，求最小函数依赖集。</summary>
-      <div class="a">
-        <p><b>第一步</b>：右部都已是单属性，不用拆。</p>
-        <p><b>第二步</b>：逐条试删。</p>
-        <p>· 试删 <b>A→C</b>：剩下 {A→B, B→C, AB→C}。算 A⁺ = {A,B} → B→C 得 C → A⁺={A,B,C}，<b>含 C</b>，所以 A→C 是<b>多余的，删掉</b>。</p>
-        <p>· 试删 <b>AB→C</b>：现在 F={A→B, B→C}。A⁺={A,B,C} 含 C；但要注意 AB→C 的左部是 AB，一个属性就能推出 C，说明左部有冗余。</p>
-        <p>· 试删 <b>B→C</b>：F={A→B}，B⁺={B} 不含 C → <b>必需，保留</b>。</p>
-        <p><b>第三步</b>：看 AB→C，试去掉 B：A⁺={A,B,C} 含 C → <b>B 多余</b>，AB→C 变成 A→C，但 A→C 第一步已删（因为它是推导出来的）……</p>
-        <p><b>最终最小依赖集 = {A→B, B→C}</b>（或等价的 {A→B, A→C}）</p>
-        <p class="sub">⚠️ <b>最小函数依赖集不唯一</b>，不同的删除顺序可能得到不同但等价的结果。考试只要写出一个正确的即可。</p>
-      </div>
-    </details>
-
-    <div class="box warn">
-      <span class="t">⚠️ 三个高频坑</span>
-      ① <b>最小依赖集不唯一</b>，但<b>属性闭包是唯一的</b>。<br>
-      ② 第二步删依赖时，<b>每删一条都要在"已删后的集合"基础上继续算</b>，不能回到原始 F。<br>
-      ③ 求候选码要先分 L/R/LR/N 四类，<b>L 类和 N 类必在候选码里</b>——这一步能省掉大量试算。
-    </div>
-
-    <h3>7.3.3 无损连接与保持函数依赖（了解，可能 1 道简答）</h3>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>概念</th><th>含义</th><th>判定</th></tr></thead>
-        <tbody>
-          <tr><td><b>无损连接</b></td><td>分解后自然连接回去，不多行也不少行（信息不丢）</td><td>两个子关系时：<b>R1∩R2 → (R1−R2)</b> 或 <b>R1∩R2 → (R2−R1)</b> 成立即无损</td></tr>
-          <tr><td><b>保持函数依赖</b></td><td>原来的每条函数依赖都能在某个子关系里被检查出来</td><td>把各子关系的依赖并起来，看是否等价于原 F</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="sub">口诀：<b>3NF 分解能做到「既无损又保持依赖」；BCNF 分解一定无损，但可能不保持依赖。</b></p>
-
-    <h2>8. ER 图 → 关系模式（综合题）</h2>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:180px">联系类型</th><th>转换规则</th></tr></thead>
-      <tbody>
-        <tr><td>1:1</td><td>可以合并到任一端，把另一端的码作为外键</td></tr>
-        <tr><td>1:n</td><td><b>在 n 端加外键</b>指向 1 端（不需要新表）</td></tr>
-        <tr><td>m:n</td><td><b>必须新建一张联系表</b>，主码 = 两端主码的组合，联系的属性放进去</td></tr>
-        <tr><td>三元联系</td><td>新建表，主码 = 三个实体主码的组合</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="sub">画 ER 图：矩形=实体，椭圆=属性，菱形=联系，主键属性加下划线。1:n 在菱形旁边标 1 和 n。<b>转换时别丢联系的属性</b>（比如"选修"上的成绩），这是最常见的扣分点。</p>
-
-    <h2>9. 事务、并发、索引（简答题四段话）</h2>
-
-    <h3>9.1 事务 ACID</h3>
-    <div class="grid g2">
-      <div class="card">
-        <h4 style="margin-top:0">四个特性</h4>
-        <ul style="margin:0" class="sub">
-          <li><b>原子性 A</b>：要么全做，要么全不做（undo 日志保证）</li>
-          <li><b>一致性 C</b>：从一个一致状态到另一个一致状态</li>
-          <li><b>隔离性 I</b>：并发事务互不干扰（锁 / MVCC 保证）</li>
-          <li><b>持久性 D</b>：提交后永久生效（redo 日志保证）</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h4 style="margin-top:0">并发三大问题</h4>
-        <ul style="margin:0" class="sub">
-          <li><b>丢失修改</b>：两个事务读同一数据，后写的覆盖前写的</li>
-          <li><b>不可重复读</b>：同一事务内两次读同一行结果不同</li>
-          <li><b>读"脏"数据</b>：读到了别人未提交的数据</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3>9.2 四个隔离级别（必背表格）</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th>隔离级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th></tr></thead>
-      <tbody>
-        <tr><td>READ UNCOMMITTED（读未提交）</td><td>会</td><td>会</td><td>会</td></tr>
-        <tr><td>READ COMMITTED（读已提交）</td><td>不会</td><td>会</td><td>会</td></tr>
-        <tr><td>REPEATABLE READ（可重复读）<b>MySQL 默认</b></td><td>不会</td><td>不会</td><td>会（MySQL 用间隙锁基本避免）</td></tr>
-        <tr><td>SERIALIZABLE（串行化）</td><td>不会</td><td>不会</td><td>不会</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h3>9.3 索引（简答必考"为什么快/为什么不建太多"）</h3>
-    <p><b>原理</b>：InnoDB 用 B+ 树，非叶结点只存键做索引，叶结点存数据并用链表相连，所以范围查询快、树高度低（千万级数据 3 层）。</p>
-    <p><b>优点</b>：加快 WHERE、JOIN、ORDER BY；<b>代价</b>：占空间、降低 INSERT/UPDATE 速度、维护成本。</p>
-    <p><b>失效场景</b>（考"为什么我建的索引用不上"）：在索引列上做运算或函数、隐式类型转换（字符串列传数字）、<code>LIKE '%x'</code> 前置通配、OR 中有列没索引、联合索引不满足最左前缀。</p>
-
-    <h3>9.4 视图</h3>
-    <p>视图是<b>虚表</b>，只存定义不存数据。作用：简化复杂查询、控制列级权限、提供逻辑独立性。<b>可更新视图</b>的限制：不能含聚合函数、DISTINCT、GROUP BY、UNION 等。</p>
-
-    <h3>9.5 数据库安全性：授权与回收（讲义课时六） <span class="tag must">新增</span></h3>
-
-    <p class="sub">讲义课时六的内容，旧页面没有。这部分<b>必出一道 SQL 题或简答</b>（GRANT / REVOKE 语法背下来就是白送分）。</p>
-
-    <h3>9.5.1 自主存取控制 DAC（最常考）</h3>
-
-    <div class="box">
-      <span class="t">📐 授权：GRANT</span>
-<pre><code>-- 基本语法
-GRANT 权限列表 ON 对象类型 对象名 TO 用户 [WITH GRANT OPTION];
-
--- 例：把 student 表的查询和插入权限给用户 U1
-GRANT SELECT, INSERT ON TABLE student TO U1;
-
--- 例：把全部权限给 U2
-GRANT ALL PRIVILEGES ON TABLE student TO U2;
-
--- 例：允许 U3 把权限再转授给别人（级联授权）
-GRANT SELECT ON TABLE student TO U3 WITH GRANT OPTION;
-
--- 例：列级权限（只给 sname 这一列的查询权）
-GRANT SELECT(sname) ON TABLE student TO U4;
-
--- 例：给角色授权，再把角色给用户
-CREATE ROLE R1;
-GRANT SELECT, UPDATE ON TABLE student TO R1;
-GRANT R1 TO U5;</code></pre>
-    </div>
-
-    <div class="box">
-      <span class="t">📐 回收：REVOKE</span>
-<pre><code>-- 基本语法
-REVOKE 权限列表 ON 对象类型 对象名 FROM 用户 [CASCADE | RESTRICT];
-
--- 例：收回 U1 的插入权限
-REVOKE INSERT ON TABLE student FROM U1;
-
--- 例：级联回收（U3 授出去的权限也一并收回）
-REVOKE SELECT ON TABLE student FROM U3 CASCADE;
-
--- 例：只收回转授权，不收回本人权限（PostgreSQL 支持，MySQL 用 REVOKE GRANT OPTION）
-REVOKE GRANT OPTION FOR SELECT ON TABLE student FROM U3;</code></pre>
-    </div>
-
-    <div class="box warn">
-      <span class="t">⚠️ CASCADE vs RESTRICT（必考选择）</span>
-      <b>CASCADE（级联回收）</b>：把该用户转授出去的权限<b>一起收回</b>。<br>
-      <b>RESTRICT（受限回收）</b>：如果该用户已经把权限转授给别人，则<b>拒绝这次回收</b>（报错）。<br>
-      <span class="sub">默认行为多数 DBMS 是 RESTRICT。题目会明说。</span>
-    </div>
-
-    <h3>9.5.2 视图机制（安全性的一种手段）</h3>
-    <p>给用户授予<b>视图</b>而不是基表的权限，用户只能看到视图里那几列/几行，实现<b>行级、列级的安全控制</b>。</p>
-<pre><code>-- 只暴露"计算机系学生的姓名和年龄"，不给看学号、成绩
-CREATE VIEW cs_student AS
-SELECT sname, sage FROM student WHERE sdept = '计算机系';
-
--- 只把这个视图的查询权给 U6
-GRANT SELECT ON cs_student TO U6;</code></pre>
-
-    <h3>9.5.3 三种安全性控制手段对比</h3>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>手段</th><th>控制粒度</th><th>说明</th></tr></thead>
-        <tbody>
-          <tr><td><b>自主存取控制 DAC</b></td><td>表级 / 列级</td><td>GRANT / REVOKE，<b>最常考</b></td></tr>
-          <tr><td><b>强制存取控制 MAC</b></td><td>元组级</td><td>给数据打<b>密级标签</b>（绝密/机密/秘密/公开），按主体许可证比较，<b>不能由用户自主转授</b></td></tr>
-          <tr><td><b>视图机制</b></td><td>行 / 列</td><td>隐藏敏感列，配合 GRANT 使用</td></tr>
-          <tr><td>审计日志</td><td>事后追查</td><td>记录所有操作，事后发现非法访问</td></tr>
-          <tr><td>数据加密</td><td>存储/传输</td><td>防止物理窃取</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="box tip">
-      <span class="t">✅ 一句话区分 DAC 和 MAC</span>
-      <b>DAC</b>：<b>数据的拥有者</b>决定谁能访问，可以转授。<br>
-      <b>MAC</b>：<b>系统</b>按密级强制决定，用户不能转授，密级低的不能读密级高的（"下读上写"规则）。
-    </div>
-
-    <h3>9.6 数据库完整性（讲义课时七） <span class="tag must">新增</span></h3>
-
-    <p class="sub">讲义课时七，含<b>触发器</b>——旧页面完全没有，而触发器是必考 SQL 题。</p>
-
-    <h3>9.6.1 三类完整性（必背）</h3>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>类型</th><th>约束对象</th><th>实现方式</th><th>违约处理</th></tr></thead>
-        <tbody>
-          <tr><td><b>实体完整性</b></td><td>主码</td><td><code>PRIMARY KEY</code></td><td><b>拒绝</b>（插入/修改时报错）</td></tr>
-          <tr><td><b>参照完整性</b></td><td>外码</td><td><code>FOREIGN KEY … REFERENCES</code></td><td><b>拒绝 / 级联 / 设为空</b>（三选一）</td></tr>
-          <tr><td><b>用户定义完整性</b></td><td>具体业务规则</td><td><code>NOT NULL</code>、<code>UNIQUE</code>、<code>CHECK</code>、<code>DEFAULT</code></td><td><b>拒绝</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-<pre><code>CREATE TABLE sc (
-    sno   CHAR(8),
-    cno   CHAR(4),
-    grade DECIMAL(5,1),
-
-    -- ① 实体完整性：复合主码，非空且唯一
-    PRIMARY KEY (sno, cno),
-
-    -- ② 参照完整性：外码 + 三种违约处理
-    FOREIGN KEY (sno) REFERENCES student(sno)
-        ON DELETE CASCADE        -- 级联删除：学生删了，选课记录跟着删
-        ON UPDATE CASCADE,       -- 级联更新
-    FOREIGN KEY (cno) REFERENCES course(cno)
-        ON DELETE SET NULL       -- 设为空：课程删了，选课记录的 cno 置 NULL
-        ON UPDATE RESTRICT,      -- 拒绝：有引用就不许改
-
-    -- ③ 用户定义完整性
-    CHECK (grade BETWEEN 0 AND 100)
-);</code></pre>
-
-    <div class="box warn">
-      <span class="t">⚠️ 参照完整性的三种违约处理（必考填空）</span>
-      <b>拒绝（RESTRICT / NO ACTION）</b>：有外码引用就不许删/改 → <b>默认</b><br>
-      <b>级联（CASCADE）</b>：主表删/改，子表跟着删/改<br>
-      <b>设为空（SET NULL）</b>：主表删/改，子表外码置 NULL（前提：该列允许 NULL）
-    </div>
-
-    <h3>9.6.2 触发器（CREATE TRIGGER）</h3>
-
-    <div class="box">
-      <span class="t">📐 语法骨架</span>
-<pre><code>CREATE TRIGGER 触发器名
-{BEFORE | AFTER} {INSERT | UPDATE | DELETE}
-ON 表名
-FOR EACH ROW
-BEGIN
-    -- 触发逻辑
-    -- NEW.列名  ：插入/更新后的新值（INSERT、UPDATE 可用）
-    -- OLD.列名  ：删除/更新前的旧值（DELETE、UPDATE 可用）
-END;</code></pre>
-    </div>
-
-    <div class="box tip">
-      <span class="t">✅ 四个关键点</span>
-      ① <b>BEFORE</b>：在操作<b>执行前</b>触发（可以改 NEW 的值来"拦截/修正"）<br>
-      ② <b>AFTER</b>：在操作<b>执行后</b>触发（常用于记录日志、级联更新其他表）<br>
-      ③ <b>FOR EACH ROW</b>：行级触发器，<b>每影响一行就执行一次</b>（不加则是语句级，只执行一次）<br>
-      ④ <b>NEW / OLD</b>：NEW 在新值里，OLD 在旧值里；<b>INSERT 没有 OLD，DELETE 没有 NEW</b>
-    </div>
-
-    <details class="qa">
-      <summary>例 9-1：为 sc 表建触发器——插入成绩时若超过 100 分，自动改成 100。</summary>
-      <div class="a">
-<pre><code>DELIMITER $$
-CREATE TRIGGER trg_grade_fix
-BEFORE INSERT ON sc
-FOR EACH ROW
-BEGIN
-    IF NEW.grade &gt; 100 THEN
-        SET NEW.grade = 100;      <span class="cm">-- BEFORE 才能改 NEW</span>
-    END IF;
-    IF NEW.grade &lt; 0 THEN
-        SET NEW.grade = 0;
-    END IF;
-END$$
-DELIMITER ;</code></pre>
-        <p class="sub"><b>为什么必须 BEFORE？</b>因为要修改待插入的值；AFTER 时数据已经写进去了，改 NEW 无效。</p>
-      </div>
-    </details>
-
-    <details class="qa">
-      <summary>例 9-2：建一个触发器，删除学生时自动删除他的所有选课记录（用触发器实现级联删除）。</summary>
-      <div class="a">
-<pre><code>DELIMITER $$
-CREATE TRIGGER trg_student_delete
-AFTER DELETE ON student
-FOR EACH ROW
-BEGIN
-    DELETE FROM sc WHERE sno = OLD.sno;   <span class="cm">-- DELETE 用 OLD</span>
-END$$
-DELIMITER ;</code></pre>
-        <p class="sub">这里用 <b>AFTER</b>：等 student 那行真正删掉了，再清理 sc。<br>
-        <b>注意</b>：如果建表时已经写了 <code>ON DELETE CASCADE</code>，就不需要这个触发器了——两种方式实现同一件事，考试可能问你区别（触发器更灵活，可加复杂逻辑；外码约束由 DBMS 内部保证，效率更高）。</p>
-      </div>
-    </details>
-
-    <details class="qa">
-      <summary>例 9-3：建一个触发器，记录每次成绩修改的日志（旧值、新值、时间）。</summary>
-      <div class="a">
-<pre><code><span class="cm">-- 先建日志表</span>
-CREATE TABLE grade_log (
-    id      INT AUTO_INCREMENT PRIMARY KEY,
-    sno     CHAR(8),
-    cno     CHAR(4),
-    old_g   DECIMAL(5,1),
-    new_g   DECIMAL(5,1),
-    changed TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+<span class="c">-- ③ EXISTS：选过课的学生</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student s
+<span class="k">WHERE</span>  <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> sc <span class="k">WHERE</span> sc.sno = s.sno);
+
+<span class="c">-- ④ ANY / ALL</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> student
+<span class="k">WHERE</span>  sage &gt; <span class="k">ALL</span> (<span class="k">SELECT</span> sage <span class="k">FROM</span> student <span class="k">WHERE</span> sdept = 'CS');  <span class="c">-- 比CS所有人都大</span>
+
+<span class="c">-- ⑤ 集合运算</span>
+<span class="k">SELECT</span> sno <span class="k">FROM</span> sc <span class="k">WHERE</span> grade &gt;= <span class="n">90</span>
+<span class="k">UNION</span>                            <span class="c">-- 去重</span>
+<span class="k">SELECT</span> sno <span class="k">FROM</span> student <span class="k">WHERE</span> sage &gt; <span class="n">25</span>;</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>`NOT IN` 遇到 NULL 会全部为假（<b>陷阱</b>），该用 `NOT EXISTS`</li>
+<li>`> ANY` 和 `> ALL` 记反（ANY 相当于大于最小值）</li>
+<li>UNION 忘了去重（要保留重复得用 UNION ALL）</li>
+</ul></div>
+</section>
+<section class="ls" id="db-6">
+<div class="ls-h"><span class="ls-n">课时六</span><span class="ls-t">建表、约束、增删改</span><span class="ls-s">★★★★☆</span></div>
+<p class="ls-on">DDL 和 DML，考试写 CREATE TABLE 要写全约束。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">五种约束</div><div class="pt-v"><b>PRIMARY KEY</b>（主键，唯一+非空）、<b>FOREIGN KEY</b>（外键）、<b>UNIQUE</b>（唯一）、<b>NOT NULL</b>、<b>CHECK</b>。</div></div>
+<div class="pt"><div class="pt-k">主键 vs 外键</div><div class="pt-v">主键标识本表唯一一行；外键引用<b>另一张表</b>的主键，保证参照完整性。</div></div>
+<div class="pt"><div class="pt-k">级联</div><div class="pt-v">`ON DELETE CASCADE` 删主表记录时自动删子表；`SET NULL` 置空；`RESTRICT` 禁止删。</div></div>
+<div class="pt"><div class="pt-k">ALTER</div><div class="pt-v">`ADD COLUMN` 加列、`DROP COLUMN` 删列、`MODIFY` 改类型、`ADD CONSTRAINT` 加约束。</div></div>
+<div class="pt"><div class="pt-k">INSERT</div><div class="pt-v">`INSERT INTO 表(列) VALUES(值)`。<b>列顺序要对上</b>。</div></div>
+<div class="pt"><div class="pt-k">UPDATE / DELETE</div><div class="pt-v"><b>一定要写 WHERE</b>，否则改/删全表。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">建表与增删改</div><pre class="jc"><code><span class="c">-- 建表（含全部约束）</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> sc (
+    sno   <span class="k">CHAR</span>(<span class="n">8</span>),
+    cno   <span class="k">CHAR</span>(<span class="n">4</span>),
+    grade <span class="k">INT</span> <span class="k">CHECK</span> (grade <span class="k">BETWEEN</span> <span class="n">0</span> <span class="k">AND</span> <span class="n">100</span>),
+    <span class="k">PRIMARY</span> <span class="k">KEY</span> (sno, cno),                        <span class="c">-- 联合主键</span>
+    <span class="k">FOREIGN</span> <span class="k">KEY</span> (sno) <span class="k">REFERENCES</span> student(sno)
+        <span class="k">ON</span> <span class="k">DELETE</span> <span class="k">CASCADE</span> <span class="k">ON</span> <span class="k">UPDATE</span> <span class="k">CASCADE</span>,
+    <span class="k">FOREIGN</span> <span class="k">KEY</span> (cno) <span class="k">REFERENCES</span> course(cno)
 );
 
-<span class="cm">-- 再建触发器：UPDATE 同时有 OLD 和 NEW</span>
-DELIMITER $$
-CREATE TRIGGER trg_grade_log
-AFTER UPDATE ON sc
-FOR EACH ROW
-BEGIN
-    IF OLD.grade &lt;&gt; NEW.grade THEN
-        INSERT INTO grade_log(sno, cno, old_g, new_g)
-        VALUES (OLD.sno, OLD.cno, OLD.grade, NEW.grade);
-    END IF;
-END$$
-DELIMITER ;</code></pre>
-        <p class="sub"><b>UPDATE 是唯一同时有 OLD 和 NEW 的操作</b>，这个点经常出填空。</p>
-      </div>
-    </details>
+<span class="c">-- 加列</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> student <span class="k">ADD</span> COLUMN sphone <span class="k">VARCHAR</span>(<span class="n">15</span>);
 
-    <div class="box info">
-      <span class="t">💡 触发器 vs 外码约束，怎么选（简答可能问）</span>
-      <b>能用外码约束就别用触发器</b>——外码由 DBMS 内部实现，效率高、不容易出错。<br>
-      <b>触发器适合</b>：外码表达不了的复杂业务规则（如"成绩超 100 自动截断"、"修改成绩要记日志"、"跨多表的联动更新"）。
-    </div>
+<span class="c">-- 加约束</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> student <span class="k">ADD</span> <span class="k">CONSTRAINT</span> uk_name <span class="k">UNIQUE</span> (sname);
 
-    <h2>10. 数据库题型套路</h2>
+<span class="c">-- 插入</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> student (sno, sname, sage, sdept)
+<span class="k">VALUES</span> ('<span class="n">20240001</span>', '张三', <span class="n">20</span>, 'CS');
+
+<span class="c">-- 批量插入</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> student (sno, sname) <span class="k">VALUES</span>
+('<span class="n">20240002</span>','李四'), ('<span class="n">20240003</span>','王五');
+
+<span class="c">-- 修改</span>
+<span class="k">UPDATE</span> student <span class="k">SET</span> sage = <span class="n">21</span> <span class="k">WHERE</span> sno = '<span class="n">20240001</span>';
+
+<span class="c">-- 删除</span>
+<span class="k">DELETE</span> <span class="k">FROM</span> student <span class="k">WHERE</span> sno = '<span class="n">20240001</span>';</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>`UPDATE` / `DELETE` 忘了写 WHERE → <b>全表被改/删</b></li>
+<li>外键指向的表还没建就先建了子表</li>
+<li>CHECK 约束范围写反（`BETWEEN 100 AND 0` 一条都插不进去）</li>
+</ul></div>
+</section>
+<section class="ls" id="db-7">
+<div class="ls-h"><span class="ls-n">课时七</span><span class="ls-t">范式与候选码</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">范式判断必考大题：给一个关系模式，问是第几范式。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">1NF</div><div class="pt-v">每个属性都<b>不可再分</b>（没有表套表）。这是最基本要求。</div></div>
+<div class="pt"><div class="pt-k">2NF</div><div class="pt-v">在 1NF 基础上，<b>非主属性完全依赖主键</b>（不能只依赖主键的一部分）。</div></div>
+<div class="pt"><div class="pt-k">3NF</div><div class="pt-v">在 2NF 基础上，<b>非主属性不传递依赖主键</b>（不能 A→B→C）。</div></div>
+<div class="pt"><div class="pt-k">BCNF</div><div class="pt-v">在 3NF 基础上，<b>所有决定因素都是候选码</b>。比 3NF 更严。</div></div>
+<div class="pt"><div class="pt-k">求候选码</div><div class="pt-v">从<b>只在左边出现</b>的属性开始（必属于候选码），加进去看能不能推出全部属性。</div></div>
+<div class="pt"><div class="pt-k">判断口诀</div><div class="pt-v">有<b>部分依赖</b> → 不是 2NF；有<b>传递依赖</b> → 不是 3NF；有<b>非码决定因素</b> → 不是 BCNF。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">范式判断示例</div><pre class="jc"><code>/*
+例：R(学号, 姓名, 系名, 系主任, 课程号, 成绩)
+   函数依赖：
+     学号 -&gt; 姓名, 系名
+     系名 -&gt; 系主任
+     (学号, 课程号) -&gt; 成绩
+
+判断步骤：
+  ① 候选码 = (学号, 课程号)   —— 能推出全部属性
+  ② 主属性 = 学号, 课程号
+     非主属性 = 姓名, 系名, 系主任, 成绩
+  ③ 看部分依赖：
+     学号 -&gt; 姓名，但 学号 只是候选码的一部分
+     =&gt; 存在部分依赖 =&gt; 不是 2NF，只是 1NF
+  ④ 分解成 2NF：
+     R1(学号, 姓名, 系名)        <span class="c">-- 学号 -&gt; 姓名,系名</span>
+     R2(学号, 课程号, 成绩)      <span class="c">-- 完全依赖</span>
+  ⑤ R1 里 学号 -&gt; 系名 -&gt; 系主任，存在传递依赖
+     =&gt; R1 不是 3NF
+     继续分解：
+     R11(学号, 姓名, 系名)
+     R12(系名, 系主任)
+*/</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>把「部分依赖」和「传递依赖」搞混（部分=主键的一部分，传递=A→B→C）</li>
+<li>求候选码时漏了「只在左边出现的属性」</li>
+<li>BCNF 和 3NF 区分：BCNF 要求<b>每个决定因素都是候选码</b></li>
+</ul></div>
+</section>
+<section class="ls" id="db-8">
+<div class="ls-h"><span class="ls-n">课时八</span><span class="ls-t">ER 图转关系模式</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">画图题 + 转换题。三句话规则背下来就行。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">实体 → 关系</div><div class="pt-v">每个<b>实体</b>转成一张表，属性就是列，主键照搬。</div></div>
+<div class="pt"><div class="pt-k">1:1 联系</div><div class="pt-v">可以把一方的主键加到另一方当外键，<b>或者</b>合并成一张表。</div></div>
+<div class="pt"><div class="pt-k">1:n 联系</div><div class="pt-v"><b>把 1 端的主键加到 n 端当外键</b>（不要单独建表）。</div></div>
+<div class="pt"><div class="pt-k">m:n 联系</div><div class="pt-v"><b>必须单独建一张表</b>，主键是两边主键的组合。</div></div>
+<div class="pt"><div class="pt-k">ER 图三要素</div><div class="pt-v"><b>实体</b>（矩形）、<b>属性</b>（椭圆）、<b>联系</b>（菱形）。</div></div>
+<div class="pt"><div class="pt-k">转换步骤</div><div class="pt-v">先转实体 → 再处理 1:n → 最后处理 m:n。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">转换示例</div><pre class="jc"><code>/*
+ER 图：
+  学生(学号, 姓名) <span class="c">--选课[m:n]-- 课程(课程号, 课程名)</span>
+  一个学生选多门课，一门课被多个学生选，选课有成绩
+
+转换：
+  ① 实体转表：
+     student(sno, sname)        sno 为主键
+     course (cno, cname)        cno 为主键
+
+  ② m:n 联系单独建表，主键是组合：
+     sc(sno, cno, grade)
+        <span class="k">PRIMARY</span> <span class="k">KEY</span> (sno, cno)
+        <span class="k">FOREIGN</span> <span class="k">KEY</span> (sno) <span class="k">REFERENCES</span> student(sno)
+        <span class="k">FOREIGN</span> <span class="k">KEY</span> (cno) <span class="k">REFERENCES</span> course(cno)
+
+<span class="c">-- 如果是 1:n（一个系有多个学生）：</span>
+<span class="c">--   把系号加到学生表当外键，不要单独建表</span>
+<span class="c">--   student(sno, sname, deptno)   deptno 是外键</span>
+*/</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>把 1:n 也单独建表了（<b>应该把 1 端主键加到 n 端</b>）</li>
+<li>m:n 建表时主键写成了单个属性（应该是<b>组合主键</b>）</li>
+<li>忘了标外键</li>
+</ul></div>
+</section>
+<section class="ls" id="db-9">
+<div class="ls-h"><span class="ls-n">课时九</span><span class="ls-t">事务、并发、索引</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">简答题必考 ACID 和三级封锁协议。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">事务 ACID</div><div class="pt-v"><b>原子性</b>（要么全做要么全不做）、<b>一致性</b>（从一个一致状态到另一个）、<b>隔离性</b>（并发互不干扰）、<b>持久性</b>（提交后永久）。</div></div>
+<div class="pt"><div class="pt-k">三种故障</div><div class="pt-v">事务故障、系统故障、介质故障。靠<b>日志</b>恢复。</div></div>
+<div class="pt"><div class="pt-k">三种问题</div><div class="pt-v"><b>丢失修改</b>、<b>读脏数据</b>、<b>不可重复读</b>。</div></div>
+<div class="pt"><div class="pt-k">三级封锁协议</div><div class="pt-v">一级：写前加 X 锁，防丢失修改。二级：加一级 + 读前加 S 锁，防脏读。三级：加二级 + S 锁<b>保持到事务结束</b>，防不可重复读。</div></div>
+<div class="pt"><div class="pt-k">两段锁协议</div><div class="pt-v">扩展阶段只加锁，收缩阶段只解锁。<b>可保证可串行化</b>。</div></div>
+<div class="pt"><div class="pt-k">索引</div><div class="pt-v">加快查询，减慢增删改。底层常是 <b>B+ 树</b>。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">事务与锁</div><pre class="jc"><code><span class="c">-- 事务：要么全成功，要么全回滚</span>
+<span class="k">START</span> <span class="k">TRANSACTION</span>;
+
+<span class="k">UPDATE</span> account <span class="k">SET</span> balance = balance - <span class="n">100</span> <span class="k">WHERE</span> id = <span class="n">1</span>;
+<span class="k">UPDATE</span> account <span class="k">SET</span> balance = balance + <span class="n">100</span> <span class="k">WHERE</span> id = <span class="n">2</span>;
+
+<span class="k">COMMIT</span>;        <span class="c">-- 提交</span>
+<span class="c">-- ROLLBACK;   -- 或者回滚</span>
+
+<span class="c">-- 索引</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> idx_sname <span class="k">ON</span> student(sname);   <span class="c">-- 普通索引</span>
+<span class="k">CREATE</span> <span class="k">UNIQUE</span> <span class="k">INDEX</span> idx_sno <span class="k">ON</span> student(sno); <span class="c">-- 唯一索引</span>
+<span class="k">DROP</span> <span class="k">INDEX</span> idx_sname <span class="k">ON</span> student;</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>ACID 四个背不全，Durability（持久性）最常漏</li>
+<li>三级封锁协议防什么记混（一级防丢失修改，二级防脏读，三级防不可重复读）</li>
+<li>以为索引越多越好（<b>会拖慢增删改</b>）</li>
+</ul></div>
+</section>
+<section class="ls" id="db-10">
+<div class="ls-h"><span class="ls-n">课时十</span><span class="ls-t">综合题型与套路</span><span class="ls-s">★★★★★</span></div>
+<p class="ls-on">这一课把前面九课串起来，按题型给你套路。</p>
+<div class="blk"><div class="blk-t">① 这一课要背的东西</div><div class="pts">
+<div class="pt"><div class="pt-k">题型一：概念题</div><div class="pt-v">DB/DBMS/DBS 区别、三级模式两层映射、独立性、ACID。</div></div>
+<div class="pt"><div class="pt-k">题型二：关系代数</div><div class="pt-v">给出表，写关系代数表达式。注意 π 去重、⋈ 消同名列。</div></div>
+<div class="pt"><div class="pt-k">题型三：SQL 查询</div><div class="pt-v">连接 + 分组 + 子查询。先想「查什么表」，再想「怎么连」，最后「什么条件」。</div></div>
+<div class="pt"><div class="pt-k">题型四：范式判断</div><div class="pt-v">求候选码 → 找部分依赖 → 找传递依赖 → 定级别。</div></div>
+<div class="pt"><div class="pt-k">题型五：ER 转关系</div><div class="pt-v">实体→表，1:n 加外键，m:n 单独建表。</div></div>
+<div class="pt"><div class="pt-k">题型六：简答</div><div class="pt-v">ACID 四条、三级封锁协议、索引优缺点、视图作用。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 考试要写出来的 SQL</div>
+<div class="codeh">典型综合题</div><pre class="jc"><code><span class="c">-- 【题】查询平均成绩大于 80 分的学生姓名和平均分</span>
+<span class="k">SELECT</span> s.sname, <span class="k">AVG</span>(sc.grade) <span class="k">AS</span> avg_grade
+<span class="k">FROM</span>   student s
+<span class="k">JOIN</span>   sc <span class="k">ON</span> s.sno = sc.sno
+<span class="k">GROUP</span> <span class="k">BY</span> s.sno, s.sname
+<span class="k">HAVING</span> <span class="k">AVG</span>(sc.grade) &gt; <span class="n">80</span>;
+
+<span class="c">-- 【题】查询没选过任何课的学生</span>
+<span class="k">SELECT</span> s.sname
+<span class="k">FROM</span>   student s
+<span class="k">WHERE</span>  <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> sc <span class="k">WHERE</span> sc.sno = s.sno);
+
+<span class="c">-- 【题】查询每门课的选课人数，按人数降序</span>
+<span class="k">SELECT</span> c.cname, <span class="k">COUNT</span>(sc.sno) <span class="k">AS</span> cnt
+<span class="k">FROM</span>   course c
+<span class="k">LEFT</span> <span class="k">JOIN</span> sc <span class="k">ON</span> c.cno = sc.cno
+<span class="k">GROUP</span> <span class="k">BY</span> c.cno, c.cname
+<span class="k">ORDER</span> <span class="k">BY</span> cnt <span class="k">DESC</span>;
+
+<span class="c">-- 【题】查询选了全部课程的学生</span>
+<span class="k">SELECT</span> s.sname
+<span class="k">FROM</span>   student s
+<span class="k">WHERE</span>  <span class="k">NOT</span> <span class="k">EXISTS</span> (
+    <span class="k">SELECT</span> * <span class="k">FROM</span> course c
+    <span class="k">WHERE</span>  <span class="k">NOT</span> <span class="k">EXISTS</span> (
+        <span class="k">SELECT</span> * <span class="k">FROM</span> sc <span class="k">WHERE</span> sc.sno = s.sno <span class="k">AND</span> sc.cno = c.cno
+    )
+);</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 最容易丢分的地方</div><ul class="pits">
+<li>分组查询的 SELECT 里出现了<b>非聚合、非分组</b>的列</li>
+<li>「查询全部……的学生」不用双重 NOT EXISTS，硬写 UNION 绕晕</li>
+<li>COUNT(*) 和 COUNT(列) 混用（后者不算 NULL）</li>
+</ul></div>
+</section>
+
+<h2>10. 数据库题型套路</h2>
     <div class="card">
       <div class="check"><input type="checkbox" data-id="q1"><label><b>写查询题</b>：① 圈出要输出的列 ② 圈出涉及的表 ③ 画表间关系 ④ 先写 FROM+JOIN，再写 WHERE，最后补 SELECT 和 GROUP BY。</label></div>
       <div class="check"><input type="checkbox" data-id="q2"><label><b>"每个/各"</b> → GROUP BY；<b>"超过/至少/大于"</b> → HAVING 或子查询。</label></div>
@@ -948,999 +582,7 @@ DELIMITER ;</code></pre>
       实验三（综合查询 20 题）→ <a href="labs.html#db3">实验三答案</a>
     </div>
 
-  <h2>11. 蜂考数据库讲义全文（考点 + 正文 + 全部题目）</h2>
-<p class="sub">《蜂考》讲义<b>完整搬入</b>：每课时 = <b>考点权重表</b> + <b>正文知识点（原书原文）</b> + <b>原书 C 代码</b> + <b>Java 版实现</b> + <b>全部题目与答案</b>。<br>正文是讲义原话，一句没删。<b>代码给两份</b> —— 折叠的 C 版是原书原样（OCR 还原，可能有识别误差，只用来对照概念），<b>蓝框里的 Java 版才是你考试要写的</b>。<br>👉 重点看<b>课时二</b>：初始化 / 创建 / 取值 / 查找 / 插入 / 删除 / 遍历 <b>七个操作逐个配 Java 实现</b>。</p>
-<h3>课时一 · 数据库系统绪论 <span class="tag must">3 考点 · 6 题 · 9 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>1.数据模型</td><td>1～2</td><td>★★</td><td>选择</td></tr>
-<tr><td>2.数据库系统的三级模式结构</td><td>1～2</td><td>★★★★</td><td>选择、填空</td></tr>
-<tr><td>3.数据库的二级映像功能与数据独立性</td><td>1～2</td><td>★★★★</td><td>选择、填空</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 数据模型</h4>
-<h4>2. 数据库系统的三级模式结构.</h4>
-<h4>3. 数据库的二级映像功能与数据独立性</h4>
-<h4>1. 数据模型</h4>
-<p>数据模型，是数据特征的抽象，它从抽象层次上描述了系统的静态特征、动态行为和约束条件，为数据库系统的信息表示与操作提供一个抽象的框架。数据模型所描述的内容有三部分，分别是数据结构、数据操作和数据约束。数据模型分为两类，第一类是概念模型，第二类是逻辑模型和物理模型。下面将逐一进第一类，概念模型。概念模型用于信息世界的建模，是现实世界到信息世界的第一层抽象。首先把现实世界中的客观对象抽象为某一种信息结构，这种信息结构并不依赖于具体的计算机系统，不是某一个数据库管理系统（DBMS）支持的数据模型。一种典型的表示方法：实体-联系方法，即E一R模型。第二类，逻辑模型和物理模型。逻辑模型是将概念模型转化为具体的数据模型的过程，即按照概念结构设计阶段建立的基本E一R图，按选定的管理系统软件支持的数据模型（层次/网状/关系/面向对象），转换成相应的逻辑模型，这种转换要符合关系数据模型的原则。物理模型是对真实数据库的描述。物理模型是在具体的物理介质上实现了对上述逻辑模型所述的内容。示意图如下图所示。现实世界→概念模型数据库设计人员完成概念模型→逻辑模型数据库设计人员完成DBMS支持的数据模型逻辑模型→物理模型由DBMS完成现实世界中客观对象的抽象过程</p>
-<p>解析：概念模型是对信息世界建模，所以概念模型能够方便的、准确的表示上述信息世界中的常用概念，最长是1976 年提出的实体-联系模型，也称E一R模型。</p>
-<h4>2. 数据库系统的三级模式结构</h4>
-<p>为了有效地组织、管理数据库中的数据，提高数据库的逻辑独立性和物理独立性，人们为数据库设计了三级模式结构，即外模式（External Schema）、模式（Schema）和内模式(Internal Schema )模式：也称为逻辑模式（Logic Schema），它是由数据库设计者综合所有的数据需求，从全局的角度对数据库中全部数据的逻辑结构和特征的总体描述，是所有用户的公共数据视图即全局视图。它是数据库模式结构的中间层，既不涉及数据的物理存储细节和硬件环境，也与具体的应用程序、所使用的应用开发工具及高级程序设计语言无关。定义模式时不仅要定义数据的逻辑结构（如数据的型、数据类型、取值范围等），而且要定义与数据有关的安全性、完整性要求，定义这些数据之间的联系。外模式：也称为子模式（Subschema）或用户模式（User Schema），是程序员和最终用户能看见和使用的局部数据的逻辑结构和特征的描述，是与某一应用有关的数据的逻辑表示。外模式通常是模式的子集。由于外模式是面向程序员和最终用户的，因此又称为用户数据视图。可以有多个外模式。另一方面，同一外模式也可以为某一用户的多个应用系统所使用，但一个应用程序只能使用一个外模式。使用外模式可以带来几点好处：①数据库设计者和用户不必关心整个数据库的数据，而只关心与自已的局部应用有关的一部分数据，并且不需了解它们的物理存储结构，这就使得程序设计和数据使用工作都得到了②用户只能操作与其有关的数据，而不能操作与其无关的数据，这有利于数据的安全保密。③由于同一模式可以派生出多个外模式，故有利于数据独立性和数据共享。内模式，又叫做存储模式（Storage Schema）或物理模式（Physical Schema），它是数据物理结构和存储方式的底层描述，包括记录的存储方式、索引组织方式、数据是否压缩和</p>
-<p>解析：内模式也称存储模式，一个数据库只有一个内模式。它是数据物理结构和存储方式的描述，是数据在数据库内部的表示方式。</p>
-<p>解析：模式（Schema）：也称逻辑模式，是数据库中全体数据的逻辑结构和特征的描述，是所有用户的公共数据视图。</p>
-<h4>3. 数据库的二级映像功能与数据独立性</h4>
-<p>为了能够在内部数据库的三个抽象层次的联系和转换，数据库系统在这三级模式之间提供二级映像，即外模式/模式映像和模式/内模式映像。示意图如下。用户级数据库外模式一概念模式映射概念级数据库概念模式一内模式映射物理级数据库外模式/模式映像对每一个外模式，有一个外模式/模式映像，定义外模式与模式之间的对应关系，映像定义通常包含在各外模式的描述中，从而保证数据的逻辑独立性。当模式改变时，数据库管理员对外模式/模式映像作相应改变，使外模式不变。应用程序是依据数据的外模式编写的，应用程序不必修改，保证了数据与程序的逻辑独立性，简称数据的逻辑独立性。模式/内模式映像定义了数据全局逻辑结构与存储结构之间的对应关系。数据库中模式/内模式映像是唯一的。该映像定义通常包含在模式描述中，从而保证数据的物理独立性。当数据库的存储结构改变了（例如选用了另一种存储结构），数据库管理员修改模式/内模式映像，使模式保持不模式不变，则应用程序不变。保证了数据与程序的物理独立性，简称数据的物理独立性。数据库的二级映像功能保证了应用程序的稳定性，除非应用需求本身发生变化，否则应用程序一般不需要修改。以程序为中心发展为以数据为中心，具有了数据与程序之间的独立性，使得数据的定义和描述可以从应用程序中分离出去。数据的存取由数据库管理系统管理，简化了应用程序的编制，大大减少了应用程序的维</p>
-<p>解析：二级映像的主要作用是保证数据库系统中数据的独立性，即数据的物理组织改变与逻辑概念级改变相互独立，使得只要调整映射方式而不必改变用户模式。</p>
-<p>解析：数据的物理独立性是指当数据的存储结构改变时，应用程序不必修改。要达到此目的，必须由数据库管理员对模式/内模式映像做相应的修改，而模式保持不变，从而使应用程序不必修改。</p>
-<p>解析：1）数据逻辑独立性：当模式改变时，由数据库管理员对各个外模式/模式映象作相应改变，能够使外模式维持不变。应用程序是依据数据的外模式编写的，从而应用程序没必要修改，保证了数据与程序的逻辑独立性，简称为数据逻辑独立性。2)数据物理独立性：当数据库的存储结构等内模式改变了，由数据库管理员对模式/内模式映象作相应改变，能够使模式维持不变，从而应用程序也没必要改变。保证了数据与程序的物理独立性，简称为数据物理独立性。</p>
-</div>
-<h4>课时一 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　概念模型是现实世界的第一层抽象，这一类模型最著名的模型是（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 层次模型</li>
-<li><b>B.</b> 关系模型</li>
-<li><b>C.</b> 网状模型</li>
-<li><b>D.</b> 实体-联系模型</li>
-</ul>
-<p><b>答案：</b>D解析：概念模型是对信息世界建模，所以概念模型能够方便的、准确的表示上述信息世界中的常用概念，最长是1976 年提出的实体-联系模型，也称E一R模型。2.数据库系统的三级模式结构为了有效地组织、管理数据库中的数据，提高数据库的逻辑独立性和物理独立性，人们为数据库设计了三级模式结构，即外模式（External Schema）、模式（Schema）和内模式(Internal Schema )用户外模式外模式外部层映射 1概念模式概念层映射2内模式内部层DBMS模式：也称为逻辑模式（Logic Schema），它是由数据库设计者综合所有的数据需求，从全局的角度对数据库中全部数据的逻辑结构和特征的总体描述，是所有用户的公共数据视图即全局视图。它是数据库模式结构的中间层，既不涉及数据的物理存储细节和硬件环境，也与具体的应用程序、所使用的应用开发工具及高级程序设计语言无关。定义模式时不仅要定义数据的逻辑结构（如数据的型、数据类型、取值范围等），而且要定义与数据有关的安全性、完整性要求，定义这些数据之间的联系。外模式：也称为子模式（Subschema）或用户模式（User Schema），是程序员和最终用户能看见和使用的局部数据的逻辑结构和特征的描述，是与某一应用有关的数据的逻辑表示。外模式通常是模式的子集。由于外模式是面向程序员和最终用户的，因此又称为用户数据视图。可以有多个外模式。另一方面，同一外模式也可以为某一用户的多个应用系统所使用，但一个应用程序只能使用一个外模式。使用外模式可以带来几点好处：①数据库设计者和用户不必关心整个数据库的数据，而只关心与自已的局部应用有关的一部分数据，并且不需了解它们的物理存储结构，这就使得程序设计和数据使用工作都得到了简化。②用户只能操作与其有关的数据，而不能操作与其无关的数据，这有利于数据的安全保密。③由于同一模式可以派生出多个外模式，故有利于数据独立性和数据共享。内模式，又叫做存储模式（Storage Schema）或物理模式（Physical Schema），它是数据物理结构和存储方式的底层描述，包括记录的存储方式、索引组织方式、数据是否压缩和加密。</p>
-</div></details>
-<details class="qa"><summary>题1　对数据库物理存储方式的描述称为（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 外模式</li>
-<li><b>B.</b> 内模式</li>
-<li><b>C.</b> 概念模式</li>
-<li><b>D.</b> 逻辑模式</li>
-</ul>
-<p><b>答案：</b>B解析：内模式也称存储模式，一个数据库只有一个内模式。它是数据物理结构和存储方式的描述，是数据在数据库内部的表示方式。</p>
-</div></details>
-<details class="qa"><summary>题2　在数据库的三级结构中，描述数据库中的全体数据的全局逻辑结构和特征是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 外模式</li>
-<li><b>B.</b> 内模式</li>
-<li><b>C.</b> 存储模式</li>
-<li><b>D.</b> 模式</li>
-</ul>
-<p><b>答案：</b>D解析：模式（Schema）：也称逻辑模式，是数据库中全体数据的逻辑结构和特征的描述，是所有用户的公共数据视图。3.数据库的二级映像功能与数据独立性为了能够在内部数据库的三个抽象层次的联系和转换，数据库系统在这三级模式之间提供二级映像，即外模式/模式映像和模式/内模式映像。示意图如下。用户级数据库外模式A外模式B用户视图外模式外模式一概念模式映射概念级数据库概念模式DBA视图概念模式概念模式一内模式映射物理级数据库内模式内部视图内模式操作系统物理数据库外模式/模式映像对每一个外模式，有一个外模式/模式映像，定义外模式与模式之间的对应关系，映像定义通常包含在各外模式的描述中，从而保证数据的逻辑独立性。当模式改变时，数据库管理员对外模式/模式映像作相应改变，使外模式不变。应用程序是依据数据的外模式编写的，应用程序不必修改，保证了数据与程序的逻辑独立性，简称数据的逻辑独立性。模式/内模式映像定义了数据全局逻辑结构与存储结构之间的对应关系。数据库中模式/内模式映像是唯一的。该映像定义通常包含在模式描述中，从而保证数据的物理独立性。当数据库的存储结构改变了（例如选用了另一种存储结构），数据库管理员修改模式/内模式映像，使模式保持不模式不变，则应用程序不变。保证了数据与程序的物理独立性，简称数据的物理独立性。数据库的二级映像功能保证了应用程序的稳定性，除非应用需求本身发生变化，否则应用程序一般不需要修改。以程序为中心发展为以数据为中心，具有了数据与程序之间的独立性，使得数据的定义和描述可以从应用程序中分离出去。数据的存取由数据库管理系统管理，简化了应用程序的编制，大大减少了应用程序的维护和修改。</p>
-</div></details>
-<details class="qa"><summary>题1　在数据库三级模式间引入二级映像的主要作用是（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 提高数据与程序的独立性</li>
-<li><b>B.</b> 提高数据与程序的安全性</li>
-<li><b>C.</b> 保持数据与程序的一致性</li>
-<li><b>D.</b> 提高数据与程序的可移植性</li>
-</ul>
-<p><b>答案：</b>A解析：二级映像的主要作用是保证数据库系统中数据的独立性，即数据的物理组织改变与逻辑概念级改变相互独立，使得只要调整映射方式而不必改变用户模式。</p>
-</div></details>
-<details class="qa"><summary>题2　要保证数据库物理数据独立性，需要修改的是（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 模式</li>
-<li><b>B.</b> 模式与内模式的映射</li>
-<li><b>C.</b> 模式与外模式的映射</li>
-<li><b>D.</b> 内模式</li>
-</ul>
-<p><b>答案：</b>B解析：数据的物理独立性是指当数据的存储结构改变时，应用程序不必修改。要达到此目的，必须由数据库管理员对模式/内模式映像做相应的修改，而模式保持不变，从而使应用程序不必修改。</p>
-</div></details>
-<details class="qa"><summary>题3　数据独立性分为</summary><div class="a">
-<p><b>答案：</b>数据逻辑独立性、数据物理独立性解析：1）数据逻辑独立性：当模式改变时，由数据库管理员对各个外模式/模式映象作相应改变，能够使外模式维持不变。应用程序是依据数据的外模式编写的，从而应用程序没必要修改，保证了数据与程序的逻辑独立性，简称为数据逻辑独立性。</p>
-</div></details>
-<h4>课时一 练习题（8 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　外模式/模式映像可以保证数据和应用程序之间的</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题2　模式/内模式映像可以保证数据和应用程序之间的</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题3　在关系数据库中，表是三级模式结构中的（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 外模式</li>
-<li><b>B.</b> 模式</li>
-<li><b>C.</b> 存储模式</li>
-<li><b>D.</b> 内模式</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题4　要保证数据库的数据独立性，需要修改的是（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 三层模式之间的两种映射</li>
-<li><b>B.</b> 模式与内模式</li>
-<li><b>C.</b> 模式与外模式</li>
-<li><b>D.</b> 三层模式</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题5　在数据库技术中，E一R模型是一种（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 概念数据模型</li>
-<li><b>B.</b> 结构数据模型</li>
-<li><b>C.</b> 物理数据模型</li>
-<li><b>D.</b> 逻辑数据模型</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题6　数据的逻辑独立性是指（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 内模式改变，模式不变</li>
-<li><b>B.</b> 模式改变，内模式不变</li>
-<li><b>C.</b> 模式改变，外模式和应用程序不变</li>
-<li><b>D.</b> 内模式改变，外模式和应用程序不变</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题7　描述数据库全体数据的全局逻辑结构和特性的是（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 模式</li>
-<li><b>B.</b> 内模式</li>
-<li><b>C.</b> 外模式</li>
-<li><b>D.</b> 模式和外模式</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题8　三级模式存在两种映像，他们是（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 模式与子模式间，模式与内模式间</li>
-<li><b>B.</b> 子模式与内模式间，外模式与内模式</li>
-<li><b>C.</b> 子模式与外模式间，模式与内模式间</li>
-<li><b>D.</b> 模式与子模式间，模式与内模式间</li>
-</ul>
-</div></details>
-<h3>课时二 · 关系代数 <span class="tag must">2 考点 · 5 题 · 6 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>1.传统集合运算</td><td>1～2</td><td>★★★</td><td>选择</td></tr>
-<tr><td>2.专门的关系运算</td><td>2～10</td><td>★★★★</td><td>选择、简答</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 传统集合运算</h4>
-<h4>2. 专门的关系运算</h4>
-<h4>1. 传统集合运算</h4>
-<p>传统的集合运算是二目运算，包括并、差、交、笛卡尔积4种运算。设关系R和关系S具有相同的目n，也就是两个关系中都有n个属性，且相应的属性取自同一个域，t是元组变量，tER表示t是R的一个元组。假定有R和S分别如下：(1）并（union）关系R与关系S的并记作：RUS=(tltERVtS)，其结果仍为n目关系，由属于R而不属于S的元组组成。(2）差（except）关系R与关系S的差记作：R一S=(tltER^t±S)，其结果仍为n目关系，由属于R而不属于S的所有元组组成。(3）交（intersection）关系R与关系S的交记作：RnS=(tltER^tES），其结果仍为n目关系，由既属于R又属于S的元组组成，关系的交还可以用差来表示：RnS=R－(R一S)。（4）笛卡尔积（cartesianproduct）笛卡尔积的元素是元组。两个分别为n目和m目的关系R和S的笛卡尔积是一个（n十m）列的元组的集合，若R有K个元组，S 有K²个元组，则关系R和关系S的笛卡尔积有K×K2个元组，记作：R×S={t,t,lt,ER^t,ES!。</p>
-<p>解析：R、S、W三个关系，每个关系中有10个元组，那么其笛卡尔积就是10 X10 X10 =1000 。</p>
-<p>解析：R－S表示属于R但不属于S，R一（R－S)表示属于R但不属于(R－S)，即相当于</p>
-<h4>2. 专门的关系运算</h4>
-<p>专门的关系运算包括选择、投影、连接、除运算等。假定有学生-课程数据库，包括如下三张数据库表，即学生关系Student、课程关系Course和选修关系SC。PASCAL语言（1）选择（selection）选择又称为限制（Restriction），选择运算符的含义，在关系R中选择满足给定条件的诸元组，记作：OF(R) ={t|tE R^ F(t)='真"}其中：F：选择条件，是一个逻辑表达式，取值为“真”或“假”。基本形式为：X19Y1θ表示比较运算符，它可以是&gt;，≥，&lt;，≤，=或&lt;&gt;，选择运算是从关系R中选取使逻辑表达式F为真的元组，是从行的角度进行的运算。</p>
-<p>(2）投影（projection）关系R上的投影是从R中选择出若干属性列组成新的关系，记作：πA(R)=t[A]It ER其中A为R中的属性列。投影操作是从列的角度进行的运算。例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即: πs name, Sdept(Student) 。例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即π s dept (Student) 。(3）连接（join）连接也称为连接。它是从两个关系的笛卡尔积中选取属性间满足一定条件的元组。记作：RβS=It,t,It,ERAt,ESAt,[A]Ot,[S]]其中，A和B分别为R和S上列数相等且可比的属性组，θ是比较运算符。连接运算从R和S的笛卡尔积R×S中选取R关系在A属性组上的值与S关系在B属性组上的值满足比较关系日的元组。连接运算中有两种最为重要也最常用的连接，一种是等值连接（equijoin），另一种是自然连接（natural join）。举例：有关系R和关系S。等值连接（equijoin）θ在“”时的连接为等值连接。它是从关系R和S的广义笛卡尔积中选取A、B属性值相等的那些元组，即等值连接为：R β S={t,t,It,ER^t,ES^t,[A]=t,[B]]自然连接（natural join）自然连接是一种特殊的等值链接，它要求两个关系中进行比较的分量必须是相同的属性组，并且在结果中把属性重复的列去掉。即若R和S中具有相同的属性组B，U为R和S的全体属性集合，则自然连接可记作：RβS={t,t,[U - B] It, ERAt, ES ^t,[B] =t,[B] ]一般的连接操作是从行的角度进行运算，但自然连接还需取消重复列，所以是同时从行和列的角度进行运算。例：求R与S的自然连接。关系 R和关系 S 中的共同属性组为 B和C，找出笛卡尔积中 B与 C对应相等的元组，去掉其中重复的属性值。左连接（left join）在自然连接的基础上加上左边表上不包含自然连接中所含元组(行)的元组。例：求R与S的左连接。对照关系R中，元组3、7、5不包含在自然连接中，在自然连接的基础上加上该元组，没有属性的列补空值。右连接（right join）在自然连接的基础上加上右边表上不包含自然连接中所含元组(行)的元组。例：求R与S的右连接。外连接（outer join）外连接二左连接十右连接。例：求R与S的外连接。（4）除运算（division）给定关系R(X,Y)和S(Y,Z)，其中X,Y,Z为属性组。R中的Y与S中的Y可以有不同的属性名，但必须出自相同的域集。R与S的除运算得到一个新的关系P(X)，P是R中满足下列条件的元组在X属性列上的投影：元组在X上分量值x的象集Yx包含S在Y上投影的集合，记作：R-S=t,[X]It,ER^元,(S) EYx其中Y为x在R中的象集，x=t,[X]。</p>
-<p>(2）求IIsnoCno（SC）-k(3）结果为(201215121)。</p>
-</div>
-<h4>课时二 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　设关系 R，S，W各有10个元祖，那么这3个关系的笛卡尔积的元祖个数为（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 10</li>
-<li><b>B.</b> 30</li>
-<li><b>C.</b> 1000</li>
-<li><b>D.</b> 不确定（与计算结果有关）</li>
-</ul>
-<p><b>答案：</b>C解析：R、S、W三个关系，每个关系中有10个元组，那么其笛卡尔积就是10 X10 X10 =1000 。</p>
-</div></details>
-<details class="qa"><summary>题2　：假设有关系 R 和 S，关系代数表达式 R-(R-S)表示的是（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> RNS</li>
-<li><b>B.</b> RU S</li>
-<li><b>C.</b> R- S</li>
-<li><b>D.</b> R ×S</li>
-</ul>
-<p><b>答案：</b>A解析：R－S表示属于R但不属于S，R一（R－S)表示属于R但不属于(R－S)，即相当于RNS.2.专门的关系运算专门的关系运算包括选择、投影、连接、除运算等。假定有学生-课程数据库，包括如下三张数据库表，即学生关系Student、课程关系Course和选修关系SC。Student性别学号姓名年龄所在系SnoSsexSageSnameSdept李勇20201215121CS刘晨19201215122CS王敏18201215123MA张立19201215125ISCourse课程号课程名先行课学分CnoCnameCpnoCcredit数据库数学信息系统操作系统数据结构数据处理PASCAL语言SC学号课程号成绩SnoCnoGrade2012151219220121512185201215121882012151229020121512280</p>
-</div></details>
-<details class="qa"><summary>题3　：查询学生表年龄为19岁的全体学生。</summary><div class="a">
-<p><b>答案：</b>即求sage=19（Student）SnoSsexSageSnameSdept张立19201215125IS刘晨201215122</p>
-</div></details>
-<details class="qa"><summary>题4　：查询学生表年龄小于20岁的全体学生。</summary><div class="a">
-<p><b>答案：</b>即求sage&lt;20（Student）10SnoSsexSageSnameSdept刘晨19201215122CS王敏18201215123MA张立19201215125IS(2）投影（projection）关系R上的投影是从R中选择出若干属性列组成新的关系，记作：πA(R)=t[A]It ER其中A为R中的属性列。投影操作是从列的角度进行的运算。例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即: πs name, Sdept(Student) 。SnameSdept李勇CS刘晨CS王敏MA张立IS例：查询学生的姓名和所在系。即求Student关系上学生姓名和所在系两个属性上的投影，即π s dept (Student) 。SdeptCSISMA(3）连接（join）连接也称为连接。它是从两个关系的笛卡尔积中选取属性间满足一定条件的元组。记作：RβS=It,t,It,ERAt,ESAt,[A]Ot,[S]]其中，A和B分别为R和S上列数相等且可比的属性组，θ是比较运算符。连接运算从R11和S的笛卡尔积R×S中选取R关系在A属性组上的值与S关系在B属性组上的值满足比较关系日的元组。连接运算中有两种最为重要也最常用的连接，一种是等值连接（equijoin），另一种是自然连接（natural join）。举例：有关系R和关系S。关系R关系S12笛卡尔积：S.BS.CR.AR.CR.BS.D4474等值连接（equijoin）θ在“”时的连接为等值连接。它是从关系R和S的广义笛卡尔积中选取A、B属性值相等的那些元组，即等值连接为：R β S={t,t,It,ER^t,ES^t,[A]=t,[B]]A= B自然连接（natural join）自然连接是一种特殊的等值链接，它要求两个关系中进行比较的分量必须是相同的属性组，并且在结果中把属性重复的列去掉。即若R和S中具有相同的属性组B，U为R和S的全体属性集合，则自然连接可记作：RβS={t,t,[U - B] It, ERAt, ES ^t,[B] =t,[B] ]一般的连接操作是从行的角度进行运算，但自然连接还需取消重复列，所以是同时从行和列的角度进行运算。例：求R与S的自然连接。关系 R和关系 S 中的共同属性组为 B和C，找出笛卡尔积中 B与 C对应相等的元组，去掉13其中重复的属性值。左连接（left join）在自然连接的基础上加上左边表上不包含自然连接中所含元组(行)的元组。例：求R与S的左连接。对照关系R中，元组3、7、5不包含在自然连接中，在自然连接的基础上加上该元组，没有属性的列补空值。null右连接（right join）在自然连接的基础上加上右边表上不包含自然连接中所含元组(行)的元组。例：求R与S的右连接。null14外连接（outer join）外连接二左连接十右连接。例：求R与S的外连接。nullnull</p>
-</div></details>
-<details class="qa"><summary>题5　：查询至少选修1号课程和3号课程的学生号码。</summary><div class="a">
-<p><b>答案：</b>（1）首先建立一个临时关系K：Cno15(2）求IIsnoCno（SC）-k(3）结果为(201215121)。</p>
-</div></details>
-<h4>课时二 练习题（5 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　关系数据库管理系统应能实现的专门关系运算包括（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 排序、索引、统计</li>
-<li><b>B.</b> 选择、投影、连接</li>
-<li><b>C.</b> 关联、更新、排序</li>
-<li><b>D.</b> 显示、打印、制表</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题2　等值连接与自然连接的区别是什么？</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题3　．关系R和S如下图所示，试计算R-S。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题4　．设有下列四个关系模式:S （SNO， SNAME， CITY)P （PNO，PNAME， COLOR，WEIGHT)J （JNO， JNAME，CITY)SPJ （SNO， PNO， JNO， QTY)17其中，供应商表S由供应商号（SNO）、供应商姓名（SNAME）、供应商所在城市（CITY）组成，记录各个供应商的情况；零件表P由零件号（PNO）、零件名称（PNAME）、零件颜色（COLOR）、零件重量（WEIGHT）组成，记录各种零件的情况；工程项目表J由项目号（JNO）、项目名（JNAME）、项目所在城市（CITY）组成，记录各个工程项目的情况；供应情况表SPJ由供应商号（SNO）、零件号（PNO）、项目号（JNO）、供应数量（QTY）组成，记录各供应商供应各种零件给各工程项目的数量。分别用关系代数完成下列查询：1）求供应工程项目号为J1工程零件的供应商号SNO2）求供应工程项目号为J1工程零件号为P1的供应商号SNO3）求供应工程项目号为J1工程红色零件的供应商号SNO4）求至少使用天津供应商生产的红色零件的工程号JNO5）求至少用了S1供应商所供应的全部零件的工程号JNO</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题5　．现有如下关系模式：雇员（员工姓名，居住城市，居住街道）工作（员工姓名，公司名，工资）公司（公司名，公司所在城市）主管（员工姓名，主管姓名）用关系代数完成下列查询：1）找出所有在公司名为“firstbank”的公司工作的员工，显示员工姓名。2）显示为“firstbank”公司工作的员工姓名和居住城市。3）找出所有为“firstbank”公司工作且工资在1000元以上的员工，显示员工姓名和工资。4）找出每个员工工资都在1000元以上的公司，显示公司名。5）找出主管人员Smith领导的员工姓名及员工居住的城市。6．设有3个关系:S （S#， SNAME， AGE， SEX)SC （S#，C#，CNAME）C （C#， CNAME， TEACHER)试用关系代数表达式表示下列查询语句：1）检索LIU老师所授课程的课程号和课程名。182）检索年龄大于23岁的男学生的学号和姓名。3）检索学号为S3学生所学课程的课程名与任课教师名。4）检索至少选修LIU老师所授课程中一门课的女学生姓名。5）检索WANG同学不学的课程的课程名。6）检索全部学生都选修的课程的课程号与课程名。7）检索选修课程包含LIU老师所授全部课程的学生学号。19</summary><div class="a">
-</div></details>
-<h3>课时三 · 数据定义与数据更新 <span class="tag must">2 考点 · 7 题 · 15 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>1.数据定义</td><td>2～10</td><td>★★★★</td><td>选择题、简答题</td></tr>
-<tr><td>2.数据更新</td><td>5～10</td><td>★★★★★</td><td>选择题、简答题</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 数据定义</h4>
-<h4>2. 数据更新</h4>
-<h4>1. 数据定义</h4>
-<p>关系数据库系统支持三级模式结构，其模式、外模式和内模式中的基本对象有模式、表、视图和索引等。因此SQL的数据定义功能包括模式定义、表定义、视图和索引的定义，如下CREATE SCHEMACREATE TABLECREATE INDEX</p>
-<h4>1）模式的定义</h4>
-<p>在SQL 中，模式定义语句如下:CREATE SCHEMA&lt;模式名〉AUTHORIZATION&lt;用户名&gt;;如果没有指定&lt;模式名&gt;，那么&lt;模式名&gt;隐含为&lt;用户名&gt;。要创建模式，调用该命令的用户必须拥有数据库管理员权限，或者获得了数据库管理员授予的 CREATE SCHEMA 的权限。例 1：为用户 WANG 定义一个学生-课程模式S一T解： CREATE SCHEMA“S-T”AUTHORIZATION WANG;注：定义模式实际上定义了一个命名空间，在这个空间中可以进一步定义该模式包含的数据库对象，例如基本表、视图、索引等目前，在 CREATE SCHEMA 中可以接收 CREATE TABLE，CREATE VIEW 和 GRANT 子句。也就是说用户可以在创建模式的同时在这个模式定义中进一步创建基本表、视图，定义授权。即CREATE SCHEMA&lt;模式名〉AUTHORIZATION&lt;用户名〉［&lt;表定义子句&gt;|&lt;视图定义子句&gt;|&lt;授权定义子句&gt;];例 2：为用户 ZHANG 创建一个模式 TEST,并且在其中定义一个表 TAB1。CREATE SCHEMA TEST AUTHORIZATION ZHANGCREATE TABLE TAB1(COL1 SMALLINT,COL3 CHAR(20),COL4 NUMERIC(10,3),COL5 DECIMAL(5,2)</p>
-<p>解析：DDL（data definition language）是数据定义语言：DDL 比 DML 要多，主要的命令有CREATE、ALTER、DROP 等，DDL 主要是用在定义或改变表（TABLE）的结构，数据类型，表之间的链接和约束等初始化工作上，他们大多在建立表时使用。</p>
-<h4>2）模式的删除</h4>
-<p>在SQL 中，删除模式语句如下：DROP SCHEMA&lt;模式名&gt;&lt;CASCADE|RESTRICT&gt;;其中 CASCADE 和 RESTRICT 两者必选其一。选择了CASCADE(级联），表示在删除模式的同时把该模式中所有的数据库对象删除；选择了RESTRICT（限制），表示如果该模式中已经定义了下属的数据库对象（如表、视图等），则拒绝该删除语句的执行。只有当该模式中没有任何下属的对象时才能执行DROP SCHEMA语句。例 3：删除模式 ZHANG，并且将模式下定义的表 TAB1 删除。DROP SCHEMA ZHANG CASCADE;;该语句删除了模式ZHANG，同时，该模式中已经定义的表TAB1 也被删除了。</p>
-<h4>3）定义基本表</h4>
-<p>创建了一个模式就建立了一个数据库的命名空间，一个框架。在这个空间中首先要定义的是该模式包含的数据库基本表。SQL语言使用 CREATE TABLE语句定义基本表，其基本格式如下：CREATE TABLE&lt;表名&gt;（&lt;列名&gt;&lt;数据类型&gt;[列级完整性约束条件],&lt;列名&gt;&lt;数据类型&gt;[列级完整性约束条件][,&lt;表级完整性约束条件&gt;]);建表的同时通常还可以定义与该表有关的完整性约束条件，这些完整性约束条件被存入系统的数据字典中，当用户操作表中的数据时由关系数据库管理系统自动检查该操作是否违背这些完整性约束条件。如果完整性约束条件设计该表的多个属性列，则必须定义在表级上，否则既可以定义在列级也可以定义在表级。例4：建立一个"学生表"StudentCREATE TABLE Student(Sno CHAR(9) PRIMARY KEY,/*列级完整性约束条件，Sno 是主码*/Sname CHAR(2O) UNIQUE,/*Sname 取唯一值*/Ssex CHAR(2),Sage SMALLINT,Sdept CHAR(20)例 5：建立一个"课程"表 CourseCREATE TABLE Course(Cno CHAR(4) PRIMARY KEY,/*列级完整性约束条件，Cname 不能取空指*/Cname CHAR(4O) NOT NULL,Cpno CHAR(4),Ccredit SMALLINT,FOREIGN KEY (Cpno) REFERENCES Course(Cno)/*表级完整性约束条件，Cpno 是外码，被参照表是 Course，被参照列是 Cno*/</p>
-<p>解析：UNIQUE(唯一性)约束唯一标识数据库表中的每条记录。</p>
-<p>(Sno CHAR(6) PRIMARY KEY,Sname CHAR(10),City CHAR(20))解析：语法：CREATE SCHEMA&lt;模式名〉AUTHORIZATION&lt;用户名〉［&lt;表定义子句&gt;&lt;视图定义子句&gt;|&lt;授权定义子句&gt;]；其中 Sno 为主键，用 PRIMARY KEY。</p>
-<h4>4）修改基本表</h4>
-<p>SQL 语言用 ALTER TABLE 语句修改基本表，其一般格式为：ALTER TABLE&lt;表名&gt;[ADD[COLUM]&lt;新列名&gt;&lt;数据类型&gt;［完整性约束]][ADD&lt;表级完整性约束&gt;][DROP[COLUMN］&lt;列名〉[CASCADE|RESTRICT]][DROP CONSTRAINT&lt;完整性约束名〉[RESTRICT|CASCADE]][ALTER COLUMN&lt;列名&gt;&lt;数据类型&gt;];其中&lt;表名&gt;是要修改的基本表，ADD子句用于增加新列、新的列级完整性约束条件和新的表级完整性约束条件。DROP COLUMN子句用于删除表中的列，如果指定了CASCADE短语，则自动删除引用了该列的其他对象，比如视图；如果指定了RESTRICT 短语，则如果该列被其他对象引I用，RDBMS 将拒绝删除该列。DROP CONSTRAINT 子句用于删除指定的完整性约束条件。ALTER COLUMN子句用于修改原有的列定义，包括修改列名和数据类型。例 6：向 Student 表增加"入学时间"列，其数据类型为日期型ALTER TABLE Student ADD S_entrance DATE;不论基本表中原来是否已有数据，新增加的列一律为空值。例7：将年龄的数据类型由字符型（假设原来的数据类型是字符型)改为整型ALTER TABLE Student ALTER COLUMN Sage INT;例8：增加课程名称必须取唯一值的约束条件ALTER TABLE Course ADD UNIQUE(Cname) ;</p>
-<h4>5）删除基本表</h4>
-<p>当某个基本表不再需要时，可以使用 DROP TABLE语句删除它。其一般格式为：DROP TABLE&lt;表名〉RESTRICT|CASCADE];若选择 RESTRICT，则该表的删除是有限制条件的。欲删除的基本表不能被其它表的约束所引I用（如 CHECK，FOREIGN KEY 等约束），不能有视图，不能有触发器（trigger），不能有存储过程或函数等。如果存在这些依赖该表的对象，则此表不能被删除。若选择CASCADE，则该表的删除没有限制条件。在删除基本表的同时，相关的依赖对象，例如视图，都将被一起删除。例 9：删除 Student 表Drop TABLE Student CASCADE;基本表定义一亘被删除，不仅表中的数据和此表的定义将被删除，而且此表上建立的索弓、触发器等对象一般也都将都被删除。</p>
-<h4>2. 数据更新</h4>
-<p>数据更新操作有三种：向表中添加若干行数据、修改表中的数据和删除表中的若干行数</p>
-<h4>1）插入数据</h4>
-<p>SQL 的数据插入语句INSERT 通常有两种形式，一种是插入一个元组，另一种是插入子查询结果。后者可以一次插入多个元组。插入元组的 INSERT语句的格式为：INSERT INTO&lt;表名&gt;［(&lt;属性列 1&gt;［,&lt;属性列 2&gt;])］ VALUES(&lt;常量 1&gt;［,&lt;常量 2&gt;]);…。INTO子句中没有出现的属性列，新元组在这些列上将取空值。但必须注意的是，在表定义时说明了NOT NULL的属性列不能取空值，否则会出错。如果 INTO子句中没有指明任何属性列名，则新插入的元组必须在每个属性列上均有值。例 l：将一个新学生元组插入到 Student 表中‘男’，‘IS’,18);在 INTO 子句中指出了表名 Student，并指出了新增的元组在哪些属性上要赋值，属性的顺序可以与 CREATE TABLE 中的顺序不一样。VALUES 子句对新元组的各属性赋值，字符串常数要用单引号(英文字符)括起来，如果在 INTO子句中指出了表名，没有指出属性名。这表示新元组要在表的所有属性列上都指定值，属性列的次序与 CREATE TABLE中的次序相同。例2：插入一条选课记录关系数据库管理系统将在新插入记录的Grade 列上自动地赋空值,因为没有指出 SC的属性名，在Grade列上要明确给出空值，插入子查询结果，子查询不仅可以嵌套在 SELECT语句中用以构造父查询的条件，也可以嵌套在 INSET语句中以生成要插入的批量数据，插入子查询结果的 INSET语句格式为：INSERT INTO&lt;表名&gt;（&lt;属性列 1&gt;［,&lt;属性列 2&gt;J)]子查询;例3：对每一个系，求学生的平均年龄，并把结果存入数据库。首先在数据库中建立一个新表，其中一列存放系名，另一列存放相应的学生平均年龄CREATE TABLE Dept_age （Sdept CHAR(15)，Avg_age SMALLINT)；然后对 Student 表按系分组求平均年龄，再把系名和平均年龄存入新表INTO Dept_age(Sdept,Avg_age)SELECT Sdept,AVG(Sage)FROM StudentGROUP BY Sdept;</p>
-<p>解析：Sno 为主键，要求非空，Sname 为 NOT NULL 非空，不选择C，同样 Char（2）、Age INT无法插入男和21，故选择D。</p>
-<h4>2）修改数据</h4>
-<p>修改操作又称为更新操作，其语句的一般格式为：UPDATE&lt;表名&gt;SET&lt;列名&gt;=&lt;表达式&gt;[,&lt;列名&gt;=&lt;表达式&gt;][WHERE&lt;条件&gt;];其功能是修改指定表中满足 WHERE 子句条件的元组。其中 SET 子句给出&lt;表达式&gt;的值用于取代相应的属性列值。如果省略 WHERE 子句，则表示要修改表中的所有元组。修改某一个元祖的值：例4：将学生201215121 的年龄改为22岁修改多个元祖的值：例5：将所有学生的年龄增加1岁UPDATE Student SET Sage=Sage+l;带子查询的修改语句：子查询也可以嵌套在UPDATE语句中，用以构造修改的条件例6：将计算机科学系的全体学生成绩修改为零UPDATE SC SET Grade=O WHERE Sno IN(SELECT Sno FROM Student WHERE Sdpt=' CS’ );</p>
-<h4>3）删除数据</h4>
-<p>删除语句的一般格式为：FROM&lt;表名&gt;[WHERE&lt;条件&gt;];DELETE语句的功能是从指定表中删除满足 WHERE子句条件的所有元组。如果省略 WHERE子句则表示删除表中全部元组，但表的定义仍在字典中。也就是说，DELETE语句删除的是表中的数据，而不是关于表的定义。删除某一个元组的值：例7：删除学号为201215128的学生记录FROM StudentWHERE Sn0= ‘201215128′ ;删除多个元组的值：例8：删除所有的学生选课记录DELETE FROM SC;这条DELETE语句将使 SC 成为空表，它删除了 SC 的所有元组;带子查询的删除语句：子查询同样也可以嵌套在DELETE语句中，用以构造执行删除操作的条件；例9：删除计算机科学系所有学生的选课记录WHERE Sno IN(SELECT Sno FROM StudentWhere Sdept=' CS');</p>
-<p>解析：因为在EMP中存在部门号为＇02'的记录，所以不能将 DEPT 中部门号＇02＇的部门号改为10'。</p>
-</div>
-<h4>课时三 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　：下列 SQL语句命令，属于DDL语言的是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> SELECT</li>
-<li><b>B.</b> CREATE</li>
-<li><b>C.</b> UPDATE</li>
-<li><b>D.</b> DELETE</li>
-</ul>
-<p><b>答案：</b>B解析：DDL（data definition language）是数据定义语言：DDL 比 DML 要多，主要的命令有CREATE、ALTER、DROP 等，DDL 主要是用在定义或改变表（TABLE）的结构，数据类型，表之间的链接和约束等初始化工作上，他们大多在建立表时使用。</p>
-</div></details>
-<details class="qa"><summary>题2　：在 Student 表的 Sname 列上建立一个唯一索引的 SQL语句为：CREATEStusname ON student(Sname);</summary><div class="a">
-<p><b>答案：</b>UNIQUE解析：UNIQUE(唯一性)约束唯一标识数据库表中的每条记录。</p>
-</div></details>
-<details class="qa"><summary>题3　：设有一个工程供应数据库系统，包括如下四个关系模式：S(Sno,Sname, Status, City) ;P(Pno,Pname,Color ， Weight) ;J(Jno， Jname， City) ;22SPJ(Sno，Pno， Jno， Qty) ;供应商表S由供应商号、供应商名、状态、城市组成;零件表P由零件号、零件名、颜色、重量组成;工程项目表J由项目号、项目名、城市组成;供应情况表SPJ由供应商号、零件号、项目号、供应数量组成;用T-SQL语句建立“供应商”S表（主码必须定义）</summary><div class="a">
-<p><b>答案：</b>CREATE TABLE S(Sno CHAR(6) PRIMARY KEY,Sname CHAR(10),Status INT,City CHAR(20))解析：语法：CREATE SCHEMA&lt;模式名〉AUTHORIZATION&lt;用户名〉［&lt;表定义子句&gt;&lt;视图定义子句&gt;|&lt;授权定义子句&gt;]；其中 Sno 为主键，用 PRIMARY KEY。</p>
-</div></details>
-<details class="qa"><summary>题1　：用下面的 T-SQL语句建立一个基本表：CREATE TABLE Student （Sno CHAR(4) PRIMARY KEY， Sname CHAR(8) NOT NULL,SexChar(2），Age INT）可以插入到表中的元祖是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> ’5021’，’刘洋’，男,21</li>
-<li><b>B.</b> ’5021’，’刘洋’,NULL,21</li>
-<li><b>C.</b> ’5021’,NULL,男,21</li>
-<li><b>D.</b> ’5021’，’刘洋’,NULL,NULL</li>
-</ul>
-<p><b>答案：</b>D解析：Sno 为主键，要求非空，Sname 为 NOT NULL 非空，不选择C，同样 Char（2）、Age INT无法插入男和21，故选择D。</p>
-</div></details>
-<details class="qa"><summary>题2　：基于题1，用SQL语句将（S2,P4,J6,400）插入供应情况关系。</summary><div class="a">
-<p><b>答案：</b>INSERT INTO SPJ VALUES （'S2'，'P4'，'J6',400)</p>
-</div></details>
-<details class="qa"><summary>题3　：基于题2数据，用SQL语句将全部红色零件改为蓝色。</summary><div class="a">
-<p><b>答案：</b>UPDATE P SET Color='蓝’WHERE Color=’红';</p>
-</div></details>
-<details class="qa"><summary>题4　：给定 DEPT表，若执行下面列出的操作，哪个操作不能成功执行？（）。27EMPDEPT部门名部门号工资雇员名雇员号部门号地址业务部张山010010220001号楼销售部02010王宏达0112003号楼服务部马林生030560210002号楼赵敏财务部1010415004号楼</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 从 DEPT 中删除部门号=’03’的行</li>
-<li><b>B.</b> 在DEPT 中插入行（‘06’，’计划部’，’6号楼’）</li>
-<li><b>C.</b> 在DEPT 中部门号=’02’的部门号改为’10’</li>
-<li><b>D.</b> 将 DEPT 中部门号=’01’的地址改为5号楼</li>
-</ul>
-<p><b>答案：</b>C解析：因为在EMP中存在部门号为＇02'的记录，所以不能将 DEPT 中部门号＇02＇的部门号改为10'。28</p>
-</div></details>
-<h4>课时三 练习题（6 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　若要在基本表S 中增加一列 CN(课程名)，可用（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> ADD TABLES (CN CHAR (8))</li>
-<li><b>B.</b> ADD TABLES ALTER (CN CHAR (8))</li>
-<li><b>C.</b> ALTER TABLES ADD (CN CHAR (8))</li>
-<li><b>D.</b> ALTER TABLES ADD(CN CHAR (8))</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题2　在基本SQL语言中，下列不能实现的是（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 定义基本表</li>
-<li><b>B.</b> 修改基本表</li>
-<li><b>C.</b> 查询和修改视图</li>
-<li><b>D.</b> 并发控制</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题3　SQL语句中，添加表属性的命令是（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> DELETE</li>
-<li><b>B.</b> UPDATE</li>
-<li><b>C.</b> ALTER TABLE</li>
-<li><b>D.</b> REMOVE</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题4　下题是一个创建表的代码，请根据上下语句及提示完成填空，其中学号（Sid）为主键，定长为8位,姓名为非空，性别需要约束只能输入男或者女，生日为日期类型Create Table SoftStudentSidSname varchar(20) not null,Ssex char(2)Sbrithday</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题5　删除数据库 company，需要执行的 T-SQL语句是</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题6　根据员工人事表employee，完成如下题目。29列名是否为空数据类型主外键约束列含义char (5)Not nullprimary keyemp_no员工编号char (10)Not nullemp name员工姓名char (1)Not null性别sexdeptchar (4)Not null所属部门char (6)titleNot null职称Not nulldatehireddatetime到职日birthdaynulldatetime生日salaryintNot null薪水char (50)nulladdr住址Mod datedatetimeDefault (getdate()操作者（1）写出创建employee 表的 T-SQL语句。（2）向 employee 表中插入一条记录数据（“0081”，’王华’，’男’，’技术’，’工程师’）。（3）删除表employee 中所有姓“陈”的员工数据。30</summary><div class="a">
-</div></details>
-<h3>课时四 · 数据查询 <span class="tag must">4 考点 · 4 题 · 13 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>1.单表查询</td><td>5～10</td><td>★★★★★</td><td>选择、简答</td></tr>
-<tr><td>2. 连接查询</td><td>5～10</td><td>★★★★★</td><td>选择、简答</td></tr>
-<tr><td>3.嵌套查询</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
-<tr><td>4.集合查询</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<p>1.单表查询。</p>
-<h4>2. 连接查询.</h4>
-<h4>3. 嵌套查询</h4>
-<h4>4. 集合查询</h4>
-<h4>1. 单表查询</h4>
-<h4>1）选择表中的若干列</h4>
-<p>单表查询是指仅涉及一个表的查询。学生-课程数据库：学生关系 Student、课程关系 Course 和选修关系 SC姓名 Sname性别 Ssex年龄 Sage学号 Sno所在系 Sdept课程号 Cno先行课 Cpno课程名 Cname学分 CcreditPASCAL 语言学号 Sno课程号 Cno成绩 Grade例1：查询全体学生的姓名、学号、所在系SELECT Sname,Sno,Sdept FROM Student;将表中的所有属性列都选出来有两种方法：一种方法就是在 SELECT 关键字后列出所有列如果列的显示顺序与其在基表中的顺序相同，也可以简单地将&lt;目标列表达式&gt;指定为*。例2：查询全体学生的详细记录FROM Student;SELECT Sno,Sname,Ssex, Sage,SdeptFROM Student;查询经过计算的值SELECT子句的&lt;目标列表达式&gt;不仅可以是表中的属性列，也可以是表达式。例3：查询全体学生的姓名、出生年份和所在院系，要求用小写字母表示系名SELECT Sname NAME，‘Year of Birth:’BIRTH,2014-SageBIRTHDAY,LOWER(Sdept) DEPARTMENT FROM Student;</p>
-<h4>2）选择表中的若干元组</h4>
-<p>消除取值重复的行两个本来并不完全相同的元组在投影到指定的某些列上后，可能会变成相同的行。可以用 DISTINCT 消除它们。例4：查询选修了课程的学生学号SELECT Sno FROM SC;该查询结果包含了许多重复的行，如果需要去掉重复行，需要加DISTINCT。如果没有指定 DISTINCT关键词，则默认为 ALL，即保留结果表中取值重复的行。查询满足条件的元组查询满足条件的元组可以通过WHERE子句实现，常用的查询条件如下：常用的查询条件=,&gt;,&lt;,&gt;=,&lt;=,!=,&lt;&gt;,!&gt;,!&lt;; NOT+上述比较运算符BETWEEN AND,NOT BETWEEN ANDLIKE,NOT LIKEIS NULL,IS NOT NULL多重条件（逻辑运算）)AND, OR, NOT用于进行比较的运算符一般包括=(等于)，&gt;(大于)，&lt;(小于)，&gt;=(大于等于)，&lt;=(小于等于)，！=或&lt;&gt;(不等于)，!&gt;(不大于)，！&lt;(不小于)。例5：查询考试成绩不及格的学生的学号SELECT DISTINCT Sno FROM SC WHERE Grade&lt;6O;谓词BETWWENAND和NOT BETWEENAND可以用来查找属性值在（或不在）指定范围内的元组，其中BETWEEN后是范围的下限（即低值），AND后是范围的上限（即高值）。例 6：查询年龄不在20 ～23 岁之间的学生姓名、系别和年龄SELECT Sname, Sdept,SageFROM StudentWHERE Sage NOT BETWEEN 2O AND 23;谓词IN可以用来查找属性值属于指定集合的元组；例7：查询计算机科学系(CS)、数学系(MA)和信息系（IS)学生的姓名和性别SELECT Sname,SsexFROM Student（SI，‘，‘SNI  H与 IN 相对的谓词是 NOT IN，用于查找属性值不属于指定集合的元组;</p>
-<p>解析：与 IN 相对的谓词是 NOT IN，用于查找属性值不属于指定集合的元组。‘&lt;换码字符&gt;’」;其含义是查找指定的属性列值与&lt;匹配串&gt;相匹配的元组。&lt;匹配串&gt;可以是一个完整的字符串，也可以含有通配符%和_。其中:%(百分号)代表任意长度（长度可以为0)的字符串;例如 a%b 表示以 a开头，以 b 结尾的任意长度的字符串。如 acb、addgb、ab 等都满足_(下划线)代表单个字符;例如 a_b 表示以 a开头，以 b 结尾的长度为 3的任意字符串。如 acb、afb 等都满足该例8：查询名字中第二个字为"阳"的学生的姓名和学号SELECT SnameFROM StudentWHERE Sname LIKE‘_阳%’;如果LIKE后面的匹配串中不含通配符，则可以用=(等于)运算符取代 LIKE谓词，用！=或&lt;&gt;(不等于)运算符取代 NOT LIKE 谓词。数据库字符集为 ASCII 时，一个汉字需要两个_；当字符集为 GBK 时，只需要一个_。如果用户要查询的字符串本身就含有通配符%或_，这时就要使用 ESCAPE‘&lt;换码字符&gt;’久对通配符进行转义了。例 9：查询 DB_Design 课程的课程号和学分SELECT Cno,CcreditWHERE Sname LIKE‘DB_Design’ESCAPE通配符的含有，转义为普通的”一"字符。涉及空值的查询例10：某些学生选修课程后没有参加考试，所以有选课记录，但没有考试成绩，查询缺少成绩的学生的学号和相应的课程号SELECT Sno,CnoWHERE Grade IS NULL;注意这里的"IS"不能用等号(-)代替③多重条件查询逻辑运算符 AND和 OR 可用来连接多个查询条件。AND 的优先级高于 OR，但用户可以用括号改变优先级；在 IN谓词实际上是多个OR运算符的缩写，也可以用 OR运算符写成如下等价形式：SELECT Sname,SsexFROM StudentWHERE Sdept= ‘CS’OR Sdept= ‘MA’OR Sdept= ‘IS’ ;ORDER BY 子句用户可以用 ORDER BY 子句对查询结果按照一个或多个属性列的升序(ASC)或降序(DESC)排序，默认值为升序例11：查询全体学生情况，查询结果按所在系的系号升序排序，同一系中的学生按年龄降序FROM StudentORDER BY Sdept,Sage DESC;为了进一步方便用户，增强检索功能，SQL提供了许多聚集函数，主要有:COUNT(*）统一元组个数COUNT([DISTINCT|ALL」&lt;列名&gt;)统计一列中值的个数SUM([DISTINCT|ALL」&lt;列名&gt;）计算一列值的总和（此列必须是数值型)AVG（[DISTINCT|ALL」&lt;列名&gt;）计算一列值的平均值（此列必须是数值型）MAX（[DISTINCT|ALL」&lt;列名&gt;）求一列值中的最大值MIN（[DISTINCT|ALL]&lt;列名&gt;）求一列值中的最小值如果指定 DISTINCT 短语，则表示在计算时要取消列中的重复值。如果不指定 DISTINCT短语或指定ALL短语（ALL为默认值），则表示不取消重复值。例12：查询学生201215012选修课程的总学分数SELECT SUM(Ccredit)FROM SC,CourseWHERE Sno= ‘201215012’AAND SC. Cno=Course. Cno;当聚集函数遇到空值时，除COUNT(*)外，都跳过空值而只处理非空值。COUNT(*)是对元组进行计数，某个元组的一个或部分列取空值不影响 COUNT的统计结果。WHERE子句中是不能用聚集函数作为条件表达式的。聚集函数只能用于 SELECT子句和GROUP BY 中的 HAVING 子句。GROUP BY 子句GROUP BY 子句将查询结果按某一列或多列的值分组，值相等的为一组。对查询结果分组的目的是为了细化聚集函数的作用对象。如果未对查询结果分组，聚集函数将作用于整个查询结果。分组后聚集函数将作用于每一个组，即每一个组都有一个函数值。如果分组后还要求按一定的条件对这些组进行筛选，最终只输出满足指定条件的组，则可以使用HAVING短语指定筛选条件。</p>
-<p>解析：在聚合函数中遇到空值时，除了COUNT(*)外，都跳过空值而去处理非空值。例13：查询选修了三门以上课程的学生学号GROUP BY SnoHAVING COUNT(*) &gt;3;先用 GROUP BY 子句按 SnO 进行分组，再用聚集函数 COUNT 对每一组计数；HAVING 短语给出了选择组的条件，只有满足条件（即元组个数&gt;3，表示此学生选修的课超过3门)的组才会被选出来。WHERE 子句与 HAVING 短语的区别在于作用对象不同。WHERE子句作用于基本表或视图，从中选择满足条件的元组。HAVING短语作用于组，从中选择满足条件的组。</p>
-<p>解析：用 WHERE 子句去掉不满足条件的记录，再用HAVING 子句进行分组。</p>
-<p>WHERE 分数&lt;80)2）SELECT 学号，姓名，专业 FROM 学生，学习 WHERE 学生．学号=学习，学号 AND 学习，课程号=课程．课程号 AND 学生奖学金&lt;=0 AND 学习．分数&gt; 95。</p>
-<h4>2. 连接查询</h4>
-<p>若一个查询同时涉及两个以上的表，则称之为连接查询。</p>
-<h4>1）等值与非等值连接查询</h4>
-<p>连接查询的WHERE子句中用来连接两个表的条件称为连接条件或连接谓词，其一般格式为：[&lt;表名1&gt;.］&lt;列名 1&gt;&lt;比较运算符&gt;[&lt;表名 2&gt;.］&lt;列名 2&gt;;此外连接谓词还可以使用下面形式：[&lt;表名1&gt;.］&lt;列名 1&gt;BETWEEN[&lt;表名2&gt;.」&lt;列名 2&gt; AND [&lt;表名 3&gt;.］&lt;列名 3&gt;。当连接运算符为=时，称为等值连接。使用其他运算符称为非等值连接。连接谓词中的列名称为连接字段。连接条件中的各连接字段类型必须是可比的，但名字例1：查询每个学生及其选修课程的情况SELECT Student.*,SC. *FROM Student,SCWHERE Student. Sno=SC. sno;本例中，SELECT 子句与 WHERE 子句中的属性名前都加上了表名前缀，这是为了避免混淆。如果属性名在参加连接的各表中是唯一的，则可以省略表名前缀。若在等值连接中把目标列中重复的属性列去掉则为自然连接。连接操作不仅可以在两个表之间进行，也可以是一个表与其自已进行连接，称为表的自例2：查询每一门课的间接先修课(即先修课的先修课)SELECT FIRST. Cno, SECOND. CpnoFROM Course FIRST,Course SECONDWHERE FIRST. Cpno=SECOND. Cno;在Course表中只有每门课的直接先修课信息，而没有先修课的先修课。要找到这个信息，必须先对一门课找到其先修课，再按此先修课的课程号，查找它的先修课程。这就要将Course表与其自身连接。为此，要为 CourSe 表取两个别名，一个是FIRST，另一个是SECOND完成该查询的SQL语句为：SELECT FIRST. Cno, SECOND. CpnoFROM Course FIRST,Course SECONDWHERE FRIST. Cpno=SECOND. Cno;结果表中没有201215123和201215125两个学生的信息，原因在于他们没有选课，在SC表中没有相应的元组，导致Student 中这些元组在连接时被舍弃了。有时想以 Student 表为主体列出每个学生的基本情况及其选课情况。若某个学生没有选课，仍把 Student 的悬浮元组保存在结果关系中，而在 SC表的属性上填空值 NULL，这时就需要使用外连接。SELECT Student. Sno, Sname,Ssex,Sdept,Cno,GradeFROM Student LEFT OUTER JOIN SC ON(Student. Sno=SC. Sno) ;左外连接列出左边关系中所有的元组，右外连接列出右边关系中所有的元组。连接操作除了可以是两表连接、一个表与其自身连接外，还可以是两个以上的表进行连接，后者通常称为多表连接。例3：查询每个学生的学号、姓名、选修的课程名及成绩SELECT Student. Sno,Sname,Cname,GradeFROM Student,SC,CourseWHERE Student. Sno=SC. Sno AND SC.Cno=Course. Cno;关系数据库管理系统在执行多表连接时，通常是先进行两个表的连接操作，再将其连接结果与第三个表进行连接。</p>
-<h4>3. 嵌套查询</h4>
-<p>在 SQL 语言中，一个 SELECT-FROM-WHERE语句称为一个查询块。将一个查询块嵌套在另一个查询块的 WHERE 子句或HAVING 短语的条件中的查询称为嵌套查询(Nested Query）。上层的查询块称为外层查询或父查询，下层查询块称为内层查询或子查询。需要特别指出的是，子查询的 SELCT 语句中不能使用 ORDER BY 子句，ORDER BY 子句只能对最终查询结果排序。</p>
-<h4>1）带有 IN 谓词的子查询</h4>
-<p>在嵌套查询中，子查询的结果往往是一个集合，所以谓词IN是嵌套查询中最经常使用的例1：查询与“刘晨”在同一个系学习的学生SELECT Sno,Sname,SdeptFROM StudentWHERE Sdept IN(SELECT Sdept FROM Student WHERE Sname=’刘晨’）;</p>
-<h4>2）带有比较运算符的子查询</h4>
-<p>带有比较运算符的子查询是指父查询与子查询之间用比较运算符进行连接。当用户能确切知道内层查询返回的是单个值时，可以用&gt;、&lt;、=、&gt;=、&lt;=、!=或&lt;&gt;等比较运算符。例2：找出每个学生超过他自已选修课程平均成绩的课程号SELECT Sno,CnoWhere Grade &gt;=（SELECT AVG(Grade） FROM SC yWHERE y. Sno = x. Sno) ;3）带有 ANY(SOME)或 ALL谓词的子查询子查询返回单值时可以用比较运算符，但返回多值时要用 ANY(有的系统用 SOME)或ALL谓词修饰符。而使用ANY 或ALL谓词时必须同时使用比较运算符。例3：查询非计算机科学系中比计算机科学系任意一个学生年龄小的学生姓名和年龄SELECT Sname， SageFROM StudentWHERE Sage &lt; ANY(SELECT Sage FROM Student WHERE Sdept=’ CS')AND Sdept &lt;&gt;</p>
-<h4>4）带有 EXISTS 谓词的子查询</h4>
-<p>EXISTS 代表存在量词三。常有EXISTS 谓词的子查询不返回任何数据，只产生逻辑真值"true"或逻辑假值"false";可以利用 EXISTS 来判断 x ES、S二R、S=R、SR 非空等是否成立。例4：查询所有选修了1号课程的学生姓名SELECT SnameFROM StudentWHERE EXISTS(SELECT * FROM SCWHERE Sno=Student.Sno AND Cno= ‘1’）;</p>
-</div>
-<h4>课时四 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　SELECT语句查询中的谓词“!=ALL”与运算符等价。</summary><div class="a">
-<p><b>答案：</b>NOT IN解析：与 IN 相对的谓词是 NOT IN，用于查找属性值不属于指定集合的元组。④字符匹配[ESCAPE‘&lt;换码字符&gt;’」;其含义是查找指定的属性列值与&lt;匹配串&gt;相匹配的元组。&lt;匹配串&gt;可以是一个完整的字符串，也可以含有通配符%和_。其中:%(百分号)代表任意长度（长度可以为0)的字符串;例如 a%b 表示以 a开头，以 b 结尾的任意长度的字符串。如 acb、addgb、ab 等都满足该匹配串。_(下划线)代表单个字符;例如 a_b 表示以 a开头，以 b 结尾的长度为 3的任意字符串。如 acb、afb 等都满足该匹配串。例8：查询名字中第二个字为"阳"的学生的姓名和学号SELECT SnameFROM StudentWHERE Sname LIKE‘_阳%’;如果LIKE后面的匹配串中不含通配符，则可以用=(等于)运算符取代 LIKE谓词，用！=或&lt;&gt;(不等于)运算符取代 NOT LIKE 谓词。数据库字符集为 ASCII 时，一个汉字需要两个_；当字符集为 GBK 时，只需要一个_。如果用户要查询的字符串本身就含有通配符%或_，这时就要使用 ESCAPE‘&lt;换码字符&gt;’久短语对通配符进行转义了。例 9：查询 DB_Design 课程的课程号和学分34SELECT Cno,CcreditFROM CourseWHERE Sname LIKE‘DB_Design’ESCAPE通配符的含有，转义为普通的”一"字符。涉及空值的查询例10：某些学生选修课程后没有参加考试，所以有选课记录，但没有考试成绩，查询缺少成绩的学生的学号和相应的课程号SELECT Sno,CnoFROM SCWHERE Grade IS NULL;注意这里的"IS"不能用等号(-)代替③多重条件查询逻辑运算符 AND和 OR 可用来连接多个查询条件。AND 的优先级高于 OR，但用户可以用括号改变优先级；在 IN谓词实际上是多个OR运算符的缩写，也可以用 OR运算符写成如下等价形式：SELECT Sname,SsexFROM StudentWHERE Sdept= ‘CS’OR Sdept= ‘MA’OR Sdept= ‘IS’ ;ORDER BY 子句用户可以用 ORDER BY 子句对查询结果按照一个或多个属性列的升序(ASC)或降序(DESC)排序，默认值为升序例11：查询全体学生情况，查询结果按所在系的系号升序排序，同一系中的学生按年龄降序排列SELECT *35FROM StudentORDER BY Sdept,Sage DESC;聚集函数为了进一步方便用户，增强检索功能，SQL提供了许多聚集函数，主要有:COUNT(*）统一元组个数COUNT([DISTINCT|ALL」&lt;列名&gt;)统计一列中值的个数SUM([DISTINCT|ALL」&lt;列名&gt;）计算一列值的总和（此列必须是数值型)AVG（[DISTINCT|ALL」&lt;列名&gt;）计算一列值的平均值（此列必须是数值型）MAX（[DISTINCT|ALL」&lt;列名&gt;）求一列值中的最大值MIN（[DISTINCT|ALL]&lt;列名&gt;）求一列值中的最小值如果指定 DISTINCT 短语，则表示在计算时要取消列中的重复值。如果不指定 DISTINCT短语或指定ALL短语（ALL为默认值），则表示不取消重复值。例12：查询学生201215012选修课程的总学分数SELECT SUM(Ccredit)FROM SC,CourseWHERE Sno= ‘201215012’AAND SC. Cno=Course. Cno;当聚集函数遇到空值时，除COUNT(*)外，都跳过空值而只处理非空值。COUNT(*)是对元组进行计数，某个元组的一个或部分列取空值不影响 COUNT的统计结果。WHERE子句中是不能用聚集函数作为条件表达式的。聚集函数只能用于 SELECT子句和GROUP BY 中的 HAVING 子句。GROUP BY 子句GROUP BY 子句将查询结果按某一列或多列的值分组，值相等的为一组。对查询结果分组的目的是为了细化聚集函数的作用对象。如果未对查询结果分组，聚集函数将作用于整个查询结果。分组后聚集函数将作用于每一个组，即每一个组都有一个函数值。如果分组后还要求按一定的条件对这些组进行筛选，最终只输出满足指定条件的组，则36可以使用HAVING短语指定筛选条件。</p>
-</div></details>
-<details class="qa"><summary>题2　下列聚合函数中不忽略控制（null）的是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> SUM(列名)</li>
-<li><b>B.</b> MAX(列名)</li>
-<li><b>C.</b> COUNT(*)</li>
-<li><b>D.</b> AVG(列名)</li>
-</ul>
-<p><b>答案：</b>C解析：在聚合函数中遇到空值时，除了COUNT(*)外，都跳过空值而去处理非空值。例13：查询选修了三门以上课程的学生学号SELECT SnoFROM SCGROUP BY SnoHAVING COUNT(*) &gt;3;先用 GROUP BY 子句按 SnO 进行分组，再用聚集函数 COUNT 对每一组计数；HAVING 短语给出了选择组的条件，只有满足条件（即元组个数&gt;3，表示此学生选修的课超过3门)的组才会被选出来。WHERE 子句与 HAVING 短语的区别在于作用对象不同。WHERE子句作用于基本表或视图，从中选择满足条件的元组。HAVING短语作用于组，从中选择满足条件的组。</p>
-</div></details>
-<details class="qa"><summary>题3　在分组检索中，要去掉不满足条件的分组和不满足条件的记录，应当</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 使用 WHERE 子句</li>
-<li><b>B.</b> 使用 HAVING 子句</li>
-<li><b>C.</b> 先使用 HAVING 子句，再使用 WHERE 子句</li>
-<li><b>D.</b> 先使用 WHERE 子句，再使用 HAVING 子句</li>
-</ul>
-<p><b>答案：</b>D37解析：用 WHERE 子句去掉不满足条件的记录，再用HAVING 子句进行分组。</p>
-</div></details>
-<details class="qa"><summary>题4　如下关系数据库：学生（学号，姓名，性别，专业、奖学金），课程（课程号，名称，学分），学习（学号，课程号，分数）。用SQL语言完成下列操作：</summary><div class="a">
-<p><b>答案：</b>1）SELECT 学号，姓名，专业 FROM 学生 WHERE 学号 NOT IN （SELECT 学号FROM 学习</p>
-</div></details>
-<h4>课时四 练习题（6 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　SQL中，下列涉及空值的操作，不正确的是（）.</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> AGE IS NULL</li>
-<li><b>B.</b> AGE IS NOT NULI</li>
-<li><b>C.</b> AGE = NULL</li>
-<li><b>D.</b> NOT (AGE IS NULL)</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题2　已知学生关系（学号，姓名，年龄，班级），要检索班级为空值的学生姓名，其SQL查询语句中 WHERE子句的表达式是</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题3　设有学生选课关系SC（学号，课程号，成绩），使用SQL语句检索每门课程的最高分</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题4　已知一个教学管理数据库 JXGL，包含以下三张数据表：学生表、课程表以及学生成绩表。它们的结构如下：学生表（学号，姓名，性别，年龄，专业)；课程表（课程号，课程名)；学生成绩表（学号，课程号，成绩）；请按照要求写出相应的SQL语句：（1）查询和苗舟同学同一个专业的学生信息（子查询)，按年龄降序;2）查询平均成绩大于70的学生学号，平均成绩.</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题5　现有关系数据库如下：学生(学号,姓名，性别，专业、奖学金)；课程(课程号,名称,学分)；学习（学号,课程号,分数)；用 SQL实现：（1）查询没有获得奖学金、同时至少有一门课程成绩在95分以上的学生信息，包括学号、姓名和专业;(2）查询没有任何一门课程成绩在80分以下的所有学生的信息，包括学号、姓名和专业。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题6　数据库中有如下关系：学生表 student(stuId,stuName,stuAge,stuSex)课程表 Course(courseId,courseName,teacherId)成绩表 Scores(stuId,courseId,score)教师表 Teacher(teacherId,teacherName)请完成以下查询：查询所有学生的选课情况，输出学号，姓名，课程号，课程名。44</summary><div class="a">
-</div></details>
-<h3>课时五 · 视图 <span class="tag must">3 考点 · 7 题 · 9 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>1.定义视图</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
-<tr><td>2.查询视图</td><td>5～10</td><td>★★★★</td><td>选择、简答</td></tr>
-<tr><td>3.更新视图</td><td>2～5</td><td>★★★</td><td>选择、简答</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 定义视图</h4>
-<h4>2. 查询视图</h4>
-<h4>3. 更新视图</h4>
-<h4>1. 定义视图</h4>
-<h4>1）建立视图</h4>
-<p>SQL语言用CREATE VIEW命令建立视图，其一般格式为：CREATE VIEW&lt;视图名&gt;[(&lt;列名&gt;[&lt;列名&gt;])]AS&lt;子查询&gt;LWITH CHECK OPTIONJ;其中，子查询可以是任意的 SELECT语句，是否可以含有 ORDER BY 子句和DISTINCT 短语，则取决于具体系统的实现。WITH CHECK OPTION 表示对视图进行 UPDATE、INSERT 和 DELETE 操作时要保证更新、插入或删除的行满足视图定义中的谓词条件(即子查询中的条件表达式)。组成视图的属性列名或者全部省略或者全部指定，没有第三种选择。如果省略了视图的各个属性列名，则隐含该视图由子查询中 SELECT子句目标列中的诸字段组成。但在下列三种情况下必须明确指定组成视图的所有列名：①：某个目标列不是单纯的属性名，而是聚集函数或列表达式;②：多表连接时选出了几个同名列作为视图的字段；③：需要在视图中为某个列启用新的更合适的名字。例1：建立信息系学生的视图。CREATE VIEw IS_StudentSELECT Sno, Sname,SageFROM StudentWHERE Sdept='IS';本例中省略了视图 IS_Student 的列名，隐含了由子查询中 SELECT子句中的三个列名组关系数据库管理系统执行CREATE VIEW语句的结果只是把视图的定义存入数据字典，并不执行其中的SELECT语句。只是在对视图查询时，才按视图的定义从基本表中将数据查出。例2：建立信息系学生的视图，并要求进行修改和插入操作时仍需保证该视图只有信息系的CREATE VIEw IS_StudentSELECT Sno,Sname,SageFROM StudentWHERE Sdept='IS'WITH CHECK OPTION;由于在定义 IS_Student 视图时加上了 WITH CHECK OPTION 子句，以后对该视图进行插入、修改和删除操作时，关系数据库管理系统会自动加上Sdept='IS'的条件。若一个视图是从单个基本表导出的，并且只是去掉了基本表的某些行和某些列，但保留了主码，则称这类视图为行列子集视图。IS_Student 视图就是一个行列子集视图。视图不仅可以建立在单个基本表上，也可以建立在多个基本表上。例3：建立信息系选修了1号课程的学生的视图（包括学号、姓名、成绩）。CREATE VIEw IS_S1 (Sno,Sname,Grade)SELECT Student,Sno,Sname,GradeFROM Student,SCWHREE Sdept=’ IS’ANDStudent. Sno=SC. Sno ANDSC.Cno = ‘1’ ;由于视图 IS_S1 的属性列中包含了 Student 表与 SC 表的同名列 Sno，所以必须在视图名后面明确说明视图的各个属性列名。视图不仅可以建立在一个或多个基本表上，也可以建立在一个或多个已定义好的视图上，或建立在基本表与视图上。例4：建立信息系选修了1号课程且成绩在90分以上的学生的视图。CREATE VIEW IS_S2SELECT Sno,Sname,GradeWHERE Grade&gt;=90;这里的视图 IS_S2 就是建立在视图 IS_S1 之上的。定义基本表时，为了减少数据库中的余数据，表中只存放基本数据，由基本数据经过各种计算派生出的数据一般是不存储的。由于视图中的数据并不实际存储，所以定义视图时可以根据应用的需要设置一些派生属性列。这些派生属性由于在基本表中并不实际存在，也称它们为虚拟列。带虚拟列的视图也称为带表达式的视图。</p>
-<p>AS SELECT ENO,ENAMEFROM DEPT,EMPWHERE MRG_ENO=ENO AND SEX= ‘女'；解析：创建视图语法，CREATE VIEW&lt;视图名&gt;［（&lt;列名&gt;[&lt;列名&gt;]」AS&lt;子查询&gt;［WITH CHECK</p>
-<h4>2）删除视图</h4>
-<p>该语句的格式为：DROP VIEW&lt;视图名&gt;[CASCADE];视图删除后视图的定义将从数据字典中删除。如果该视图上还导出了其他视图，则使用CASCADE级联删除语句把该视图和由它导出的所有视图一起删除。基本表删除后，由该基本表导出的所有视图均无法使用了，但是视图的定义没有从字典中清除。删除这些视图定义需要显式地使用DROP VIEW语句。例 1：删除视图 BT_S 和视图 IS_S1。DROP VIEW BT_S;DROP VIEW IS_S1;执行此语句时由于 IS_S1视图上还导出了IS_S2 视图，所以该语句被拒绝执行。如果确定要删除，则使用级联删除语句：DROP VIEW IS_S1 CASCADE;</p>
-<p>解析：视图是关系数据库系统提供给用户的以多种角度观察数据库中数据的重要机制。视图是从一个或几个基本表(或视图)导出的表，它与基本表不同，是一个虚表。视图可以对机密数据提供安全保护，同时视图提供了一定程度的数据逻辑独立性。对视图的一切操作最终要转换为对基本表的操作。</p>
-<p>解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。</p>
-<h4>2. 查询视图</h4>
-<p>视图定义后，用户就可以像对基本表一样对视图进行查询了。例1：在信息系学生的视图中找出年龄小于20岁的学生。SELECT Sno,SageFROM IS_StudentWHERE Sage&lt;20;关系数据库管理系统执行对视图的查询时，首先进行有效性检查，检查查询中涉及的表、视图等是否存在。如果存在，则从数据字典中取出视图的定义，把定义中的子查询和用户的查询结合起来，转换成等价的对基本表的查询，然后再执行修正了的查询。这一转换过程称为视图消解(View Resolution）。本例转换后的查询语句为：SELECT Sno,SageFROM StudentWHERE Sdept='ISAND Sage&lt;20;例2：查询选修了1号课程的信息系学生。SELECT IS_Student. Sno,SnameFROM IS_Student,SCWHERE SC.Cno='1’ANDIS_Student. Sno=SC. Sno;本查询涉及视图 IS_Student（虚表)和基本表 SC，通过这两个表的连接来完成用户请求。在一般情况下，视图查询的转换是直截了当的。但有些情况下，这种转换不能直接进行，查询时就会出现问题。例3：在S_G视图中查询平均成绩在90分以上的学生学号和平均成绩，语句为：WHERE Gavg&gt;=90;例 2 中定义 S_G视图的子查询为SELECT Sno. AVG(Grade)GROUP BY Sno;将本例中的查询语句与定义S_G视图的子查询结合，形成下列查询语句：SELECT Sno,AVG (Grade)WHERE AVG(Grade)&gt;=90GROUP BY Sno;因为 WHERE子句中是不能用聚集函数作为条件表达式的，因此执行此修正后的查询将会出现语法错误。正确转换的查询语句应该是：SELECT Sno, AVG(Grade)GROUP BY SnoHAVING AVG(Grade)&gt;=90;目前多数关系数据库系统对行列子集视图的查询均能进行正确转换。但对非行列子集视图的查询就不一定能做转换了，因此这类查询应该直接对基本表进行。</p>
-<p>解析：视图是从一个或几个基本表（或其他视图）导出的表，它与基本表不同，是一个虚表。数据库中只存放视图的定义，而不存放视图对应的数据，这些数据仍存放在原来的基本表中。基本表中的数据发生变化，从视图中查询得出的数据也随之改变。视图一经定义，就可以和基本表一样被查询、删除，也可以在一个视图之上再定义新的视图，但对视图的修改(插入、删除、更新)操作则有一定的限制。所以不能在视图上定义基</p>
-<h4>3. 更新视图</h4>
-<p>UPDATE IS_Student SET Sname='刘辰＇WHERE Sno='201215122';转换后的更新语句为：UPDATE Student SET Sname='刘辰’ WHERE Sno='201215122' AND Sdept='IS';例2：向信息系学生视图IS_Student中插入一个新的学生记录，其中学号为“201215129”，姓名为“赵新”，年龄为20岁。INSERT INT0 IS_Student VALUES('201215129'，'赵新',20);转换后的插入语句为：INSERT INTO Student(Sno,Sname,Sage,Sdept)VALUES('201215129'，'赵新',20,'IS');例3：删除信息系学生视图IS_Student中学号为“201215129”的记录。DELETE FROM IS_Student WHERE Sno='201215129';转换后的删除语句为：DELETE FROM Student WHERE Sno='201215129' AND Sdept='IS';在关系数据库中，并不是所有的视图都是可更新的，因为有些视图的更新不能唯一地有意义地转换成对相应基本表的更新。例如，定义视图S_G是由学号和平均成绩两个属性列组成的，其中平均成绩一项是由Student 表中对元组分组后计算平均值得来的。如果想把视图S_G中学号为“201215121”的学生的平均成绩改成 90分，SQL语句如下：UPDATE S_GSET Gavg=90 WHERE Sno='201215121';但对这个视图的更新无法转换成对基本表SC的更新，因为系统无法修改各科成绩，以使平均成绩为 90，所以S_G视图是不可更新的。一般地，行列子集视图是可更新的。目前，各个关系数据库管理系统一般都只允许对行列子集视图进行更新，而且各个系统对视图的更新还有更进一步的规定，这些规定也不尽相注：不可更新的视图与不允许更新的视图是两个不同的概念。前者指理论上已证明其是不可更新的视图。后者指实际系统中不支持其更新，但它本身有可能是可更新的视图。</p>
-<p>解析：视图是虚拟表，向虚拟表中插入数据实际是插入到基本表中。</p>
-</div>
-<h4>课时五 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　设某工厂数据库中有两个基本表：试建立一个有关女车间主任的职工号和姓名的视图其结构如下：VIEW6(ENO，ENAME），试写出创建视图VIEW6 的 SQL 语句。车间基本表：DEPT(DNO,DNAME,MGR_NO)，其属性分别表示车间编号、车间名和车间主任的职工号;职工基本表：EMP(ENO,ENAME,AGE,SEX,SALARY,DNO），其属性分别表示职工号、姓名、年龄性别、工资和所在车间的编号；</summary><div class="a">
-<p><b>答案：</b>CREATE VIEW VIEW6AS SELECT ENO,ENAMEFROM DEPT,EMPWHERE MRG_ENO=ENO AND SEX= ‘女'；解析：创建视图语法，CREATE VIEW&lt;视图名&gt;［（&lt;列名&gt;[&lt;列名&gt;]」AS&lt;子查询&gt;［WITH CHECKOPTIONJ 。</p>
-</div></details>
-<details class="qa"><summary>题2　视图能够对机密数据提供安全保护（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 正确</li>
-<li><b>B.</b> 错误</li>
-</ul>
-<p><b>答案：</b>A解析：视图是关系数据库系统提供给用户的以多种角度观察数据库中数据的重要机制。视图是从一个或几个基本表(或视图)导出的表，它与基本表不同，是一个虚表。视图可以对机密数据提供安全保护，同时视图提供了一定程度的数据逻辑独立性。对视图的一切操作最终要转换为对基本表的操作。</p>
-</div></details>
-<details class="qa"><summary>题3　采用定义视图的机制在数据控制方法要解决的问题是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 数据安全性</li>
-<li><b>B.</b> 数据完整性</li>
-<li><b>C.</b> 数据库恢复</li>
-<li><b>D.</b> 数据库并发控制</li>
-</ul>
-<p><b>答案：</b>A解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。2.查询视图视图定义后，用户就可以像对基本表一样对视图进行查询了。例1：在信息系学生的视图中找出年龄小于20岁的学生。SELECT Sno,SageFROM IS_StudentWHERE Sage&lt;20;关系数据库管理系统执行对视图的查询时，首先进行有效性检查，检查查询中涉及的表、视图等是否存在。如果存在，则从数据字典中取出视图的定义，把定义中的子查询和用户的查询结合起来，转换成等价的对基本表的查询，然后再执行修正了的查询。这一转换过程称为视图消解(View Resolution）。本例转换后的查询语句为：SELECT Sno,SageFROM StudentWHERE Sdept='ISAND Sage&lt;20;例2：查询选修了1号课程的信息系学生。SELECT IS_Student. Sno,SnameFROM IS_Student,SCWHERE SC.Cno='1’ANDIS_Student. Sno=SC. Sno;本查询涉及视图 IS_Student（虚表)和基本表 SC，通过这两个表的连接来完成用户请求。在一般情况下，视图查询的转换是直截了当的。但有些情况下，这种转换不能直接进行，查询时就会出现问题。例3：在S_G视图中查询平均成绩在90分以上的学生学号和平均成绩，语句为：SELECT *FROM S_GWHERE Gavg&gt;=90;例 2 中定义 S_G视图的子查询为SELECT Sno. AVG(Grade)FROM SCGROUP BY Sno;将本例中的查询语句与定义S_G视图的子查询结合，形成下列查询语句：SELECT Sno,AVG (Grade)FROM SCWHERE AVG(Grade)&gt;=90GROUP BY Sno;因为 WHERE子句中是不能用聚集函数作为条件表达式的，因此执行此修正后的查询将会出现语法错误。正确转换的查询语句应该是：SELECT Sno, AVG(Grade)FROM SCGROUP BY SnoHAVING AVG(Grade)&gt;=90;目前多数关系数据库系统对行列子集视图的查询均能进行正确转换。但对非行列子集视图的查询就不一定能做转换了，因此这类查询应该直接对基本表进行。</p>
-</div></details>
-<details class="qa"><summary>题1　在视图上不能完成的操作是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 更新视图</li>
-<li><b>B.</b> 在视图上定义新的表</li>
-<li><b>C.</b> 查询</li>
-<li><b>D.</b> 在视图上定义新的视图</li>
-</ul>
-<p><b>答案：</b>B解析：视图是从一个或几个基本表（或其他视图）导出的表，它与基本表不同，是一个虚表。数据库中只存放视图的定义，而不存放视图对应的数据，这些数据仍存放在原来的基本表中。基本表中的数据发生变化，从视图中查询得出的数据也随之改变。视图一经定义，就可以和基本表一样被查询、删除，也可以在一个视图之上再定义新的视图，但对视图的修改(插入、删除、更新)操作则有一定的限制。所以不能在视图上定义基本表。50</p>
-</div></details>
-<details class="qa"><summary>题2　视图是一种常用的数据对象，它是提供（）和（）数据的另一种途径，可以简化数据库操作。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 查看，存放</li>
-<li><b>B.</b> 查看，检索</li>
-<li><b>C.</b> 插入，更新</li>
-<li><b>D.</b> 检索，插入</li>
-</ul>
-<p><b>答案：</b>B3.更新视图UPDATE IS_Student SET Sname='刘辰＇WHERE Sno='201215122';转换后的更新语句为：UPDATE Student SET Sname='刘辰’ WHERE Sno='201215122' AND Sdept='IS';例2：向信息系学生视图IS_Student中插入一个新的学生记录，其中学号为“201215129”，姓名为“赵新”，年龄为20岁。INSERT INT0 IS_Student VALUES('201215129'，'赵新',20);转换后的插入语句为：INSERT INTO Student(Sno,Sname,Sage,Sdept)VALUES('201215129'，'赵新',20,'IS');例3：删除信息系学生视图IS_Student中学号为“201215129”的记录。DELETE FROM IS_Student WHERE Sno='201215129';转换后的删除语句为：DELETE FROM Student WHERE Sno='201215129' AND Sdept='IS';在关系数据库中，并不是所有的视图都是可更新的，因为有些视图的更新不能唯一地有意义地转换成对相应基本表的更新。例如，定义视图S_G是由学号和平均成绩两个属性列组成的，其中平均成绩一项是由Student 表中对元组分组后计算平均值得来的。如果想把视图S_G中学号为“201215121”的学生的平均成绩改成 90分，SQL语句如下：UPDATE S_GSET Gavg=90 WHERE Sno='201215121';但对这个视图的更新无法转换成对基本表SC的更新，因为系统无法修改各科成绩，以使平均成绩为 90，所以S_G视图是不可更新的。51一般地，行列子集视图是可更新的。目前，各个关系数据库管理系统一般都只允许对行列子集视图进行更新，而且各个系统对视图的更新还有更进一步的规定，这些规定也不尽相同。注：不可更新的视图与不允许更新的视图是两个不同的概念。前者指理论上已证明其是不可更新的视图。后者指实际系统中不支持其更新，但它本身有可能是可更新的视图。</p>
-</div></details>
-<details class="qa"><summary>题1　修改视图使用的命令格式的关键字是</summary><div class="a">
-<p><b>答案：</b>ALTER VIEW。</p>
-</div></details>
-<details class="qa"><summary>题2　在视图中插入一个元组，该元组会同时插入到基本表中。</summary><div class="a">
-<p><b>答案：</b>√解析：视图是虚拟表，向虚拟表中插入数据实际是插入到基本表中。52</p>
-</div></details>
-<h4>课时五 练习题（8 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　试述视图的作用。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题2　试述视图与基本表的区别和联系。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题3　视图是一个“虚表”，我们可以基于（）来构造视图。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 基本表或视图</li>
-<li><b>B.</b> 视图</li>
-<li><b>C.</b> 基本表</li>
-<li><b>D.</b> 数据字典</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题4　对视图的一切操作最终要转换为对基本表的操作（）.</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 正确</li>
-<li><b>B.</b> 错误</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题5　SQL 中的视图提高了数据库系统的（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 完整性</li>
-<li><b>B.</b> 并发控制</li>
-<li><b>C.</b> 隔离性</li>
-<li><b>D.</b> 安全性</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题6　视图是一个虚表，它是从一个或几个基本表中导出的表。在数据库中，只存放视图的不存放与视图对应的数据.</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题7　设有一个顾客商品关系数据库，有三个基本表，表结构如下：商品表：Article（商品号，商品名，单价，库存量）客户表：Customer（顾客号，顾客名，性别，年龄，电话)订单表：OrderItem（顾客号，商品号，数量，购买价，日期）创建一个名为S_VIEW视图，检索库存量低于Smin（临界库存）的商品信息.</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题8　设学生---社团数据库有三个基本表:学生（学号，姓名，年龄，性别）;社团（编号，名称，负责人，办公地点）;参加（学号，编号，参加日期）;其中：学生表的主码为学号；社团表的主码为编号；外码为负责人，被参照表为学生表，对应属性为学号；参加表的学号和编号为主码；学号为外码，其被参照表为职工表，对应属性为学号；编号为外码，其被参照表为社团表，对应属性为编号。试用SQL语句表达：建立视图：社团负责人（社团编号，名称，负责人学号，负责人姓名，负责人性别）：53</summary><div class="a">
-</div></details>
-<h3>课时六 · 数据库安全性 <span class="tag must">3 考点 · 7 题 · 9 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>1.自主存取控制方法</td><td>1～5</td><td>★★</td><td>选择、填空</td></tr>
-<tr><td>2. 授权与回收</td><td>2～10</td><td>★★★★</td><td>选择题、简答题</td></tr>
-<tr><td>3.视图机制</td><td>1～3</td><td>★★★</td><td>选择题、简答题</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 自助存取控制方法</h4>
-<h4>2. 授权与回收</h4>
-<h4>3. 视图机制</h4>
-<p>ON TABLE Student例 2：把对 Student 表和 Course 表的全部权限授予用户 U2 和 U3答案： GRANT ALL PRIVILIGESON TABLE Student, Course例 3：把对表 SC 的查询权限授予所有用户答案：GRANT SELECT例 4：把查询 Student 表和修改学生学号的权限授给用户 U4答案：GRANT UPDATE(Sno），SELECTON TABLE Student注：对属性列的授权时必须明确指出相应属性列名。例 5：把对表 SC 的 INSERT 权限授予 U5 用户，并允许他再将此权限授予其他用户。答案：GRANT INSERTWITH GRANT OPTION;执行例 5 后，U5 不仅拥有了对表 SC 的 INSERT 权限，还可以传播此权限。例 6：对表 SC 的 INSERT 授予 U6 用户，并允许他再将此权限授予其他用户。答案：GRANT INSERTWITH GRANT OPTION;例7：对表 SC 的 INSERT 授予 U7用户。答案：GRANT INSERT但 U7 不能再传播此权限，因为没有写这条语句 WITH GRANT OPTION。经过执行如上操作，例 1-例7后学生-课程数据库的用户权限定义如下：被授权用户名数据库对象名允许的操作类型关系 Student关系 Student关系 Course关系 Student关系 Course关系 Student关系 Student.Sno</p>
-<p>解析：GRANT XXX ON 表名 TO 用户</p>
-<h4>2）REVOKE（收回权限）语句：</h4>
-<p>授予的权限可以由 DBA 或其他授权者用 REVOKE语句收回。REVOKE语句的一般格式为：REVOKE &lt;权限&gt;[,&lt;权限&gt;].·[ON&lt;对象类型&gt;&lt;对象名&gt;]FROM&lt;用户&gt;[,&lt;用户&gt;].··;例8：把用户 U4 修改学生学号的权限收回答案： REVOKE UPDATE(Sno）ON TABLE Student FROM U4;例9：收回所有用户对表 SC 的查询权限答案： REVOKE SELECT ON TABLE SC FROM PUBLIC;例10：把用户 U5 对 SC 表的 INSERT 权限收回答案： REVOKE INSERT ON TABLE SC FROM U5 CASCADE ;将用户 U5 的 INSERT 权限收回的时候必须级联（CASCADE）收回，系统只收回直接或间接从U5处获得的权限，学生-课程数据库中的用户权限定义如下。被授权用户名数据库对象名允许的操作类型关系 Student关系 Student关系 Course关系 Student关系 Course关系 StudentSQL 灵活的授权机制拥有所有对象的所有权限不同的权限授予不同的用户用户：拥有自已建立的对象的全部的操作权限GRANT：授予其他用户被授权的用户：“继续授权”（WITH GRANT OPTION）许可：可以再授予给其它用户所有授予出去的权力在必要时又都可用 REVOKE语句收回。</p>
-<p>创建数据库模式的权限DBA 在创建用户时实现［WITH］［DBA 丨RESOURCE 丨CONNECT］ ;可否执行的操作登录数据库执行CREATE SCHEMACREATE TABLE数据查询和操纵可以，但必须拥有相应数据库角色：被命名的一组与数据库操作相关的权限角色是权限的集合，可以为一组具有相同权限的用户创建一个角色简化授权的过程角色的创建：CREATE ROLE&lt;角色名&gt;给角色授权：&lt;权限&gt;［，&lt;权限&gt;」ON&lt;对象类型&gt;对象名TO&lt;角色&gt;［，&lt;角色&gt;}将一个角色授予其他的角色或用户：&lt;角色1&gt;［，&lt;角色2&gt;」T0&lt;角色3&gt;［，&lt;用户1&gt;]］·［WITHADMINOPTION];角色权限的收回：REVOKE&lt;权限&gt;［，&lt;权限&gt;」ON&lt;对象类型&gt;&lt;对象名&gt;FROM&lt;角色&gt;［，&lt;角色&gt;］·</p>
-<p>解析：角色是权限的集合，可以为一组具有相同权限的用户创建一个角色。</p>
-<p>解析：DBMS对数据安全控制主要是通过存取控制来实现的，也就是规定不同用户对不同数据对象所允许执行的操作，并控制各用户只能存取权限所允许的数据。例11：请写出完成如下操作的步骤：创建一个角色 R1，并使 R1 拥有 Student表的 SELECT、UPDATE、INSERT 权限，并将这个角色授予王平，张明，赵玲。答案：步骤如下：</p>
-<h4>1. 首先创建一个角色R1</h4>
-<p>CREATE ROLE R1;2、然后使用 GRANT 语句，使角色 R1 拥有 Student 表的 SELECT、UPDATE、INSERT 权限GRANT SELECT， UPDATE， INSERT ON TABLE Student TO Rl;3、将这个角色授予王平，张明，赵玲。使他们具有角色R1所包含的全部权限GRANTR1 TO 王平，张明，赵玲;例12：从角色 R1 收回对 Student表的查询权限REVOKE SELECT ON TABLE Student FROM</p>
-<h4>3. 视图机制</h4>
-<p>把要保密的数据对无权存取这些数据的用户隐藏起来，对数据提供一定程度的安全保护。主要功能是提供数据独立性，无法完全满足要求间接实现了支持存取谓词的用户权限定义例13：建立计算机系学生的视图，把对该视图的SELECT 权限授于王平，把该视图上的所有操作权限授于张明答案：先建立计算机系学生的视图 CS_Student:CREATE VIEW CS_Student ASSELECT * FROM StudentWHERE Sdept='CS';在视图上进一步定义存取权限：GRANT SELECT ON CS_Student TO 王平 ;GRANT ALL PRIVILIGES ON CS_Student TO张明;</p>
-<p>解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。</p>
-</div>
-<h4>课时六 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　：在SQL中授权语句中使用“ALLPRIVILEGES”，表示（）参考答案：B参考解析：ALL PRIVILEGES 代表所有的操作权限。2、授权与回收SQL 中使用 GRANT 和 REVOKE语句向用户授权或收回对数据的操作权限。GRANT 语句向用户授予权限，REVOKE语句收回已授予用户的权限。54</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 授权所有用户</li>
-<li><b>B.</b> 所有的操作权限</li>
-<li><b>C.</b> 对所有的数据集合</li>
-<li><b>D.</b> 允许再授权</li>
-</ul>
-<p><b>答案：</b>GRANT SELECTGRANT ALL PRIVILIGESGRANT SELECTGRANT UPDATE(Sno），SELECTGRANT INSERTGRANT INSERTGRANT INSERT</p>
-</div></details>
-<details class="qa"><summary>题2　：把对关系 SPJ 的属性QTY 的修改权授予用户李勇的 T-SQL 语句是（）‘李勇’56</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> GRANT QTY ON SPJ TO‘李勇’</li>
-<li><b>B.</b> GRANT UPDATE(QTY) ON SPJ TO</li>
-<li><b>C.</b> GRANT UPDATE(QTY） ON SPJ TO 李 勇</li>
-<li><b>D.</b> GRANT UPDATE ON SPJ(QTY） TO 李勇</li>
-</ul>
-<p><b>答案：</b>C解析：GRANT XXX ON 表名 TO 用户</p>
-</div></details>
-<details class="qa"><summary>题3　：今有两个关系模式：教师（教工号，姓名，职称，职务，工资)系别（系别号，系名，办公地址，电话号）请用SQL的 GRANT 语句完成以下授权定义或者存取控制功能：</summary><div class="a">
-<p><b>答案：</b>GRANT SELECT,UPDATE（工资）ON 教师 TO 李勇；REVOKE UPDATE(Sno）ON TABLE Student FROM U4;REVOKE SELECT ON TABLE SC FROM PUBLIC;REVOKE INSERT ON TABLE SC FROM U5 CASCADE ;</p>
-</div></details>
-<details class="qa"><summary>题4　：今有两个关系模式：教师（教工号，姓名，职称，职务，工资）系别（系别号，系名，办公地址，电话号）请用 SQL 的 GRANT 语句完成以下授权定义或者存取控制功能：</summary><div class="a">
-<p><b>答案：</b>REVOKE SELECT,UPDATE（工资）ON 教师 FROM 李勇；</p>
-</div></details>
-<details class="qa"><summary>题5　：SQL中一组具有相同权限的用户称为（）</summary><div class="a">
-<p><b>答案：</b>角色解析：角色是权限的集合，可以为一组具有相同权限的用户创建一个角色。</p>
-</div></details>
-<details class="qa"><summary>题6　：DBMS 通常提供授权功能来控制不同用户访问数据的权限，这主要是为了实现数据库的（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 可靠性</li>
-<li><b>B.</b> 一致性</li>
-<li><b>C.</b> 完整性</li>
-<li><b>D.</b> 安全性</li>
-</ul>
-<p><b>答案：</b>D解析：DBMS对数据安全控制主要是通过存取控制来实现的，也就是规定不同用户对不同数据对象所允许执行的操作，并控制各用户只能存取权限所允许的数据。例11：请写出完成如下操作的步骤：创建一个角色 R1，并使 R1 拥有 Student表的 SELECT、UPDATE、INSERT 权限，并将这个角色授予王平，张明，赵玲。步骤如下：1、首先创建一个角色R1CREATE ROLE R1;2、然后使用 GRANT 语句，使角色 R1 拥有 Student 表的 SELECT、UPDATE、INSERT 权限GRANT SELECT， UPDATE， INSERT ON TABLE Student TO Rl;3、将这个角色授予王平，张明，赵玲。使他们具有角色R1所包含的全部权限GRANTR1 TO 王平，张明，赵玲;例12：从角色 R1 收回对 Student表的查询权限REVOKE SELECT ON TABLE Student FROMRl;3、视图机制把要保密的数据对无权存取这些数据的用户隐藏起来，对数据提供一定程度的安全保护。59主要功能是提供数据独立性，无法完全满足要求间接实现了支持存取谓词的用户权限定义例13：建立计算机系学生的视图，把对该视图的SELECT 权限授于王平，把该视图上的所有操作权限授于张明先建立计算机系学生的视图 CS_Student:CREATE VIEW CS_Student ASSELECT * FROM StudentWHERE Sdept='CS';在视图上进一步定义存取权限：GRANT SELECT ON CS_Student TO 王平 ;GRANT ALL PRIVILIGES ON CS_Student TO张明;</p>
-</div></details>
-<details class="qa"><summary>题7　：采用定义视图的机制在数据控制方面要解决的问题是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 数据安全性</li>
-<li><b>B.</b> 数据完整性</li>
-<li><b>C.</b> 数据库恢复</li>
-<li><b>D.</b> 数据库并发控制</li>
-</ul>
-<p><b>答案：</b>A解析：采用定义视图的机制在数据控制方面要解决的问题是数据安全性。60</p>
-</div></details>
-<h4>课时六 练习题（8 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　访问控制是防止对数据库进行非法访问的主要方法。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题2　SQL语言中，用于授权的语句是</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题3　在 SQL语言中，允许获得某种权限的用户把这种权限再转授给其他用户，可以在GRANT语句中指定子句。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题4　用于实现数据存取安全性的SQL语句是（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> CREATE TABLE</li>
-<li><b>B.</b> COMMIT</li>
-<li><b>C.</b> GRANT 和 REVOKE</li>
-<li><b>D.</b> ROLLBACK</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题5　“授权”和“撤权”是DBS 采用的（）措施。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 安全性</li>
-<li><b>B.</b> 完整性</li>
-<li><b>C.</b> 并发控制</li>
-<li><b>D.</b> 恢复控制</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题6　设学生-社团数据库有三个基本表:学生（学号，姓名，年龄，性别）;社团（编号，名称，负责人，办公地点）；;参加（学号，编号，参加日期)请用 SQL来进行描述：把对社会团体和参加两个表的数据查看、插入和删除数据的权力赋给用户李平，并允许他再将此权力授予其他用户。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题7　试述实现数据库安全性控制的常用方法和技术。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题8　请用 SQL 语言表述。建立计算机系学生的视图，把对该视图的 SELECT权限授于王平，把该视图上的所有操作权限授于张明。61</summary><div class="a">
-</div></details>
-<h3>课时七 · 数据库完整性 <span class="tag must">4 考点 · 4 题 · 12 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>1.实体完整性</td><td>2～5</td><td>★★★★</td><td>选择、填空、简答</td></tr>
-<tr><td>2.参照完整性</td><td>2～5</td><td>★★★★</td><td>选择、填空、简答</td></tr>
-<tr><td>3.用户定义的完整性</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
-<tr><td>4.触发器</td><td>5～10</td><td>★★★</td><td>选择、简答</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 实体完整性</h4>
-<h4>2. 参照完整性</h4>
-<h4>3. 用户定义的完整性</h4>
-<h4>4. 触发器</h4>
-<h4>1. 实体完整性</h4>
-<h4>1）定义实体完整性</h4>
-<p>关系模型的实体完整性在 CREATE TABLE 中用 PRIMARY KEY 定义的。对单属性构成的码有两种说明方法，一种是定义为列级约束条件。对多个属性构成的码只有一种说明方法，即定义为表级约束条件。例 l：将 Student 表中的 Sno 属性定义为码。解： CREATE TABLE Student(Sno CHAR (9)PRIMARY KEY，/** 在列级定义主码 **/Sname CHAR (20)Ssex CHAR （2）Sage SMALLINT,Sdept CHAR（20））;CREATE TABLE Student(Sno CHAR （9），Sname CHAR （20） NOT NULL,Sdept CHAR（20），/**在表级定义主码 **/例2：将SC表中的 Sno，Cno属性组定义为码（多属性构成的码）。解： CREATE TABLE SC,(Sno CHAR（9）Cno CHAR（4），Grade SMALLINT,/*只能在表级定义主码*/</p>
-<h4>2）实体完整性检查和违约处理</h4>
-<p>用 PRIMARY KEY 短语定义了关系的主码后，每当用户程序对基本表插入一条记录或对主码进行更新操作时，关系数据库自动进行检查：（1）检查主码值是否唯一，如果不唯一则拒绝插入或修改。2）检查主码的各个属性是否为空，只要有一个为空就拒绝插入或修改。检查记录中主码值是否唯一的一种方法是进行全表扫描，依次判断表中每一条记录的主码值与将插入记录的主码值（或者修改的新主码值）是否相同。如下图所示。全表扫描的缺点：十分耗时。</p>
-<p>解析：实体完整性规则：这条规则要求关系中元组在组成主键的属性上不能有空值。如果出现空值，那么主键值就起不了唯一标识元组的作用。</p>
-<h4>2. 参照完整性</h4>
-<h4>1）定义参照完整性</h4>
-<p>关系模型的参照完整性在CREATETABLE 中用 FOREIGN KEY 短语定义哪些列为外码，用REFERENCES短语指明这些外码参照哪些表的主码。例如，关系 SC 中一个元祖表示一个学生选修的某门课程的成绩，（Sno，Cno）是主码。Sno，Cno 分别参照 Student 表的主码和 Course 表的主码。例 1：定义SC 中的参照完整性。解： CREATE TABLE SC(SnoCHAR（9）;Cno CHAR（4），（Sno，Cno），/*在表级定义实体完整性*/（Sno）REFERENCES Student（Sno），/*表级定义参照完整性*/FOREIGN KEY（Cno）REFERENCES Course （Cno）</p>
-<h4>2）参照完整性检查和违约处理</h4>
-<p>一个参照完整性将两个表中的相应元组联系起来了。因此，对被参照表和参照表进行增删改操作时有可能破坏参照完整性，必须进行检查。对表 SC和 Student 有四种可能破坏参照完整性的情况，如下:(1）SC 表中增加一个元组，该元组的 Sno 属性的值在 Student 表中找不到一个元组，其 Snc属性的值与之相等(2）修改 SC 表中的一个元组，修改后该元组的 Sno 属性的值在 Student 表中找不到一个元组，其 Sno 属性的值与之相等（3）从 Student 表中删除一个元组，造成 SC 表中某些元组的 Sno 属性的值在表 Student 中找不到一个元组，其 Sno 属性的值与之相等（4）修改 Student 表中一个元组的 Sno 属性，造成 SC 表中某些元组的 Sno 属性的值在表Student 中找不到一个元组，其 Sno 属性的值与之相等。</p>
-<h4>3）参照完整性违约处理</h4>
-<p>（1）拒绝（NO ACTION）执行：不允许该操作执行。该策略一般设置为默认策略表（SC）的不一致，则删除或修改参照表中所有造成不一致的元组。（3）设置为空值（SET-NULL）：当删除或修改被参照表的一个元组时造成了不一致，则将参照表中的所有造成不一致的元组的对应属性设置为空值。例2：显式说明参照完整性的违约处理示例。解： CREATE TABLE SC(Sno CHAR （9)Cno CHAR （4）NOT NULL,Grade SMALLINT,PRIMARY KEY （SnO， Cno） ,/*在表级定义实体完整性，Sno，Cno 都不能取空值*/FOREIGN KEY（Sno）REFERENCES Student （Sno)/*在表级定义参照完整性*/ON DELETE CASCADE/*级联删除SC 表中相应的元组*/ON UPDATE CASCADE,，/*级联更新SC表中相应的元组*/FOREIGN KEY（Cno）FREFERENCES Course (Cno)/*在表级定义参照完整性*/ON DELETE NO ACTION/*当删除 course 表中的元组造成与 SC 表不一致时拒绝删除*/ON UPDATE CASCADE/*当更新 course 表中的 cno 时，级联更新 SC 表中相应的元组*/）;</p>
-<p>解析：个参照完整性将两个表中的相应元组联系起来了。因此，对被参照表和参照表进行增删改操作时有可能破坏参照完整性，必须进行检查。</p>
-<p>解析：用户定义完整性：由用户根据实际情况，对数据库中数据的内容所作的规定称为用户定义的完整性规则。通过这些限制数据库中接受符合完整性约束条件的数据值，不接受违反约束条件的数据，从而保证数据库的数据合理可靠。</p>
-<h4>4. 触发器</h4>
-<p>触发器是用户定义在关系表上的一类由事件驱动的特殊过程，这些事件包括INSERT、UPDATE、DELETE 事件。</p>
-<h4>1）定义触发器</h4>
-<p>触发器又叫做事件-条件-动作（event-condition-action）规则。当特定的系统事件（如对一个表的增、删、改操作，事务的结束等）发生时，对规则的条件进行检查，如果条件成立则执行规则中的动作，否则不执行该动作。规则中的动作体可以很复杂，可以涉及其他表和其他数据库对象，通常是一段SQL存储过程。SQL使用 CREATE TRIGGER语句定义触发器，其格式如下：CREATE TRIGGER&lt;触发器名&gt;/*每当触发事件发生时，该触发器被激活*/[BEFORE 1AFTER}&lt;触发事件&gt;ON&lt;表名&gt;/*指明触发器激活的时间是在执行触发事件REFERENCING NEWIOLD ROW AS&lt;变量&gt;/*REFERENCING 指出弓引I用的变量*/FOR EACH{ROW 1 STATEMENT)/*定义触发器的类型，指明动作体执行的频率*/[WHEN&lt;触发条件&gt;]&lt;触发动作体&gt;/*仅当触发条件为真时才执行触发动作体*/触发器名：可以包含模式名，也可以不包含；同一模式下，触发器名必须是唯一的，并且触发器名和表名必须在同一模式下。表名：触发器只能定义在表上，不可在视图上。当基本表的数据发生变化时，将激活定义在该表上相应触发事件的触发器。触发事件：可以是INSERT、DELETE或 UPDATE，也可以是它们的组合；同样也可以 UPDATE OF&lt;列名，···，&gt;，也即进一步指明哪些列变化时需要激活触发器；**AFTER/BEFORE**是触发触发器类型：触发器按照所触发动作的间隔尺寸可以分为行级触发器（FOR EACH ROW）和语句级触发器（FOR EACH STATEMENT）；语句级会执行一次，行级执行的次数以表的具体行数触发条件：触发器被激活时，只有当触发条件为真时触发动作体才执行，否则触发动作体不执行；如果省略WHEN触发条件，则触发动作体在触发器激活后立即执行。触发动作体：触发动作体既可以是一个匿名PL/SQL过程块，也可以是对已创建存储过程的调用。如果是行级触发器，用户可以在过程体中使用 NEW 和 OLD 弓引I用 UPDATE/INSERT 事件之后的新值和UPDATE/DELETE事件之前的旧值；如果是语句级触发器，则不能在触发动作体中使用 NEW或OLD进行引I用。如果触发动作体执行失败，激活触发器的事件（即对数据库的增、删、改操作）就会终止执行，触发器的目标表或触发器可能影响的其他对象不发生任何变化。例1：当对 SC 表的 Grade 属性进行修改时，若分数增加了10%，则将此次操作记录到另一个表 SC_U（Sno、Cno、Oldgrade、Newgrade）中，其中Oldgrade 是修改前的分数，Newgrade 是修改后的分数。解： CREATE TRIGGER SC_T//触发器名字//在对 sc 表的 Grade 更新后再触发AFTER OF Grade ON SCOLDROw AS OldTupleNEWROw AS NewTupleFOR EACH ROW／/行级触发器，也即每更新一次，下面规则就会执行一次INSERT INTO SC_U（Sno， Cno， OldGrade， NewGrade)VALUES (OldTuple. Sno, OldTuple. Cno, OldTuple. Grade, NewTuple. Grade)在本例中 REFERENCING 指出引I用的变量，如果触发事件是 UPDATE 操作并且有 FOR EACHROW子句，则可以引I用的变量有 OLDROW和 NEWROW，分别表示修改之前的元组和修改之后的元，若没有 FOR EACH ROW子句，则可以引用的变量有 OLDTABLE和 NEW TABLE，OLDTABLE表示表中原来的内容，NEWTABLE表示表中变化后的部分。</p>
-<h4>2）激活触发器</h4>
-<p>触发器的执行是由触发器事件激活的，如果同一个表上有多个触发器，激活时会按照以下顺序执行：（1）执行该表上的 BEFORE触发器（2）激活触发器的SQL语句（3）执行该表上的AFTER触发器对于同一个表上的多个BEFORE（AFTER）触发器，遵循“谁先创建谁先执行”的原则，即按照触发器创建的时间先后顺序执行</p>
-<h4>3）删除触发器</h4>
-<p>DROP TRIGGER&lt;触发器名&gt;ON &lt;表名&gt;;</p>
-</div>
-<h4>课时七 例题（带官方答案）</h4>
-<details class="qa"><summary>题3　：设属性A是关系R的主属性，则属性A不能取空值（NULL），这是（）。63</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 实体完整性规则</li>
-<li><b>B.</b> 参照完整性规则</li>
-<li><b>C.</b> 用户定义完整性规则</li>
-<li><b>D.</b> 域完整性规则</li>
-</ul>
-<p><b>答案：</b>A.解析：实体完整性规则：这条规则要求关系中元组在组成主键的属性上不能有空值。如果出现空值，那么主键值就起不了唯一标识元组的作用。2.参照完整性</p>
-</div></details>
-<details class="qa"><summary>题3　：在关系数据库中，表与表之间的联系是通过（）实现。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 实体完整性规则</li>
-<li><b>B.</b> 参照完整性规则</li>
-<li><b>C.</b> 用户自定义完整性规则</li>
-<li><b>D.</b> 主键</li>
-</ul>
-<p><b>答案：</b>B.解析：个参照完整性将两个表中的相应元组联系起来了。因此，对被参照表和参照表进行增删改操作时有可能破坏参照完整性，必须进行检查。</p>
-</div></details>
-<details class="qa"><summary>题10　：关系的完整性包括：、用户自定义完整性和域完整性。</summary><div class="a">
-<p><b>答案：</b>实体完整性、参照完整性。</p>
-</div></details>
-<details class="qa"><summary>题11　：有一个关系，学生（学号，姓名，系列），规定学号的值域的8个数字组成的字符串：这一规模属于（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 实体完整性约束</li>
-<li><b>B.</b> 参照完整性约束</li>
-<li><b>C.</b> 用户自定义完整性约束</li>
-<li><b>D.</b> 关键字完整性约束</li>
-</ul>
-<p><b>答案：</b>C.解析：用户定义完整性：由用户根据实际情况，对数据库中数据的内容所作的规定称为用户定义的完整性规则。通过这些限制数据库中接受符合完整性约束条件的数据值，不接受违反约束条件的数据，从而保证数据库的数据合理可靠。4.触发器触发器是用户定义在关系表上的一类由事件驱动的特殊过程，这些事件包括INSERT、UPDATE、DELETE 事件。70</p>
-</div></details>
-<h4>课时七 练习题（7 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　若属性A是基本关系R的主属性，则属性A不能取空值，这是（）规则。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 参照完整性</li>
-<li><b>B.</b> 用户定义完整性</li>
-<li><b>C.</b> 实体完整性</li>
-<li><b>D.</b> 主码不能取空值</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题2　在SQL语言中PRIMARY KEY 的作用是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 定义主码</li>
-<li><b>B.</b> 定义外部码</li>
-<li><b>C.</b> 定义外部码的参照表</li>
-<li><b>D.</b> 确定主码类型</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题3　实体完整性要求主属性值不能取空值，这一点可以通过（）来保证。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 定义外码</li>
-<li><b>B.</b> 定义主码</li>
-<li><b>C.</b> 用户定义的完整性</li>
-<li><b>D.</b> 由关系系统自动</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题4　在创建谋数据库表时，给表指定了主索引。该主索引可以实现数据库完整性中的（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 参照完整性</li>
-<li><b>B.</b> 域完整性</li>
-<li><b>C.</b> 实体完整性</li>
-<li><b>D.</b> 用户自定义完整性</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题5　通过 T-SQL 语句修改表约束，在表 employee 加入 CEHCK 约束：输入的员工编号必须为 E开头的5位数编号，性别只能为 M/F。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题6　创建一个触发器，实现级联更新：当更新 employee 表中的 emp_no 列的值时，同时更新sales 表中的 sale_id 列的值，并且只更新一次。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题7　举例说明关系参照完整性的含义。</summary><div class="a">
-</div></details>
-<h3>课时八 · 1.若关系模式R中只包含两个属性，则（） <span class="tag must">4 考点 · 6 题 · 9 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>常用题型1.函数依赖</td><td>2~5</td><td>★★★</td><td>选择、填空、简答</td></tr>
-<tr><td>2.码</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
-<tr><td>3.函数范式（范式、2NF3NF、BCNF）</td><td>2～10</td><td>★★★★</td><td>选择、填空、简答</td></tr>
-<tr><td>4.多值依赖</td><td>2～5</td><td>★★★</td><td>选择、填空、简答</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 函数依赖</h4>
-<h4>1. 函数依赖</h4>
-<p>1）定义：设R(U)是属性集U上的关系模式，X，Y是U的子集。若对于R(U)的任意一个看人能的关系r，r中不可能存在两个元组X上的属性值相等，而在Y上的属性值不相等，则称X函数确定Y或Y函数依赖于X，记作X→Y。注：函数依赖不是指关系模式R中的某个或某些关系满足的约束条件，而是指R的一切关系均要满足的约束条件。X→Y,但YX，则称X→Y是非平凡的函数依赖。X→Y，但Y二X，则称X→Y是平凡的函数依赖。（对于任意的关系模式，平凡的函数依赖是必然成立的)若X一→Y，则X称为这个函数依赖的决定属性组，也称为决定因素。若X→Y，Y→X，则记作XY。在R(U)中，如果X→Y,并且对于X的任何一个真子集X'，都有X'Y，则称Y对X完全函数依赖。若X→Y，但Y不完全依赖于X，则称Y对X部分函数依赖。在R(U)中，如果X→Y(Y)(YX)，X，→Z，ZY,则称Z对X传递函数依赖。</p>
-<p>解析：X函数确定Y或Y函数依赖于X，记作X→Y，题中学号→姓名，学号则是决定因码是关系模式中的一个重要概念。定义：设K为R&lt;U，F&gt;中的属性的集合，若U对K完全函数依赖，则K为R的候选码。若候选码多于一个，则选定其中的一个为主码。包含在任何一个候选码中的属性称为主属性;不包含在任何一个候选码中的属性称为非主属性或者非码属性。最简单的情况，单个属性是码。最极端的情况，整个属性组是码，称为全码。主码或者候选码都简称码。定义：关系模式R中的属性或属性组X并非R的码，但X是另一个关系模式的码，则称X是R的外部码，也称外码。的侯选码是什么？答案：关系R的候选码是(A,B,C)。解析： L:(A,B,C)故：（A,B,C)为候选码。</p>
-<p>解析：元组：表中的行；元组的集合构成关系；每个元组就是一个记录。</p>
-<h4>3. 函数范式</h4>
-<h4>1）范式</h4>
-<p>关系数据库中的关系是要满足一定要求的，满足不同程度要求的为不同范式。所谓“第几范式”原本是表示关系的某一级别，所以常称某一种级别的关系模式R为第几范式。现在则把范式这个概念理解成符合某一种级别的关系模式的集合，则R为第几范式就可以写成RExNF。各种范式之间的关系：对于各种范式之间的关系有5NF C 4NFC BCNF C3NF C 2NFC1NF，如图所示一个低一级范式的关系模式通过模式分解可以转换为若干高一级范式的关系模式的集合，这个过程就叫做规范化。</p>
-<h4>2）2NF</h4>
-<p>定义：若RC1NF，且每一个非主属性完全函数依赖于任何一个候选码，则RC2NF。</p>
-<p>解析：根据第二范式的定义，每一个非主属性完全函数依赖于任何一个候选码，则RC2NF，则将其分为R1(S1,S2,X2)和R2(S1,X1)满足第二范式的要求。</p>
-<h4>3）3NF</h4>
-<p>定义：设关系模式R&lt;U，F&gt;E1NF，若R中不存在这样的码X，属性组Y及非主属性Z(ZY)，使得X→Y,Y→Z成立，YX,则称R&lt;U，F&gt;E3NF。若RE3NF，则每一个非主属性既不传递依赖于码，也不部分依赖于码。</p>
-<p>解析：根据3NF定义，若要求分解保持函数依赖，则每一个非主属性既不传递依赖于码，也不部分依赖于码。</p>
-<h4>4）BCNF</h4>
-<p>定义：关系模式R&lt;U，F&gt;E1NF，若X→Y且YX时X必包含码，则</p>
-<h4>4. 多值依赖</h4>
-</div>
-<h4>课时八 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　：在函数依赖，学号→姓名中，（）是决定因素。</summary><div class="a">
-<p><b>答案：</b>学号。解析：X函数确定Y或Y函数依赖于X，记作X→Y，题中学号→姓名，学号则是决定因2.码码是关系模式中的一个重要概念。定义：设K为R&lt;U，F&gt;中的属性的集合，若U对K完全函数依赖，则K为R的候选码。75若候选码多于一个，则选定其中的一个为主码。包含在任何一个候选码中的属性称为主属性;不包含在任何一个候选码中的属性称为非主属性或者非码属性。最简单的情况，单个属性是码。最极端的情况，整个属性组是码，称为全码。主码或者候选码都简称码。定义：关系模式R中的属性或属性组X并非R的码，但X是另一个关系模式的码，则称X是R的外部码，也称外码。的侯选码是什么？关系R的候选码是(A,B,C)。解析： L:(A,B,C)R:(E)LR: (D)故：（A,B,C)为候选码。</p>
-</div></details>
-<details class="qa"><summary>题2　在数据库中，码（又称为关键字、主键），候选码是关系的一个或一组属性，它的值能唯一地标识一个</summary><div class="a">
-<p><b>答案：</b>元组解析：元组：表中的行；元组的集合构成关系；每个元组就是一个记录。3.函数范式</p>
-</div></details>
-<details class="qa"><summary>题1　设有关系R(S1,S2,X1,X2），其主码为（S1,S2），函数依赖关系集为(S1→X1，（S1,S2）→X2），则此关系满足范式要求。</summary><div class="a">
-<p><b>答案：</b>第一</p>
-</div></details>
-<details class="qa"><summary>题2　设有关系R(S1,S2,X1,X2），其主码为（S1,S2)，函数依赖关系集为两个满足更高一级范式要求的范式。</summary><div class="a">
-<p><b>答案：</b>R2(S1,X1)解析：根据第二范式的定义，每一个非主属性完全函数依赖于任何一个候选码，则RC2NF，则将其分为R1(S1,S2,X2)和R2(S1,X1)满足第二范式的要求。</p>
-</div></details>
-<details class="qa"><summary>题3　若要求分解保持函数依赖，那么模式分解一定能够达到（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 2NF</li>
-<li><b>B.</b> 3NF</li>
-<li><b>C.</b> BCNF</li>
-<li><b>D.</b> 1NF</li>
-</ul>
-<p><b>答案：</b>B解析：根据3NF定义，若要求分解保持函数依赖，则每一个非主属性既不传递依赖于码，也不部分依赖于码。</p>
-</div></details>
-<details class="qa"><summary>题6　关系模式由3NF转换为BCNF是消除了主属性对码的</summary><div class="a">
-<p><b>答案：</b>部分函数依赖、传递函数依赖4.多值依赖</p>
-</div></details>
-<h3>课时九 · 数据库设计 <span class="tag must">0 考点 · 5 题 · 11 段正文 · 0 段 Java</span></h3>
-<div class="lecture">
-<h4>1. 数据库设计概述</h4>
-<h4>2. 概念结构设计</h4>
-<h4>3. 逻辑结构设计</h4>
-<h4>1. 数据库设计概述</h4>
-<h4>1）数据库设计的特点</h4>
-<p>（1）数据库建设的基本规律设计特点之一：三分技术，七分管理，十二分基础数据。管理：数据库建设项目管理、企业的业务管理基础数据：数据的收集、整理、组织和更新。（2）结构设计和行为设计相结合结构设计：即数据设计。行为设计：即处理设计。传统的软件工程：重视行为设计。早期的数据库：重视结构设计。</p>
-<h4>2）数据库设计的方法</h4>
-<p>（1）手工试凑法(2）规范设计方法（手工设计方法）基本思想：过程迭代和逐步求精①新奥尔良（New Orleans）方法②基于E一R模型的数据库设计方法③3NF（第三范式）的设计方法④面向对象的数据库设计方法③统一建模语言（UML）方法</p>
-<h4>3）数据库设计的基本步骤</h4>
-<p>数据库设计分为6个阶段：概念结构设计逻辑结构设计物理结构设计数据库运行和维护设计一个完善的数据库应用系统往往是上述6个阶段的不断反复。这个设计步骤既是数据库设计的过程，也包括了数据库应用系统的设计过程，如下图所数字字典、全系统中数据项、数据结构、数据流、数据存储概念模型(E一R图)概念结构设计某种数据模型逻辑结构设计物理结构设计存取方法选择存取路径建立创建数据库模式数据库试运行数据库运行和维护性能监测、转储/恢复、数据库重组和重构需求分析和概念设计独立于任何数据库管理系统，逻辑设计和物理设计与选用的数据库管理系统密切相关。(数据、处理)需求收集和分析需求分析阶段转换规则、数据库管理设计概念结构概念设计阶段系统功能、优化方法设计逻辑结构数据模型优化设计物理结构系统详细特征评价设计、性能预测使用、维护数据库①系统分析员和数据库设计人员②数据库管理员和用户代表③应用开发人员（程序员和操作员）</p>
-<h4>4）数据库设计过程中的各级模式</h4>
-<p>需求分析阶段：综合各个用户的应用需求概念设计阶段：形成独立于机器特点，独立于各个数据库管理系统产品的概念模型（E一R图）。逻辑设计阶段：①首先将E一R图转换成具体的数据库产品支持的数据模型，如关系模型，形成数据库逻辑②然后根据用户处理的要求、安全性的考虑，在基础表的基础上再建立必要的视图view，形物理设计阶段：根据数据库管理系统的特点和处理的需要，形成物理存储安排，建立索引，形成数据库</p>
-<h4>2. 概念结构设计</h4>
-<h4>1）概念模型</h4>
-<p>将需求分析得到的用户需求抽象为信息结构（即概念模型）的过程就是概念结构设计，是整个数据库设计的关键。描述概念模型的工具：E一R模型。</p>
-<h4>2）E一R模型</h4>
-<h4>1）实体之间的联系</h4>
-<p>两个实体型之间的联系①一对一联系（1:1）如果对于实体集A中的每一个实体，实体集B中至多有一个（也可以没有）实体与之联系，反之亦然，则称实体集A与实体集B具有一对一联系，记为1:1。②一对多联系（1:n）如果对于实体集A中的每一个实体，实体集B中有n个实体（n≥0）与之联系，反之，对于实体集B中的每一个实体，实体集A中至多只有一个实体与之联系，则称实体集A与实体集B有一对多联系，记为1:n。③多对多联系（m:n）如果对于实体集A中的每一个实体，实体集B中有n个实体（n≥0）与之联系，反之，与实体集B具有多对多联系，记为m:n。两个以上的实体型之间的联系(a） 1:1联系(b) 1:n联系(c) m:n联系对于课程、教师与参考书3个实体型，如果一门课程可以有若干个教师讲授，使用若干本参考书，而每一个教师只讲授一门课程，每一本参考书只供一门课程使用，则课程与教师、参考书之间的联系是一对多的，如下图所示。单个实体型内的联系例如，职工实体型内部具有领导与被领导的联系，即某一职工（干部）“领导”若干名职工，而一个职工仅被另外一个职工直接领导，因此这是一对多的联系，如下图所示。一般地，把参与联系的实体型的数目称为联系的度。2个实体型之间的联系度为2，也称为二元联系；3个实体型之间的联系度为3，称为三元联系；N个实体型之间的联系度为N，也称为N元联系。(2) E－R图E一R图提供了表示实体型、属性和联系的方法:实体型：用矩形表示，矩形框内写明实体名。属性：用椭圆形表示，并用无向边将其与相应的实体型连接起来。联系：用菱形表示，菱形框内写明联系名，并用无向边分别与有关实体型连接起来，同时在无向边旁标上联系的类型（1：l，1:n或m：n）。联系可以具有属性。</p>
-<p>（3）概念结构设计实体与属性的划分原则①作为属性，不能再具有需要描述的性质。属性必须是不可分的数据项，不能包含其他②属性不能与其他实体具有联系，即E一R图中所表示的联系是实体之间的联系。</p>
-<h4>3. 逻辑结构设计</h4>
-<p>任务：把概念结构设计阶段设计好的基本E一R图转换为与选用数据库管理系统产品所支持的数据模型相符合的逻辑结构。</p>
-<h4>1）E一R图向关系模型的转换</h4>
-<p>（1）转换内容E一R图：由实体型、实体的属性和实体型之间的联系三个要素组成。关系模型的逻辑结构：一组关系模式的集合所以，将E一R图转换为关系模型：将实体型、实体的属性和实体型之间的联系转化为（2）转换原则一个实体性转换为一个关系模式关系的属性：实体的属性关系的码：实体的码实体型之间的联系有以下不同情况①1:1联系可以转换为一个独立的关系模式，也可以与任意一端对应的关系模式合并。a.转换为一个独立的关系模式关系的属性：与该联系相连的各实体的码以及联系本身的属性。关系的候选码：与该联系相连的各实体的码。b.与某一端实体对应的关系模式合并合并后关系的属性：加入对应关系的码和联系本身的属性合并后关系的码：不变②l:n联系可以转换为一个独立的关系模式，也可以与n端对应的关系模式合并a.转换为一个独立的关系模式关系的属性：与该联系相连的各实体的码以及联系本身的属性关系的码：n端实体的码b.与n端对应的关系模式合并（可以减少系统中的关系数，一般更倾向于这种方法）合并后关系的属性：在n端关系中加入1端关系的码和联系本身的属性合并后关系的码：不变③m:n联系转换为一个关系模式关系的属性：与该联系相连的各实体的码以及联系本身的属性关系的码：各实体码的组合④三个或三个以上实体间的一个多元联系转换为一个关系模式。关系的属性：与该多元联系相连的各实体的码以及联系本身的属性关系的码：各实体码的组合③具有相同码的关系模式可合并目的：减少系统中的关系个数将其中一个关系模式的全部属性加入到另一个关系模式中;然后去掉其中的同义属性(可能同名也可能不同名；适当调整属性的次序）。</p>
-<p>职工（职工号、部门号，职工名，职务，）产品（产品号，产品名，产品组长的职工号，）供应商（供应商号，姓名，）零件（零件号，零件名，）职工工作（职工号，产品号，工作天数，)供应（产品号，供应商号，零件号，供应量)</p>
-<p>医生（姓名，职称，年龄，工作证号，科名）病人（病历号，姓名，性别，工作证号，病房号）病房（病房号，床位号，科名)</p>
-</div>
-<h4>课时九 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　某个工厂物资管理的概念模型。物资管理涉及的实体有：①仓库：属性有仓库号、面积、电话号码;②零件：属性有零件号、名称、规格、单价、描述;③供应商：属性有供应商号、姓名、地址、电话号码、账号;④项目：属性有项目号、预算、开工日期;③职工：属性有职工号、姓名、年龄、职称;这些实体之间的联系如下：①一个仓库可以存放多种零件，一种零件可以存放在多个仓库中，因此仓库和零件具有多对多的联系。用库存量来表示某种零件在某个仓库中的数量。②一个仓库有多个职工当仓库保管员，一个职工只能在一个仓库工作，因此仓库和职工之间是一对多的联系。③职工之间具有领导与被领导关系。即仓库主任领导若干人。④保管员，因此职工实体型中具有一对多的联系。③供应商、项目和零件三者之间具有多对多的联系。即一个供应商可以供给若干项目多种零件，每个项目可以使用不同供应商供应的零件，每种零件可由不同供应商供给。设计该模型系统的E一R图。</summary><div class="a">
-<p><b>答案：</b>其E一R图表示如下图：姓名电话号码供应商号地址账号仓库号)面积职工号)(姓名)电话号码(年龄工作仓库职工供应商职称库存供应供应量库存量领导项目零件规格预算零件号项目号)开工日期描述)名称单价</p>
-</div></details>
-<details class="qa"><summary>题2　某医院病房计算机管理中需要如下信息：科室：科名、科地址、科电话、医生姓名;病房：病房号、床位号、所属科室名；医生：姓名、职称、所属科室名、年龄、工作证号;病人：病历号、姓名、性别、诊断、主管医生、病房号。其中：一个科室由多个病房、多个医生、一个病房只能属于一个科室、一个医生只属于一个科室，但可负责多个病人的诊治、一个病人的主管医生只有一个。试完成如下设计：</summary><div class="a">
-<p><b>答案：</b>其该计算机管理系统的E一R图表示如下：</p>
-</div></details>
-<details class="qa"><summary>题3　分E一R图之间的冲突主要有属性冲突、结构冲突三种。</summary><div class="a">
-<p><b>答案：</b>命名冲突</p>
-</div></details>
-<details class="qa"><summary>题1　将如下图的E一R图进行转换。92部门供应商天数领导属于供应参加供应量产品职工零件负责参照2库存库存量折扣规则参照1订单细节仓库组成订单订货支付应付账款顾客</summary><div class="a">
-<p><b>答案：</b>部门（部门号，部门名，经理的职工号，）职工（职工号、部门号，职工名，职务，）产品（产品号，产品名，产品组长的职工号，）供应商（供应商号，姓名，）零件（零件号，零件名，）职工工作（职工号，产品号，工作天数，)供应（产品号，供应商号，零件号，供应量)</p>
-</div></details>
-<details class="qa"><summary>题2　如题1，请将E一R图转换为关系表。</summary><div class="a">
-<p><b>答案：</b>科室（科名，科地址，科电话)医生（姓名，职称，年龄，工作证号，科名）93病人（病历号，姓名，性别，工作证号，病房号）病房（病房号，床位号，科名)94</p>
-</div></details>
-<h4>课时九 练习题（5 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　试述E一R图转换关系模型的转换原则。</summary><div class="a">
-</div></details>
-<details class="qa"><summary>题2　E一R模型用于数据库涉及的哪个阶段（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 需求分析</li>
-<li><b>B.</b> 概念结构设计</li>
-<li><b>C.</b> 逻辑结构设计</li>
-<li><b>D.</b> 物理结构设计</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题3　当局部E一R图合并成全局E一R图可能会出现冲突，下列不属于合并冲突的是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 属性冲突</li>
-<li><b>B.</b> 概念冲突</li>
-<li><b>C.</b> 语法冲突</li>
-<li><b>D.</b> 命名冲突</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题4　从E一R模型关系向关系模型转换时，一个m：n联系转换为关系模式时，该关系模式的关键字为</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> N端实体的关键字</li>
-<li><b>B.</b> M端实体的关键字</li>
-<li><b>C.</b> 重新选取其他属性</li>
-<li><b>D.</b> M端实体的关键字和N端实体的关键字组合</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题5　企业集团有若干工厂，每个工厂生产多种产品，且每一种产品可以在多个工厂生产，每个工厂按照固定的计划数量生产产品；每个工厂聘用多名职工，且每名职工只能在一个工厂工作，工厂聘用职工有聘期和工资。工厂的属性有工厂编号、厂名、地址，产品的属性有产品编号、产品名、规格，职工的属性有职工号、姓名。(1）根据上述语义画出E一R图;2）将该E一R模型转换为关系模型95</summary><div class="a">
-</div></details>
-<h3>课时十 · 并发控制 <span class="tag must">6 考点 · 9 题 · 21 段正文 · 0 段 Java</span></h3>
-<div class="tablewrap"><table>
-<thead><tr><th>考点</th><th>占分</th><th>重要程度</th><th>题型</th></tr></thead><tbody>
-<tr><td>常用题型1.事务</td><td>2～10</td><td>★★★★★</td><td>选择题、简答题</td></tr>
-<tr><td>2.封锁和封锁协议</td><td>2～5</td><td>★★★★</td><td>选择题、简答题</td></tr>
-<tr><td>3.活锁与死锁</td><td>2～5</td><td>★★★★</td><td>选择题、简答题</td></tr>
-<tr><td>4.并发调度的可串行性</td><td>2～4</td><td>★★</td><td>选择题</td></tr>
-<tr><td>5.两段锁协议</td><td>2～4</td><td>★★★</td><td>选择题</td></tr>
-<tr><td>6.封锁的粒度</td><td>2~4</td><td>★★★★</td><td>选择题、简答题</td></tr>
-</tbody></table></div>
-<div class="lecture">
-<h4>1. 事务.</h4>
-<h4>2. 封锁和封锁协议</h4>
-<h4>3. 活锁与死锁</h4>
-<h4>4. 并发调度的可串行性</h4>
-<h4>5. 两段锁协议</h4>
-<h4>6. 锁的粒度</h4>
-<h4>1. 事务</h4>
-<p>事务(Transaction)是用户定义的一个数据库操作序列，这些操作要么全做，要么全不做，是一个不可分割的工作单位。</p>
-<h4>1）事务和程序是两个概念</h4>
-<p>在关系数据库中，一个事务可以是一条SQL语句，一组 SQL语句或整个程序。一个程序通常包含多个事务。事务是恢复和并发控制的基本单位。</p>
-<h4>2）定义事务</h4>
-<p>BEGIN TRANSACTIONSQL 语句 1SQL 语句 23） COMMIT 和 ROLLBACK:COMMIT：事务正常结束，提交事务的所有操作（读+更新），事务中所有对数据库的更新写回到磁盘上的物理数据库中。ROLLBACK：事务异常终止，事务运行的过程中发生了故障，不能继续执行。系统将事务中对数据库的所有已完成的操作全部撤销，事务滚回到开始时的状态。</p>
-<h4>4）事务的ACID 特性：</h4>
-<p>ACID：原子性（Atomicity）、一致性（Consistency）、隔离性（Isolation）、持续性(Durability）。原子性（Atomicity）：事务是数据库的逻辑工作单位，要么都做，要么都不做。一致性（Consistency））：事务执行的结果必须是使数据库从一个一致性状态变到另一个一致性状态隔离性（Isolation）：一个事务内部的操作及使用的数据对其他并发事务是隔离的，并发执行的各个事务之间不能互相干扰。持续性（Durability）：一个事务一亘提交，它对数据库中数据的改变就应该是永久性的。接下来的其他操作或故障不应该对其执行结果有任何影响。5）恢复策略：事务故障的恢复、系统故障的恢复、介质故障的恢复、系统故障恢复。重做（REDO）队列：在故障发生前已经提交的事务。这些事务既有 BEGIN TRANSACTION记录，也有 COMMIT记录撤销（UNDO）队列：故障发生时尚未完成的事务。这些事务只有BEGIN TRANSACTION记录，无相应的COMMIT记录。恢复中最经常使用的技术：数据库转储，登记日志文件。</p>
-<p>解析：事务是数据库操作的最小工作单元，是作为单个逻辑工作单元执行的一系列操作；这些操作作为一个整体一起向系统提交，要么都执行、要么都不执行；事务是一组不可再分割的操作集合（工作逻辑单元）。</p>
-<p>解析：数据库系统出现故障的主要几大类：（1)事务内部的故障。(2)系统故障。(3)介质故建立亢余数据最常用的技术是数据转储和登录日志文件。事务日志主要是用来记录事务对数据库的更新操作的文件。转储可以分为海量转储和增量转储两种方式。海量转储是指每次转储全部数据库。增量转储则指每次只转储上一次转储后更新过的数据，从恢复的角度来看，使用海量转储得到的后备副本进行恢复一般说来会更方便些。但如果数据库很大，事务处理又十分频繁，则增量转储方式更实用更有效。不过它恢复是要联用事务日志文件一起来恢复。在恢复技术中，为了解决浪费大量时间在系统恢复中，于是就产生了具有检查点的恢复技术。这种技术在日志文件中增加一类新的记录——检查点记录，增加一个重新开始文件，并让恢复子系统在登录日志文件期间动态维护日志。</p>
-<h4>2. 封锁和封锁协议</h4>
-<h4>1）封锁</h4>
-<p>封锁就是事务T在对某个数据对象（表、记录等）操作之前，先向系统发出请求，对其加锁后事务T对该数据对象就有了一定的控制，在事务T释放它的锁之前，其它的事务不能更新此数据对象;DBMS通常提供了多种类型的封锁，一个事务对某个数据对象加锁后究竟拥有怎样的控制是由封锁的类型决定的。</p>
-<h4>2）类型</h4>
-<p>基本封锁类型有如下两种：排他锁（X锁）：又称为写锁，若事务T对数据对象A加上X锁，则只允许T读取和修改A，其他任何事务都不能再对A加任何类型的锁，直到T释放A上的锁。共享锁（S锁）：又称为读锁，若事务T对数据对象A加上S锁，则其他事务只能再对A加S锁，而不能加X锁，直到T释放A上的S锁。</p>
-<h4>3）控制方式</h4>
-<p>排他锁与共享锁的控制方式可以用下图所示的相容矩阵来表示。Y代表相容的请求，N代表不相容的请求。最左边一列表示事务T已经获得的数据对象上的锁的类型，其中横线表示没有加锁。最上面一行表示另一事务T2对同一数据对象发出的封锁请求的锁相容，封锁请求可以满足；N表示T2的封锁请求与T已持有的锁冲突，请求被拒绝。</p>
-<h4>4）封锁协议</h4>
-<p>是指在运用X锁和S锁对数据对象加锁时需要遵照的一些规则。例如，何时申请、持续时间、和何时释放等。不同的封锁协议，为并发操作的正确调度提供了一定的保证，所能达到的系统一致性级别也是不同的。常用的封锁协议有：支持一致性维护的三级封锁协议、支持并行调度可串行化的两段锁协议/避免死锁的协议。</p>
-<p>解析：在数据库中有两种基本的锁类型：排它锁（VExclusiveLocks，即X锁）和共享锁（ShareLocks，即S锁）。当数据对象被加上排它锁时，其他的事务不能对它读取和修改；加了共享锁的数据对象可以被其他事务读取，但不能修改。</p>
-<h4>3. 活锁与死锁</h4>
-<p>一个问题的解决必然会导致另一个问题的出现。封锁技术可以有效地解决并发操作的一致性问题，但是会带来新的问题：活锁与死锁。</p>
-<h4>1）活锁</h4>
-<p>两个或两个以上事务均处于等待状态，每个事务都在等待其中另一个事务封锁的数据，导致任何事务都不能向前推进的现象。事务T封锁数据R，事务T2又请求封锁R，因此事务T2被迫等待。此时，事务T3也请求封锁R，因此事务T3也被迫等待。当Ti释放R的封锁后，系统却首先批准了T3的请求，T2只能继续等待。然后，又有别的事务到来，由于事务T2的优先级可能较低，所以导致它长时间得不到服务，产生饥饿现象。这就是活锁。避免活锁可以废除特权，采用先来先服务算法。</p>
-<h4>2）死锁</h4>
-<p>死锁是指两个或两个以上的进程在执行过程中，由于竞争资源或者由于彼此通信而造成的一种阻塞的现象，若无外力作用，它们都将无法推进下去；此时称系统处于死锁状态或系统产生了死锁，这些永远在互相等待的进程称为死锁进程。（1）死锁的预防①破坏互斥条件②破坏不可剥夺条件③破坏持有并等待条件（对应一次封锁法）④破坏循环等待条件（对应顺序封锁法）。</p>
-<h4>2）死锁检测</h4>
-<p>（1）超时法：如果一个事务的等待时间超过了规定的时限，就认为发生了死锁。（2）等待图法（资源分配图）：要求数据库保存两种信息，即锁的信息链表和事务等待链表，通过上面链表构造出一张图，图中若存在回路，就代表存在死锁，资源间发生相互等待。一旦检测出死锁发生，就应该立即解除死锁。注意并不是系统中所有的进程都是死锁状态，使用死锁检测算法化简资源分配图后，还连着边的那些进程就是需要进行解除的死锁进(3）解除方法主要有：资源剥夺法：挂起（暂时放到外存上）某些死锁进程，并抢占它的资源，将这些资源分配给其他的死锁进程。但是应防止被挂起的进程长时间得不到资源而饥饿。撤销进程法终止进程法)：强制撤销部分，甚至全部死锁进程，并剥夺这些进程的资源。这种方式的优点是实现简单，但所付出的代价可能性会很大。因为有些进程可能已经运行了很长时间，已经接近结束了，一亘被终止可谓功亏一簧，以后还得从头再来。进程回退法：让一个或多个死锁进程回退到足以避免死锁的地步。这样就要求系统要记录进程的历史信息，设置还原点。</p>
-<p>解析：D与操作系统中的进程调度类似，在数据库系统中，若系统中存在一个等待事务集{To,Ti,T2,,Tn)，其中T。正等待被Ti锁住的数据项Ai，Ti正等待被T²锁住的数据项A2，·，Tn-1正等待被T,锁住的数据项An，T,正等待被T。锁住的数据项Ao，则系统处于死锁的工作状态。</p>
-<h4>6. 锁的粒度</h4>
-<h4>1）概念</h4>
-<p>封锁粒度（granularity）：是指封锁对象的大小。封锁对象可以是逻辑单元，也可以是物理单元。封锁粒度与系统并发度和并发控制的开销密切相关，一般来说，封锁粒度越大，数据库所能封锁的数据单元就越少，并发度越小，开销越小。逻辑单元：元组、关系、整个数据库等物理单元：页（数据页或索引页）、物理记录等</p>
-<h4>2）选择封锁的原则</h4>
-<p>处理多个关系的大量元组的用户事务时以数据库为封锁单位处理大量元组的用户事务时以关系为封锁单元理少量元组的用户事务时以元组为封锁单位</p>
-<h4>3）多粒度封锁</h4>
-<p>多粒度封锁：在一个系统中同时支持多种封锁粒度供不同的事务选择（1）多粒度树多粒度树是以树形结构来表示多级封锁粒度的方法根结点是整个数据库，表示最大的数据粒度叶结点表示最小的数据粒度元组……．元组元组……．元组（2）多粒度封锁协议多粒度封锁协议：允许多粒度树中的每个结点被独立地加锁，对一个结点加锁意味着这个结点的所有后裔结点也会被加上相同类型的锁。因此，在多粒度封锁中一个数据对象可能存在如下两种封锁方式显式封锁：直接加到数据库对象上的封锁隐式封锁：由于上级结点加锁而使该数据对象也被加锁多粒度封锁方法中，显式封锁和隐式封锁的效果是一样的，因此系统检查封锁冲突时不仅要检查显式封锁还要检查隐式封锁例如事务T要对关系Ri加X锁，系统必须搜索其上级结点数据库、关系Ri以及Ri的夏季结点，即R中的每一个元组，上下搜索。如果其中某一个数据对象已经加了不相容锁，则T必</p>
-<h4>4）意向锁</h4>
-<p>一般地，对某个数据对象加锁，系统要检查该数据对象上有无显式封锁与之冲突：再检查其所有上级结点，看本事务的显式封锁是否与该数据对象上的隐式封锁(即由于上级结点已加的封锁造成的)冲突；还要检查其所有下级结点，看它们的显式封锁是否与本事务的隐式封锁(将加到下级结点的封锁)冲突可以看出，这样的检查方法效率很低，因此意向锁由此诞生。意向锁：如果对一个结点加意向锁，则说明该结点的下层结点正在被加锁；对任一结点加锁时，必须先对它的上层结点加意向锁。有如下三种常用的意向锁。意向共享锁（IS锁）：如果对一个数据对象加IS锁，表示它的后裔结点拟（意向)加S锁。意向排他锁（IX锁）：如果对一个数据对象加IX锁，表示它的后裔结点拟（意向)加X锁。共享意向排他锁（SIX锁）：如果对一个数据对象加IX锁，表示对它加S锁，再加IX锁，即。如下图为锁相容矩阵。锁强度的偏序关系</p>
-<p>解析：为了避免发生并发操作引起的数据不一致性问题，则采用数据封锁技术实现并发控制。封锁是防止存取同一资源的用户之间相互干扰的机制，即当一个用户对数据库某个数据对象执行修改操作时，对该部分数据加锁，拒绝其他用户对该部分的并发访问要求，直至该事务执行完毕才释放数据对象。所以X/X:TRUE是不对的。</p>
-</div>
-<h4>课时十 例题（带官方答案）</h4>
-<details class="qa"><summary>题1　（判断）事务是数据库的最小逻辑单元（一个原子单位）。（）</summary><div class="a">
-<p><b>答案：</b>正确。解析：事务是数据库操作的最小工作单元，是作为单个逻辑工作单元执行的一系列操作；这些操作作为一个整体一起向系统提交，要么都执行、要么都不执行；事务是一组不可再分割的操作集合（工作逻辑单元）。</p>
-</div></details>
-<details class="qa"><summary>题2　事务的四大特性</summary><div class="a">
-<p><b>答案：</b>原子性（Atomicity）、一致性（Consistency））、隔离性（Isolation）、持续性（Durability）</p>
-</div></details>
-<details class="qa"><summary>题3　关于事务的故障与恢复，下列描述正确的是（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 事务日志用来记录事务执行的频度</li>
-<li><b>B.</b> 采用增量备份，数据的恢复可以不使用事务日志文件</li>
-<li><b>C.</b> 系统故障的恢复只需进行重做(Redo)操作</li>
-<li><b>D.</b> 对日志文件设立检查点目的是为了提高故障恢复的效率</li>
-</ul>
-<p><b>答案：</b>D解析：数据库系统出现故障的主要几大类：（1)事务内部的故障。(2)系统故障。(3)介质故建立亢余数据最常用的技术是数据转储和登录日志文件。事务日志主要是用来记录事务对数据库的更新操作的文件。转储可以分为海量转储和增量转储两种方式。海量转97储是指每次转储全部数据库。增量转储则指每次只转储上一次转储后更新过的数据，从恢复的角度来看，使用海量转储得到的后备副本进行恢复一般说来会更方便些。但如果数据库很大，事务处理又十分频繁，则增量转储方式更实用更有效。不过它恢复是要联用事务日志文件一起来恢复。在恢复技术中，为了解决浪费大量时间在系统恢复中，于是就产生了具有检查点的恢复技术。这种技术在日志文件中增加一类新的记录一一检查点记录，增加一个重新开始文件，并让恢复子系统在登录日志文件期间动态维护日志。2.封锁和封锁协议</p>
-</div></details>
-<details class="qa"><summary>题1　事务T已在数据R上加了S锁，则其他事务在数据R上（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 可以加S锁不能加X锁</li>
-<li><b>B.</b> 不能加S锁可以加X锁</li>
-<li><b>C.</b> 可以加S锁也可以加X锁</li>
-<li><b>D.</b> 不能加任何锁</li>
-</ul>
-<p><b>答案：</b>A解析：在数据库中有两种基本的锁类型：排它锁（VExclusiveLocks，即X锁）和共享锁（ShareLocks，即S锁）。当数据对象被加上排它锁时，其他的事务不能对它读取和修改；加了共享锁的数据对象可以被其他事务读取，但不能修改。</p>
-</div></details>
-<details class="qa"><summary>题2　解决并发操作带来的数据不一致问题普通采用（）技术。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 封锁</li>
-<li><b>B.</b> 存取控制</li>
-<li><b>C.</b> 恢复</li>
-<li><b>D.</b> 协商</li>
-</ul>
-<p><b>答案：</b>A3.活锁与死锁一个问题的解决必然会导致另一个问题的出现。封锁技术可以有效地解决并发操作的一致性问题，但是会带来新的问题：活锁与死锁。</p>
-</div></details>
-<details class="qa"><summary>题1　若系统中存在一个等待事务集(To,Ti,T2，,T,)，其中T。正等待被Ti锁住的数据项Al，Ti正等待被T²锁住的数据项A²，，Tn-1：正等待被T,锁住的数据项An，T,正等待被T。锁住的数据项Ao，则系统处于（）的工作状态</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 并发处理</li>
-<li><b>B.</b> 封锁</li>
-<li><b>C.</b> 循环</li>
-<li><b>D.</b> 死锁</li>
-</ul>
-<p><b>答案：</b>D100解析：D与操作系统中的进程调度类似，在数据库系统中，若系统中存在一个等待事务集{To,Ti,T2,,Tn)，其中T。正等待被Ti锁住的数据项Ai，Ti正等待被T²锁住的数据项A2，·，Tn-1正等待被T,锁住的数据项An，T,正等待被T。锁住的数据项Ao，则系统处于死锁的工作状态。</p>
-</div></details>
-<details class="qa"><summary>题1　如果总是将事务为两个阶段，一个是加锁期，一个是解锁期，在加锁期不允许解锁，在解锁期不允许加锁，则将该规定称为（）。</summary><div class="a">
-<p><b>答案：</b>两段锁协议。6.锁的粒度</p>
-</div></details>
-<details class="qa"><summary>题1　SIX锁的中文全称是</summary><div class="a">
-<p><b>答案：</b>共享意向排它锁。</p>
-</div></details>
-<details class="qa"><summary>题2　在并发控制的技术中，最常用的是封锁方法。对于共享锁（S）和排他锁（X）来说，下面列出的相容关系中，哪一个是不正确的。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> X/X:TRUE</li>
-<li><b>B.</b> S/S:TRUE</li>
-<li><b>C.</b> S/X:FALSE</li>
-<li><b>D.</b> X/S:FALSE</li>
-</ul>
-<p><b>答案：</b>A105解析：为了避免发生并发操作引起的数据不一致性问题，则采用数据封锁技术实现并发控制。封锁是防止存取同一资源的用户之间相互干扰的机制，即当一个用户对数据库某个数据对象执行修改操作时，对该部分数据加锁，拒绝其他用户对该部分的并发访问要求，直至该事务执行完毕才释放数据对象。所以X/X:TRUE是不对的。106</p>
-</div></details>
-<h4>课时十 练习题（8 题）</h4>
-<div class="box warn"><span class="t">⚠️ 这一组原书就是空答案</span>蜂考把练习题答案做成了扫码领取，纸上没有。<b>题目照做，对照本节上面的知识点自己核</b>。</div>
-<details class="qa"><summary>题1　1级封锁协议加上T要读取的数据R加S锁，这是（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 3级封锁协议</li>
-<li><b>B.</b> 4级封锁协议</li>
-<li><b>C.</b> 2级封锁协议</li>
-<li><b>D.</b> 1级封锁协议</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题2　事务的并发执行不会破坏DB的完整性，这个性质称为事务的（）。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 原子性</li>
-<li><b>B.</b> 隔离性</li>
-<li><b>C.</b> 持久性</li>
-<li><b>D.</b> 一致性</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题3　如果事务Ti封锁了数据R，T2封锁了数据R2，然后Ti又请求封锁R2，因T²已封锁了R2，于是Ti等待T2释放R2上的锁。接着T2又申请封锁Ri，因Ti已封锁了Ri，T2也只能等待T释放Ri上的锁。这样就出现了T在等待T2，而T2又在等待Ti的局面，T和T2两个事务永远不能结束，形成（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 并发处理</li>
-<li><b>B.</b> 封锁</li>
-<li><b>C.</b> 循环</li>
-<li><b>D.</b> 死锁</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题4　事务的持续性是指（）</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 事务中包括的所有操作要么都做，要么都不做</li>
-<li><b>B.</b> 事务一旦提交，对数据库的改变是永久</li>
-<li><b>C.</b> 一个事务内部的操作及使用的数据对并发的其他事务是隔离的</li>
-<li><b>D.</b> 事务必须是使数据库从一个一致性状态变到另一个一致状态</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题5　对并发操作若不加以控制，可能会带来数据的问题。</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 不安全</li>
-<li><b>B.</b> 死锁</li>
-<li><b>C.</b> 死机</li>
-<li><b>D.</b> 不一致</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题6　设有两个事务Ti，T2，其并发操作如下表所示，T2①读A=10读A=10③A=A5写回A=A－8写回107下面评价正确的是（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 该操作不存在问题</li>
-<li><b>B.</b> 该操作丢失修改</li>
-<li><b>C.</b> 该操作不能重复读</li>
-<li><b>D.</b> 读操作读脏数据</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题6　一个事务中所有对数据库操作是一个不可分割的操作序列，这称为事务的（</summary><div class="a">
-<ul class="sub" style="margin:6px 0 8px;padding-left:22px">
-<li><b>A.</b> 原子性</li>
-<li><b>B.</b> 一致性</li>
-<li><b>C.</b> 隔离性</li>
-<li><b>D.</b> 持久性</li>
-</ul>
-</div></details>
-<details class="qa"><summary>题7　简述什么是事务以及事务的四个基本特征。108恭喜你完成本课程学习！丰富校园资讯精彩大学生活更多课程和学习资料请关注公众号【蜂考】一起学习，答疑解惑请加蜂考学习微信群</summary><div class="a">
-</div></details>
+  
 
   </main>
 </div>
