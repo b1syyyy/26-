@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
@@ -520,529 +520,1242 @@ rs.close(); ps.close(); conn.close();</pre>
 
     <div id="q-res" class="sub"></div>
 
-    <h2>1. 先把"一个网页是怎么跑起来的"讲明白</h2>
-    <p>你在浏览器输入 <code>http://localhost:8080/项目名/login.jsp</code>，发生了什么：</p>
-    <ol>
-      <li>浏览器发 HTTP 请求到 <b>Tomcat</b>（Web 服务器 / Servlet 容器）。</li>
-      <li>Tomcat 根据 URL 找到项目，再根据后缀判断：<code>.jsp</code> 先翻译成 <code>.java</code> 再编译成 <code>.class</code>（所以第一次访问慢）；<code>.html</code> 直接返回。</li>
-      <li>JSP/Servlet 执行后生成 <b>HTML 字符串</b>，Tomcat 加上 HTTP 响应头写回浏览器。</li>
-      <li>浏览器解析 HTML、请求 CSS/JS/图片，页面出现。</li>
-    </ol>
-    <div class="box info">
-      <span class="t">💡 一句话区分三个东西</span>
-      <b>JSP</b> = 长得像 HTML 的 Java（写页面为主）；<b>Servlet</b> = 长得像 Java 的 HTML（写逻辑为主）；<b>JavaBean</b> = 只有属性和 get/set 的纯 Java 类（装数据）。MVC 就是把这三者分工。
-    </div>
+    
 
-    <h3>1.1 项目目录结构（必须认识）</h3>
-<pre><code>项目名/
-├── src/                          <span class="cm">Java 源码（Servlet、JavaBean、DAO）</span>
-│   └── com/phoenix/test/FirstServlet.java
-├── web/                          <span class="cm">Web 根目录（部署后就是网站根）</span>
-│   ├── index.jsp
-│   ├── register.jsp
-│   ├── CSS/style.css
-│   └── WEB-INF/                  <span class="cm">浏览器不能直接访问！</span>
-│       ├── web.xml               <span class="cm">部署描述文件（配置 Servlet/过滤器）</span>
-│       ├── classes/              <span class="cm">编译后的 .class</span>
-│       └── lib/                  <span class="cm">第三方 jar（mysql-connector 放这里）</span>
-└── out/ 或 target/               <span class="cm">编译输出，不用管</span></code></pre>
-    <p class="sub"><b>考点</b>：WEB-INF 下的文件不能被浏览器直接访问，所以放在里面的 JSP 只能通过转发访问 —— 这是安全设计的常考点。</p>
+<style>
+:root{
+  --bg:#fbfbfd;--fg:#1a1f2b;--dim:#6b7280;--line:#e5e8ef;
+  --acc:#2563eb;--acc-bg:#eff4ff;--warn:#b45309;--warn-bg:#fff8eb;
+  --ok:#047857;--ok-bg:#ecfdf5;
+  --code-bg:#f6f8fc;--code-fg:#1f2937;--code-kw:#7c3aed;
+  --code-cm:#8a94a6;--code-st:#059669;--code-nm:#b45309;
+}
+.jw{max-width:760px;margin:0 auto;padding:8px 18px 40px;
+    font:15px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.jw *{box-sizing:border-box}
 
-    <h2>2. Servlet <span class="tag must">必考，全课核心</span></h2>
+/* 目录 */
+.navbox{background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin:0 0 28px}
+.nav-t{font-size:12.5px;font-weight:800;color:var(--acc);
+  margin-bottom:11px;letter-spacing:.5px}
+.nav-l{display:flex;flex-wrap:wrap;gap:7px}
+.nav-l a{font-size:12.5px;color:#374151;text-decoration:none;
+  background:#f3f4f6;border-radius:16px;padding:5px 11px;
+  border:1px solid transparent;white-space:nowrap}
+.nav-l a:hover{background:var(--acc-bg);color:var(--acc);border-color:var(--acc)}
 
-    <h3>2.1 生命周期（背这四个阶段 + 三次调用）</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:130px">阶段</th><th>方法</th><th>调用次数 / 时机</th></tr></thead>
-      <tbody>
-        <tr><td>实例化</td><td>构造方法</td><td>1 次，第一次请求或容器启动时</td></tr>
-        <tr><td>初始化</td><td><code>init(ServletConfig)</code></td><td>1 次，实例化后立刻</td></tr>
-        <tr><td>服务</td><td><code>service()</code> → 分发到 <code>doGet</code>/<code>doPost</code></td><td><b>n 次</b>，每次请求都调</td></tr>
-        <tr><td>销毁</td><td><code>destroy()</code></td><td>1 次，容器关闭或重新加载时</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="box err">
-      <span class="t">❌ 三个高频陷阱</span>
-      ① Servlet <b>默认是单实例多线程</b>的，所以不要用成员变量存请求数据（会互相覆盖）—— 这是"线程安全"简答题的标准答案。<br>
-      ② <code>doGet</code> 和 <code>doPost</code> 只写一个时，另一个请求方式会报 <b>405</b>（方法不允许）。所以标准写法是两个都写，一个调另一个。<br>
-      ③ <code>@WebServlet</code> 和 <code>web.xml</code> 同时配同一个 Servlet 会冲突/重复映射 —— 二选一。
-    </div>
+/* 章节 */
+.ch{margin:0 0 12px}
+.ch+.ch{border-top:1px solid var(--line);margin-top:36px;padding-top:30px}
+.ch-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding-bottom:12px;border-bottom:2px solid var(--fg)}
+.ch-n{font-size:12px;font-weight:700;color:#fff;background:var(--fg);
+  padding:3px 9px;border-radius:5px;white-space:nowrap}
+.ch-t{font-size:20px;font-weight:800;line-height:1.35}
+.ch-on{margin:14px 0 10px;line-height:1.85;color:#374151;
+  background:var(--acc-bg);border-left:3px solid var(--acc);
+  border-radius:0 8px 8px 0;padding:13px 16px;font-size:14.5px}
+.ch-why{margin:0 0 26px;font-size:14.5px;line-height:1.85;color:#4b5563}
 
-    <h3>2.2 一个完整的 Servlet 模板（考试直接套）</h3>
-<pre><code>package com.phoenix.test;
+/* 三块 */
+.blk{margin:0 0 30px}
+.blk-t{font-size:12.5px;font-weight:800;color:var(--acc);letter-spacing:1px;
+  margin-bottom:14px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
 
-import java.io.IOException;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.*;
+/* 要点卡 */
+.pts{display:flex;flex-direction:column;gap:10px}
+.pt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.pt-k{display:inline-block;font-size:12.5px;font-weight:800;
+  background:var(--acc-bg);border-radius:6px;padding:2px 9px;margin-bottom:7px}
+.pt-v{font-size:14.5px;line-height:1.8;color:#374151;overflow-wrap:break-word}
+.pt-v b{color:var(--acc)}
 
-@WebServlet("/FirstServlet")          <span class="cm">// 注解配置访问路径，斜杠不能漏</span>
-public class FirstServlet extends HttpServlet {
+/* 代码 */
+.codeh{font-size:13px;font-weight:800;color:#fff;background:#334155;
+  display:inline-block;padding:4px 12px;border-radius:7px 7px 0 0;margin-top:18px}
+pre.jc{display:block;background:var(--code-bg);color:var(--code-fg);
+  border:1px solid var(--line);border-left:4px solid var(--acc);
+  border-radius:0 9px 9px 9px;padding:14px 15px;margin:0;
+  font:12.6px/1.75 Consolas,"Courier New",monospace;
+  white-space:pre;tab-size:4;overflow-x:auto;overflow-y:hidden;max-width:100%}
+pre.jc code{display:inline-block;min-width:max-content;background:none;
+  padding:0;font:inherit;color:inherit}
+pre.jc .c{color:var(--code-cm);font-style:italic}
+pre.jc .k{color:var(--code-kw);font-weight:600}
+pre.jc .s{color:var(--code-st)}
+pre.jc .n{color:var(--code-nm)}
+.swipe{font-size:11.5px;color:var(--dim);text-align:right;margin:5px 2px 0}
 
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
-        doPost(req, resp);            <span class="cm">// GET 交给 POST 统一处理</span>
+/* 坑 */
+ul.pits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+ul.pits li{background:var(--warn-bg);border-left:3px solid var(--warn);
+  border-radius:0 8px 8px 0;padding:11px 14px;font-size:14px;line-height:1.75}
+ul.pits li b{color:var(--warn)}
+
+/* 自检 */
+details.qa{background:#fff;border:1px solid var(--line);border-radius:10px;
+  margin:0 0 9px;overflow:hidden}
+details.qa>summary{cursor:pointer;padding:12px 15px;font-size:14px;
+  line-height:1.7;list-style:none;user-select:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸ ";color:var(--acc);font-weight:700}
+details.qa[open]>summary::before{content:"▾ "}
+details.qa[open]>summary{border-bottom:1px solid var(--line);
+  background:var(--acc-bg)}
+details.qa .a{padding:12px 15px;font-size:14px;line-height:1.8;
+  color:#374151;background:var(--ok-bg)}
+details.qa .a b{color:var(--ok)}
+
+@media (max-width:640px){
+  .jw{padding:8px 14px 34px}
+  .ch-t{font-size:18px}
+  .ch-on,.ch-why{font-size:14px}
+  .pt{padding:12px 13px}
+  .pt-v{font-size:14px}
+  pre.jc{font-size:11.5px;padding:12px 11px;line-height:1.72}
+  details.qa>summary{font-size:13.5px;padding:11px 13px}
+  details.qa .a{font-size:13.5px;padding:11px 13px}
+}
+</style>
+<h2>1. 从零学会 JavaWeb（12 章 · 含 Tomcat 配置）</h2>
+<div class="jw">
+<div class="navbox"><div class="nav-t">目录 · 点章节直达</div><div class="nav-l">
+<a href="#jw-0">第0章 先搞懂：一个网页到底怎</a>
+<a href="#jw-1">第1章 Tomcat：从下载到</a>
+<a href="#jw-2">第2章 第一个 Servlet</a>
+<a href="#jw-3">第3章 请求参数 + 中文乱码</a>
+<a href="#jw-4">第4章 forward 和 r</a>
+<a href="#jw-5">第5章 Cookie 和 Se</a>
+<a href="#jw-6">第6章 JSP：九大内置对象（</a>
+<a href="#jw-7">第7章 JavaBean + </a>
+<a href="#jw-8">第8章 JDBC：Java 怎</a>
+<a href="#jw-9">第9章 MVC 三层：把代码分</a>
+<a href="#jw-10">第10章 Filter 和 Li</a>
+<a href="#jw-11">第11章 考试冲关：题型 + 必</a>
+</div></div>
+<p class="sub" style="font-size:14.5px;line-height:1.85;color:#4b5563;margin:0 0 26px">这门课<b>你一节没上过也能学</b>。12 章按「先懂原理 → 再动手配环境 → 然后写代码 → 最后背简答」排，每章固定四块：<b>① 要懂的</b> → <b>② 照着写一遍</b> → <b>③ 一定会踩的坑</b> → <b>④ 自检测验</b>。第 1 章讲 Tomcat，跟着做一遍你就有一个能跑的服务器了。</p>
+<section class="ch" id="jw-0">
+<div class="ch-h"><span class="ch-n">第 0 章</span><span class="ch-t">先搞懂：一个网页到底怎么跑起来的</span></div>
+<p class="ch-on">这一章不装任何软件，纯讲原理。看不懂这章，后面全是背天书。</p>
+<p class="ch-why">你打开浏览器输入网址，到看见页面，中间发生了什么？<b>搞懂这条链路，你就知道 Tomcat 站在哪一环、Servlet 是什么角色。</b></p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">第 1 步 · 找机器</div><div class="pt-v">浏览器拿到 <code>www.xxx.com</code>，先通过 <b>DNS</b> 把域名翻译成 IP（比如 192.168.1.10）。</div></div>
+<div class="pt"><div class="pt-k">第 2 步 · 连端口</div><div class="pt-v">用 TCP 连上那个 IP 的 <b>80 端口</b>（http）或 <b>443</b>（https）。端口就是「这台机器的哪个门」。</div></div>
+<div class="pt"><div class="pt-k">第 3 步 · 发请求</div><div class="pt-v">浏览器发一段文本过去，叫 <b>HTTP 请求</b>：<code>GET /index.html HTTP/1.1</code> 加一堆请求头。</div></div>
+<div class="pt"><div class="pt-k">第 4 步 · 服务器接住</div><div class="pt-v">对面有个程序在端口上<b>一直等着</b>——这个程序就是 Tomcat。它收到请求，决定交给谁处理。</div></div>
+<div class="pt"><div class="pt-k">第 5 步 · 回响应</div><div class="pt-v">服务器回一段文本，叫 <b>HTTP 响应</b>：状态行 + 响应头 + <b>正文</b>（就是 HTML）。</div></div>
+<div class="pt"><div class="pt-k">第 6 步 · 浏览器画出来</div><div class="pt-v">浏览器拿到 HTML，解析、下载 CSS/JS/图片，渲染成你看到的页面。</div></div>
+<div class="pt"><div class="pt-k">★ 核心结论</div><div class="pt-v"><b>Tomcat 就是一个「在端口上听着」的 Java 程序。</b>它收到请求后，把活儿交给你的 <b>Servlet</b>，再把 Servlet 的输出发回浏览器。</div></div>
+<div class="pt"><div class="pt-k">Servlet 是什么</div><div class="pt-v">Servlet 就是<b>一个 Java 类</b>，继承 <code>HttpServlet</code>。Tomcat 收到请求时会调用它的 <code>doGet</code> / <code>doPost</code>。你写它，就是写「收到请求后干什么」。</div></div>
+<div class="pt"><div class="pt-k">web.xml 干什么</div><div class="pt-v">Tomcat 怎么知道「哪个网址」该交给「哪个类」？靠配置。<b>web.xml</b> 或 <b>@WebServlet 注解</b>就是这个对照表。</div></div>
+<div class="pt"><div class="pt-k">★ 串起来</div><div class="pt-v"><b>浏览器发请求 → Tomcat 接住 → 查对照表找到你的 Servlet → 调你的方法 → 把结果发回去。</b></div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">一次请求的完整链路</div>
+<pre class="jc"><code>浏览器
+  |  (<span class="n">1</span>) DNS: www.shop.com -&gt; <span class="n">192</span>.<span class="n">168</span>.<span class="n">1</span>.<span class="n">10</span>
+  |  (<span class="n">2</span>) 连接 <span class="n">192</span>.<span class="n">168</span>.<span class="n">1</span>.<span class="n">10</span>:<span class="n">8080</span>
+  v
+Tomcat（监听 <span class="n">8080</span> 的 Java 程序）
+  |  (<span class="n">3</span>) 解析请求：GET /shop/hello
+  |  (<span class="n">4</span>) 查对照表：/hello -&gt; com.demo.HelloServlet
+  |  (<span class="n">5</span>) 调用 HelloServlet.doGet(request, response)
+  v
+HelloServlet（你写的 Java 类）
+  |  (<span class="n">6</span>) 你的代码：response.getWriter().print("你好");
+  v
+Tomcat 把结果打包成 HTTP 响应
+  |  (<span class="n">7</span>) HTTP/<span class="n">1</span>.<span class="n">1</span> <span class="n">200</span> OK + Content-Type: text/html + 你好
+  v
+浏览器画出「你好」</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">HTTP 请求长什么样</div>
+<pre class="jc"><code>GET /shop/hello?name=zhang HTTP/<span class="n">1</span>.<span class="n">1</span>
+Host: <span class="n">192</span>.<span class="n">168</span>.<span class="n">1</span>.<span class="n">10</span>:<span class="n">8080</span>
+User-Agent: Mozilla/<span class="n">5</span>.<span class="n">0</span>
+Accept: text/html
+<span class="k">Cookie</span>: JSESSIONID=ABC123
+
+上面 <span class="n">5</span> 行就是浏览器发给 Tomcat 的全部内容：
+  GET                    请求方式
+  /shop/hello?name=zhang 请求路径 + 参数
+  HTTP/<span class="n">1</span>.<span class="n">1</span>               协议版本</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">HTTP 响应长什么样</div>
+<pre class="jc"><code>HTTP/<span class="n">1</span>.<span class="n">1</span> <span class="n">200</span> OK
+Content-Type: text/html;charset=UTF-<span class="n">8</span>
+Content-Length: <span class="n">24</span>
+
+&lt;h1&gt;你好，zhang&lt;/h1&gt;
+
+状态行 + 响应头 + 空行 + 正文
+  <span class="n">200</span>  成功
+  <span class="n">404</span>  找不到（路径写错了）
+  <span class="n">500</span>  服务器内部错误（你的 Java 代码抛异常了）</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>以为 Tomcat 是「编辑器」或「框架」——它是个<b>服务器</b>，负责收请求、调你的类</li>
+<li>以为 Servlet 是「网页」——它是<b>Java 类</b>，只是它的输出恰好是 HTML</li>
+<li>分不清 404 和 500：<b>404 是路径没对上，500 是你的 Java 代码炸了</b></li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> 浏览器输入 localhost:8080，是谁在响应？</summary><div class="a"><b>答：</b>Tomcat。8080 是它监听的端口。</div></details>
+<details class="qa"><summary><b>自检 2</b> 写了 HelloServlet，访问 /hello 出现 404，最可能是什么原因？</summary><div class="a"><b>答：</b>路径没对上：web.xml 或 @WebServlet("/hello") 写的路径和你访问的不一致。</div></details>
+<details class="qa"><summary><b>自检 3</b> 访问出现 500，说明什么？</summary><div class="a"><b>答：</b>请求已经到你的 Servlet 了，是<b>你的 Java 代码抛了异常</b>。去看 Tomcat 控制台的堆栈信息。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-1">
+<div class="ch-h"><span class="ch-n">第 1 章</span><span class="ch-t">Tomcat：从下载到跑起第一个页面</span></div>
+<p class="ch-on">这一章是纯操作。跟着做一遍，你就有能跑的服务器了——考试实验题也吃这个。</p>
+<p class="ch-why">Tomcat 是 90% 的 JavaWeb 实验课都要用的东西。<b>它就是一个压缩包，解压就能用，不用安装。</b>很多人卡在这一步，其实只要三步。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">① 下载什么</div><div class="pt-v">去 <code>tomcat.apache.org</code> 下 <b>9.x 或 10.x 的 zip 版</b>（Windows）。下 <code>zip</code> 不要下 <code>exe</code>，zip 解压即用，删掉就等于卸载。</div></div>
+<div class="pt"><div class="pt-k">② 解压到哪</div><div class="pt-v"><b>路径里不能有中文、不能有空格。</b>推荐 <code>D:\tomcat</code> 或 <code>C:\tomcat</code>。这是新手最常见的坑。</div></div>
+<div class="pt"><div class="pt-k">③ 启动</div><div class="pt-v">双击 <code>bin\startup.bat</code>。会弹出一个黑窗口，<b>这个窗口不能关</b>，关了 Tomcat 就停了。</div></div>
+<div class="pt"><div class="pt-k">④ 验证</div><div class="pt-v">浏览器开 <code>http://localhost:8080</code>，看到那只猫（Tomcat 欢迎页）就成功了。</div></div>
+<div class="pt"><div class="pt-k">⑤ 关掉</div><div class="pt-v">双击 <code>bin\shutdown.bat</code>，或直接关黑窗口。</div></div>
+<div class="pt"><div class="pt-k">⑥ 目录结构</div><div class="pt-v"><code>bin</code> 启动脚本 / <code>conf</code> 配置（server.xml、web.xml） / <code>logs</code> 日志 / <code>webapps</code> <b>放项目的地方</b> / <code>lib</code> 公共 jar。</div></div>
+<div class="pt"><div class="pt-k">⑦ 项目放哪</div><div class="pt-v">在 <code>webapps</code> 下建个文件夹，比如 <code>webapps\demo</code>，里面放你的页面。访问就是 <code>localhost:8080/demo/xxx</code>。</div></div>
+<div class="pt"><div class="pt-k">⑧ 改端口</div><div class="pt-v">8080 被占用就改 <code>conf\server.xml</code> 里的 <code>&lt;Connector port="8080"</code>，改成 8081 之类。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">标准 JavaWeb 项目结构</div>
+<pre class="jc"><code>webapps/
+  demo/                     &lt;- 项目名，访问路径就是 /demo
+    index.html              &lt;- 首页
+    hello.jsp
+    WEB-INF/                &lt;- 这个目录浏览器访问不到（安全）
+      web.xml               &lt;- 部署描述符
+      classes/              &lt;- 你的 .<span class="k">class</span> 文件放这
+      lib/                  &lt;- 第三方 jar 放这
+    css/
+    js/</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">第一个静态页面</div>
+<pre class="jc"><code><span class="n">1</span>. 在 webapps 下新建文件夹：demo
+<span class="n">2</span>. 在 demo 里新建文件：index.html
+<span class="n">3</span>. 内容写：
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset="UTF-<span class="n">8</span>"&gt;&lt;title&gt;我的第一个页面&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;成功了！&lt;/h1&gt;
+  &lt;p&gt;这是我的第一个 JavaWeb 页面。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+<span class="n">4</span>. 浏览器访问 http:<span class="c">//localhost:8080/demo/index.html</span></code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">启动失败的排查</div>
+<pre class="jc"><code>:: 双击 startup.bat 闪退，两个原因：
+::   ① 没配 JAVA_HOME 环境变量
+::   ② 路径里有中文或空格
+
+:: 验证 JAVA_HOME：
+echo %JAVA_HOME%
+
+:: 黑窗口里出现这行说明成功：
+:: Server startup in [xxxx] milliseconds
+
+:: 端口被占用，报 Address already in use
+:: 就改 conf/server.xml 里的 port="<span class="n">8080</span>" -&gt; port="<span class="n">8081</span>"</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li><b>Tomcat 路径带中文或空格</b> → 启动失败或页面 404。装到 <code>D:\tomcat</code></li>
+<li>关掉了那个黑窗口，以为 Tomcat 还在跑 —— <b>窗口就是进程</b></li>
+<li>把项目放在 <code>webapps</code> 外面然后问「为什么访问不到」</li>
+<li>8080 端口被占用 → 改 <code>conf/server.xml</code> 换个端口</li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> Tomcat 是安装程序还是免安装？</summary><div class="a"><b>答：</b><b>免安装</b>。zip 解压即用，删目录就是卸载。</div></details>
+<details class="qa"><summary><b>自检 2</b> 启动后看到欢迎页，说明什么？</summary><div class="a"><b>答：</b>说明 Tomcat 起来了、8080 没被占、JAVA_HOME 配对了。</div></details>
+<details class="qa"><summary><b>自检 3</b> 项目要放在哪个目录才能被访问到？</summary><div class="a"><b>答：</b><code>webapps</code> 下面。比如 <code>webapps/demo</code>，访问路径是 <code>/demo</code>。</div></details>
+<details class="qa"><summary><b>自检 4</b> 黑窗口关掉会怎样？</summary><div class="a"><b>答：</b>Tomcat 进程结束，服务停了，页面打不开。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-2">
+<div class="ch-h"><span class="ch-n">第 2 章</span><span class="ch-t">第一个 Servlet：为什么改一行要重启</span></div>
+<p class="ch-on">Servlet 是这门课的主角。这一章教你写出第一个，并搞懂生命周期——考试必考。</p>
+<p class="ch-why">很多人写 Servlet 只背个 doGet，不知道 <b>init、service、destroy 谁先谁后、调用几次</b>。这几句话是简答题的送分点。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">Servlet 怎么写</div><div class="pt-v">① 继承 <code>HttpServlet</code> ② 重写 <code>doGet</code> / <code>doPost</code> ③ 用注解 <code>@WebServlet("/路径")</code> 或 web.xml 映射。</div></div>
+<div class="pt"><div class="pt-k">★ 生命周期三阶段</div><div class="pt-v"><b>init()</b>：第一次访问时调用，<b>只调 1 次</b>。<b>service()</b>：每次请求都调，然后根据 GET/POST 分发到 doGet/doPost。<b>destroy()</b>：服务器关闭时调，只 1 次。</div></div>
+<div class="pt"><div class="pt-k">★ 单实例多线程</div><div class="pt-v">Tomcat 对每个 Servlet 只创建<b>一个实例</b>，多个请求共用这个实例、跑在不同线程里。所以<b>不要用成员变量存请求数据</b>，会串。</div></div>
+<div class="pt"><div class="pt-k">GET vs POST</div><div class="pt-v"><b>GET</b>：参数跟在 URL 后面，有长度限制。<b>POST</b>：参数在请求体里，无长度限制。表单用 <code>method="post"</code>。</div></div>
+<div class="pt"><div class="pt-k">为什么要重启</div><div class="pt-v">改了 <b>Java 代码</b>要重启（或配置热部署）；改了 JSP/HTML <b>不用重启</b>，刷新即可。</div></div>
+<div class="pt"><div class="pt-k">输出内容</div><div class="pt-v"><code>response.getWriter().print("...")</code>。注意中文要先设编码，否则乱码。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">第一个 Servlet（注解版，推荐）</div>
+<pre class="jc"><code><span class="k">package</span> com.demo;
+
+<span class="k">import</span> java.io.<span class="k">IOException</span>;
+<span class="k">import</span> javax.servlet.<span class="k">ServletException</span>;
+<span class="k">import</span> javax.servlet.annotation.WebServlet;
+<span class="k">import</span> javax.servlet.http.*;
+
+<span class="k">@WebServlet</span>("/hello")          <span class="c">// 访问路径：/项目名/hello</span>
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> HelloServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> init() <span class="k">throws</span> <span class="k">ServletException</span> {
+        System.out.println("init 被调用了，只调一次");
     }
 
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
-        req.setCharacterEncoding("utf-8");              <span class="cm">// 解决 POST 中文乱码</span>
-        resp.setContentType("text/html;charset=utf-8"); <span class="cm">// 解决输出中文乱码</span>
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doGet(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+            <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
+        resp.setContentType("text/html;charset=UTF-<span class="n">8</span>");
 
-        String username = req.getParameter("username");  <span class="cm">// 取表单参数</span>
-        req.setAttribute("username", "Hello " + username); <span class="cm">// 存进 request 域</span>
+        <span class="k">String</span> name = req.getParameter("name");
+        <span class="k">if</span> (name == <span class="k">null</span>) name = "陌生人";
 
-        req.getRequestDispatcher("/Success.jsp").forward(req, resp); <span class="cm">// 转发</span>
+        resp.getWriter().print("&lt;h1&gt;你好，" + name + "&lt;/h1&gt;");
+    }
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+            <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
+        doGet(req, resp);       <span class="c">// POST 复用 GET 的逻辑</span>
+    }
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> destroy() {
+        System.out.println("destroy 被调用了");
     }
 }</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">编译与部署</div>
+<pre class="jc"><code><span class="n">1</span>. 编译（需要 servlet-api.jar，在 Tomcat 的 lib 里）
 
-    <h3>2.3 web.xml 配置方式（题目要求"用 web.xml 配置"时必须写这个）</h3>
-<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
-         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
-         version="3.1"&gt;
+   javac -encoding UTF-<span class="n">8</span> -cp "D:\tomcat\lib\servlet-api.jar" ^
+         -d WEB-INF\classes src\com\demo\HelloServlet.java
 
-    &lt;servlet&gt;
-        &lt;servlet-name&gt;LoginServlet&lt;/servlet-name&gt;
-        &lt;servlet-class&gt;sunyang.LoginServlet&lt;/servlet-class&gt;
-    &lt;/servlet&gt;
-    &lt;servlet-mapping&gt;
-        &lt;servlet-name&gt;LoginServlet&lt;/servlet-name&gt;
-        &lt;url-pattern&gt;/login&lt;/url-pattern&gt;
-    &lt;/servlet-mapping&gt;
+<span class="n">2</span>. 把生成的 HelloServlet.<span class="k">class</span> 放到
+   webapps\demo\WEB-INF\classes\com\demo\
 
-    &lt;welcome-file-list&gt;
-        &lt;welcome-file&gt;index.jsp&lt;/welcome-file&gt;
-    &lt;/welcome-file-list&gt;
-&lt;/web-app&gt;</code></pre>
-    <div class="box warn">
-      <span class="t">⚠️ 用 web.xml 就<b>不要</b>再加 @WebServlet</span>
-      这是指导书实验 2 明确写的注意事项。两者都配会导致启动报错或映射两次。
-    </div>
+<span class="n">3</span>. 启动 Tomcat，访问
+   http:<span class="c">//localhost:8080/demo/hello</span>
 
-    <h2>3. request 和 response 对象 <span class="tag must">必考</span></h2>
+注意：改完 Java 代码必须重启 Tomcat 或重新部署</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">web.xml 写法（不用注解时）</div>
+<pre class="jc"><code>&lt;?xml version="<span class="n">1</span>.<span class="n">0</span>" encoding="UTF-<span class="n">8</span>"?&gt;
+&lt;web-app xmlns="http:<span class="c">//xmlns.jcp.org/xml/ns/javaee" version="4.0"&gt;</span>
 
-    <h3>3.1 HttpServletRequest 常用方法（指导书实验 3 的填空就在这）</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:280px">方法</th><th>作用</th></tr></thead>
-      <tbody>
-        <tr><td><code>getParameter("name")</code></td><td>取<b>一个</b>请求参数值（返回 String），没有则 null</td></tr>
-        <tr><td><code>getParameterValues("name")</code></td><td>取<b>多个</b>同名参数（复选框），返回 String[]</td></tr>
-        <tr><td><code>setAttribute(name, value)</code></td><td>往 request 域存数据（Object）</td></tr>
-        <tr><td><code>getAttribute(name)</code></td><td>取数据，<b>要强制类型转换</b></td></tr>
-        <tr><td><code>removeAttribute(name)</code></td><td>删除数据</td></tr>
-        <tr><td><code>getRequestDispatcher(path).forward(req,resp)</code></td><td><b>请求转发</b></td></tr>
-        <tr><td><code>setCharacterEncoding("utf-8")</code></td><td>设置请求编码，解决 POST 中文乱码</td></tr>
-        <tr><td><code>getSession()</code></td><td>获取 HttpSession</td></tr>
-        <tr><td><code>getCookies()</code></td><td>获取所有 Cookie</td></tr>
-        <tr><td><code>getContextPath()</code></td><td>获取项目路径（/项目名）</td></tr>
-        <tr><td><code>getMethod()</code></td><td>获取请求方式 GET/POST</td></tr>
-        <tr><td><code>getRemoteAddr()</code></td><td>获取客户端 IP（IP 过滤器要用）</td></tr>
-      </tbody>
-    </table>
-    </div>
+  &lt;servlet&gt;
+    &lt;servlet-name&gt;hello&lt;/servlet-name&gt;
+    &lt;servlet-<span class="k">class</span>&gt;com.demo.HelloServlet&lt;/servlet-<span class="k">class</span>&gt;
+  &lt;/servlet&gt;
 
-    <h3>3.2 HttpServletResponse 常用方法</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:300px">方法</th><th>作用</th></tr></thead>
-      <tbody>
-        <tr><td><code>setContentType("text/html;charset=utf-8")</code></td><td>设置响应类型 + 编码（最常用）</td></tr>
-        <tr><td><code>setCharacterEncoding("utf-8")</code></td><td>只设编码</td></tr>
-        <tr><td><code>getWriter()</code></td><td>拿字符输出流 PrintWriter，写 HTML</td></tr>
-        <tr><td><code>sendRedirect("url")</code></td><td><b>重定向</b></td></tr>
-        <tr><td><code>setHeader("Refresh","2;URL=...")</code></td><td>定时刷新跳转（实验 3 第 3 题）</td></tr>
-        <tr><td><code>addCookie(cookie)</code></td><td>向浏览器写 Cookie</td></tr>
-      </tbody>
-    </table>
-    </div>
+  &lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;hello&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/hello&lt;/url-pattern&gt;
+  &lt;/servlet-mapping&gt;
 
-    <h3>3.3 转发 vs 重定向 —— <b>每年都考，必须默写这张表</b></h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:170px">比较项</th><th>请求转发 forward</th><th>重定向 redirect</th></tr></thead>
-      <tbody>
-        <tr><td>谁来做</td><td>服务器内部（Servlet 容器）</td><td>浏览器（收到 302 再发新请求）</td></tr>
-        <tr><td>请求次数</td><td><b>1 次</b></td><td><b>2 次</b></td></tr>
-        <tr><td>地址栏</td><td><b>不变</b></td><td><b>变</b>成新地址</td></tr>
-        <tr><td>能否共享 request 域</td><td><b>能</b></td><td><b>不能</b>（新的请求，request 数据丢失）</td></tr>
-        <tr><td>能否访问 WEB-INF</td><td>能</td><td>不能</td></tr>
-        <tr><td>能否跨站/跨项目</td><td>不能，只能本项目内</td><td>能，可以跳到任意 URL</td></tr>
-        <tr><td>代码</td><td><code>req.getRequestDispatcher("x").forward(req,resp)</code></td><td><code>resp.sendRedirect("x")</code></td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="box tip">
-      <span class="t">✅ 一句话判断该用哪个</span>
-      <b>要在下一个页面用 request 里的数据 → 转发</b>；<b>要防止表单重复提交、或跳转到登录页/外部网站 → 重定向</b>。<br>
-      指导书实验 3 第 4 题要求两种各做一次，且明确指出：<b>重定向时若要把用户名传过去，必须存到 session 里</b>，存 request 会丢。这句话就是送分点。
-    </div>
+&lt;/web-app&gt;
 
-    <h2>4. 四大作用域与 Session <span class="tag must">必考</span></h2>
+注解和 web.xml 二选一，混着配会报错</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>把 <code>@WebServlet</code> 写成 <code>@WebServlet(value="hello")</code> 少了斜杠 → 404</li>
+<li>用成员变量存用户名（<b>线程不安全</b>，不同用户会看到别人的数据）</li>
+<li>忘记设 <code>setContentType("...charset=UTF-8")</code> → 中文乱码</li>
+<li>改了 Java 代码不重启就想生效</li>
+<li>以为 <code>init</code> 每次请求都调（<b>只调 1 次</b>）</li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> Servlet 的 init 方法调用几次？什么时候调？</summary><div class="a"><b>答：</b><b>1 次</b>，第一次访问这个 Servlet 时调用。</div></details>
+<details class="qa"><summary><b>自检 2</b> 两个用户同时访问同一个 Servlet，Tomcat 创建几个实例？</summary><div class="a"><b>答：</b><b>1 个</b>。多线程共用，所以成员变量不安全。</div></details>
+<details class="qa"><summary><b>自检 3</b> 为什么不能把用户数据存成 Servlet 的成员变量？</summary><div class="a"><b>答：</b>因为 Servlet 是单实例，多个请求跑在不同线程里，成员变量会被互相覆盖。</div></details>
+<details class="qa"><summary><b>自检 4</b> GET 和 POST 最本质的区别？</summary><div class="a"><b>答：</b>GET 参数在 URL 上（有长度限制、可见），POST 参数在请求体里（无长度限制）。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-3">
+<div class="ch-h"><span class="ch-n">第 3 章</span><span class="ch-t">请求参数 + 中文乱码（你一定会踩）</span></div>
+<p class="ch-on">收参数是最基础的操作。乱码问题每个人都躲不过，这一章一次讲透。</p>
+<p class="ch-why">为什么会有乱码？<b>因为浏览器和服务器用的编码不一样。</b>浏览器可能用 UTF-8，Tomcat 默认用 ISO-8859-1 去解，一解就烂。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">取单个参数</div><div class="pt-v"><code>String name = req.getParameter("name")</code>。参数不存在返回 <code>null</code>。</div></div>
+<div class="pt"><div class="pt-k">取多个值</div><div class="pt-v">复选框这种一个名字多个值，用 <code>String[] vals = req.getParameterValues("hobby")</code>。</div></div>
+<div class="pt"><div class="pt-k">★ POST 乱码</div><div class="pt-v">在取参数<b>之前</b>调 <code>req.setCharacterEncoding("UTF-8")</code>。一句话解决。</div></div>
+<div class="pt"><div class="pt-k">★ GET 乱码</div><div class="pt-v">Tomcat 8 以后 GET 默认就是 UTF-8。老版本要改 <code>server.xml</code> 加 <code>URIEncoding="UTF-8"</code>。</div></div>
+<div class="pt"><div class="pt-k">★ 响应乱码</div><div class="pt-v">输出中文前调 <code>resp.setContentType("text/html;charset=UTF-8")</code>。</div></div>
+<div class="pt"><div class="pt-k">顺序很重要</div><div class="pt-v"><code>setCharacterEncoding</code> 必须在<b>第一次 getParameter 之前</b>调，之后调没用。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">接收表单参数（完整）</div>
+<pre class="jc"><code><span class="k">@WebServlet</span>("/form")
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> FormServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
 
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:130px">作用域</th><th>对应对象</th><th>生命周期</th><th>典型用途</th></tr></thead>
-      <tbody>
-        <tr><td>page</td><td>pageContext</td><td>当前 JSP 页面执行期间</td><td>页面内临时变量</td></tr>
-        <tr><td>request</td><td>HttpServletRequest</td><td>一次请求（转发可共享）</td><td>转发时传数据、错误提示</td></tr>
-        <tr><td>session</td><td>HttpSession</td><td>一次会话（默认 30 分钟不活动失效）</td><td>登录状态、购物车</td></tr>
-        <tr><td>application</td><td>ServletContext</td><td>整个 Web 应用（服务器关闭才失效）</td><td>全局配置、访问计数器</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="box tip">
-      <span class="t">✅ 范围从小到大</span>
-      <b>page &lt; request &lt; session &lt; application</b>。取数据的原则：<b>能用小的就不用大的</b>（省内存、避免并发问题）。
-    </div>
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+            <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
 
-    <h3>4.1 Session 的原理（简答常考）</h3>
-    <p>服务器为每个会话创建一个 HttpSession 对象并生成唯一 <code>JSESSIONID</code>，通过 <b>Cookie</b> 返回给浏览器；浏览器之后每次请求都带上这个 ID，服务器据此找到对应 session。所以：<b>禁用 Cookie 时，需要用 URL 重写（<code>response.encodeURL()</code>）来传 sessionId</b>。</p>
+        <span class="c">// (1) 解决 POST 乱码 —— 必须放在取参数之前</span>
+        req.setCharacterEncoding("UTF-<span class="n">8</span>");
+        resp.setContentType("text/html;charset=UTF-<span class="n">8</span>");
 
-    <h3>4.2 Session 与 Cookie 对比</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:150px">比较项</th><th>Session</th><th>Cookie</th></tr></thead>
-      <tbody>
-        <tr><td>存哪</td><td>服务器内存</td><td>浏览器（客户端）</td></tr>
-        <tr><td>安全性</td><td>较高</td><td>较低（可被查看/篡改）</td></tr>
-        <tr><td>能存多少</td><td>理论上受内存限制</td><td>单个约 4KB，每个域名数量有限</td></tr>
-        <tr><td>失效</td><td>会话超时（默认 30 分钟）或 <code>invalidate()</code></td><td>到期时间 / 手动删除</td></tr>
-        <tr><td>典型</td><td>登录用户信息</td><td>记住用户名、"7 天免登录"</td></tr>
-      </tbody>
-    </table>
-    </div>
+        <span class="c">// (2) 取单个值</span>
+        <span class="k">String</span> username = req.getParameter("username");
+        <span class="k">String</span> password = req.getParameter("password");
 
-    <h3>4.3 登录模块的完整写法（考试编程题的标准答案）</h3>
-<pre><code><span class="cm">// 登录 Servlet 核心逻辑</span>
-protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-        throws ServletException, IOException {
-    req.setCharacterEncoding("utf-8");
-    String username = req.getParameter("username");
-    String password = req.getParameter("password");
+        <span class="c">// (3) 取多个值（复选框）</span>
+        <span class="k">String</span>[] hobbies = req.getParameterValues("hobby");
 
-    <span class="cm">// 实际项目应查数据库；教学示例可以直接比对</span>
-    if ("admin".equals(username) &amp;&amp; "123456".equals(password)) {
-        HttpSession session = req.getSession();
-        session.setAttribute("loginUser", username);   <span class="cm">// 存登录状态</span>
-        resp.sendRedirect(req.getContextPath() + "/main.jsp");   <span class="cm">// 重定向防重复提交</span>
-    } else {
-        req.setAttribute("msg", "用户名或密码错误");
-        req.getRequestDispatcher("/login.jsp").forward(req, resp); <span class="cm">// 转发带回错误信息</span>
+        <span class="c">// (4) 输出</span>
+        <span class="k">PrintWriter</span> out = resp.getWriter();
+        out.print("&lt;h2&gt;用户名：" + username + "&lt;/h2&gt;");
+        <span class="k">if</span> (hobbies != <span class="k">null</span>) {
+            out.print("&lt;p&gt;爱好：" + <span class="k">String</span>.join("、", hobbies) + "&lt;/p&gt;");
+        }
+    }
+}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">对应的 HTML 表单</div>
+<pre class="jc"><code>&lt;form action="form" method="post"&gt;
+  用户名：&lt;input type="text" name="username"&gt;&lt;br&gt;
+  密码：  &lt;input type="password" name="password"&gt;&lt;br&gt;
+
+  爱好：
+  &lt;input type="checkbox" name="hobby" value="读书"&gt;读书
+  &lt;input type="checkbox" name="hobby" value="运动"&gt;运动
+  &lt;input type="checkbox" name="hobby" value="音乐"&gt;音乐
+  &lt;br&gt;
+
+  &lt;input type="submit" value="提交"&gt;
+&lt;/form&gt;
+
+要点：
+  action = Servlet 的映射路径
+  method = post（有密码就用 post）
+  name   = 服务器用 getParameter 取的就是这个</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">乱码三板斧（背下来）</div>
+<pre class="jc"><code><span class="c">// ① 响应乱码：输出中文乱码</span>
+resp.setContentType("text/html;charset=UTF-<span class="n">8</span>");
+
+<span class="c">// ② 请求乱码（POST）：接收到的中文是问号</span>
+req.setCharacterEncoding("UTF-<span class="n">8</span>");
+
+<span class="c">// ③ 请求乱码（GET，老 Tomcat）：上面那句对 GET 无效</span>
+<span class="c">//    改 conf/server.xml：</span>
+<span class="c">//    &lt;Connector port="8080" protocol="HTTP/1.1" URIEncoding="UTF-8" /&gt;</span>
+
+记忆：setContentType         管「我发出去的」
+      setCharacterEncoding  管「我收到的 POST」</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li><code>setCharacterEncoding</code> 写在 <code>getParameter</code> <b>之后</b> → 没用</li>
+<li>只设了响应编码没设请求编码（或反过来）</li>
+<li>复选框用 <code>getParameter</code> 取 → 只拿到第一个，要用 <code>getParameterValues</code></li>
+<li>表单 <code>name</code> 属性和 <code>getParameter</code> 的参数名不一致</li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> POST 中文乱码，一句代码解决，是哪句？</summary><div class="a"><b>答：</b><code>req.setCharacterEncoding("UTF-8")</code>，且必须在取参数之前。</div></details>
+<details class="qa"><summary><b>自检 2</b> 响应输出中文乱码，怎么解决？</summary><div class="a"><b>答：</b><code>resp.setContentType("text/html;charset=UTF-8")</code>。</div></details>
+<details class="qa"><summary><b>自检 3</b> 一个 name 有多个值用什么方法取？</summary><div class="a"><b>答：</b><code>getParameterValues()</code>，返回 String 数组。</div></details>
+<details class="qa"><summary><b>自检 4</b> 取一个不存在的参数，返回什么？</summary><div class="a"><b>答：</b><code>null</code>，不是空字符串。使用时记得判断。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-4">
+<div class="ch-h"><span class="ch-n">第 4 章</span><span class="ch-t">forward 和 redirect：考试最爱问的一道</span></div>
+<p class="ch-on">这两个长得像，作用完全不同。简答题年年考。</p>
+<p class="ch-why"><b>forward 是服务器内部转交，redirect 是让浏览器重新发一次请求。</b>一个请求，两个请求——差别就在这。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">★ forward（转发）</div><div class="pt-v">服务器内部跳转。<b>地址栏不变</b>，<b>1 次请求</b>，<b>能共享 request 数据</b>。</div></div>
+<div class="pt"><div class="pt-k">★ redirect（重定向）</div><div class="pt-v">服务器告诉浏览器「你去另一个地址」。<b>地址栏变</b>，<b>2 次请求</b>，<b>不能共享 request 数据</b>。</div></div>
+<div class="pt"><div class="pt-k">代码写法</div><div class="pt-v">forward：<code>req.getRequestDispatcher("a.jsp").forward(req, resp)</code>。redirect：<code>resp.sendRedirect("a.jsp")</code>。</div></div>
+<div class="pt"><div class="pt-k">路径写法</div><div class="pt-v">forward 相对<b>项目根</b>，要写「/」开头。redirect 相对<b>当前路径</b>，跳项目外要写全 URL。</div></div>
+<div class="pt"><div class="pt-k">★ 什么时候用哪个</div><div class="pt-v">查询完跳结果页 → <b>forward</b>（要带数据）。提交表单成功后跳首页 → <b>redirect</b>（防止刷新重复提交）。</div></div>
+<div class="pt"><div class="pt-k">重复提交问题</div><div class="pt-v">用 forward：刷新页面会<b>重复提交</b>。用 redirect：刷新只是重新 GET，不会重复提交。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">forward 转发</div>
+<pre class="jc"><code><span class="c">// Servlet 处理完，把结果交给 JSP 显示</span>
+req.setAttribute("list", userList);            <span class="c">// 数据放 request</span>
+
+req.getRequestDispatcher("/result.jsp")        <span class="c">// 斜杠开头 = 项目根</span>
+   .forward(req, resp);                        <span class="c">// 转发过去</span>
+
+<span class="c">// result.jsp 里：</span>
+<span class="c">// ${list}    能拿到！</span>
+<span class="c">// 因为还是同一个 request 对象</span></code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">redirect 重定向</div>
+<pre class="jc"><code><span class="c">// 登录成功，跳到首页</span>
+resp.sendRedirect("index.jsp");
+
+<span class="c">// 或者跳到项目外的地址</span>
+resp.sendRedirect("http:<span class="c">//www.baidu.com");</span>
+
+<span class="c">// 注意：</span>
+<span class="c">//   redirect 之后 request 里的数据没了</span>
+<span class="c">//   因为浏览器重新发了一次新请求</span></code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">两者对比（背这张）</div>
+<pre class="jc"><code>                 forward              redirect
+-------------------------------------------------------
+请求次数          <span class="n">1</span> 次                 <span class="n">2</span> 次
+地址栏            不变                 变成新地址
+request 数据      能共享               丢失
+跳转范围          只能本项目内         可以跳到外部网站
+性能              稍好（少一次请求）   稍差
+-------------------------------------------------------
+代码  req.getRequestDispatcher("/x.jsp")
+        .forward(req, resp);           resp.sendRedirect("x.jsp");</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>forward 的路径写成 <code>"/demo/result.jsp"</code> 多带了项目名 → 404</li>
+<li>用 redirect 之后还去 <code>req.getAttribute</code> 取数据 → 永远是 null</li>
+<li>表单提交成功用 forward，导致<b>刷新重复提交</b></li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> forward 之后地址栏变不变？</summary><div class="a"><b>答：</b><b>不变</b>。是服务器内部转交。</div></details>
+<details class="qa"><summary><b>自检 2</b> redirect 之后，request 里的数据还在不在？</summary><div class="a"><b>答：</b><b>不在</b>。因为浏览器重新发了一次请求，是新的 request 对象。</div></details>
+<details class="qa"><summary><b>自检 3</b> 提交表单成功后应该用 forward 还是 redirect？为什么？</summary><div class="a"><b>答：</b><b>redirect</b>。这样刷新页面只是重新 GET，不会重复提交表单。</div></details>
+<details class="qa"><summary><b>自检 4</b> forward 能不能跳到百度？</summary><div class="a"><b>答：</b><b>不能</b>。forward 只能在本项目内部转发，跳外部得用 redirect。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-5">
+<div class="ch-h"><span class="ch-n">第 5 章</span><span class="ch-t">Cookie 和 Session：怎么记住「你已登录」</span></div>
+<p class="ch-on">HTTP 天生不记事，登录状态全靠这两个东西撑着。</p>
+<p class="ch-why">HTTP 是<b>无状态</b>的——你发完请求它就忘。那服务器怎么知道第二次请求还是你？靠 <b>JSESSIONID</b> 这条绳子。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">为什么记不住</div><div class="pt-v">HTTP 每次请求都是独立的，服务器不认得你。所以需要机制把多次请求串起来。</div></div>
+<div class="pt"><div class="pt-k">Cookie</div><div class="pt-v">存在<b>浏览器</b>里的一小段文本。服务器通过响应头 <code>Set-Cookie</code> 发给浏览器，浏览器之后每次请求自动带上。</div></div>
+<div class="pt"><div class="pt-k">Session</div><div class="pt-v">存在<b>服务器</b>内存里的对象。服务器给每个会话一个 <b>JSESSIONID</b>，通过 Cookie 发给浏览器，浏览器带回来，服务器就认得你。</div></div>
+<div class="pt"><div class="pt-k">★ 核心关系</div><div class="pt-v"><b>Session 靠 Cookie 传 ID</b>。浏览器只存一个 JSESSIONID，真数据在服务器。</div></div>
+<div class="pt"><div class="pt-k">★ 四大作用域</div><div class="pt-v"><b>page</b>（当前页面）&lt; <b>request</b>（一次请求）&lt; <b>session</b>（一次会话）&lt; <b>application</b>（整个应用）。数据放错作用域是最常见的 bug。</div></div>
+<div class="pt"><div class="pt-k">Session 常用 API</div><div class="pt-v"><code>setAttribute</code> 存、<code>getAttribute</code> 取、<code>removeAttribute</code> 删、<code>invalidate()</code> 销毁（退出登录）。</div></div>
+<div class="pt"><div class="pt-k">超时</div><div class="pt-v">Session 默认 <b>30 分钟</b>不活动就失效。可在 web.xml 里 <code>&lt;session-config&gt;</code> 改。</div></div>
+<div class="pt"><div class="pt-k">Cookie 常用 API</div><div class="pt-v"><code>new Cookie(名, 值)</code>、<code>setMaxAge(秒)</code>、<code>resp.addCookie(c)</code>。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">Session 做登录</div>
+<pre class="jc"><code><span class="c">// ===== 登录 Servlet =====</span>
+<span class="k">@WebServlet</span>("/login")
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> LoginServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
+    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+            <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
+        req.setCharacterEncoding("UTF-<span class="n">8</span>");
+
+        <span class="k">String</span> user = req.getParameter("username");
+        <span class="k">String</span> pass = req.getParameter("password");
+
+        <span class="k">if</span> ("admin".equals(user) &amp;&amp; "<span class="n">123456</span>".equals(pass)) {
+            <span class="k">HttpSession</span> session = req.getSession();       <span class="c">// 拿到或创建会话</span>
+            session.setAttribute("user", user);           <span class="c">// 存进 session</span>
+            session.setMaxInactiveInterval(<span class="n">1800</span>);         <span class="c">// 30 分钟</span>
+
+            resp.sendRedirect("welcome.jsp");             <span class="c">// 登录成功用 redirect</span>
+        } <span class="k">else</span> {
+            req.setAttribute("msg", "用户名或密码错误");
+            req.getRequestDispatcher("/login.jsp").forward(req, resp);
+        }
     }
 }
 
-<span class="cm">// 退出登录</span>
-protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-        throws ServletException, IOException {
-    req.getSession().invalidate();      <span class="cm">// 让 session 失效</span>
+<span class="c">// ===== 其他页面判断有没有登录 =====</span>
+<span class="k">HttpSession</span> session = req.getSession(<span class="k">false</span>);   <span class="c">// false: 没有就不创建</span>
+<span class="k">if</span> (session == <span class="k">null</span> || session.getAttribute("user") == <span class="k">null</span>) {
     resp.sendRedirect("login.jsp");
-}</code></pre>
+    <span class="k">return</span>;
+}
 
-    <h2>5. JSP 语法与九大隐式对象 <span class="tag must">必考</span></h2>
+<span class="c">// ===== 退出登录 =====</span>
+session.invalidate();          <span class="c">// 全部清空</span>
+resp.sendRedirect("login.jsp");</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">Cookie 读写</div>
+<pre class="jc"><code><span class="c">// 写 Cookie</span>
+<span class="k">Cookie</span> c = <span class="k">new</span> <span class="k">Cookie</span>("username", "zhang");
+c.setMaxAge(<span class="n">7</span> * <span class="n">24</span> * <span class="n">60</span> * <span class="n">60</span>);      <span class="c">// 7 天（秒）</span>
+c.setPath("/");                      <span class="c">// 整个项目都能读到</span>
+resp.addCookie(c);
 
-    <h3>5.1 四种 JSP 元素</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:170px">语法</th><th>名称</th><th>例子</th></tr></thead>
-      <tbody>
-        <tr><td><code>&lt;% java代码 %&gt;</code></td><td>脚本片段</td><td><code>&lt;% int a = 10; %&gt;</code></td></tr>
-        <tr><td><code>&lt;%= 表达式 %&gt;</code></td><td>输出表达式</td><td><code>&lt;%= i %&gt;</code> 打印变量</td></tr>
-        <tr><td><code>&lt;%! 声明 %&gt;</code></td><td>声明（成员变量/方法）</td><td><code>&lt;%! int count = 0; %&gt;</code></td></tr>
-        <tr><td><code>&lt;%-- 注释 --%&gt;</code></td><td>JSP 注释（不发送到浏览器）</td><td>—</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p><b>page 指令</b>（每个 JSP 第一行）：</p>
-<pre><code>&lt;%@ page language="java" contentType="text/html; charset=UTF-8"
-         pageEncoding="UTF-8" import="java.util.*,java.sql.*" errorPage="err.jsp" %&gt;</code></pre>
-    <div class="box warn">
-      <span class="t">⚠️ contentType vs pageEncoding</span>
-      <code>contentType</code> 是发给浏览器的响应头编码；<code>pageEncoding</code> 是<b>文件本身</b>的保存编码。两个都写 UTF-8 最稳。指导书老代码用 gb2312，你写新代码建议统一 UTF-8。
-    </div>
-
-    <h3>5.2 九大隐式对象（默写题）</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:110px">对象</th><th>类型</th><th>作用</th></tr></thead>
-      <tbody>
-        <tr><td>request</td><td>HttpServletRequest</td><td>请求</td></tr>
-        <tr><td>response</td><td>HttpServletResponse</td><td>响应</td></tr>
-        <tr><td>session</td><td>HttpSession</td><td>会话</td></tr>
-        <tr><td>application</td><td>ServletContext</td><td>全局</td></tr>
-        <tr><td>out</td><td>JspWriter</td><td>输出（<code>out.print()</code>）</td></tr>
-        <tr><td>pageContext</td><td>PageContext</td><td>页面上下文，可操作其他域</td></tr>
-        <tr><td>page</td><td>Object（this）</td><td>当前 JSP 实例</td></tr>
-        <tr><td>config</td><td>ServletConfig</td><td>配置信息</td></tr>
-        <tr><td>exception</td><td>Throwable</td><td>异常（需 <code>isErrorPage="true"</code>）</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="sub">记忆：<b>"req resp ses app out pageContext page config exception"</b> —— 前四个是作用域四兄弟，后面五个是杂项。</p>
-<h2>6. JavaBean <span class="tag core">常考</span></h2>
-    <p>JavaBean 就是<b>一个满足三条规矩的普通 Java 类</b>：</p>
-    <ol>
-      <li>public 无参构造方法</li>
-      <li>属性私有（private）</li>
-      <li>提供 public 的 getXxx / setXxx 方法</li>
-    </ol>
-<pre><code><span class="cm">// User.java —— 典型 JavaBean</span>
-package com.phoenix.bean;
-
-public class User {
-    private String username;
-    private String password;
-
-    public User() {}                                  <span class="cm">// 无参构造（必须）</span>
-    public String getUsername() { return username; }
-    public void setUsername(String username) { this.username = username; }
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
-}</code></pre>
-    <p>JSP 里使用（三个动作标签）：</p>
-<pre><code>&lt;jsp:useBean id="user" class="com.phoenix.bean.User" scope="session" /&gt;
-&lt;jsp:setProperty name="user" property="*" /&gt;          <span class="cm">-- 自动把同名参数塞进属性</span>
-&lt;jsp:getProperty name="user" property="username" /&gt;</code></pre>
-    <div class="box tip">
-      <span class="t">✅ <code>property="*"</code> 是神器</span>
-      它会自动把 request 里所有与属性同名的参数塞进 Bean，省掉一长串 <code>setXxx(getParameter(...))</code>。指导书实验 6 的"显示输入信息"就是考这个。
-    </div>
-
-    <h2>7. JDBC 六步 <span class="tag must">必考</span> <span class="tag core">简答 + 填空高频</span></h2>
-    <div class="box warn"><span class="t">⚠️ 按官方指引调整</span>
-      这一步是<b>简答题（六大步骤）和填空题（方法名）的高频考点</b>，但<b>事务管理、连接池不考</b>，      所以下面只要背「六步 + executeQuery/executeUpdate + PreparedStatement 四点好处」，      看到"事务/连接池"字样直接跳过。</div>
-
-    <div class="fml sm">① 加载驱动 → ② 获取连接 → ③ 得到 Statement → ④ 执行 SQL → ⑤ 处理结果 → ⑥ 释放资源</div>
-
-<pre><code>import java.sql.*;
-
-public class DBUtil {
-    <span class="cm">// MySQL 8 驱动类名与 URL 写法（重点记）</span>
-    private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
-    private static final String URL =
-        "jdbc:mysql://localhost:3306/smTest?useUnicode=true&amp;characterEncoding=utf8&amp;serverTimezone=Asia/Shanghai&amp;useSSL=false";
-    private static final String USER = "root";
-    private static final String PWD  = "你的密码";
-
-    static {
-        try { Class.forName(DRIVER); }            <span class="cm">// ① 加载驱动（只需一次）</span>
-        catch (ClassNotFoundException e) { e.printStackTrace(); }
-    }
-
-    public static Connection getConn() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PWD);   <span class="cm">// ② 获取连接</span>
-    }
-
-    public static void close(ResultSet rs, Statement st, Connection conn) {
-        try { if (rs   != null) rs.close();   } catch (Exception e) {}
-        try { if (st   != null) st.close();   } catch (Exception e) {}
-        try { if (conn != null) conn.close(); } catch (Exception e) {}
-    }
-}</code></pre>
-
-    <h3>7.1 查询（PreparedStatement 防注入，考试写这个）</h3>
-<pre><code>String sql = "SELECT sno, sname, score FROM sc WHERE score &gt; ?";
-try (Connection conn = DBUtil.getConn();
-     PreparedStatement ps = conn.prepareStatement(sql)) {
-    ps.setDouble(1, 60);                  <span class="cm">// ③ 设置参数（下标从 1 开始！）</span>
-    try (ResultSet rs = ps.executeQuery()) {     <span class="cm">// ④ 执行查询</span>
-        while (rs.next()) {                      <span class="cm">// ⑤ 遍历结果</span>
-            System.out.println(rs.getString("sno") + " "
-                             + rs.getString("sname") + " "
-                             + rs.getDouble("score"));
+<span class="c">// 读 Cookie</span>
+<span class="k">Cookie</span>[] cookies = req.getCookies();
+<span class="k">if</span> (cookies != <span class="k">null</span>) {
+    <span class="k">for</span> (<span class="k">Cookie</span> ck : cookies) {
+        <span class="k">if</span> ("username".equals(ck.getName())) {
+            <span class="k">String</span> v = ck.getValue();
         }
     }
-} catch (SQLException e) { e.printStackTrace(); }</code></pre>
+}
 
-    <h3>7.2 增删改（executeUpdate 返回影响行数）</h3>
-<pre><code>String sql = "INSERT INTO student (sno, sname, ssex) VALUES (?, ?, ?)";
-try (Connection conn = DBUtil.getConn();
-     PreparedStatement ps = conn.prepareStatement(sql)) {
-    ps.setString(1, "251732332");
-    ps.setString(2, "邓志康");
-    ps.setString(3, "男");
-    int n = ps.executeUpdate();          <span class="cm">// 返回影响的行数</span>
-    System.out.println(n &gt; 0 ? "插入成功" : "插入失败");
+<span class="c">// 删除 Cookie：同名 + maxAge = 0</span>
+<span class="k">Cookie</span> del = <span class="k">new</span> <span class="k">Cookie</span>("username", "");
+del.setMaxAge(<span class="n">0</span>);
+resp.addCookie(del);</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">四大作用域对比</div>
+<pre class="jc"><code>                作用范围             典型用途
+---------------------------------------------------------
+page            当前 JSP 页面        JSP 内部临时变量
+request         一次请求             转发时 Servlet -&gt; JSP 传数据
+session         一次会话（多个请求） 登录用户信息、购物车
+application     整个应用（所有用户） 全站计数器、全局配置
+---------------------------------------------------------
+
+取值语法（EL）：
+  ${requestScope.名字}
+  ${sessionScope.名字}
+  ${applicationScope.名字}
+  ${名字}              &lt;- 从最小作用域开始找</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>Session 和 Cookie 分不清：<b>Cookie 存客户端，Session 存服务端</b></li>
+<li><code>getSession()</code> 和 <code>getSession(false)</code> 混用——后者没会话时返回 null</li>
+<li>登录状态放在 request 里 → 下一个页面就取不到了（要用 session）</li>
+<li>退出登录只 <code>removeAttribute</code>，其实该 <code>invalidate()</code></li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> Session 的数据存在哪？Cookie 呢？</summary><div class="a"><b>答：</b>Session 存在<b>服务器内存</b>；Cookie 存在<b>浏览器</b>。</div></details>
+<details class="qa"><summary><b>自检 2</b> 服务器靠什么认出「还是同一个人」？</summary><div class="a"><b>答：</b>靠浏览器带回的 <b>JSESSIONID</b>，服务器拿它去内存里找对应的 Session 对象。</div></details>
+<details class="qa"><summary><b>自检 3</b> 登录用户的信息应该放在哪个作用域？</summary><div class="a"><b>答：</b><b>session</b>。因为它要跨多个请求、多个页面。</div></details>
+<details class="qa"><summary><b>自检 4</b> 退出登录应该调哪个方法？</summary><div class="a"><b>答：</b><code>session.invalidate()</code>，销毁整个会话。</div></details>
+<details class="qa"><summary><b>自检 5</b> 默认 Session 多久失效？</summary><div class="a"><b>答：</b><b>30 分钟</b>不活动就失效。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-6">
+<div class="ch-h"><span class="ch-n">第 6 章</span><span class="ch-t">JSP：九大内置对象（考试重点）</span></div>
+<p class="ch-on">JSP 就是能在 HTML 里写 Java。虽然现在落后了，但考试还考。</p>
+<p class="ch-why">JSP 本质是<b>一个 Servlet</b>——第一次访问时被翻译成 .java 再编译。所以它天生自带 9 个对象，你不用 new。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">JSP 是什么</div><div class="pt-v">HTML + Java 混写。Tomcat 会把 .jsp 翻译成 Servlet 类，然后编译执行。第一次访问会慢一点。</div></div>
+<div class="pt"><div class="pt-k">三种脚本元素</div><div class="pt-v"><code>&lt;% %&gt;</code> Java 语句、<code>&lt;%= %&gt;</code> 输出表达式、<code>&lt;%! %&gt;</code> 声明成员变量。</div></div>
+<div class="pt"><div class="pt-k">★ 九大内置对象</div><div class="pt-v"><b>request、response、session、application、out、page、pageContext、config、exception</b>。</div></div>
+<div class="pt"><div class="pt-k">最常用的四个</div><div class="pt-v"><b>request</b>（请求）、<b>response</b>（响应）、<b>session</b>（会话）、<b>application</b>（全局）。</div></div>
+<div class="pt"><div class="pt-k">out 和 response 的区别</div><div class="pt-v"><b>out</b> 是 JspWriter（有缓冲），<b>response.getWriter()</b> 是 PrintWriter。混用可能顺序错乱，<b>一个页面只用一种</b>。</div></div>
+<div class="pt"><div class="pt-k">pageContext</div><div class="pt-v">页面上下文，能拿其他 8 个对象，还能设置属性。四大作用域都能通过它操作。</div></div>
+<div class="pt"><div class="pt-k">指令</div><div class="pt-v"><code>&lt;%@ page %&gt;</code> 页面设置、<code>&lt;%@ include %&gt;</code> 静态包含、<code>&lt;%@ taglib %&gt;</code> 引入标签库。</div></div>
+<div class="pt"><div class="pt-k">注释区别</div><div class="pt-v"><code>&lt;%-- --%&gt;</code> JSP 注释（<b>不会发到浏览器</b>）；<code>&lt;!-- --&gt;</code> HTML 注释（<b>会发到浏览器</b>）。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">JSP 基本写法</div>
+<pre class="jc"><code>&lt;%@ page contentType="text/html;charset=UTF-<span class="n">8</span>" language="java" %&gt;
+&lt;%@ page <span class="k">import</span>="java.util.*" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;JSP 示例&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+
+&lt;%-- 这是 JSP 注释，浏览器看不到 --%&gt;
+
+&lt;%
+    <span class="c">// 脚本片段：写 Java 代码</span>
+    <span class="k">String</span> name = "张三";
+    <span class="k">List</span>&lt;<span class="k">String</span>&gt; list = <span class="k">new</span> <span class="k">ArrayList</span>&lt;&gt;();
+    list.add("苹果");
+    list.add("香蕉");
+    <span class="k">int</span> sum = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">10</span>; i++) sum += i;
+%&gt;
+
+&lt;h2&gt;你好，&lt;%= name %&gt;&lt;/h2&gt;
+&lt;p&gt;<span class="n">1</span> 到 <span class="n">10</span> 的和是：&lt;%= sum %&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;% <span class="k">for</span> (<span class="k">String</span> s : list) { %&gt;
+    &lt;li&gt;&lt;%= s %&gt;&lt;/li&gt;
+&lt;% } %&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;转发过来的数据：&lt;%= request.getAttribute("msg") %&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">九大内置对象速查</div>
+<pre class="jc"><code>对象           类型                  说明
+-------------------------------------------------
+request       <span class="k">HttpServletRequest</span>    请求，取参数
+response      <span class="k">HttpServletResponse</span>   响应，输出
+session       <span class="k">HttpSession</span>           会话
+application   ServletContext        全局
+out           JspWriter             输出（带缓冲）
+page          Object                当前页面（<span class="k">this</span>）
+pageContext   PageContext           页面上下文
+config        ServletConfig         配置
+exception     Throwable             异常（需 isErrorPage）
+
+记忆口诀：req resp sess app out page pageCtx config exception</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">静态包含 vs 动态包含</div>
+<pre class="jc"><code>&lt;%-- 静态包含：编译时合并，共用一个 request --%&gt;
+&lt;%@ include file="header.jsp" %&gt;
+
+&lt;%-- 动态包含：运行时包含，各自独立 --%&gt;
+&lt;jsp:include page="header.jsp" /&gt;
+
+区别：
+  静态 include  &lt;%@ include %&gt;  -&gt; 合成为一个文件，变量能共用
+  动态 include  &lt;jsp:include&gt;   -&gt; 各编译各的，不能共用变量</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>混用 <code>out.print</code> 和 <code>response.getWriter().print</code> 导致<b>输出顺序错乱</b></li>
+<li>把 JSP 注释和 HTML 注释搞混：<code>&lt;!-- --&gt;</code> 的内容<b>会发送到浏览器</b></li>
+<li>在 JSP 里写业务逻辑（应该放 Servlet，JSP 只负责显示）</li>
+<li>忘了 <code>&lt;%@ page contentType="text/html;charset=UTF-8" %&gt;</code> 导致乱码</li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> JSP 的本质是什么？</summary><div class="a"><b>答：</b>本质是 <b>Servlet</b>。第一次访问时被翻译成 Java 类再编译。</div></details>
+<details class="qa"><summary><b>自检 2</b> 九大内置对象里，哪个是全局的？</summary><div class="a"><b>答：</b><b>application</b>（ServletContext），所有用户共享。</div></details>
+<details class="qa"><summary><b>自检 3</b> JSP 注释和 HTML 注释的区别？</summary><div class="a"><b>答：</b>JSP 注释 <code>&lt;%-- --%&gt;</code> <b>不会发送到浏览器</b>；HTML 注释 <code>&lt;!-- --&gt;</code> <b>会发送过去</b>。</div></details>
+<details class="qa"><summary><b>自检 4</b> 静态 include 和动态 include 的区别？</summary><div class="a"><b>答：</b>静态 <code>&lt;%@ include&gt;</code> 编译时合并成一个文件；动态 <code>&lt;jsp:include&gt;</code> 运行时各自独立。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-7">
+<div class="ch-h"><span class="ch-n">第 7 章</span><span class="ch-t">JavaBean + EL + JSTL：写出干净的页面</span></div>
+<p class="ch-on">这章是「把 Java 代码从 JSP 里赶出去」的进化史。</p>
+<p class="ch-why">在 JSP 里写 <code>&lt;% %&gt;</code> 太丑也难维护。<b>JavaBean 存数据，EL 取值，JSTL 做循环判断</b>，这三样配合就是 MVC 的 V 层。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">JavaBean 三要求</div><div class="pt-v">① <b>public 类</b> ② <b>无参构造</b> ③ 属性<b>私有</b> + <b>getter/setter</b>。满足这三条才叫 Bean。</div></div>
+<div class="pt"><div class="pt-k">EL 是什么</div><div class="pt-v"><code>${表达式}</code>，取值语法。不用写 <code>out.print</code>，自动转字符串。</div></div>
+<div class="pt"><div class="pt-k">★ EL 隐式对象</div><div class="pt-v"><code>${param.name}</code> 取参数、<code>${sessionScope.user}</code> 取 session、<code>${requestScope.list}</code> 取 request。</div></div>
+<div class="pt"><div class="pt-k">EL 运算符</div><div class="pt-v"><code>${a + b}</code>、<code>${a > b}</code>、<code>${empty list}</code>（判断空）、<code>${not empty list}</code>。</div></div>
+<div class="pt"><div class="pt-k">JSTL 是什么</div><div class="pt-v">标准标签库，用标签代替 Java 代码。<b>核心库 c</b> 最常用：c:if、c:forEach、c:choose、c:out。</div></div>
+<div class="pt"><div class="pt-k">c:forEach</div><div class="pt-v">循环。属性 <code>items</code>（集合）、<code>var</code>（变量名）、<code>varStatus</code>（状态）。</div></div>
+<div class="pt"><div class="pt-k">c:if</div><div class="pt-v">条件判断，没有 else。要 else 用 <code>c:choose</code> + <code>c:when</code> + <code>c:otherwise</code>。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">JavaBean 标准写法</div>
+<pre class="jc"><code><span class="k">package</span> com.demo.bean;
+
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> User {                  <span class="c">// ① public 类</span>
+    <span <span class="k">class</span>="k">private</span> <span class="k">String</span> username;         <span class="c">// ③ 私有属性</span>
+    <span <span class="k">class</span>="k">private</span> Integer age;
+    <span <span class="k">class</span>="k">private</span> <span class="k">String</span> email;
+
+    <span <span class="k">class</span>="k">public</span> User() {}                 <span class="c">// ② 无参构造</span>
+
+    <span <span class="k">class</span>="k">public</span> <span class="k">String</span> getUsername() { <span class="k">return</span> username; }
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> setUsername(<span class="k">String</span> username) { <span class="k">this</span>.username = username; }
+
+    <span <span class="k">class</span>="k">public</span> Integer getAge() { <span class="k">return</span> age; }
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> setAge(Integer age) { <span class="k">this</span>.age = age; }
+
+    <span <span class="k">class</span>="k">public</span> <span class="k">String</span> getEmail() { <span class="k">return</span> email; }
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> setEmail(<span class="k">String</span> email) { <span class="k">this</span>.email = email; }
 }</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">EL 取值大全</div>
+<pre class="jc"><code>&lt;%-- 从 request 取 --%&gt;
+${requestScope.msg}
+${msg}                    &lt;%-- 省略 scope，从最小作用域开始找 --%&gt;
 
-    <div class="box err">
-      <span class="t">❌ JDBC 六个常见错误</span>
-      ① <b>ClassNotFoundException</b>：jar 没放到 WEB-INF/lib，或没 Add as Library。<br>
-      ② <b>Access denied</b>：用户名/密码错。<br>
-      ③ <b>Unknown database</b>：库名拼错或没建。<br>
-      ④ <b>serverTimezone</b> 报错：URL 里加 <code>serverTimezone=Asia/Shanghai</code>。<br>
-      ⑤ <code>setXxx</code> 下标<b>从 1 开始</b>，不是 0。<br>
-      ⑥ <b>Statement 拼接字符串会被 SQL 注入</b> —— 这条是简答题标准答案：用 PreparedStatement 预编译 + 参数占位，能防注入且效率更高。
-    </div>
+&lt;%-- 从 session 取 --%&gt;
+${sessionScope.user.username}     &lt;%-- 等价于 user.getUsername() --%&gt;
 
-    <h2>8. MVC 三层 <span class="tag must">综合实验考这个</span></h2>
-
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:130px">层</th><th>谁来当</th><th>职责</th><th>不该做什么</th></tr></thead>
-      <tbody>
-        <tr><td>M（Model）</td><td>JavaBean + DAO</td><td>封装数据、操作数据库</td><td>不写 HTML、不转发页面</td></tr>
-        <tr><td>V（View）</td><td>JSP</td><td>只负责显示</td><td>不写业务逻辑、不连数据库</td></tr>
-        <tr><td>C（Controller）</td><td>Servlet</td><td>接收请求、调 Model、选 View</td><td>不直接写 SQL、不输出大段 HTML</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <p><b>一次登录请求在 MVC 里的完整流程</b>（简答题照着写）：</p>
-    <ol>
-      <li>浏览器提交 <code>login.jsp</code> 的表单 → <code>LoginServlet</code></li>
-      <li>Servlet 取参数，封装成 <code>User</code> 对象（Model）</li>
-      <li>调用 <code>UserDao.findByUsernameAndPassword(user)</code>，DAO 用 JDBC 查库</li>
-      <li>DAO 返回结果，Servlet 判断：成功 → <code>session.setAttribute("user", u)</code> 后转发/重定向到 <code>main.jsp</code>；失败 → <code>request.setAttribute("msg",…)</code> 转发回 <code>login.jsp</code></li>
-      <li>JSP 只负责把数据渲染出来（用 EL <code>${user.username}</code>）</li>
-    </ol>
-
-    <h3>8.1 标准包结构（考试画图/写目录要会）</h3>
-<pre><code>com.phoenix
-├── bean/          <span class="cm">实体类 User.java、Course.java</span>
-├── dao/           <span class="cm">数据访问 UserDao.java（只跟数据库打交道）</span>
-├── service/       <span class="cm">业务逻辑 UserService.java（可选，简单项目可省）</span>
-├── servlet/       <span class="cm">控制器 LoginServlet.java</span>
-└── util/          <span class="cm">工具类 DBUtil.java</span></code></pre>
-
-    <h2>9. Filter 和 Listener <span class="tag skip">官方明确不考</span></h2>
-    <div class="box err"><span class="t">🚫 官方复习指引：Filter 链、Listener 不考</span>
-      老师原话把 <b>Filter 链</b> 和 <b>Listener</b> 列进了"不考的内容"。这一节你只需要记住两句话，      应付可能出现的 1 分选择题：<br>
-      ① <b>过滤器 Filter</b>：在请求到达 Servlet <b>之前</b>、响应回到浏览器之前做拦截处理（编码、登录校验、日志），      核心方法是 <code>doFilter()</code>，放行写 <code>chain.doFilter(request, response)</code>。<br>
-      ② <b>监听器 Listener</b>：监听应用/会话/请求的生命周期事件，如 <code>ServletContextListener</code> 在应用启动和关闭时触发。<br>
-      下面的详细代码<b>不用背</b>，看一遍知道"是干嘛的"即可。</div>
-
-    <h3>9.1 过滤器 Filter：请求的"安检门"</h3>
-<pre><code>@WebFilter("/*")                     <span class="cm">// 拦截所有请求</span>
-public class EncodingFilter implements Filter {
-    public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain)
-            throws IOException, ServletException {
-        req.setCharacterEncoding("utf-8");
-        resp.setContentType("text/html;charset=utf-8");
-        chain.doFilter(req, resp);   <span class="cm">// 放行，交给下一个过滤器或目标资源</span>
-    }
-}</code></pre>
-    <p class="sub"><b>典型用途</b>：统一编码、登录权限校验、IP 黑名单、日志、压缩。<b>关键一句</b>：不调 <code>chain.doFilter()</code> 请求就被拦住了 —— 权限拦截就是靠这个。</p>
-
-    <h3>9.2 监听器 Listener</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:280px">接口</th><th>监听什么</th></tr></thead>
-      <tbody>
-        <tr><td>ServletContextListener</td><td>应用启动/关闭（加载配置、初始化连接池）</td></tr>
-        <tr><td>HttpSessionListener</td><td>session 创建/销毁（统计在线人数）</td></tr>
-        <tr><td>ServletRequestListener</td><td>请求创建/销毁</td></tr>
-        <tr><td>HttpSessionAttributeListener</td><td>session 属性变化（指导书实验 7 记录在线用户名）</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h2>10. EL 与 JSTL <span class="tag skip">选做但好用</span></h2>
-<pre><code><span class="cm">&lt;!-- EL 表达式：从四大作用域自动取值，找不到返回空字符串 --&gt;</span>
-${user.username}
-${sessionScope.loginUser}
+&lt;%-- 取请求参数 --%&gt;
 ${param.username}
 
-<span class="cm">&lt;!-- JSTL 循环（需要 jstl.jar，页面顶部 taglib） --&gt;</span>
-&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;
-&lt;c:forEach items="${list}" var="u"&gt;
-    &lt;tr&gt;&lt;td&gt;${u.sno}&lt;/td&gt;&lt;td&gt;${u.sname}&lt;/td&gt;&lt;/tr&gt;
+&lt;%-- 判断空 --%&gt;
+${empty list}           &lt;%-- list 为 <span class="k">null</span> 或没有元素时返回 <span class="k">true</span> --%&gt;
+
+&lt;%-- 运算 --%&gt;
+${age + <span class="n">1</span>}
+${age &gt; <span class="n">18</span>}
+
+&lt;%-- 三元 --%&gt;
+${age &gt;= <span class="n">18</span> ? '成年' : '未成年'}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">JSTL 核心标签</div>
+<pre class="jc"><code>&lt;%@ taglib prefix="c" uri="http:<span class="c">//java.sun.com/jsp/jstl/core" %&gt;</span>
+
+&lt;%-- 循环 --%&gt;
+&lt;c:forEach items="${list}" var="item" varStatus="st"&gt;
+    &lt;p&gt;序号：${st.index + <span class="n">1</span>}，内容：${item.name}&lt;/p&gt;
 &lt;/c:forEach&gt;
-&lt;c:if test="${not empty msg}"&gt;${msg}&lt;/c:if&gt;</code></pre>
-    <p class="sub">EL 比 <code>&lt;%= %&gt;</code> 好在：不用导包、不用强转、找不到不报错。JSTL 比脚本片段好在：页面干净。现代写法都推荐这样。</p>
 
-    <h2>11. 九个实验的"通关要点"清单</h2>
-    <p class="sub">完整可运行代码在 <a href="labs.html#javaweb">实验作业答案库 → JavaWeb 部分</a>。这里是每个实验最容易卡住的地方。</p>
+&lt;%-- 条件：只有 <span class="k">if</span>，没有 <span class="k">else</span> --%&gt;
+&lt;c:<span class="k">if</span> test="${not empty user}"&gt;
+    &lt;p&gt;欢迎你：${user.username}&lt;/p&gt;
+&lt;/c:<span class="k">if</span>&gt;
 
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:200px">实验</th><th>核心考点</th><th>最容易卡的地方</th></tr></thead>
-      <tbody>
-        <tr><td>实验1 环境 + 求素数 JSP</td><td>JSP 脚本片段里写 Java 循环，<code>&lt;%= %&gt;</code> 输出</td><td>page 编码写成 gb2312 后中文乱码；Tomcat 没配 Artifact</td></tr>
-        <tr><td>实验1-2 注册页面</td><td>表单 + JS 校验（<code>onsubmit="return check()"</code>）</td><td>忘了 <code>return false</code> 阻止提交；radio 的 name 必须相同</td></tr>
-        <tr><td>实验2 Servlet 登录</td><td><code>@WebServlet</code> 或 web.xml；<code>getParameter</code> + <code>setAttribute</code> + forward</td><td>注解路径漏斜杠；两个都配导致冲突；405 因为只写了 doPost</td></tr>
-        <tr><td>实验3 request/response</td><td>转发 vs 重定向；<code>setHeader("Refresh","2;URL=…")</code></td><td>重定向后用 request 取数据取不到（要改 session）</td></tr>
-        <tr><td>实验4 Session</td><td>登录状态、购物车、验证码</td><td>没判断 null 直接强转 → NullPointerException</td></tr>
-        <tr><td>实验5 JSP 语法</td><td>九大隐式对象、page 指令、include</td><td><code>out.print</code> 与 <code>&lt;%= %&gt;</code> 混用混乱</td></tr>
-        <tr><td>实验6 JavaBean</td><td><code>useBean</code>/<code>setProperty property="*"</code></td><td>Bean 没放包（默认包不能被 useBean 找到）</td></tr>
-        <tr><td>实验7 Filter/Listener ★</td><td>统一编码、IP 记录、在线人数</td><td>忘记 <code>chain.doFilter</code>，页面白屏</td></tr>
-        <tr><td>实验8 JDBC</td><td>六步 + PreparedStatement</td><td>jar 没进 lib；驱动类名写成旧版 <code>com.mysql.jdbc.Driver</code></td></tr>
-        <tr><td>实验9 MVC ★★</td><td>bean/dao/servlet/jsp 分层</td><td>Servlet 里直接写 SQL（扣分）；JSP 里写业务逻辑（扣分）</td></tr>
-        <tr><td>实验10 EL/JSTL ★</td><td><code>${}</code> + <code>c:forEach</code></td><td>忘写 taglib，或 jstl.jar 版本与 Tomcat 不匹配</td></tr>
-      </tbody>
-    </table>
-    </div>
+&lt;%-- <span class="k">if</span>-<span class="k">else</span> 用 choose --%&gt;
+&lt;c:choose&gt;
+    &lt;c:when test="${score &gt;= <span class="n">90</span>}"&gt;优秀&lt;/c:when&gt;
+    &lt;c:when test="${score &gt;= <span class="n">60</span>}"&gt;及格&lt;/c:when&gt;
+    &lt;c:otherwise&gt;不及格&lt;/c:otherwise&gt;
+&lt;/c:choose&gt;
 
-    <div class="box warn">
-      <span class="t">⚠️ 指导书里的硬性要求（关系到会不会被判不合格）</span>
-      ① <b>必须原生 JavaWeb，禁止后端框架</b>；<br>
-      ② 报告命名 <code>学号_姓名_实验X 实验名.docx</code>，项目压缩包同名 .zip；<br>
-      ③ 中文宋体、英文 Times New Roman、5 号、单倍行距；<br>
-      ④ AI 生成比例超 30% 直接 0 分 —— 所以下面的答案请<b>自己手打一遍并改成自己的话</b>，别整段复制。<br>
-      ⑤ 期末统计缺交作业扣平时成绩。
-    </div>
+&lt;%-- 输出（自动转义 HTML）--%&gt;
+&lt;c:out value="${msg}" default="没有内容" /&gt;</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>JavaBean 忘了写<b>无参构造</b> → EL 反射取不到值，报错</li>
+<li>EL 写完忘了 <code>&lt;%@ taglib %&gt;</code> 引入 JSTL → 标签当成普通文本显示</li>
+<li>属性名写错不会报错，只会<b>静默输出空</b>——最难受的 bug</li>
+<li>用 <code>${list.size}</code> 取长度（应该是 <code>${list.size()}</code>）</li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> JavaBean 的三个要求是什么？</summary><div class="a"><b>答：</b>① public 类 ② 有无参构造 ③ 属性私有 + public getter/setter。</div></details>
+<details class="qa"><summary><b>自检 2</b> EL 里 &lt;code&gt;${user.name}&lt;/code&gt; 实际调用什么方法？</summary><div class="a"><b>答：</b>调用 <code>user.getName()</code>。EL 是通过反射调 getter。</div></details>
+<details class="qa"><summary><b>自检 3</b> JSTL 里 if-else 怎么写？</summary><div class="a"><b>答：</b>用 <code>&lt;c:choose&gt;</code> 包着 <code>&lt;c:when&gt;</code> 和 <code>&lt;c:otherwise&gt;</code>。</div></details>
+<details class="qa"><summary><b>自检 4</b> &lt;code&gt;${empty list}&lt;/code&gt; 什么时候是 true？</summary><div class="a"><b>答：</b>list 为 <b>null</b>，或者是<b>空集合</b>（没有元素）。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-8">
+<div class="ch-h"><span class="ch-n">第 8 章</span><span class="ch-t">JDBC：Java 怎么连数据库</span></div>
+<p class="ch-on">六步背下来，实验题和考试应用题都靠这个。</p>
+<p class="ch-why">JDBC 是 Java 连数据库的标准接口。<b>六步一步都不能少，顺序也不能错</b>——这是考试最爱考的代码默写。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">★ 第 1 步 · 加载驱动</div><div class="pt-v"><code>Class.forName("com.mysql.cj.jdbc.Driver")</code>。MySQL 8 用 <code>cj</code>，5.x 不用。</div></div>
+<div class="pt"><div class="pt-k">★ 第 2 步 · 获取连接</div><div class="pt-v"><code>DriverManager.getConnection(url, user, pwd)</code>。url 必须带时区参数，否则报错。</div></div>
+<div class="pt"><div class="pt-k">★ 第 3 步 · 创建语句</div><div class="pt-v"><code>conn.prepareStatement(sql)</code>。用 PreparedStatement，<b>能防 SQL 注入</b>。</div></div>
+<div class="pt"><div class="pt-k">★ 第 4 步 · 执行 SQL</div><div class="pt-v">查询用 <code>executeQuery()</code> 返回 ResultSet；增删改用 <code>executeUpdate()</code> 返回影响行数。</div></div>
+<div class="pt"><div class="pt-k">★ 第 5 步 · 处理结果</div><div class="pt-v"><code>while (rs.next())</code> 遍历。指针初始在结果集<b>之前</b>，必须 next() 才能取。</div></div>
+<div class="pt"><div class="pt-k">★ 第 6 步 · 释放资源</div><div class="pt-v"><b>后开的先关</b>：rs → stmt → conn。写在 finally 里，判断非 null。</div></div>
+<div class="pt"><div class="pt-k">为什么用 PreparedStatement</div><div class="pt-v">用 <code>?</code> 占位，参数单独传，<b>不拼字符串</b>，天然防注入，还能预编译提速。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">JDBC 六步完整代码</div>
+<pre class="jc"><code>package com.demo;
 
-    <h2>12. 十二道必背简答（详解版；精简押题见 §0.3）</h2>
+import java.sql.*;
 
-    <details class="qa">
-      <summary>1. Servlet 的生命周期？</summary>
-      <div class="a">实例化（构造，1 次）→ 初始化（init，1 次）→ 服务（service，每次请求都调，内部按请求方式分发到 doGet/doPost）→ 销毁（destroy，1 次，容器关闭时）。Servlet 默认单实例多线程，因此不要用实例变量保存请求相关的数据。</div>
-    </details>
-    <details class="qa">
-      <summary>2. 转发和重定向的区别？</summary>
-      <div class="a">转发是服务器内部跳转，1 次请求，地址栏不变，能共享 request 域，只能跳本项目内资源，可以访问 WEB-INF；重定向是服务器返回 302 让浏览器重新请求，2 次请求，地址栏改变，request 数据丢失，可以跳到任意 URL。需要传数据用转发，防止表单重复提交用重定向。</div>
-    </details>
-    <details class="qa">
-      <summary>3. GET 和 POST 的区别？</summary>
-      <div class="a">GET 参数拼在 URL 后面，长度受限（约 2KB），明文可见，可被缓存和收藏，用于获取数据；POST 参数放在请求体里，理论上无长度限制，相对安全，不会被缓存，用于提交数据。中文乱码处理：POST 用 <code>request.setCharacterEncoding("utf-8")</code>；GET 在 Tomcat 8 之后默认 UTF-8，老版本需改 server.xml 的 URIEncoding。</div>
-    </details>
-    <details class="qa">
-      <summary>4. 四大作用域及区别？</summary>
-      <div class="a">page（当前页面）、request（一次请求，转发可共享）、session（一次会话，默认 30 分钟）、application（整个应用）。范围依次增大，取数据原则是能用小作用域就不用大的。</div>
-    </details>
-    <details class="qa">
-      <summary>5. Session 和 Cookie 的区别？</summary>
-      <div class="a">Session 存在服务器，靠 JSESSIONID 关联，较安全，能存对象；Cookie 存在浏览器，单个约 4KB，可被查看篡改。Session 依赖 Cookie 传 ID（禁用 Cookie 时用 URL 重写）。</div>
-    </details>
-    <details class="qa">
-      <summary>6. JSP 的九大隐式对象？</summary>
-      <div class="a">request、response、session、application、out、pageContext、page、config、exception。（前四个是作用域对象）</div>
-    </details>
-    <details class="qa">
-      <summary>7. JDBC 操作数据库的步骤？</summary>
-      <div class="a">加载驱动 → 建立连接 → 创建 Statement/PreparedStatement → 执行 SQL → 处理结果集 → 关闭资源（ResultSet→Statement→Connection，后开的先关）。</div>
-    </details>
-    <details class="qa">
-      <summary>8. Statement 和 PreparedStatement 的区别？</summary>
-      <div class="a">PreparedStatement 是预编译的，用 <code>?</code> 占位，参数用 setXxx 设置，能<b>防止 SQL 注入</b>，同一条 SQL 多次执行效率更高，可读性更好；Statement 用字符串拼接，有注入风险。实际开发一律用 PreparedStatement。</div>
-    </details>
-    <details class="qa">
-      <summary>9. 什么是 MVC？各层职责？</summary>
-      <div class="a">M 模型（JavaBean + DAO，管数据和数据库）、V 视图（JSP，只管显示）、C 控制器（Servlet，接收请求、调模型、选视图）。优点是职责分离、易维护、易分工；缺点是分层多了代码量增加。</div>
-    </details>
-    <details class="qa">
-      <summary>10. 过滤器的作用和执行顺序？</summary>
-      <div class="a">在请求到达目标资源之前、响应返回客户端之前做统一处理（编码、权限、日志、压缩）。多个过滤器按 web.xml 中 <code>&lt;filter-mapping&gt;</code> 的声明顺序（或注解的类名字母序）组成过滤器链，请求按序进入，响应按相反顺序返回。</div>
-    </details>
-    <details class="qa">
-      <summary>11. 中文乱码怎么解决？</summary>
-      <div class="a">① 请求乱码（POST）：<code>request.setCharacterEncoding("utf-8")</code>，必须在取参数前；② 响应乱码：<code>response.setContentType("text/html;charset=utf-8")</code>；③ JSP 页面：page 指令里 contentType 和 pageEncoding 都写 UTF-8；④ 数据库：JDBC URL 加 <code>characterEncoding=utf8</code>，建库建表用 utf8mb4。</div>
-    </details>
-    <details class="qa">
-      <summary>12. Servlet 是线程安全的吗？怎么解决？</summary>
-      <div class="a">不是。容器只创建一个 Servlet 实例，多线程共享它。若用实例变量保存请求数据就会互相覆盖。解决：① 尽量用局部变量；② 必须共享时用 synchronized（性能差）；③ 用 ThreadLocal；④ 实现 SingleThreadModel（已废弃，不推荐）。</div>
-    </details>
+public class JdbcDemo {
 
-    <div class="box tip">
-      <span class="t">✅ JavaWeb 考前 30 分钟只看三样</span>
-      ① 转发 vs 重定向那张表　② JDBC 六步代码　③ 四大作用域 + 九大隐式对象。
-    </div>
+    static final String URL  = "jdbc:mysql://localhost:<span class="n">3306</span>/school"
+                             + "?useSSL=false&amp;serverTimezone=Asia/Shanghai"
+                             + "&amp;characterEncoding=utf8";
+    static final String USER = "root";
+    static final String PASS = "<span class="n">123456</span>";
+
+    public static void main(String[] args) {
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+
+        try {
+            // (<span class="n">1</span>) 加载驱动
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // (<span class="n">2</span>) 获取连接
+            conn = DriverManager.getConnection(URL, USER, PASS);
+
+            // (<span class="n">3</span>) 创建语句（用 ? 占位，防注入）
+            String sql = "<span class="k">SELECT</span> sno, sname, age <span class="k">FROM</span> student <span class="k">WHERE</span> age &gt; ?";
+            ps = conn.prepareStatement(sql);
+            ps.setInt(<span class="n">1</span>, <span class="n">18</span>);              // 给第 <span class="n">1</span> 个 ? 赋值
+
+            // (<span class="n">4</span>) 执行查询
+            rs = ps.executeQuery();
+
+            // (<span class="n">5</span>) 处理结果
+            while (rs.next()) {
+                String sno   = rs.getString("sno");
+                String sname = rs.getString("sname");
+                int    age   = rs.getInt("age");
+                System.out.println(sno + " " + sname + " " + age);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            // (<span class="n">6</span>) 释放资源 —— 后开的先关
+            try { if (rs   != null) rs.close();   } catch (SQLException e) {}
+            try { if (ps   != null) ps.close();   } catch (SQLException e) {}
+            try { if (conn != null) conn.close(); } catch (SQLException e) {}
+        }
+    }
+}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">增删改（executeUpdate）</div>
+<pre class="jc"><code>// 插入
+String sql = "<span class="k">INSERT</span> <span class="k">INTO</span> student(sno, sname, age) <span class="k">VALUES</span>(?, ?, ?)";
+ps = conn.prepareStatement(sql);
+ps.setString(<span class="n">1</span>, "<span class="n">2024001</span>");
+ps.setString(<span class="n">2</span>, "张三");
+ps.setInt(<span class="n">3</span>, <span class="n">20</span>);
+int rows = ps.executeUpdate();     // 返回影响的行数
+
+// 修改
+String sql2 = "<span class="k">UPDATE</span> student <span class="k">SET</span> age = ? <span class="k">WHERE</span> sno = ?";
+ps = conn.prepareStatement(sql2);
+ps.setInt(<span class="n">1</span>, <span class="n">21</span>);
+ps.setString(<span class="n">2</span>, "<span class="n">2024001</span>");
+ps.executeUpdate();
+
+// 删除
+String sql3 = "<span class="k">DELETE</span> <span class="k">FROM</span> student <span class="k">WHERE</span> sno = ?";
+ps = conn.prepareStatement(sql3);
+ps.setString(<span class="n">1</span>, "<span class="n">2024001</span>");
+ps.executeUpdate();</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">结果集映射成对象</div>
+<pre class="jc"><code><span class="k">List</span>&lt;Student&gt; list = <span class="k">new</span> <span class="k">ArrayList</span>&lt;&gt;();
+
+<span class="k">while</span> (rs.next()) {
+    Student s = <span class="k">new</span> Student();
+    s.setSno(rs.getString("sno"));
+    s.setSname(rs.getString("sname"));
+    s.setAge(rs.getInt("age"));
+    list.add(s);
+}
+
+req.setAttribute("students", list);
+req.getRequestDispatcher("/list.jsp").forward(req, resp);</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li><b>忘记写 Class.forName</b> → 报 <code>No suitable driver</code></li>
+<li>URL 少了 <code>serverTimezone</code> → 报时区错误（MySQL 8 必踩）</li>
+<li>释放顺序写反（应该<b>后开的先关</b>）</li>
+<li>用 <code>Statement</code> 拼字符串 → <b>SQL 注入漏洞</b></li>
+<li>驱动 jar 忘了放进 <code>WEB-INF/lib</code></li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> JDBC 六步的顺序是什么？</summary><div class="a"><b>答：</b>① 加载驱动 ② 获取连接 ③ 创建语句 ④ 执行 SQL ⑤ 处理结果 ⑥ 释放资源。</div></details>
+<details class="qa"><summary><b>自检 2</b> 查询用哪个方法？增删改用哪个？</summary><div class="a"><b>答：</b>查询 <code>executeQuery()</code> 返回 ResultSet；增删改 <code>executeUpdate()</code> 返回影响行数。</div></details>
+<details class="qa"><summary><b>自检 3</b> 为什么用 PreparedStatement 而不是 Statement？</summary><div class="a"><b>答：</b>用 <code>?</code> 占位符，参数单独传，<b>能防 SQL 注入</b>，还能预编译提速。</div></details>
+<details class="qa"><summary><b>自检 4</b> 释放资源的正确顺序？</summary><div class="a"><b>答：</b><b>后开的先关</b>：ResultSet → Statement → Connection。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-9">
+<div class="ch-h"><span class="ch-n">第 9 章</span><span class="ch-t">MVC 三层：把代码分开放</span></div>
+<p class="ch-on">这是整个 JavaWeb 的架构思想，简答题必考。</p>
+<p class="ch-why">所有代码塞一个 Servlet 里，写三天就乱。<b>MVC 就是按职责拆成三层：谁管数据、谁管逻辑、谁管显示。</b></p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">★ M 是什么</div><div class="pt-v"><b>Model（模型）</b>。两层含义：<b>JavaBean</b>（数据载体）+ <b>DAO</b>（操作数据库）。</div></div>
+<div class="pt"><div class="pt-k">★ V 是什么</div><div class="pt-v"><b>View（视图）</b>。用户看到的东西，<b>JSP / HTML</b>。只负责显示，不写业务逻辑。</div></div>
+<div class="pt"><div class="pt-k">★ C 是什么</div><div class="pt-v"><b>Controller（控制器）</b>。<b>Servlet</b>。接收请求、调 DAO、把数据丢给 JSP。</div></div>
+<div class="pt"><div class="pt-k">分层结构</div><div class="pt-v"><code>bean</code>（实体）、<code>dao</code>（数据库操作）、<code>service</code>（业务）、<code>servlet</code>（控制）、<code>jsp</code>（视图）。</div></div>
+<div class="pt"><div class="pt-k">调用流程</div><div class="pt-v">浏览器 → <b>Servlet</b> → <b>DAO</b> → 数据库 → 返回 Bean → Servlet 存到 request → forward 到 <b>JSP</b>。</div></div>
+<div class="pt"><div class="pt-k">为什么分层</div><div class="pt-v">① 好维护（改页面不动逻辑）② 好复用（DAO 能被多个 Servlet 调）③ 好分工。</div></div>
+<div class="pt"><div class="pt-k">DAO 是什么</div><div class="pt-v">Data Access Object，专门跟数据库打交道的类。<b>一个表一个 DAO</b>，方法就是增删改查。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">标准包结构</div>
+<pre class="jc"><code>src/
+  com.demo.bean/
+      Student.java               实体类（和表字段对应）
+  com.demo.dao/
+      StudentDao.java            DAO 接口
+      StudentDaoImpl.java        实现（写 JDBC）
+  com.demo.servlet/
+      StudentListServlet.java    控制器
+  com.demo.util/
+      DBUtil.java                数据库连接工具
+  com.demo.service/
+      StudentService.java        业务逻辑（可选）
+
+WebContent(或 webapp)/
+  WEB-INF/
+      web.xml
+      lib/mysql-connector-java.jar
+  list.jsp                       视图
+  index.jsp</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">DAO 层写法</div>
+<pre class="jc"><code>public class StudentDaoImpl implements StudentDao {
+
+    public List&lt;Student&gt; findAll() {
+        List&lt;Student&gt; list = new ArrayList&lt;&gt;();
+        String sql = "<span class="k">SELECT</span> * <span class="k">FROM</span> student";
+
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Student s = new Student();
+                s.setSno(rs.getString("sno"));
+                s.setSname(rs.getString("sname"));
+                s.setAge(rs.getInt("age"));
+                list.add(s);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">控制器 Servlet</div>
+<pre class="jc"><code><span class="k">@WebServlet</span>("/list")
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> StudentListServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
+
+    <span <span class="k">class</span>="k">private</span> StudentDao dao = <span class="k">new</span> StudentDaoImpl();
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doGet(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+            <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
+        req.setCharacterEncoding("UTF-<span class="n">8</span>");
+
+        <span class="c">// (1) 调 DAO 拿数据</span>
+        <span class="k">List</span>&lt;Student&gt; list = dao.findAll();
+
+        <span class="c">// (2) 存到 request</span>
+        req.setAttribute("students", list);
+
+        <span class="c">// (3) 转发给 JSP 显示</span>
+        req.getRequestDispatcher("/list.jsp").forward(req, resp);
+    }
+}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">视图 JSP</div>
+<pre class="jc"><code>&lt;%@ page contentType="text/html;charset=UTF-<span class="n">8</span>" %&gt;
+&lt;%@ taglib prefix="c" uri="http:<span class="c">//java.sun.com/jsp/jstl/core" %&gt;</span>
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;学生列表&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;学生列表&lt;/h2&gt;
+
+&lt;table border="<span class="n">1</span>"&gt;
+  &lt;tr&gt;&lt;th&gt;学号&lt;/th&gt;&lt;th&gt;姓名&lt;/th&gt;&lt;th&gt;年龄&lt;/th&gt;&lt;/tr&gt;
+
+  &lt;c:forEach items="${students}" var="s"&gt;
+    &lt;tr&gt;
+      &lt;td&gt;${s.sno}&lt;/td&gt;
+      &lt;td&gt;${s.sname}&lt;/td&gt;
+      &lt;td&gt;${s.age}&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/c:forEach&gt;
+&lt;/table&gt;
+
+&lt;c:<span class="k">if</span> test="${empty students}"&gt;
+  &lt;p&gt;暂无数据&lt;/p&gt;
+&lt;/c:<span class="k">if</span>&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>在 JSP 里写 JDBC 代码（<b>应该放 DAO</b>）</li>
+<li>Servlet 里直接把 HTML 拼字符串输出（<b>应该 forward 给 JSP</b>）</li>
+<li>一个 Servlet 里写了几百行（应该拆 Service/DAO）</li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> MVC 三层分别是什么？</summary><div class="a"><b>答：</b><b>Model</b>（JavaBean + DAO）、<b>View</b>（JSP）、<b>Controller</b>（Servlet）。</div></details>
+<details class="qa"><summary><b>自检 2</b> JSP 里能不能写 JDBC？</summary><div class="a"><b>答：</b><b>不该写</b>。JDBC 属于 M 层（DAO），JSP 只负责显示。</div></details>
+<details class="qa"><summary><b>自检 3</b> Servlet 里的数据怎么传给 JSP？</summary><div class="a"><b>答：</b>用 <code>req.setAttribute()</code> 存，然后 <code>forward</code> 转发过去，JSP 用 EL 取。</div></details>
+<details class="qa"><summary><b>自检 4</b> 分层的三个好处？</summary><div class="a"><b>答：</b>好维护、好复用、好分工。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-10">
+<div class="ch-h"><span class="ch-n">第 10 章</span><span class="ch-t">Filter 和 Listener</span></div>
+<p class="ch-on">Filter 是「过关卡」，Listener 是「埋伏的监听器」。</p>
+<p class="ch-why"><b>Filter</b> 在请求到达 Servlet <b>之前</b>拦一道，可以做编码统一、登录检查。<b>Listener</b> 监听事件（会话创建/销毁、应用启动）。</p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">Filter 是什么</div><div class="pt-v">过滤器。请求进 Servlet 前先过它，响应回去前也能过它。<b>能拦、能改、能放行或阻止</b>。</div></div>
+<div class="pt"><div class="pt-k">Filter 三个方法</div><div class="pt-v"><code>init</code>（初始化一次）、<code>doFilter</code>（每次请求）、<code>destroy</code>（销毁）。</div></div>
+<div class="pt"><div class="pt-k">★ 放行必须写</div><div class="pt-v"><code>chain.doFilter(req, resp)</code>。<b>不写就卡死了</b>，请求到不了 Servlet。</div></div>
+<div class="pt"><div class="pt-k">典型用途</div><div class="pt-v">① 统一编码 ② 登录校验 ③ 权限控制 ④ 记录日志 ⑤ 敏感词过滤。</div></div>
+<div class="pt"><div class="pt-k">Listener 是什么</div><div class="pt-v">监听器。监听 Web 应用里的<b>事件</b>，事件发生时自动执行你的代码。</div></div>
+<div class="pt"><div class="pt-k">常见监听器</div><div class="pt-v"><b>ServletContextListener</b>（应用启停）、<b>HttpSessionListener</b>（会话创建销毁）、<b>ServletRequestListener</b>（请求创建销毁）。</div></div>
+<div class="pt"><div class="pt-k">应用场景</div><div class="pt-v">ContextListener 里初始化数据库连接池；SessionListener 里统计在线人数。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">编码过滤器（最常用）</div>
+<pre class="jc"><code><span class="k">@WebFilter</span>("/*")                    <span class="c">// 拦截所有请求</span>
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> EncodingFilter <span class="k">implements</span> <span class="k">Filter</span> {
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> init(FilterConfig config) {
+        System.out.println("过滤器初始化");
+    }
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> doFilter(ServletRequest req, ServletResponse resp,
+                         <span class="k">FilterChain</span> chain)
+            <span class="k">throws</span> <span class="k">IOException</span>, <span class="k">ServletException</span> {
+
+        <span class="c">// 请求到达 Servlet 之前</span>
+        req.setCharacterEncoding("UTF-<span class="n">8</span>");
+        resp.setContentType("text/html;charset=UTF-<span class="n">8</span>");
+
+        <span class="c">// ★ 放行，交给下一个过滤器或 Servlet</span>
+        chain.doFilter(req, resp);
+    }
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> destroy() {
+        System.out.println("过滤器销毁");
+    }
+}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">登录校验过滤器</div>
+<pre class="jc"><code><span class="k">@WebFilter</span>(urlPatterns = {"/admin/*", "/user/*"})
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> LoginFilter <span class="k">implements</span> <span class="k">Filter</span> {
+
+    <span <span class="k">class</span>="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="k">String</span>[] WHITE = {"/login", "/register", "/login.jsp"};
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> doFilter(ServletRequest request, ServletResponse response,
+                         <span class="k">FilterChain</span> chain)
+            <span class="k">throws</span> <span class="k">IOException</span>, <span class="k">ServletException</span> {
+
+        <span class="k">HttpServletRequest</span>  req  = (<span class="k">HttpServletRequest</span>) request;
+        <span class="k">HttpServletResponse</span> resp = (<span class="k">HttpServletResponse</span>) response;
+
+        <span class="k">String</span> uri = req.getRequestURI();
+
+        <span class="c">// 白名单直接放行</span>
+        <span class="k">for</span> (<span class="k">String</span> w : WHITE) {
+            <span class="k">if</span> (uri.contains(w)) {
+                chain.doFilter(request, response);
+                <span class="k">return</span>;
+            }
+        }
+
+        <span class="c">// 检查 session</span>
+        <span class="k">HttpSession</span> session = req.getSession(<span class="k">false</span>);
+        <span class="k">if</span> (session == <span class="k">null</span> || session.getAttribute("user") == <span class="k">null</span>) {
+            resp.sendRedirect(req.getContextPath() + "/login.jsp");
+            <span class="k">return</span>;                              <span class="c">// 不放行</span>
+        }
+
+        chain.doFilter(request, response);       <span class="c">// 放行</span>
+    }
+}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">监听器：统计在线人数</div>
+<pre class="jc"><code><span class="k">@WebListener</span>
+<span <span class="k">class</span>="k">public</span> <span class="k">class</span> OnlineListener <span class="k">implements</span> HttpSessionListener {
+
+    <span <span class="k">class</span>="k">private</span> <span class="k">static</span> <span class="k">int</span> online = <span class="n">0</span>;
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> sessionCreated(HttpSessionEvent se) {
+        online++;
+        System.out.println("有人上线，当前在线：" + online);
+    }
+
+    <span class="k">@Override</span>
+    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> sessionDestroyed(HttpSessionEvent se) {
+        online--;
+        System.out.println("有人下线，当前在线：" + online);
+    }
+
+    <span <span class="k">class</span>="k">public</span> <span class="k">static</span> <span class="k">int</span> getOnline() { <span class="k">return</span> online; }
+}</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li><b>忘了写 <code>chain.doFilter</code></b> → 页面空白，请求被卡住</li>
+<li>拦截路径写成 <code>/</code>（只拦根）而不是 <code>/*</code>（拦全部）</li>
+<li>在 Filter 里 <code>sendRedirect</code> 之后还继续 <code>doFilter</code></li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> Filter 里放行的方法是哪个？</summary><div class="a"><b>答：</b><code>chain.doFilter(request, response)</code>。不写请求就到不了 Servlet。</div></details>
+<details class="qa"><summary><b>自检 2</b> Filter 和 Servlet 的执行顺序？</summary><div class="a"><b>答：</b>请求 → <b>Filter</b> → Servlet → 响应 → <b>Filter</b> → 浏览器。</div></details>
+<details class="qa"><summary><b>自检 3</b> 统计在线人数用哪个监听器？</summary><div class="a"><b>答：</b><b>HttpSessionListener</b>，监听 sessionCreated / sessionDestroyed。</div></details>
+<details class="qa"><summary><b>自检 4</b> 拦截所有请求的路径怎么写？</summary><div class="a"><b>答：</b><code>/*</code>。</div></details>
+</div>
+</section>
+<section class="ch" id="jw-11">
+<div class="ch-h"><span class="ch-n">第 11 章</span><span class="ch-t">考试冲关：题型 + 必背简答</span></div>
+<p class="ch-on">前面都学会了，这一章是最后一公里。</p>
+<p class="ch-why">这门课<b>120 分钟闭卷笔试</b>，题型固定：单选 15 + 判断 15 + 填空 20 + 简答 35 + 应用 15。<b>简答占 35 分，是最大一块，也最容易背。</b></p>
+<div class="blk"><div class="blk-t">① 这一章要懂的</div><div class="pts">
+<div class="pt"><div class="pt-k">题型分布</div><div class="pt-v">单选 15 题（15 分）、判断 15 题（15 分）、填空 20 空（20 分）、简答 5 题（35 分）、应用 15 分。<b>总分 100</b>。</div></div>
+<div class="pt"><div class="pt-k">★ 简答必背 1</div><div class="pt-v"><b>Servlet 生命周期</b>：init（一次，首次访问）→ service（每次请求，分发到 doGet/doPost）→ destroy（一次，服务器关闭）。</div></div>
+<div class="pt"><div class="pt-k">★ 简答必背 2</div><div class="pt-v"><b>forward 和 redirect 区别</b>：请求次数（1/2）、地址栏（不变/变）、request 数据（共享/丢失）、范围（项目内/可外部）。</div></div>
+<div class="pt"><div class="pt-k">★ 简答必背 3</div><div class="pt-v"><b>Cookie 和 Session 区别</b>：存储位置（客户端/服务端）、安全性（低/高）、容量（4KB/无限制）。</div></div>
+<div class="pt"><div class="pt-k">★ 简答必背 4</div><div class="pt-v"><b>JDBC 六步</b>：加载驱动、获取连接、创建语句、执行 SQL、处理结果、释放资源。</div></div>
+<div class="pt"><div class="pt-k">★ 简答必背 5</div><div class="pt-v"><b>MVC 三层及作用</b>：Model（JavaBean+DAO 管数据）、View（JSP 显示）、Controller（Servlet 调度）。</div></div>
+<div class="pt"><div class="pt-k">★ 简答必背 6</div><div class="pt-v"><b>四大作用域及范围</b>：page &lt; request &lt; session &lt; application。</div></div>
+<div class="pt"><div class="pt-k">★ 填空高频</div><div class="pt-v">HTTP 状态码（200/404/500）、JSP 九大内置对象、Filter 三个方法、Servlet 三个方法。</div></div>
+<div class="pt"><div class="pt-k">★ 应用题型</div><div class="pt-v">写一个 Servlet 接收表单并输出、写 JDBC 查询代码、配置 web.xml 映射。</div></div>
+<div class="pt"><div class="pt-k">复习策略</div><div class="pt-v"><b>简答 35 分是命门</b>，六条背熟就稳了 25 分以上。应用题背 JDBC 六步模板。</div></div>
+</div></div>
+<div class="blk"><div class="blk-t">② 照着写一遍</div>
+<div class="codeh">简答模板 1 · Servlet 生命周期</div>
+<pre class="jc"><code>Servlet 的生命周期分为三个阶段：
+
+<span class="n">1</span>. 初始化阶段
+   调用 init() 方法。
+   时机：Servlet 第一次被访问时。
+   次数：只调用 <span class="n">1</span> 次。
+
+<span class="n">2</span>. 运行阶段
+   调用 service() 方法。
+   时机：每次请求都会调用。
+   作用：service() 根据请求方式分发到 doGet() 或 doPost()。
+
+<span class="n">3</span>. 销毁阶段
+   调用 destroy() 方法。
+   时机：服务器正常关闭时。
+   次数：只调用 <span class="n">1</span> 次。
+
+注意：Tomcat 对每个 Servlet 只创建一个实例，
+多个请求由多个线程共用这个实例，
+因此 Servlet 不是线程安全的，
+不应使用成员变量保存请求相关数据。</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">简答模板 2 · forward 与 redirect</div>
+<pre class="jc"><code>一、forward（转发）
+   实现：request.getRequestDispatcher("路径").forward(request, response)
+   特点：
+     <span class="n">1</span>. 服务器内部跳转，浏览器只发 <span class="n">1</span> 次请求
+     <span class="n">2</span>. 地址栏不变
+     <span class="n">3</span>. 可以共享 request 域中的数据
+     <span class="n">4</span>. 只能转发到本项目内部的资源
+
+二、redirect（重定向）
+   实现：response.sendRedirect("路径")
+   特点：
+     <span class="n">1</span>. 服务器返回 <span class="n">302</span>，浏览器重新发请求，共 <span class="n">2</span> 次请求
+     <span class="n">2</span>. 地址栏变为新地址
+     <span class="n">3</span>. 不能共享 request 数据（新的 request 对象）
+     <span class="n">4</span>. 可以重定向到任何地址，包括外部网站
+
+三、选择原则
+   查询数据后跳转显示       -&gt; 用 forward（要传数据）
+   表单提交成功后跳转       -&gt; 用 redirect（防重复提交）</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+<div class="codeh">简答模板 3 · Cookie 与 Session</div>
+<pre class="jc"><code>一、<span class="k">Cookie</span>
+   存储位置：客户端浏览器
+   数据形式：小的文本，通过响应头 Set-<span class="k">Cookie</span> 下发
+   安全性：低，用户可以查看和修改
+   容量限制：单个约 4KB，每个域名约 <span class="n">20</span> 个
+   生命周期：可设置 maxAge，负值时关闭浏览器失效
+
+二、Session
+   存储位置：服务器内存
+   数据形式：服务器端的对象，浏览器只保存 JSESSIONID
+   安全性：较高，数据不在客户端
+   容量限制：受服务器内存限制
+   生命周期：默认 <span class="n">30</span> 分钟不活动失效
+
+三、联系
+   服务器通过 <span class="k">Cookie</span> 把 JSESSIONID 发给浏览器，
+   浏览器之后每次请求都带上它，
+   服务器据此找到对应的 Session 对象。
+   所以 Session 的识别依赖于 <span class="k">Cookie</span>。
+
+四、使用场景
+   记住用户名等非敏感信息      -&gt; <span class="k">Cookie</span>
+   保存登录状态、购物车        -&gt; Session</code></pre>
+<div class="swipe">👉 代码可左右滑动</div>
+</div>
+<div class="blk"><div class="blk-t">③ 一定会踩的坑</div><ul class="pits">
+<li>简答题只写关键词不写「为什么」→ 拿一半分</li>
+<li>把 init 说成每次请求都调（<b>只调 1 次</b>）</li>
+<li>forward 和 redirect 只说「一个跳转一个不跳转」→ 必须答到<b>请求次数、地址栏、数据共享</b>三点</li>
+</ul></div>
+<div class="blk"><div class="blk-t">④ 自己测一下（先想，再点开）</div>
+<details class="qa"><summary><b>自检 1</b> 这门课简答题占多少分？</summary><div class="a"><b>答：</b><b>35 分</b>，五道题每题 7 分。是分值最大、最容易靠背诵拿分的一块。</div></details>
+<details class="qa"><summary><b>自检 2</b> Servlet 生命周期三个阶段各调用几次？</summary><div class="a"><b>答：</b>init <b>1 次</b>，service <b>每次请求</b>，destroy <b>1 次</b>。</div></details>
+<details class="qa"><summary><b>自检 3</b> 四大作用域从小到大排序？</summary><div class="a"><b>答：</b>page &lt; request &lt; session &lt; application。</div></details>
+<details class="qa"><summary><b>自检 4</b> JDBC 六步默写出来。</summary><div class="a"><b>答：</b>① 加载驱动 ② 获取连接 ③ 创建语句 ④ 执行 SQL ⑤ 处理结果 ⑥ 释放资源。</div></details>
+</div>
+</section>
+</div>
 
   </main>
 </div>
