@@ -1251,15 +1251,15 @@ echo %JAVA_HOME%
 <span class="k">import</span> javax.servlet.http.*;
 
 <span class="k">@WebServlet</span>("/hello")          <span class="c">// 访问路径：/项目名/hello</span>
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> HelloServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
+<span class="k">public</span> <span class="k">class</span> HelloServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> init() <span class="k">throws</span> <span class="k">ServletException</span> {
+    <span class="k">public</span> <span class="k">void</span> init() <span class="k">throws</span> <span class="k">ServletException</span> {
         System.out.println("init 被调用了，只调一次");
     }
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doGet(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+    <span class="k">protected</span> <span class="k">void</span> doGet(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
             <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
         resp.setContentType("text/html;charset=UTF-<span class="n">8</span>");
 
@@ -1270,13 +1270,13 @@ echo %JAVA_HOME%
     }
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+    <span class="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
             <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
         doGet(req, resp);       <span class="c">// POST 复用 GET 的逻辑</span>
     }
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> destroy() {
+    <span class="k">public</span> <span class="k">void</span> destroy() {
         System.out.println("destroy 被调用了");
     }
 }</code></pre>
@@ -1343,10 +1343,10 @@ echo %JAVA_HOME%
 <div class="blk"><div class="blk-t">② 照着写一遍</div>
 <div class="codeh">接收表单参数（完整）</div>
 <pre class="jc"><code><span class="k">@WebServlet</span>("/form")
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> FormServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
+<span class="k">public</span> <span class="k">class</span> FormServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+    <span class="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
             <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
 
         <span class="c">// (1) 解决 POST 乱码 —— 必须放在取参数之前</span>
@@ -1494,8 +1494,8 @@ request 数据      能共享               丢失
 <div class="codeh">Session 做登录</div>
 <pre class="jc"><code><span class="c">// ===== 登录 Servlet =====</span>
 <span class="k">@WebServlet</span>("/login")
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> LoginServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
-    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+<span class="k">public</span> <span class="k">class</span> LoginServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
+    <span class="k">protected</span> <span class="k">void</span> doPost(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
             <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
         req.setCharacterEncoding("UTF-<span class="n">8</span>");
 
@@ -1684,21 +1684,21 @@ exception     Throwable             异常（需 isErrorPage）
 <div class="codeh">JavaBean 标准写法</div>
 <pre class="jc"><code><span class="k">package</span> com.demo.bean;
 
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> User {                  <span class="c">// ① public 类</span>
-    <span <span class="k">class</span>="k">private</span> <span class="k">String</span> username;         <span class="c">// ③ 私有属性</span>
-    <span <span class="k">class</span>="k">private</span> Integer age;
-    <span <span class="k">class</span>="k">private</span> <span class="k">String</span> email;
+<span class="k">public</span> <span class="k">class</span> User {                  <span class="c">// ① public 类</span>
+    <span class="k">private</span> <span class="k">String</span> username;         <span class="c">// ③ 私有属性</span>
+    <span class="k">private</span> Integer age;
+    <span class="k">private</span> <span class="k">String</span> email;
 
-    <span <span class="k">class</span>="k">public</span> User() {}                 <span class="c">// ② 无参构造</span>
+    <span class="k">public</span> User() {}                 <span class="c">// ② 无参构造</span>
 
-    <span <span class="k">class</span>="k">public</span> <span class="k">String</span> getUsername() { <span class="k">return</span> username; }
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> setUsername(<span class="k">String</span> username) { <span class="k">this</span>.username = username; }
+    <span class="k">public</span> <span class="k">String</span> getUsername() { <span class="k">return</span> username; }
+    <span class="k">public</span> <span class="k">void</span> setUsername(<span class="k">String</span> username) { <span class="k">this</span>.username = username; }
 
-    <span <span class="k">class</span>="k">public</span> Integer getAge() { <span class="k">return</span> age; }
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> setAge(Integer age) { <span class="k">this</span>.age = age; }
+    <span class="k">public</span> Integer getAge() { <span class="k">return</span> age; }
+    <span class="k">public</span> <span class="k">void</span> setAge(Integer age) { <span class="k">this</span>.age = age; }
 
-    <span <span class="k">class</span>="k">public</span> <span class="k">String</span> getEmail() { <span class="k">return</span> email; }
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> setEmail(<span class="k">String</span> email) { <span class="k">this</span>.email = email; }
+    <span class="k">public</span> <span class="k">String</span> getEmail() { <span class="k">return</span> email; }
+    <span class="k">public</span> <span class="k">void</span> setEmail(<span class="k">String</span> email) { <span class="k">this</span>.email = email; }
 }</code></pre>
 <div class="swipe">👉 代码可左右滑动</div>
 <div class="codeh">EL 取值大全</div>
@@ -1938,12 +1938,12 @@ WebContent(或 webapp)/
 <div class="swipe">👉 代码可左右滑动</div>
 <div class="codeh">控制器 Servlet</div>
 <pre class="jc"><code><span class="k">@WebServlet</span>("/list")
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> StudentListServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
+<span class="k">public</span> <span class="k">class</span> StudentListServlet <span class="k">extends</span> <span class="k">HttpServlet</span> {
 
-    <span <span class="k">class</span>="k">private</span> StudentDao dao = <span class="k">new</span> StudentDaoImpl();
+    <span class="k">private</span> StudentDao dao = <span class="k">new</span> StudentDaoImpl();
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">protected</span> <span class="k">void</span> doGet(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
+    <span class="k">protected</span> <span class="k">void</span> doGet(<span class="k">HttpServletRequest</span> req, <span class="k">HttpServletResponse</span> resp)
             <span class="k">throws</span> <span class="k">ServletException</span>, <span class="k">IOException</span> {
         req.setCharacterEncoding("UTF-<span class="n">8</span>");
 
@@ -2013,15 +2013,15 @@ WebContent(或 webapp)/
 <div class="blk"><div class="blk-t">② 照着写一遍</div>
 <div class="codeh">编码过滤器（最常用）</div>
 <pre class="jc"><code><span class="k">@WebFilter</span>("/*")                    <span class="c">// 拦截所有请求</span>
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> EncodingFilter <span class="k">implements</span> <span class="k">Filter</span> {
+<span class="k">public</span> <span class="k">class</span> EncodingFilter <span class="k">implements</span> <span class="k">Filter</span> {
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> init(FilterConfig config) {
+    <span class="k">public</span> <span class="k">void</span> init(FilterConfig config) {
         System.out.println("过滤器初始化");
     }
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> doFilter(ServletRequest req, ServletResponse resp,
+    <span class="k">public</span> <span class="k">void</span> doFilter(ServletRequest req, ServletResponse resp,
                          <span class="k">FilterChain</span> chain)
             <span class="k">throws</span> <span class="k">IOException</span>, <span class="k">ServletException</span> {
 
@@ -2034,19 +2034,19 @@ WebContent(或 webapp)/
     }
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> destroy() {
+    <span class="k">public</span> <span class="k">void</span> destroy() {
         System.out.println("过滤器销毁");
     }
 }</code></pre>
 <div class="swipe">👉 代码可左右滑动</div>
 <div class="codeh">登录校验过滤器</div>
 <pre class="jc"><code><span class="k">@WebFilter</span>(urlPatterns = {"/admin/*", "/user/*"})
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> LoginFilter <span class="k">implements</span> <span class="k">Filter</span> {
+<span class="k">public</span> <span class="k">class</span> LoginFilter <span class="k">implements</span> <span class="k">Filter</span> {
 
-    <span <span class="k">class</span>="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="k">String</span>[] WHITE = {"/login", "/register", "/login.jsp"};
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="k">String</span>[] WHITE = {"/login", "/register", "/login.jsp"};
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> doFilter(ServletRequest request, ServletResponse response,
+    <span class="k">public</span> <span class="k">void</span> doFilter(ServletRequest request, ServletResponse response,
                          <span class="k">FilterChain</span> chain)
             <span class="k">throws</span> <span class="k">IOException</span>, <span class="k">ServletException</span> {
 
@@ -2076,23 +2076,23 @@ WebContent(或 webapp)/
 <div class="swipe">👉 代码可左右滑动</div>
 <div class="codeh">监听器：统计在线人数</div>
 <pre class="jc"><code><span class="k">@WebListener</span>
-<span <span class="k">class</span>="k">public</span> <span class="k">class</span> OnlineListener <span class="k">implements</span> HttpSessionListener {
+<span class="k">public</span> <span class="k">class</span> OnlineListener <span class="k">implements</span> HttpSessionListener {
 
-    <span <span class="k">class</span>="k">private</span> <span class="k">static</span> <span class="k">int</span> online = <span class="n">0</span>;
+    <span class="k">private</span> <span class="k">static</span> <span class="k">int</span> online = <span class="n">0</span>;
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> sessionCreated(HttpSessionEvent se) {
+    <span class="k">public</span> <span class="k">void</span> sessionCreated(HttpSessionEvent se) {
         online++;
         System.out.println("有人上线，当前在线：" + online);
     }
 
     <span class="k">@Override</span>
-    <span <span class="k">class</span>="k">public</span> <span class="k">void</span> sessionDestroyed(HttpSessionEvent se) {
+    <span class="k">public</span> <span class="k">void</span> sessionDestroyed(HttpSessionEvent se) {
         online--;
         System.out.println("有人下线，当前在线：" + online);
     }
 
-    <span <span class="k">class</span>="k">public</span> <span class="k">static</span> <span class="k">int</span> getOnline() { <span class="k">return</span> online; }
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> getOnline() { <span class="k">return</span> online; }
 }</code></pre>
 <div class="swipe">👉 代码可左右滑动</div>
 </div>

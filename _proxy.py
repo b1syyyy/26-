@@ -4,12 +4,12 @@ import socket, threading, select, sys
 
 LISTEN = ("127.0.0.1", 8443)
 MAP = {
-    "github.com":            "140.82.112.3",
-    "api.github.com":        "140.82.112.6",
-    "codeload.github.com":   "140.82.112.9",
+    "github.com":            "20.27.177.113",
+    "api.github.com":        "20.27.177.113",
+    "codeload.github.com":   "20.27.177.113",
     "objects.githubusercontent.com": "185.199.108.133",
     "raw.githubusercontent.com":     "185.199.108.133",
-    "gist.github.com":       "140.82.112.3",
+    "gist.github.com":       "20.27.177.113",
 }
 
 def pipe(a, b, tag):
