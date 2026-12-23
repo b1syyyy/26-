@@ -618,6 +618,458 @@ details.qa .a b{color:var(--ok)}
   details.qa .a{font-size:13.5px;padding:11px 13px}
 }
 </style>
+<style>
+/* ===== 试卷（可点选判断对错） ===== */
+.juan{max-width:760px;margin:0 auto;padding:8px 18px 40px}
+.juan h2{font-size:22px;margin:0 0 8px;line-height:1.35}
+.jsec{margin:22px 0 0}
+.jsec-h{font-size:16px;font-weight:800;color:var(--acc,#2563eb);
+  padding:6px 0;border-bottom:2px solid var(--acc,#2563eb)}
+.jsec-n{font-size:12.5px;color:#6b7280;margin:6px 0 12px}
+.jq{background:#fff;border:1px solid var(--line,#e5e8ef);border-radius:10px;
+  padding:13px 15px;margin:0 0 10px}
+.jq-s{font-size:14.5px;line-height:1.8;margin-bottom:10px}
+.jq-n{display:inline-block;min-width:22px;font-weight:800;color:#fff;
+  background:var(--fg,#1a1f2b);border-radius:5px;padding:1px 7px;
+  text-align:center;margin-right:6px;font-size:12.5px}
+.jq-o{display:flex;flex-direction:column;gap:7px}
+.jopt{display:block;width:100%;text-align:left;font:inherit;font-size:14px;
+  line-height:1.65;color:var(--fg,#1a1f2b);background:#f6f8fc;
+  border:1px solid var(--line,#e5e8ef);border-radius:8px;
+  padding:9px 13px;cursor:pointer}
+.jopt b{color:var(--acc,#2563eb);margin-right:6px}
+.jopt:hover{border-color:var(--acc,#2563eb)}
+.jopt.ok{background:#ecfdf5;border-color:#047857;color:#065f46}
+.jopt.ok b{color:#047857}
+.jopt.no{background:#fef2f2;border-color:#b91c1c;color:#991b1b}
+.jopt.no b{color:#b91c1c}
+.jq-i input.jin{width:100%;font:inherit;font-size:14px;padding:9px 12px;
+  border:1px solid var(--line,#e5e8ef);border-radius:8px;box-sizing:border-box}
+.jq-i input.jin.ok{border-color:#047857;background:#ecfdf5}
+.jq-i input.jin.no{border-color:#b91c1c;background:#fef2f2}
+.jq-ans{margin-top:11px;padding:11px 13px;border-left:3px solid #047857;
+  background:#ecfdf5;border-radius:0 8px 8px 0}
+.ja-t{font-size:14px;font-weight:800;color:#047857;margin-bottom:5px}
+.ja-e{font-size:13.5px;line-height:1.8;color:#374151}
+@media (max-width:640px){
+  .juan{padding:8px 14px 34px}
+  .juan h2{font-size:18.5px}
+  .jq{padding:12px 13px}
+  .jq-s{font-size:14px}
+  .jopt{font-size:13.5px;padding:8px 11px}
+  .ja-e{font-size:13px}
+}
+
+</style>
+
+<div class="juan">
+<h2 id="juan">0.1 期末练习试卷（38 题 · 含答案与解析）</h2>
+<p class="sub">来源：<b>《Web 程序设计 期末练习试卷》</b>（含答案与解析）。一共 <b>38</b> 题：单选 18 + 判断 16 + 填空 4。<b>点选项就知道对错，先自己做完再对答案。</b></p>
+<div class="jsec"><div class="jsec-h">一、单项选择题</div>
+<div class="jsec-n">共 18 题</div>
+<div class="jq" id="jq1">
+<div class="jq-s"><span class="jq-n">1</span> 在 Servlet 中，若请求中不存在该参数，request.getParameter() 的返回值是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> null</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 空字符串 ""</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> "0"</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 抛出异常</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">getParameter()：参数名不存在时返回 null；参数存在但没有值（如空输入框）时返回空字符串 ""。 </div>
+</div>
+</div>
+<div class="jq" id="jq2">
+<div class="jq-s"><span class="jq-n">2</span> 下列关于请求转发与重定向的说法，正确的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> 重定向由服务器内部完成，地址栏不变</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 转发由浏览器重新发起一次新请求</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> 转发可共享同一个 request 对象的属性</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 重定向可以访问 WEB-INF 下的资源</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">转发（forward）是服务器内部跳转，一次请求，共享 request 对象，地址栏不变，可以访问 WEB-INF；重定向（redirect）返回 302，由浏览器发起全新请求，两次请求之间 request 不共享，地址栏改变，不能直接访问 WEB-INF。 </div>
+</div>
+</div>
+<div class="jq" id="jq3">
+<div class="jq-s"><span class="jq-n">3</span> 下列 JSP 注释中，不会出现在客户端 HTML 源代码中的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> &lt;!-- 注释 --&gt;</button>
+<button class="jopt" type="button" data-ok="1"><b>B</b> &lt;%-- 注释 --%&gt;</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> // 注释</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> &lt;-- 注释 --&gt;</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>B</b></div>
+<div class="ja-e">&lt;%-- --%&gt; 是 JSP 服务器端注释，翻译时直接丢弃，浏览器端看不到；&lt;!-- --&gt; 是 HTML 注释，会发送到客户端，可在源码中看到。 </div>
+</div>
+</div>
+<div class="jq" id="jq4">
+<div class="jq-s"><span class="jq-n">4</span> 使用数据库连接池时，获取连接对象的常用方法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> dataSource.getConnection()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> DriverManager.getConnection()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> connection.open()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> session.connect()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">连接池通过 DataSource 数据源调用 getConnection() 获取连接；DriverManager 是传统 JDBC 直接获取连接的方式，不属于连接池。 </div>
+</div>
+</div>
+<div class="jq" id="jq5">
+<div class="jq-s"><span class="jq-n">5</span> 在 Java Web 项目中，通常用于存放受保护资源的目录是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> src</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> images</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> WEB-INF</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> css</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">WEB-INF 目录受容器保护，浏览器不能直接访问，用于存放受保护资源；src 是源码目录，images、css 是公开静态资源目录。 </div>
+</div>
+</div>
+<div class="jq" id="jq6">
+<div class="jq-s"><span class="jq-n">6</span> 使用注解配置 Servlet 时，常见的注解是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> @WebServlet</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> @WebFilterMapping</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> @Servlet</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> @WebConfig</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">Servlet 标准注解为 @WebServlet；Filter 对应的注解是 @WebFilter，其余选项均不存在。 </div>
+</div>
+</div>
+<div class="jq" id="jq7">
+<div class="jq-s"><span class="jq-n">7</span> 关于 JDBC 事务，下列说法正确的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> 默认自动提交事务，每执行一条 DML 语句就自动提交</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 事务重点是保证一致性，可以牺牲原子性</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> rollback() 执行成功后，事务会保存修改</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 事务提交使用 Statement.commit()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">JDBC 默认自动提交事务；事务四大特性为原子性、一致性、隔离性、持久性，不能牺牲原子性；rollback() 是回滚、撤销修改；提交方法是 connection.commit()。 </div>
+</div>
+</div>
+<div class="jq" id="jq8">
+<div class="jq-s"><span class="jq-n">8</span> 若表单中有多个同名复选框，获取这些选项值应使用 request 对象的（  ）方法。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> getParameter()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> getAttribute()</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> getParameterValues()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> setAttribute()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">多个同名参数（如复选框）使用 getParameterValues() 返回字符串数组；getParameter() 只能取到第一个值。 </div>
+</div>
+</div>
+<div class="jq" id="jq9">
+<div class="jq-s"><span class="jq-n">9</span> 将请求转发到另一个服务端资源，通常使用（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> response.sendRedirect()</button>
+<button class="jopt" type="button" data-ok="1"><b>B</b> request.getRequestDispatcher().forward()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> response.getWriter()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> session.invalidate()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>B</b></div>
+<div class="ja-e">forward() 是请求转发；sendRedirect() 是重定向；getWriter() 用于向页面输出内容；invalidate() 用于销毁会话。 </div>
+</div>
+</div>
+<div class="jq" id="jq10">
+<div class="jq-s"><span class="jq-n">10</span> 下列对象中，通常用于在同一用户的多次请求之间保存数据的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> request</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> pageContext</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> session</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> response</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">session 代表用户会话，在同一用户多次请求之间共享数据；request 只在单次请求内有效，pageContext 仅在当前页面有效。 </div>
+</div>
+</div>
+<div class="jq" id="jq11">
+<div class="jq-s"><span class="jq-n">11</span> 在 MVC 模式中，通常由 JSP 承担（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> 接收请求</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 业务处理</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> 生成并展示视图</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 数据库连接</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">MVC 中 Model 负责数据，View 负责展示（JSP），Controller 负责接收请求与调度（Servlet）。 </div>
+</div>
+</div>
+<div class="jq" id="jq12">
+<div class="jq-s"><span class="jq-n">12</span> JSP 中用于输出表达式计算结果的基本语法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> &lt;% ... %&gt;</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> &lt;%! ... %&gt;</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> &lt;%= ... %&gt;</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> &lt;%@ ... %&gt;</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">&lt;%= 表达式 %&gt; 用于输出表达式结果；&lt;% %&gt; 是脚本段；&lt;%! %&gt; 是成员声明；&lt;%@ %&gt; 是指令。 </div>
+</div>
+</div>
+<div class="jq" id="jq13">
+<div class="jq-s"><span class="jq-n">13</span> 下列对象中，作用范围仅限当前 JSP 页面的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> pageContext</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> request</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> session</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> doPost()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">pageContext 属于 page 域，作用范围仅限当前 JSP 页面；request 为一次请求，session 为整个会话。 </div>
+</div>
+</div>
+<div class="jq" id="jq14">
+<div class="jq-s"><span class="jq-n">14</span> EL 表达式 ${param.username} 通常用于获取（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> 请求参数 username</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> Session 属性 username</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> 应用程序名称</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 当前页面路径</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">param 是 EL 内置对象，代表请求参数；获取 session 属性需要使用 sessionScope。 </div>
+</div>
+</div>
+<div class="jq" id="jq15">
+<div class="jq-s"><span class="jq-n">15</span> 下列不属于 Servlet 生命周期方法的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> init()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> service()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> destroy()</button>
+<button class="jopt" type="button" data-ok="1"><b>D</b> doPost()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>D</b></div>
+<div class="ja-e">Servlet 生命周期三个方法为 init()、service()、destroy()；doPost() 是 service() 内部分发调用的请求处理方法，不属于生命周期方法。 </div>
+</div>
+</div>
+<div class="jq" id="jq16">
+<div class="jq-s"><span class="jq-n">16</span> JDBC 中，负责表示数据库查询结果集的对象是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> Connection</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> Statement</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> ResultSet</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> DriverManager</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">ResultSet 表示查询结果集；Connection 是连接对象，Statement 用于执行 SQL，DriverManager 是驱动管理器。 </div>
+</div>
+</div>
+<div class="jq" id="jq17">
+<div class="jq-s"><span class="jq-n">17</span> 使用 PreparedStatement 设置 SQL 参数时，常用的方法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> setString()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> getString()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> next()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> closeAll()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">setXxx() 系列方法用于给占位符赋值；getString() 用于从结果集中取值，next() 用于移动结果集游标。 </div>
+</div>
+</div>
+<div class="jq" id="jq18">
+<div class="jq-s"><span class="jq-n">18</span> Filter 中，放行请求、使其继续访问目标资源的方法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> chain.doFilter(request, response)</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> request.getRequestDispatcher().forward()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> response.sendRedirect()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> filter.init()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">过滤器链通过 chain.doFilter() 放行请求；init() 是过滤器的初始化方法。 </div>
+</div>
+</div>
+</div>
+<div class="jsec"><div class="jsec-h">二、判断题（正确写 √，错误写 ×）</div>
+<div class="jsec-n">共 16 题</div>
+<div class="jq" id="jq19">
+<div class="jq-s"><span class="jq-n">1</span> 在 web.xml 中配置了 url-pattern 之后，Servlet 类上就不必再写 @WebServlet 注解。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">web.xml 配置与 @WebServlet 注解是两种等价的 Servlet 映射方式，二者任选其一即可；在 web.xml 中配置了 url-pattern 后，Servlet 类上不必再加 @WebServlet 注解。 </div>
+</div>
+</div>
+<div class="jq" id="jq20">
+<div class="jq-s"><span class="jq-n">2</span> Servlet 通常由 Web 容器创建和管理，不需要在每次请求时都重新创建实例。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">Servlet 默认由 Web 容器创建并管理，通常为单实例复用，不会在每次请求时都重新创建实例。 </div>
+</div>
+</div>
+<div class="jq" id="jq21">
+<div class="jq-s"><span class="jq-n">3</span> Servlet 的 init() 方法一般在 Servlet 实例被容器销毁前调用。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">init() 在 Servlet 实例被创建后、接收请求之前调用；destroy() 才在实例被容器销毁前调用。 </div>
+</div>
+</div>
+<div class="jq" id="jq22">
+<div class="jq-s"><span class="jq-n">4</span> EL 表达式 ${empty user} 可判断 user 是否为 null 或空字符串。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">empty 运算符可判断对象是否为 null、空字符串或空集合（数组、Map 等），满足其一即返回 true。 </div>
+</div>
+</div>
+<div class="jq" id="jq23">
+<div class="jq-s"><span class="jq-n">5</span> 请求转发是服务器内部跳转，因此可以访问 WEB-INF 目录下的资源。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">转发由服务器内部完成，可以访问 WEB-INF；重定向是客户端新请求，不能直接访问 WEB-INF。 </div>
+</div>
+</div>
+<div class="jq" id="jq24">
+<div class="jq-s"><span class="jq-n">6</span> 重定向过程中，原来 request 对象中的属性不会被保留。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">重定向是浏览器发起的全新请求，原 request 对象销毁，其中保存的属性不保留。 </div>
+</div>
+</div>
+<div class="jq" id="jq25">
+<div class="jq-s"><span class="jq-n">7</span> 404 状态码表示服务器内部错误，代表一切正常。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">404 表示请求资源找不到；200 才代表请求成功、一切正常。 </div>
+</div>
+</div>
+<div class="jq" id="jq26">
+<div class="jq-s"><span class="jq-n">8</span> 调用 session.invalidate() 可以使当前会话失效。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">invalidate() 会销毁当前 session，会话随即失效。 </div>
+</div>
+</div>
+<div class="jq" id="jq27">
+<div class="jq-s"><span class="jq-n">9</span> JSTL 标签可以用来替代 JSP 中的 Java 脚本，使页面更加整洁。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">JSTL 标签库用于减少 JSP 页面中的 Java 脚本，提升页面可读性与可维护性。 </div>
+</div>
+</div>
+<div class="jq" id="jq28">
+<div class="jq-s"><span class="jq-n">10</span> JSP 第一次被访问时，容器会将其编译转换成 Servlet 后再运行。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">JSP 首次访问时由容器翻译并编译为 Servlet，之后按 Servlet 方式运行。 </div>
+</div>
+</div>
+<div class="jq" id="jq29">
+<div class="jq-s"><span class="jq-n">11</span> &lt;%= %&gt; 表达式可以在其中编写多条 Java 语句。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">&lt;%= %&gt; 是表达式输出标签，只能放置一条表达式，不能编写多条 Java 语句。 </div>
+</div>
+</div>
+<div class="jq" id="jq30">
+<div class="jq-s"><span class="jq-n">12</span> EL 表达式的作用之一是简化域对象中属性的取值。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">EL 表达式用于简化 request、session、application 等域对象属性的读取。 </div>
+</div>
+</div>
+<div class="jq" id="jq31">
+<div class="jq-s"><span class="jq-n">13</span> JavaBean 要求必须带有多个参数的构造方法。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">JavaBean 要求提供无参构造方法，并不强制要求带多个参数的构造方法。 </div>
+</div>
+</div>
+<div class="jq" id="jq32">
+<div class="jq-s"><span class="jq-n">14</span> executeQuery() 专门用于执行查询 SQL，并返回 ResultSet 结果集。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">executeQuery() 用于 SELECT 查询，返回 ResultSet；executeUpdate() 用于增删改。 </div>
+</div>
+</div>
+<div class="jq" id="jq33">
+<div class="jq-s"><span class="jq-n">15</span> 浏览器关闭后，服务端的 session 会立即被清除。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">浏览器关闭只是客户端 Cookie 消失，服务端 session 不会立即清除，需等到超时或手动销毁。 </div>
+</div>
+</div>
+<div class="jq" id="jq34">
+<div class="jq-s"><span class="jq-n">16</span> 只重写 doGet() 方法而没有重写 doPost() 时，POST 请求会返回 405 状态码。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">未重写 doPost() 时，父类默认实现会返回 405（方法不允许），POST 请求即得到该状态码。 </div>
+</div>
+</div>
+</div>
+<div class="jsec"><div class="jsec-h">三、填空题</div>
+<div class="jsec-n">共 4 题</div>
+<div class="jq" id="jq35">
+<div class="jq-s"><span class="jq-n">1</span> Servlet 接口中，与 Servlet 生命周期相关的方法有 ____ 个。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>3</b></div>
+<div class="ja-e">Servlet 生命周期相关方法共 3 个：init()、service()、destroy()。 </div>
+</div>
+</div>
+<div class="jq" id="jq36">
+<div class="jq-s"><span class="jq-n">2</span> JDBC 中执行查询语句并返回 ResultSet 的方法是 ____。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>executeQuery()</b></div>
+<div class="ja-e">executeQuery() 用于执行 SELECT 查询并返回 ResultSet；executeUpdate() 用于执行增删改。 </div>
+</div>
+</div>
+<div class="jq" id="jq37">
+<div class="jq-s"><span class="jq-n">3</span> 获取请求参数的方法是 request 对象的 ____ 方法。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>getParameter()</b></div>
+<div class="ja-e">getParameter() 用于获取单个请求参数；存在多个同名参数（如复选框）时使用 getParameterValues()。 </div>
+</div>
+</div>
+<div class="jq" id="jq38">
+<div class="jq-s"><span class="jq-n">4</span> 向客户端发送重定向响应常用 response 对象的 ____ 方法。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>sendRedirect()</b></div>
+<div class="ja-e">response.sendRedirect() 用于向客户端发送重定向响应，由浏览器发起全新请求。</div>
+</div>
+</div>
+</div>
+</div>
+
 <h2>1. 从零学会 JavaWeb（12 章 · 含 Tomcat 配置）</h2>
 <div class="jw">
 <div class="navbox"><div class="nav-t">目录 · 点章节直达</div><div class="nav-l">
@@ -1763,5 +2215,49 @@ WebContent(或 webapp)/
 <div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>
 <footer>JavaWeb · 期末救急讲义（依据 Web程序实验指导书 v2.1）</footer>
 <script src="assets/app.js"></script>
+<script>
+
+(function(){
+  // 选择题：点选项，显示对错并展开解析
+  document.querySelectorAll('.jopt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var q = btn.closest('.jq');
+      if (!q) return;
+      var ok = btn.getAttribute('data-ok') === '1';
+      q.querySelectorAll('.jopt').forEach(function(b){
+        b.classList.remove('ok','no');
+      });
+      btn.classList.add(ok ? 'ok' : 'no');
+      var ans = q.querySelector('.jq-ans');
+      if (ans) ans.hidden = false;
+      if (!ok) {
+        // 提示正确答案
+        var right = q.querySelector('.jopt[data-ok="1"]');
+        if (right) right.classList.add('ok');
+      }
+    });
+  });
+  // 填空题：回车或失焦判定
+  document.querySelectorAll('.jin').forEach(function(inp){
+    var q = inp.closest('.jq');
+    var ansEl = q ? q.querySelector('.jq-ans') : null;
+    var real = ansEl ? (ansEl.querySelector('.ja-t b') || {}).textContent || '' : '';
+    function check(){
+      var v = (inp.value || '').trim().replace(/\s+/g,'');
+      if (!v) return;
+      var r = real.replace(/\s+/g,'');
+      var ok = v === r || v.toLowerCase() === r.toLowerCase();
+      inp.classList.remove('ok','no');
+      inp.classList.add(ok ? 'ok' : 'no');
+      if (ansEl) ansEl.hidden = false;
+    }
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') check();
+    });
+    inp.addEventListener('blur', check);
+  });
+})();
+
+</script>
 </body>
 </html>

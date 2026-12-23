@@ -4355,7 +4355,324 @@ ul.pits li b{color:var(--warn)}
       <b>如果字段名和你库里不一致，按你库里的改</b>——SQL 结构不变，只换名字。
     </div>
 
-    <h2>1. 数据库讲义（10 课时 · 考点 + SQL + 题目）</h2>
+    <style>
+/* ===== 数据库复习提纲 ===== */
+.fuxi{max-width:760px;margin:0 auto;padding:8px 18px 40px}
+.fuxi h2{font-size:21px;margin:0 0 8px}
+.fx-ch{margin:22px 0 0;padding:14px 16px;background:#fff;
+  border:1px solid var(--line,#e5e8ef);border-radius:11px}
+.fx-ch.star{border-left:4px solid var(--warn,#b45309)}
+.fx-ch h3{font-size:17px;font-weight:800;margin:0 0 10px;line-height:1.4}
+.fx-ch h4{font-size:14.5px;font-weight:800;color:var(--acc,#2563eb);
+  margin:15px 0 7px;padding-left:9px;border-left:3px solid var(--acc,#2563eb)}
+.fx-ch p{font-size:14px;line-height:1.8;color:#374151;margin:8px 0;
+  overflow-wrap:break-word}
+.fx-ch pre{margin:9px 0;font-size:12.4px;line-height:1.7;
+  overflow-x:auto;max-width:100%}
+.fx-sec{font-size:13.5px;font-weight:800;color:#b45309;
+  margin:14px 0 6px}
+@media (max-width:640px){
+  .fuxi{padding:8px 14px 34px}
+  .fuxi h2{font-size:18px}
+  .fx-ch{padding:12px 13px}
+  .fx-ch h3{font-size:15.5px}
+  .fx-ch h4{font-size:13.5px}
+  .fx-ch p{font-size:13.5px}
+  .fx-ch pre{font-size:11.5px}
+}
+
+</style>
+
+<div class="fuxi">
+<h2 id="p3-fuxi">0.1 数据库复习提纲（7 章 · 按章整理）</h2>
+<p class="sub">来源：<b>《数据库复习》</b>（7 章）。<b>带 ★ 是重点</b>：第3章关系模型、第4章数据定义与操纵、第5章数据查询。第5章里带 ★ 的小节（函数、条件、模糊、分组聚合、HAVING、内连接）历年必考。</p>
+<div class="fx-ch">
+<h3>第1章 概述</h3>
+<h4>1.1 数据与数据库</h4>
+<h4>1.1.1 信息与数据：信息是对客观事物状态和特征的描述；数据是信息的符号表示，用文字、数字、图形等记录；数据经过加工、解释后成为信息。</h4>
+<h4>1.1.2 数据处理与数据管理：数据处理是对数据的收集、整理、加工、计算和变换；数据管理是对数据的组织、存储、维护和检索，是数据处理的核心环节。</h4>
+<h4>1.1.3 数据库：长期存储在计算机内、有组织、可共享的大量数据集合，按一定数据模型组织，具有较小冗余度和较高数据独立性。</h4>
+<h4>1.4 数据库系统</h4>
+<p>数据库系统的概念：引入数据库之后，由数据库、数据库管理系统（DBMS）、应用系统、数据库管理员和用户等组成的整体。
+数据库系统的组成：硬件（存储与运行环境）、软件（DBMS、操作系统、应用程序）、数据（数据库中的数据）、人员（DBA、应用程序员、终端用户）。
+内部体系结构（三级模式两级映射）：外模式—模式—内模式；外模式/模式映射保证数据逻辑独立性，模式/内模式映射保证数据物理独立性。
+外部体系结构：单用户（桌面型）结构、主从式（主机—多终端）结构、分布式结构、客户/服务器（C/S，两层、富客户机）结构、浏览器/服务器（B/S，三层、瘦客户机）结构。
+图1  数据库三级模式与两级映射</p>
+<h4>1.5 数据模型</h4>
+<p>数据模型的层次：概念模型（信息世界，如E-R模型）→ 逻辑模型（机器世界，如层次、网状、关系、面向对象）→ 物理模型（物理存储层）。
+数据模型的分类：概念模型（实体-联系模型）、逻辑模型（层次模型、网状模型、关系模型、面向对象模型等）。
+数据模型组成要素：数据结构、数据操作、数据的完整性约束三部分。
+数据模型与数据模式：模型是类型框架，模式是按模型对具体数据的描述（型）；对应数据结构中的“型”与“值”。</p>
+</div>
+<div class="fx-ch">
+<h3>第2章 概念模型（E-R模型）</h3>
+<p>图2  E-R 图基本图例</p>
+<h4>2.1 属性</h4>
+<p>属性的概念：实体所具有的某一特性，一个实体由若干属性刻画。
+属性的类型：简单属性与复合属性；单值属性与多值属性；派生属性；空值属性。
+多值属性处理：一个属性在一个实体上可取多个值，E-R图中用双椭圆（双线椭圆）表示；派生属性用虚线椭圆，复合属性由嵌套的椭圆表示。</p>
+<h4>2.2 实体</h4>
+<p>实体的概念：客观存在并可相互区别的事物，可为具体对象、抽象事件或概念。
+实体的码（键）：能唯一标识一个实体的属性或属性组。超码是能唯一标识实体的属性或属性组；去掉任一属性就不再唯一的最小超码称候选键；从候选键中选一个作为主键；实体集在 E-R 图中用矩形表示。
+实体描述：同类实体的集合称为实体集；实体型用实体名及其属性名集合描述。</p>
+<h4>2.3 联系</h4>
+<p>联系的概念：实体之间的关联，分为实体内部联系与实体之间联系。
+联系的类型：一对一（1:1）、一对多（1:n）、多对多（m:n）。
+联系的属性：联系本身也可以带属性。
+3 种特殊联系：①三元联系：3 个实体共同产生的联系，不能拆成 3 个二元联系；②多联系：同一对实体之间定义多个不同的联系集；③多值联系：同一对实体之间可能发生多次联系，必定是多对多联系。
+联系的码：1:1 联系的主键可取参与任一方实体的主键；1:n 联系的主键由“多”方实体的主键组成；m:n 联系的主键由参与联系的各实体主键组合而成。
+联系的描述：标注参与实体、联系名、基数比（1:1 / 1:n / m:n）与参与约束。</p>
+<h4>2.5 E-R 建模</h4>
+<p>E-R 模型设计原则：清晰、准确地表达实体、属性、联系，避免冗余与歧义。
+局部 E-R 设计：按用户视图/部门分别建立局部E-R图。
+整体 E-R 设计：将各局部E-R图集成、消除冲突与冗余，形成全局E-R图。</p>
+</div>
+<div class="fx-ch star">
+<h3>第3章 关系模型 ★</h3>
+<h4>3.1 关系结构</h4>
+<p>关系的概念：关系就是一张二维表；元组是表中的一行，属性是表中的一列。
+关系的性质：列同质（同类型）；不同列可同名但语义不同；列的次序可交换；元组的次序可交换；任意两个元组不能完全相同；每一分量都是不可再分的原子值。
+关系模式：关系的型，记为 R(U, D, DOM, F)，通常简写为 R(属性1, 属性2, …)；包括关系名、属性名、值域与依赖。</p>
+<h4>3.2 关系完整性</h4>
+<p>实体完整性：主码（主键）的取值不能为空，也不能重复，用来唯一标识元组。
+参照完整性：外码（外键）的取值要么为空，要么等于被参照关系中某个元组的主码值，保证表间引用一致。
+用户自定义完整性：由用户根据具体业务规则定义的约束，如取值范围、性别、CHECK 条件等。</p>
+<h4>3.3 关系代数</h4>
+<p>关系代数运算符：分为传统的集合运算符和专门的关系运算符；运算对象和结果都是关系。
+集合运算符：并（∪）、差（−）、交（∩）、笛卡尔积（×）；要求参与运算的关系结构相容（同目、对应属性同域）。
+关系运算符：选择（σ，按行选元组）、投影（π，按列选属性）、连接（⋈）、除（÷）。</p>
+<h4>3.4 E-R 图转换为关系模式</h4>
+<p>实体转换：每个实体型转换为一个关系模式，实体的属性即关系的属性，实体的码即关系的主码。
+联系转换：1:1 联系可并入任一端；1:n 联系并入 n 端、把 1 端主码作为外码；m:n 联系单独转换为一个关系模式，主码由两端实体码组合而成。
+关系模式整理：合并同名同义属性、消除冗余，检查主外码与完整性约束，形成最终关系表。
+图3  E-R 图转换为关系模式</p>
+</div>
+<div class="fx-ch star">
+<h3>第4章 数据定义与操纵 ★</h3>
+<h4>4.1 SQL 概述</h4>
+<p>SQL 的发展及标准：结构化查询语言，是关系数据库的标准语言；包括 DDL（定义）、DML（操纵）、DCL（控制）等。
+SQL 的内容及特点：集数据定义、操纵、控制于一体；高度非过程化，只需说明“做什么”，不必指明“怎么做”；简洁易用。
+图5  SQL 语言的功能分类（定义 / 查询 / 更新操纵 / 控制）</p>
+<h4>4.2 数据库</h4>
+<p>数据库的组成：由若干数据表（关系）及相关对象组成，对应一个具体的业务数据集合。
+数据库的创建：CREATE DATABASE 数据库名;
+数据库的修改：ALTER DATABASE 数据库名 …（修改库的选项/参数）。
+数据库的删除：DROP DATABASE 数据库名;</p>
+<h4>4.2.1 建库 / 改库 / 删库（DDL）</h4>
+<div class="fx-sec">① 建库 / 改库 / 删库模板</div>
+<pre><code>-- 创建数据库
+CREATE DATABASE 数据库名;
+-- 修改数据库（常见为改字符集 / 校对规则）
+ALTER DATABASE 数据库名 CHARACTER SET 字符集;
+-- 删除数据库（删除后库内所有表和数据都没了，慎用）
+DROP DATABASE 数据库名;</code></pre>
+<p>考点提醒：CREATE 是“新建”，ALTER 是“改已有对象”，DROP 是“删除”；三者都是 DDL（数据定义语言），作用对象是库和表结构，不是表里的一行行数据。</p>
+<h4>4.3 数据表</h4>
+<p>常用数据类型：数值型（INT / DECIMAL）、字符型（CHAR / VARCHAR）、日期时间型（DATE / DATETIME）、文本型（TEXT）等。
+数据表的创建：CREATE TABLE 表名(列名 类型 [约束], …);
+数据表的修改：ALTER TABLE 表名 ADD / MODIFY / DROP 列或约束;
+数据表的删除：DROP TABLE 表名;</p>
+<h4>4.3.1 常用数据类型（写列名时用）</h4>
+<h4>4.3.2 建表语法与示例</h4>
+<div class="fx-sec">② 建表完整示例（后面查询都用这套表）</div>
+<pre><code>-- 示例：学生表 student
+CREATE TABLE student (
+sid    INT PRIMARY KEY,        -- 学号，主键
+sname  VARCHAR(20) NOT NULL,  -- 姓名，非空
+age    INT CHECK (age BETWEEN 0 AND 120),
+gender CHAR(2),
+dept   VARCHAR(20)
+);
+-- 示例：课程表 course
+CREATE TABLE course (
+cid   INT PRIMARY KEY,        -- 课程号
+cname VARCHAR(30) NOT NULL,  -- 课程名
+credit INT                    -- 学分
+);
+-- 示例：选课表 sc（外键引用 student 和 course）
+CREATE TABLE sc (
+sid INT,
+cid INT,
+score DECIMAL(5,1),
+PRIMARY KEY (sid, cid),
+FOREIGN KEY (sid) REFERENCES student(sid),
+FOREIGN KEY (cid) REFERENCES course(cid)
+);</code></pre>
+<h4>4.3.3 改表与删表</h4>
+<div class="fx-sec">③ 改表 / 删表示例</div>
+<pre><code>-- 给 student 加一列 phone
+ALTER TABLE student ADD phone VARCHAR(11);
+-- 把 sname 列长度改成 30
+ALTER TABLE student MODIFY sname VARCHAR(30);
+-- 删除 phone 列
+ALTER TABLE student DROP COLUMN phone;
+-- 删除整张表（表结构和数据一起删）
+DROP TABLE sc;</code></pre>
+<h4>4.4 完整性约束</h4>
+<p>NULL / NOT NULL 约束：限定该列是否允许为空值；NOT NULL 表示必须填值。
+主键约束（PRIMARY KEY）：唯一标识元组，值非空且不重复，一张表只有一个主键。
+唯一键约束（UNIQUE）：列值不重复，但允许为空（NULL），一张表可有多个唯一键。
+外键约束（FOREIGN KEY）：引用另一个表的主键，实现参照完整性，保证表间数据一致。
+CHECK 约束：限定列的取值必须满足指定条件，如年龄在 0~120、性别为男/女。</p>
+<div class="fx-sec">④ 约束在一张表里的写法对照</div>
+<pre><code>CREATE TABLE teacher (</code></pre>
+<p>tid    INT PRIMARY KEY,                 -- 主键约束
+tname  VARCHAR(20) NOT NULL,             -- 非空约束
+email  VARCHAR(30) UNIQUE,              -- 唯一约束
+age    INT CHECK (age &gt;= 18),           -- 检查约束</p>
+<pre><code>dept   INT,</code></pre>
+<p>FOREIGN KEY (dept) REFERENCES department(dept)  -- 外键约束</p>
+<pre><code>);</code></pre>
+<h4>4.4.1 五类约束怎么写</h4>
+<p>主键 vs 唯一键：主键 = 唯一 + 非空，一张表只有一个；唯一键允许空、可多个。这是选择题高频考点。</p>
+</div>
+<div class="fx-ch star">
+<h3>第5章 数据查询 ★</h3>
+<h4>5.1 单表查询</h4>
+<p>5.1.1 SELECT 语句基本结构：SELECT 列名 FROM 表名 [WHERE 条件] [GROUP BY 分组列] [HAVING 组条件] [ORDER BY 排序列]; 一条 SELECT 先找表、再筛行、分组、筛组、选列、排序。</p>
+<div class="fx-sec">⑤ SELECT 完整模板（记住这个骨架）</div>
+<pre><code>SELECT  列名 / 聚合函数
+FROM    表名
+WHERE   行筛选条件
+GROUP BY 分组列
+HAVING  分组后的筛选条件
+ORDER BY 排序列 [ASC | DESC]
+LIMIT   行数;</code></pre>
+<h4>5.1.2 无条件查询：不带 WHERE，选取全部元组；用 * 表示所有列，也可只写指定列名。</h4>
+<div class="fx-sec">⑥ 列选择、别名、去重</div>
+<pre><code>-- 查所有学生的学号和姓名
+SELECT sid, sname FROM student;
+-- 给列起别名（AS 可省略，别名含空格要加引号）
+SELECT sname AS 姓名, age 年龄 FROM student;
+-- 去掉重复行（比如查有哪些系）
+SELECT DISTINCT dept FROM student;</code></pre>
+<p>5.1.3 查询中函数 ★：查询时对列做计算的内置函数，包括算术函数（ABS、MOD、ROUND、CEIL、FLOOR）、字符串函数（CONCAT、LENGTH、UPPER、LOWER、SUBSTRING 等）、日期函数和类型转换函数；聚合函数 COUNT、SUM、AVG、MAX、MIN 见 5.2 分组查询。</p>
+<h4>5.1.4 排序及部分选取：ORDER BY 升序 ASC / 降序 DESC；LIMIT 限制返回行数；可多列排序，先按第一列，相同再按第二列。</h4>
+<div class="fx-sec">⑨ 排序与限量示例</div>
+<pre><code>-- 按年龄从大到小排序
+SELECT * FROM student ORDER BY age DESC;
+-- 同年龄按学号升序（先排年龄，年龄相同再排学号）
+SELECT * FROM student ORDER BY age DESC, sid ASC;
+-- 只看年龄最大的前 3 名
+SELECT * FROM student ORDER BY age DESC LIMIT 3;</code></pre>
+<h4>5.1.5 条件查询 ★：WHERE 后用比较运算符（=、&lt;&gt;、&gt;、&lt;、&gt;=、&lt;=）、逻辑运算符 AND/OR/NOT，以及 IN、BETWEEN…AND 等。</h4>
+<div class="fx-sec">⑦ WHERE 条件示例</div>
+<pre><code>-- 查年龄大于 20 的男生
+SELECT * FROM student
+WHERE age &gt; 20 AND gender = "男";
+-- 查年龄在 18 到 22 之间（含两端）
+SELECT * FROM student WHERE age BETWEEN 18 AND 22;
+-- 查计算机系、数学系的学生
+SELECT * FROM student WHERE dept IN ("计算机系", "数学系");
+-- 查不是数学系的学生（NOT）
+SELECT * FROM student WHERE NOT dept = "数学系";</code></pre>
+<p>5.1.6 模糊查询 ★：LIKE / NOT LIKE 做部分匹配；通配符 %（0 或多个字符）、_（一个字符）、[]（某一范围内的一个字符）、[^]（不在某一范围内的一个字符）。</p>
+<div class="fx-sec">⑧ LIKE 模糊匹配示例</div>
+<pre><code>-- 查姓“张”的学生（张后面任意多个字）
+SELECT * FROM student WHERE sname LIKE "张%";
+-- 查姓名第二个字是“三”的人（_ 占一个字）
+SELECT * FROM student WHERE sname LIKE "_三%";
+-- 查姓名三个字的人
+SELECT * FROM student WHERE sname LIKE "___";</code></pre>
+<h4>5.1.7 空值查询：用 IS NULL / IS NOT NULL 判断空值，不能写成 = NULL。</h4>
+<pre><code>-- 查没有登记系别的学生
+SELECT * FROM student WHERE dept IS NULL;</code></pre>
+<h4>5.2 聚合及分组查询</h4>
+<h4>5.2.1 无分组聚合查询：对整表直接用 COUNT、SUM、AVG、MAX、MIN 等聚合函数，整表算出一个统计结果。</h4>
+<div class="fx-sec">⑩ 聚合函数示例</div>
+<pre><code>-- 学生总人数
+SELECT COUNT(*) FROM student;
+-- 平均分、最高分、最低分（成绩表 sc）
+SELECT AVG(score), MAX(score), MIN(score) FROM sc;
+-- 已选课程的总分
+SELECT SUM(credit) FROM course;</code></pre>
+<h4>5.2.2 分组聚合查询 ★：GROUP BY 按一列或多列分组，每组分别计算聚合值；SELECT 里的非聚合列必须出现在 GROUP BY 中。</h4>
+<div class="fx-sec">⑪ 分组统计示例</div>
+<pre><code>-- 统计每个系的学生人数
+SELECT dept, COUNT(*) AS 人数
+FROM student
+GROUP BY dept;
+-- 统计每门课的平均分、最高分、最低分
+SELECT cid, AVG(score), MAX(score), MIN(score)
+FROM sc
+GROUP BY cid;</code></pre>
+<h4>5.2.3 HAVING 筛选 ★：HAVING 对分组后的组进行筛选，条件作用于聚合结果，可写聚合函数。</h4>
+<h4>5.2.4 WHERE 与 HAVING ★：WHERE 在分组前过滤元组，不能含聚合函数；HAVING 在分组后过滤组，可含聚合函数。</h4>
+<div class="fx-sec">⑫ WHERE + GROUP BY + HAVING 配合示例</div>
+<pre><code>-- 先排除年龄 &lt; 18 的学生，再按系分组，只留人数 ≥ 2 的系
+SELECT dept, COUNT(*) AS 人数
+FROM student
+WHERE age &gt;= 18
+GROUP BY dept
+HAVING COUNT(*) &gt;= 2;</code></pre>
+<h4>5.2.5 聚合查询常见错误：① 把聚合函数写进 WHERE；② SELECT 里有非聚合列却没放进 GROUP BY；③ 先用 HAVING 再分组（顺序反了）。</h4>
+<p>典型例题（分组聚合）：分组聚合查询中，SELECT 子句里不能出现“未加聚合函数的非分组字段”。
+解析：以 GROUP BY 分组后，每组多行被压缩成一行；聚合函数（SUM、COUNT、AVG、MAX、MIN）把每组多行聚合成一个值；非分组字段在每组内可能有多个取值，SQL 无法确定显示哪一个，因此标准 SQL 禁止在 SELECT 中直接出现未聚合且未分组的字段。HAVING 用于对分组结果过滤，聚合函数不要求必须出现在 HAVING 中，二者独立。
+图6  分组聚合查询典型选择题（答案 D）</p>
+<h4>5.3 多表连接查询</h4>
+<h4>5.3.1 交叉查询：不带连接条件，两表各行两两组合（笛卡尔积），结果行数为两表行数之积，一般需加连接条件避免。</h4>
+<pre><code>-- 笛卡尔积（一般不写，仅作概念理解）
+SELECT * FROM student CROSS JOIN course;</code></pre>
+<h4>5.3.2 内连接查询 ★：按连接条件只保留两表中匹配成功的行；写法 JOIN…ON… 或 WHERE 等值连接，两表等价。</h4>
+<div class="fx-sec">⑬ 两表 / 三表内连接示例</div>
+<pre><code>-- 标准写法：查学生姓名及其所选课程名
+SELECT s.sname, c.cname
+FROM student s
+JOIN sc  ON s.sid = sc.sid
+JOIN course c ON sc.cid = c.cid;
+-- 老式等值连接写法（结果等价）
+SELECT s.sname, c.cname
+FROM student s, sc, course c
+WHERE s.sid = sc.sid AND sc.cid = c.cid;</code></pre>
+<p>表别名：student 写成 s、course 写成 c，缩短语句；多表同名列前必须加别名区分（如 s.sid）。</p>
+<h4>5.4 普通子查询</h4>
+<h4>5.4.1 子查询是什么：一个 SELECT 里再嵌套一个 SELECT，内层先执行、结果交给外层用；按返回值分为单值子查询和多值子查询。</h4>
+<h4>5.4.2 单值子查询：内层只返回一个值，外层用 =、&gt;、&lt;、&gt;=、&lt;= 等比较运算符。</h4>
+<div class="fx-sec">⑮ 单值子查询示例</div>
+<pre><code>-- 查比“张三”年龄大的学生（先查出张三年龄，再比较）
+SELECT * FROM student
+WHERE age &gt; (SELECT age FROM student WHERE sname = "张三");</code></pre>
+<h4>5.4.3 多值子查询：内层返回一列多个值，外层用 IN（属于其中之一）、ANY（满足任一）、ALL（满足全部）。</h4>
+<div class="fx-sec">⑯ IN / ALL 多值子查询示例</div>
+<pre><code>-- 查选了课程号为 1 的学生姓名（IN：在这批学号里）
+SELECT sname FROM student
+WHERE sid IN (SELECT sid FROM sc WHERE cid = 1);
+-- 查成绩高于所有选课平均成绩的记录（ALL：比每一个都高）
+SELECT * FROM sc
+WHERE score &gt; ALL (SELECT AVG(score) FROM sc);</code></pre>
+<p>子查询与连接等价：很多子查询都能改成内连接；考试时哪种顺手写哪种，注意连接条件和返回值对应正确。</p>
+</div>
+<div class="fx-ch">
+<h3>第6章 视图与索引</h3>
+<h4>6.1.1 视图概述</h4>
+<p>视图的概念：视图是从一个或多个基本表导出的虚表，其数据仍存放在基本表中，视图本身只保存定义。
+视图的作用：①简化用户操作，把复杂查询定义为视图；②使用户能以多种角度看待同一数据库模式；③提供一定程度的逻辑独立性；④对机密数据提供安全保护（只开放必要列、按视图授权）。</p>
+<h4>6.2.3 索引的类型</h4>
+<p>索引的概念：为加快数据检索而建立的辅助数据结构，相当于书的目录。
+索引的类型：①聚集（聚簇）索引与非聚集（非聚簇）索引；②单列索引与复合（组合）索引；③唯一索引；④全文索引；⑤函数索引。</p>
+</div>
+<div class="fx-ch">
+<h3>第7章 关系规范化</h3>
+<h4>7.2 函数依赖</h4>
+<p>函数依赖的概念：设 R(U) 是属性集 U 上的关系，X、Y 是 U 的子集；若对于 R 的任意一个可能的关系，X 相同则 Y 必相同，则称 X 函数确定 Y，记作 X→Y（Y 依赖于 X）。
+函数依赖的分类：完全函数依赖、部分函数依赖、传递函数依赖；由这些依赖是否成立，判断关系属于第几范式。
+7.4规范化
+1NF：属性原子不可分 毛病：单元格里面还能拆（比如一个字段存多个电话） → 改好，进 1NF。
+1NF → 2NF：消除【非主属性对候选码的部分函数依赖】 毛病：复合主键，某个非主属性只靠主键其中一部分就能确定 → 消掉部分依赖，到 2NF。
+2NF → 3NF：消除【非主属性对候选码的传递函数依赖】 毛病：非主 A → 非主 B，B 依赖码，相当于拐了一道 → 消掉传递依赖，到 3NF。
+3NF → BCNF：消除【主属性对非码的部分 / 传递依赖】 3NF 只管非主属性，主属性还可能有问题；BCNF 更严格：只要 X→Y，X 必须是超码。</p>
+<p>范式 | 核心禁令
+  1NF | 属性不能再拆分
+  2NF | 非主属性不能部分依赖码
+  3NF | 非主属性不能传递依赖码
+  BCNF | 任何决定者都必须是码</p>
+<p>图4  规范化范式递进链</p>
+</div>
+</div>
+
+
+
+<h2>1. 数据库讲义（10 课时 · 考点 + SQL + 题目）</h2>
 <style>
 .navbox{background:#fff;border:1px solid var(--line);border-radius:12px;
   padding:14px 16px;margin:0 0 30px}
@@ -5479,6 +5796,458 @@ details.qa .a b{color:var(--ok)}
   details.qa .a{font-size:13.5px;padding:11px 13px}
 }
 </style>
+<style>
+/* ===== 试卷（可点选判断对错） ===== */
+.juan{max-width:760px;margin:0 auto;padding:8px 18px 40px}
+.juan h2{font-size:22px;margin:0 0 8px;line-height:1.35}
+.jsec{margin:22px 0 0}
+.jsec-h{font-size:16px;font-weight:800;color:var(--acc,#2563eb);
+  padding:6px 0;border-bottom:2px solid var(--acc,#2563eb)}
+.jsec-n{font-size:12.5px;color:#6b7280;margin:6px 0 12px}
+.jq{background:#fff;border:1px solid var(--line,#e5e8ef);border-radius:10px;
+  padding:13px 15px;margin:0 0 10px}
+.jq-s{font-size:14.5px;line-height:1.8;margin-bottom:10px}
+.jq-n{display:inline-block;min-width:22px;font-weight:800;color:#fff;
+  background:var(--fg,#1a1f2b);border-radius:5px;padding:1px 7px;
+  text-align:center;margin-right:6px;font-size:12.5px}
+.jq-o{display:flex;flex-direction:column;gap:7px}
+.jopt{display:block;width:100%;text-align:left;font:inherit;font-size:14px;
+  line-height:1.65;color:var(--fg,#1a1f2b);background:#f6f8fc;
+  border:1px solid var(--line,#e5e8ef);border-radius:8px;
+  padding:9px 13px;cursor:pointer}
+.jopt b{color:var(--acc,#2563eb);margin-right:6px}
+.jopt:hover{border-color:var(--acc,#2563eb)}
+.jopt.ok{background:#ecfdf5;border-color:#047857;color:#065f46}
+.jopt.ok b{color:#047857}
+.jopt.no{background:#fef2f2;border-color:#b91c1c;color:#991b1b}
+.jopt.no b{color:#b91c1c}
+.jq-i input.jin{width:100%;font:inherit;font-size:14px;padding:9px 12px;
+  border:1px solid var(--line,#e5e8ef);border-radius:8px;box-sizing:border-box}
+.jq-i input.jin.ok{border-color:#047857;background:#ecfdf5}
+.jq-i input.jin.no{border-color:#b91c1c;background:#fef2f2}
+.jq-ans{margin-top:11px;padding:11px 13px;border-left:3px solid #047857;
+  background:#ecfdf5;border-radius:0 8px 8px 0}
+.ja-t{font-size:14px;font-weight:800;color:#047857;margin-bottom:5px}
+.ja-e{font-size:13.5px;line-height:1.8;color:#374151}
+@media (max-width:640px){
+  .juan{padding:8px 14px 34px}
+  .juan h2{font-size:18.5px}
+  .jq{padding:12px 13px}
+  .jq-s{font-size:14px}
+  .jopt{font-size:13.5px;padding:8px 11px}
+  .ja-e{font-size:13px}
+}
+
+</style>
+
+<div class="juan">
+<h2 id="p4-juan">0.1 期末练习试卷（38 题 · 含答案与解析）</h2>
+<p class="sub">来源：<b>《Web 程序设计 期末练习试卷》</b>（含答案与解析）。一共 <b>38</b> 题：单选 18 + 判断 16 + 填空 4。<b>点选项就知道对错，先自己做完再对答案。</b></p>
+<div class="jsec"><div class="jsec-h">一、单项选择题</div>
+<div class="jsec-n">共 18 题</div>
+<div class="jq" id="p4-jq1">
+<div class="jq-s"><span class="jq-n">1</span> 在 Servlet 中，若请求中不存在该参数，request.getParameter() 的返回值是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> null</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 空字符串 ""</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> "0"</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 抛出异常</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">getParameter()：参数名不存在时返回 null；参数存在但没有值（如空输入框）时返回空字符串 ""。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq2">
+<div class="jq-s"><span class="jq-n">2</span> 下列关于请求转发与重定向的说法，正确的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> 重定向由服务器内部完成，地址栏不变</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 转发由浏览器重新发起一次新请求</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> 转发可共享同一个 request 对象的属性</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 重定向可以访问 WEB-INF 下的资源</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">转发（forward）是服务器内部跳转，一次请求，共享 request 对象，地址栏不变，可以访问 WEB-INF；重定向（redirect）返回 302，由浏览器发起全新请求，两次请求之间 request 不共享，地址栏改变，不能直接访问 WEB-INF。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq3">
+<div class="jq-s"><span class="jq-n">3</span> 下列 JSP 注释中，不会出现在客户端 HTML 源代码中的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> &lt;!-- 注释 --&gt;</button>
+<button class="jopt" type="button" data-ok="1"><b>B</b> &lt;%-- 注释 --%&gt;</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> // 注释</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> &lt;-- 注释 --&gt;</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>B</b></div>
+<div class="ja-e">&lt;%-- --%&gt; 是 JSP 服务器端注释，翻译时直接丢弃，浏览器端看不到；&lt;!-- --&gt; 是 HTML 注释，会发送到客户端，可在源码中看到。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq4">
+<div class="jq-s"><span class="jq-n">4</span> 使用数据库连接池时，获取连接对象的常用方法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> dataSource.getConnection()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> DriverManager.getConnection()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> connection.open()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> session.connect()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">连接池通过 DataSource 数据源调用 getConnection() 获取连接；DriverManager 是传统 JDBC 直接获取连接的方式，不属于连接池。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq5">
+<div class="jq-s"><span class="jq-n">5</span> 在 Java Web 项目中，通常用于存放受保护资源的目录是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> src</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> images</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> WEB-INF</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> css</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">WEB-INF 目录受容器保护，浏览器不能直接访问，用于存放受保护资源；src 是源码目录，images、css 是公开静态资源目录。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq6">
+<div class="jq-s"><span class="jq-n">6</span> 使用注解配置 Servlet 时，常见的注解是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> @WebServlet</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> @WebFilterMapping</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> @Servlet</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> @WebConfig</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">Servlet 标准注解为 @WebServlet；Filter 对应的注解是 @WebFilter，其余选项均不存在。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq7">
+<div class="jq-s"><span class="jq-n">7</span> 关于 JDBC 事务，下列说法正确的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> 默认自动提交事务，每执行一条 DML 语句就自动提交</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 事务重点是保证一致性，可以牺牲原子性</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> rollback() 执行成功后，事务会保存修改</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 事务提交使用 Statement.commit()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">JDBC 默认自动提交事务；事务四大特性为原子性、一致性、隔离性、持久性，不能牺牲原子性；rollback() 是回滚、撤销修改；提交方法是 connection.commit()。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq8">
+<div class="jq-s"><span class="jq-n">8</span> 若表单中有多个同名复选框，获取这些选项值应使用 request 对象的（  ）方法。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> getParameter()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> getAttribute()</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> getParameterValues()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> setAttribute()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">多个同名参数（如复选框）使用 getParameterValues() 返回字符串数组；getParameter() 只能取到第一个值。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq9">
+<div class="jq-s"><span class="jq-n">9</span> 将请求转发到另一个服务端资源，通常使用（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> response.sendRedirect()</button>
+<button class="jopt" type="button" data-ok="1"><b>B</b> request.getRequestDispatcher().forward()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> response.getWriter()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> session.invalidate()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>B</b></div>
+<div class="ja-e">forward() 是请求转发；sendRedirect() 是重定向；getWriter() 用于向页面输出内容；invalidate() 用于销毁会话。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq10">
+<div class="jq-s"><span class="jq-n">10</span> 下列对象中，通常用于在同一用户的多次请求之间保存数据的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> request</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> pageContext</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> session</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> response</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">session 代表用户会话，在同一用户多次请求之间共享数据；request 只在单次请求内有效，pageContext 仅在当前页面有效。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq11">
+<div class="jq-s"><span class="jq-n">11</span> 在 MVC 模式中，通常由 JSP 承担（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> 接收请求</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> 业务处理</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> 生成并展示视图</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 数据库连接</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">MVC 中 Model 负责数据，View 负责展示（JSP），Controller 负责接收请求与调度（Servlet）。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq12">
+<div class="jq-s"><span class="jq-n">12</span> JSP 中用于输出表达式计算结果的基本语法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> &lt;% ... %&gt;</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> &lt;%! ... %&gt;</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> &lt;%= ... %&gt;</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> &lt;%@ ... %&gt;</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">&lt;%= 表达式 %&gt; 用于输出表达式结果；&lt;% %&gt; 是脚本段；&lt;%! %&gt; 是成员声明；&lt;%@ %&gt; 是指令。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq13">
+<div class="jq-s"><span class="jq-n">13</span> 下列对象中，作用范围仅限当前 JSP 页面的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> pageContext</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> request</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> session</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> doPost()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">pageContext 属于 page 域，作用范围仅限当前 JSP 页面；request 为一次请求，session 为整个会话。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq14">
+<div class="jq-s"><span class="jq-n">14</span> EL 表达式 ${param.username} 通常用于获取（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> 请求参数 username</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> Session 属性 username</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> 应用程序名称</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> 当前页面路径</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">param 是 EL 内置对象，代表请求参数；获取 session 属性需要使用 sessionScope。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq15">
+<div class="jq-s"><span class="jq-n">15</span> 下列不属于 Servlet 生命周期方法的是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> init()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> service()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> destroy()</button>
+<button class="jopt" type="button" data-ok="1"><b>D</b> doPost()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>D</b></div>
+<div class="ja-e">Servlet 生命周期三个方法为 init()、service()、destroy()；doPost() 是 service() 内部分发调用的请求处理方法，不属于生命周期方法。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq16">
+<div class="jq-s"><span class="jq-n">16</span> JDBC 中，负责表示数据库查询结果集的对象是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="0"><b>A</b> Connection</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> Statement</button>
+<button class="jopt" type="button" data-ok="1"><b>C</b> ResultSet</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> DriverManager</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>C</b></div>
+<div class="ja-e">ResultSet 表示查询结果集；Connection 是连接对象，Statement 用于执行 SQL，DriverManager 是驱动管理器。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq17">
+<div class="jq-s"><span class="jq-n">17</span> 使用 PreparedStatement 设置 SQL 参数时，常用的方法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> setString()</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> getString()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> next()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> closeAll()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">setXxx() 系列方法用于给占位符赋值；getString() 用于从结果集中取值，next() 用于移动结果集游标。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq18">
+<div class="jq-s"><span class="jq-n">18</span> Filter 中，放行请求、使其继续访问目标资源的方法是（  ）。</div>
+<div class="jq-o">
+<button class="jopt" type="button" data-ok="1"><b>A</b> chain.doFilter(request, response)</button>
+<button class="jopt" type="button" data-ok="0"><b>B</b> request.getRequestDispatcher().forward()</button>
+<button class="jopt" type="button" data-ok="0"><b>C</b> response.sendRedirect()</button>
+<button class="jopt" type="button" data-ok="0"><b>D</b> filter.init()</button>
+</div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>A</b></div>
+<div class="ja-e">过滤器链通过 chain.doFilter() 放行请求；init() 是过滤器的初始化方法。 </div>
+</div>
+</div>
+</div>
+<div class="jsec"><div class="jsec-h">二、判断题（正确写 √，错误写 ×）</div>
+<div class="jsec-n">共 16 题</div>
+<div class="jq" id="p4-jq19">
+<div class="jq-s"><span class="jq-n">1</span> 在 web.xml 中配置了 url-pattern 之后，Servlet 类上就不必再写 @WebServlet 注解。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">web.xml 配置与 @WebServlet 注解是两种等价的 Servlet 映射方式，二者任选其一即可；在 web.xml 中配置了 url-pattern 后，Servlet 类上不必再加 @WebServlet 注解。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq20">
+<div class="jq-s"><span class="jq-n">2</span> Servlet 通常由 Web 容器创建和管理，不需要在每次请求时都重新创建实例。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">Servlet 默认由 Web 容器创建并管理，通常为单实例复用，不会在每次请求时都重新创建实例。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq21">
+<div class="jq-s"><span class="jq-n">3</span> Servlet 的 init() 方法一般在 Servlet 实例被容器销毁前调用。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">init() 在 Servlet 实例被创建后、接收请求之前调用；destroy() 才在实例被容器销毁前调用。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq22">
+<div class="jq-s"><span class="jq-n">4</span> EL 表达式 ${empty user} 可判断 user 是否为 null 或空字符串。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">empty 运算符可判断对象是否为 null、空字符串或空集合（数组、Map 等），满足其一即返回 true。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq23">
+<div class="jq-s"><span class="jq-n">5</span> 请求转发是服务器内部跳转，因此可以访问 WEB-INF 目录下的资源。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">转发由服务器内部完成，可以访问 WEB-INF；重定向是客户端新请求，不能直接访问 WEB-INF。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq24">
+<div class="jq-s"><span class="jq-n">6</span> 重定向过程中，原来 request 对象中的属性不会被保留。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">重定向是浏览器发起的全新请求，原 request 对象销毁，其中保存的属性不保留。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq25">
+<div class="jq-s"><span class="jq-n">7</span> 404 状态码表示服务器内部错误，代表一切正常。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">404 表示请求资源找不到；200 才代表请求成功、一切正常。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq26">
+<div class="jq-s"><span class="jq-n">8</span> 调用 session.invalidate() 可以使当前会话失效。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">invalidate() 会销毁当前 session，会话随即失效。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq27">
+<div class="jq-s"><span class="jq-n">9</span> JSTL 标签可以用来替代 JSP 中的 Java 脚本，使页面更加整洁。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">JSTL 标签库用于减少 JSP 页面中的 Java 脚本，提升页面可读性与可维护性。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq28">
+<div class="jq-s"><span class="jq-n">10</span> JSP 第一次被访问时，容器会将其编译转换成 Servlet 后再运行。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">JSP 首次访问时由容器翻译并编译为 Servlet，之后按 Servlet 方式运行。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq29">
+<div class="jq-s"><span class="jq-n">11</span> &lt;%= %&gt; 表达式可以在其中编写多条 Java 语句。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">&lt;%= %&gt; 是表达式输出标签，只能放置一条表达式，不能编写多条 Java 语句。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq30">
+<div class="jq-s"><span class="jq-n">12</span> EL 表达式的作用之一是简化域对象中属性的取值。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">EL 表达式用于简化 request、session、application 等域对象属性的读取。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq31">
+<div class="jq-s"><span class="jq-n">13</span> JavaBean 要求必须带有多个参数的构造方法。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">JavaBean 要求提供无参构造方法，并不强制要求带多个参数的构造方法。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq32">
+<div class="jq-s"><span class="jq-n">14</span> executeQuery() 专门用于执行查询 SQL，并返回 ResultSet 结果集。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">executeQuery() 用于 SELECT 查询，返回 ResultSet；executeUpdate() 用于增删改。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq33">
+<div class="jq-s"><span class="jq-n">15</span> 浏览器关闭后，服务端的 session 会立即被清除。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>×</b></div>
+<div class="ja-e">浏览器关闭只是客户端 Cookie 消失，服务端 session 不会立即清除，需等到超时或手动销毁。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq34">
+<div class="jq-s"><span class="jq-n">16</span> 只重写 doGet() 方法而没有重写 doPost() 时，POST 请求会返回 405 状态码。（  ）</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>√</b></div>
+<div class="ja-e">未重写 doPost() 时，父类默认实现会返回 405（方法不允许），POST 请求即得到该状态码。 </div>
+</div>
+</div>
+</div>
+<div class="jsec"><div class="jsec-h">三、填空题</div>
+<div class="jsec-n">共 4 题</div>
+<div class="jq" id="p4-jq35">
+<div class="jq-s"><span class="jq-n">1</span> Servlet 接口中，与 Servlet 生命周期相关的方法有 ____ 个。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>3</b></div>
+<div class="ja-e">Servlet 生命周期相关方法共 3 个：init()、service()、destroy()。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq36">
+<div class="jq-s"><span class="jq-n">2</span> JDBC 中执行查询语句并返回 ResultSet 的方法是 ____。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>executeQuery()</b></div>
+<div class="ja-e">executeQuery() 用于执行 SELECT 查询并返回 ResultSet；executeUpdate() 用于执行增删改。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq37">
+<div class="jq-s"><span class="jq-n">3</span> 获取请求参数的方法是 request 对象的 ____ 方法。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>getParameter()</b></div>
+<div class="ja-e">getParameter() 用于获取单个请求参数；存在多个同名参数（如复选框）时使用 getParameterValues()。 </div>
+</div>
+</div>
+<div class="jq" id="p4-jq38">
+<div class="jq-s"><span class="jq-n">4</span> 向客户端发送重定向响应常用 response 对象的 ____ 方法。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-ans" hidden>
+<div class="ja-t">答案：<b>sendRedirect()</b></div>
+<div class="ja-e">response.sendRedirect() 用于向客户端发送重定向响应，由浏览器发起全新请求。</div>
+</div>
+</div>
+</div>
+</div>
+
 <h2>1. 从零学会 JavaWeb（12 章 · 含 Tomcat 配置）</h2>
 <div class="jw">
 <div class="navbox"><div class="nav-t">目录 · 点章节直达</div><div class="nav-l">
