@@ -311,7 +311,7 @@ nav_hidden = "\n".join(
 HTML = (HTML.replace("__TABS__", tabs_html)
             .replace("__NAV_HIDDEN__", nav_hidden)
             .replace("__PARTS__", "\n\n".join(parts))
-            .replace("__CSS__", read("assets/style.css"))
+            .replace("__CSS__", read("assets/style.css") + "\n/* 日系编辑主题 */\n" + read("assets/editorial.css"))
             .replace("__JS__", read("assets/app.js")))
 
 HTML = inline_images(HTML)

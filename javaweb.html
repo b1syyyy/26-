@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JavaWeb 开发技术与实战 · 期末救急（按实验指导书编）</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editorial.css">
 </head>
 <body>
 
@@ -523,24 +524,18 @@ rs.close(); ps.close(); conn.close();</pre>
     
 
 <style>
-:root{
-  --bg:#fbfbfd;--fg:#1a1f2b;--dim:#6b7280;--line:#e5e8ef;
-  --acc:#2563eb;--acc-bg:#eff4ff;--warn:#b45309;--warn-bg:#fff8eb;
-  --ok:#047857;--ok-bg:#ecfdf5;
-  --code-bg:#f6f8fc;--code-fg:#1f2937;--code-kw:#7c3aed;
-  --code-cm:#8a94a6;--code-st:#059669;--code-nm:#b45309;
-}
+
 .jw{max-width:760px;margin:0 auto;padding:8px 18px 40px;
     font:15px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .jw *{box-sizing:border-box}
 
 /* 目录 */
-.navbox{background:#fff;border:1px solid var(--line);border-radius:12px;
+.navbox{background:var(--sheet);border:1px solid var(--line);border-radius:12px;
   padding:14px 16px;margin:0 0 28px}
 .nav-t{font-size:12.5px;font-weight:800;color:var(--acc);
   margin-bottom:11px;letter-spacing:.5px}
 .nav-l{display:flex;flex-wrap:wrap;gap:7px}
-.nav-l a{font-size:12.5px;color:#374151;text-decoration:none;
+.nav-l a{font-size:12.5px;color:var(--ink-2);text-decoration:none;
   background:#f3f4f6;border-radius:16px;padding:5px 11px;
   border:1px solid transparent;white-space:nowrap}
 .nav-l a:hover{background:var(--acc-bg);color:var(--acc);border-color:var(--acc)}
@@ -553,10 +548,10 @@ rs.close(); ps.close(); conn.close();</pre>
 .ch-n{font-size:12px;font-weight:700;color:#fff;background:var(--fg);
   padding:3px 9px;border-radius:5px;white-space:nowrap}
 .ch-t{font-size:20px;font-weight:800;line-height:1.35}
-.ch-on{margin:14px 0 10px;line-height:1.85;color:#374151;
+.ch-on{margin:14px 0 10px;line-height:1.85;color:var(--ink-2);
   background:var(--acc-bg);border-left:3px solid var(--acc);
   border-radius:0 8px 8px 0;padding:13px 16px;font-size:14.5px}
-.ch-why{margin:0 0 26px;font-size:14.5px;line-height:1.85;color:#4b5563}
+.ch-why{margin:0 0 26px;font-size:14.5px;line-height:1.85;color:var(--ink-2)}
 
 /* 三块 */
 .blk{margin:0 0 30px}
@@ -565,14 +560,14 @@ rs.close(); ps.close(); conn.close();</pre>
 
 /* 要点卡 */
 .pts{display:flex;flex-direction:column;gap:10px}
-.pt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.pt{margin:0}
 .pt-k{display:inline-block;font-size:12.5px;font-weight:800;
   background:var(--acc-bg);border-radius:6px;padding:2px 9px;margin-bottom:7px}
-.pt-v{font-size:14.5px;line-height:1.8;color:#374151;overflow-wrap:break-word}
+.pt-v{font-size:14.5px;line-height:1.8;color:var(--ink-2);overflow-wrap:break-word}
 .pt-v b{color:var(--acc)}
 
 /* 代码 */
-.codeh{font-size:13px;font-weight:800;color:#fff;background:#334155;
+.codeh{font-size:13px;font-weight:700;
   display:inline-block;padding:4px 12px;border-radius:7px 7px 0 0;margin-top:18px}
 pre.jc{display:block;background:var(--code-bg);color:var(--code-fg);
   border:1px solid var(--line);border-left:4px solid var(--acc);
@@ -594,7 +589,7 @@ ul.pits li{background:var(--warn-bg);border-left:3px solid var(--warn);
 ul.pits li b{color:var(--warn)}
 
 /* 自检 */
-details.qa{background:#fff;border:1px solid var(--line);border-radius:10px;
+details.qa{background:var(--sheet);border:1px solid var(--line);border-radius:10px;
   margin:0 0 9px;overflow:hidden}
 details.qa>summary{cursor:pointer;padding:12px 15px;font-size:14px;
   line-height:1.7;list-style:none;user-select:none}
@@ -604,7 +599,7 @@ details.qa[open]>summary::before{content:"▾ "}
 details.qa[open]>summary{border-bottom:1px solid var(--line);
   background:var(--acc-bg)}
 details.qa .a{padding:12px 15px;font-size:14px;line-height:1.8;
-  color:#374151;background:var(--ok-bg)}
+  color:var(--ink-2);background:var(--ok-bg)}
 details.qa .a b{color:var(--ok)}
 
 @media (max-width:640px){
@@ -620,44 +615,32 @@ details.qa .a b{color:var(--ok)}
 </style>
 <style>
 /* ===== 试卷（可点选判断对错） ===== */
-.juan{max-width:760px;margin:0 auto;padding:8px 18px 40px}
+.juan{max-width:760px;margin:0 auto}
 .juan h2{font-size:22px;margin:0 0 8px;line-height:1.35}
 .jsec{margin:22px 0 0}
-.jsec-h{font-size:16px;font-weight:800;color:var(--acc,#2563eb);
-  padding:6px 0;border-bottom:2px solid var(--acc,#2563eb)}
-.jsec-n{font-size:12.5px;color:#6b7280;margin:6px 0 12px}
-.jq{background:#fff;border:1px solid var(--line,#e5e8ef);border-radius:10px;
-  padding:13px 15px;margin:0 0 10px}
+.jsec-h{font-size:16px;line-height:1.55;font-weight:700;padding:7px 0;border-bottom:2px solid var(--ink);color:var(--ink)}
+.jsec-n{margin:6px 0 12px}
+.jq{margin:0 0 10px}
 .jq-s{font-size:14.5px;line-height:1.8;margin-bottom:10px}
 .jq-n{display:inline-block;min-width:22px;font-weight:800;color:#fff;
-  background:var(--fg,#1a1f2b);border-radius:5px;padding:1px 7px;
+  border-radius:5px;padding:1px 7px;
   text-align:center;margin-right:6px;font-size:12.5px}
 .jq-o{display:flex;flex-direction:column;gap:7px}
-.jopt{display:block;width:100%;text-align:left;font:inherit;font-size:14px;
-  line-height:1.65;color:var(--fg,#1a1f2b);background:#f6f8fc;
-  border:1px solid var(--line,#e5e8ef);border-radius:8px;
-  padding:9px 13px;cursor:pointer}
-.jopt b{color:var(--acc,#2563eb);margin-right:6px}
+.jopt{display:block;width:100%;text-align:left;cursor:pointer}
+.jopt b{margin-right:6px}
 .jopt:hover{border-color:var(--acc,#2563eb)}
-.jopt.ok{background:#ecfdf5;border-color:#047857;color:#065f46}
-.jopt.ok b{color:#047857}
-.jopt.no{background:#fef2f2;border-color:#b91c1c;color:#991b1b}
-.jopt.no b{color:#b91c1c}
-.jq-i input.jin{width:100%;font:inherit;font-size:14px;padding:9px 12px;
-  border:1px solid var(--line,#e5e8ef);border-radius:8px;box-sizing:border-box}
-.jq-i input.jin.ok{border-color:#047857;background:#ecfdf5}
-.jq-i input.jin.no{border-color:#b91c1c;background:#fef2f2}
-.jq-ans{margin-top:11px;padding:11px 13px;border-left:3px solid #047857;
-  background:#ecfdf5;border-radius:0 8px 8px 0}
-.ja-t{font-size:14px;font-weight:800;color:#047857;margin-bottom:5px}
-.ja-e{font-size:13.5px;line-height:1.8;color:#374151}
+
+.jq-i input.jin{width:100%;font:inherit;box-sizing:border-box}
+.jq-ans{margin-top:11px;padding:11px 13px}
+.ja-t{font-size:14px;margin-bottom:5px}
+.ja-e{font-size:13.5px;line-height:1.8}
 @media (max-width:640px){
-  .juan{padding:8px 14px 34px}
-  .juan h2{font-size:18.5px}
-  .jq{padding:12px 13px}
-  .jq-s{font-size:14px}
-  .jopt{font-size:13.5px;padding:8px 11px}
-  .ja-e{font-size:13px}
+  .juan{padding:0}
+  
+  
+  
+  
+  
 }
 
 </style>
@@ -1073,28 +1056,23 @@ details.qa .a b{color:var(--ok)}
 <style>
 
 /* ===== 重点练习 ===== */
-.zd{max-width:760px;margin:0 auto;padding:8px 18px 40px}
-.zd h2{font-size:21px;margin:0 0 8px}
-.zd .jsec-h{font-size:16px;font-weight:800;color:#2563eb;padding:6px 0;
-  border-bottom:2px solid #2563eb}
-.zd details.qa{background:#fff;border:1px solid #e5e8ef;border-radius:10px;
-  margin:0 0 9px;overflow:hidden}
-.zd details.qa>summary{cursor:pointer;padding:11px 14px;font-size:14px;
-  list-style:none;user-select:none}
-.zd details.qa>summary::-webkit-details-marker{display:none}
-.zd details.qa>summary::before{content:"▸ ";color:#2563eb;font-weight:700}
-.zd details.qa[open]>summary::before{content:"▾ "}
-.zd details.qa[open]>summary{border-bottom:1px solid #e5e8ef;background:#eff4ff}
-.zd details.qa .a{padding:11px 14px;font-size:13.8px;line-height:1.85;
-  color:#374151;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
-.zd details.qa .a b{color:#047857}
-.zd .jq-i input.jin{width:100%;font:inherit;font-size:14px;padding:9px 12px;
-  border:1px solid #e5e8ef;border-radius:8px;box-sizing:border-box}
+.zd{max-width:760px;margin:0 auto}
+
+
+
+
+
+
+
+
+.zd details.qa .a{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+
+.zd .jq-i input.jin{width:100%;font:inherit;box-sizing:border-box}
 @media (max-width:640px){
-  .zd{padding:8px 14px 34px}
-  .zd h2{font-size:18.5px}
-  .zd details.qa>summary{font-size:13.5px;padding:10px 12px}
-  .zd details.qa .a{font-size:13px;padding:10px 12px}
+  
+  
+  
+  
 }
 
 </style>
@@ -1302,7 +1280,7 @@ doGet(request, response);
 <a href="#jw-10">第10章 Filter 和 Li</a>
 <a href="#jw-11">第11章 考试冲关：题型 + 必</a>
 </div></div>
-<p class="sub" style="font-size:14.5px;line-height:1.85;color:#4b5563;margin:0 0 26px">这门课<b>你一节没上过也能学</b>。12 章按「先懂原理 → 再动手配环境 → 然后写代码 → 最后背简答」排，每章固定四块：<b>① 要懂的</b> → <b>② 照着写一遍</b> → <b>③ 一定会踩的坑</b> → <b>④ 自检测验</b>。第 1 章讲 Tomcat，跟着做一遍你就有一个能跑的服务器了。</p>
+<p class="sub" style="font-size:14.5px;line-height:1.85;color:var(--ink-2);margin:0 0 26px">这门课<b>你一节没上过也能学</b>。12 章按「先懂原理 → 再动手配环境 → 然后写代码 → 最后背简答」排，每章固定四块：<b>① 要懂的</b> → <b>② 照着写一遍</b> → <b>③ 一定会踩的坑</b> → <b>④ 自检测验</b>。第 1 章讲 Tomcat，跟着做一遍你就有一个能跑的服务器了。</p>
 <section class="ch" id="jw-0">
 <div class="ch-h"><span class="ch-n">第 0 章</span><span class="ch-t">先搞懂：一个网页到底怎么跑起来的</span></div>
 <p class="ch-on">这一章不装任何软件，纯讲原理。看不懂这章，后面全是背天书。</p>

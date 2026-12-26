@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数据库原理与应用 · 期末救急（含实验 SQL 答案）</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editorial.css">
 </head>
 <body>
 
@@ -53,27 +54,24 @@
 
     <style>
 /* ===== 数据库复习提纲 ===== */
-.fuxi{max-width:760px;margin:0 auto;padding:8px 18px 40px}
-.fuxi h2{font-size:21px;margin:0 0 8px}
-.fx-ch{margin:22px 0 0;padding:14px 16px;background:#fff;
-  border:1px solid var(--line,#e5e8ef);border-radius:11px}
-.fx-ch.star{border-left:4px solid var(--warn,#b45309)}
-.fx-ch h3{font-size:17px;font-weight:800;margin:0 0 10px;line-height:1.4}
-.fx-ch h4{font-size:14.5px;font-weight:800;color:var(--acc,#2563eb);
-  margin:15px 0 7px;padding-left:9px;border-left:3px solid var(--acc,#2563eb)}
-.fx-ch p{font-size:14px;line-height:1.8;color:#374151;margin:8px 0;
-  overflow-wrap:break-word}
+.fuxi{max-width:760px;margin:0 auto}
+
+.fx-ch{margin:22px 0 0}
+.fx-ch.star{border-left-width:4px}
+
+
+
 .fx-ch pre{margin:9px 0;font-size:12.4px;line-height:1.7;
   overflow-x:auto;max-width:100%}
 .fx-sec{font-size:13.5px;font-weight:800;color:#b45309;
   margin:14px 0 6px}
 @media (max-width:640px){
-  .fuxi{padding:8px 14px 34px}
-  .fuxi h2{font-size:18px}
-  .fx-ch{padding:12px 13px}
-  .fx-ch h3{font-size:15.5px}
-  .fx-ch h4{font-size:13.5px}
-  .fx-ch p{font-size:13.5px}
+  
+  
+  
+  
+  
+  
   .fx-ch pre{font-size:11.5px}
 }
 
@@ -370,11 +368,11 @@ WHERE score &gt; ALL (SELECT AVG(score) FROM sc);</code></pre>
 
 <h2>1. 数据库讲义（10 课时 · 考点 + SQL + 题目）</h2>
 <style>
-.navbox{background:#fff;border:1px solid var(--line);border-radius:12px;
+.navbox{background:var(--sheet);border:1px solid var(--line);border-radius:12px;
   padding:14px 16px;margin:0 0 30px}
 .nav-t{font-size:12.5px;font-weight:800;color:var(--acc);margin-bottom:10px}
 .nav-l{display:flex;flex-wrap:wrap;gap:7px}
-.nav-l a{font-size:12.5px;color:#374151;text-decoration:none;background:#f3f4f6;
+.nav-l a{font-size:12.5px;color:var(--ink-2);text-decoration:none;background:#f3f4f6;
   border-radius:16px;padding:5px 11px;line-height:1.4;border:1px solid transparent}
 .nav-l a:hover{background:var(--acc-bg);color:var(--acc);border-color:var(--acc)}
 section.ls + section.ls{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
@@ -383,12 +381,7 @@ section.ls + section.ls{border-top:1px solid var(--line);margin-top:34px;padding
   .navbox{padding:12px 13px}
 }
 
-:root{
-  --bg:#fbfbfd; --fg:#1a1f2b; --dim:#6b7280; --line:#e5e8ef;
-  --acc:#2563eb; --acc-bg:#eff4ff; --warn:#b45309; --warn-bg:#fff8eb;
-  --code-bg:#f6f8fc; --code-fg:#1f2937; --code-kw:#7c3aed; --code-cm:#8a94a6;
-  --code-st:#059669; --code-nm:#b45309;
-}
+
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;max-width:100%}
 body{background:var(--bg);color:var(--fg);
@@ -405,7 +398,7 @@ body{background:var(--bg);color:var(--fg);
   padding:3px 9px;border-radius:5px}
 .ls-t{font-size:21px;font-weight:800;line-height:1.35}
 .ls-s{font-size:13px;color:var(--warn);font-weight:700;margin-left:auto}
-.ls-on{margin:14px 0 26px;line-height:1.85;color:#374151;
+.ls-on{margin:14px 0 26px;line-height:1.85;color:var(--ink-2);
   background:var(--acc-bg);border-left:3px solid var(--acc);
   border-radius:0 8px 8px 0;padding:13px 16px}
 
@@ -416,14 +409,14 @@ body{background:var(--bg);color:var(--fg);
 
 /* 要点卡 */
 .pts{display:flex;flex-direction:column;gap:10px}
-.pt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.pt{margin:0}
 .pt-k{display:inline-block;font-size:12.5px;font-weight:800;
   background:var(--acc-bg);border-radius:6px;padding:2px 9px;margin-bottom:7px}
-.pt-v{font-size:14.5px;line-height:1.8;color:#374151;overflow-wrap:break-word}
+.pt-v{font-size:14.5px;line-height:1.8;color:var(--ink-2);overflow-wrap:break-word}
 .pt-v b{color:var(--acc)}
 
 /* 代码：唯一关键 —— pre 自己横向滚，绝不撑父级 */
-.codeh{font-size:13px;font-weight:800;color:#fff;background:#334155;
+.codeh{font-size:13px;font-weight:700;
   display:inline-block;padding:4px 12px;border-radius:7px 7px 0 0;margin-top:18px}
 pre.jc{
   display:block;position:relative;
