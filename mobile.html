@@ -5284,6 +5284,99 @@ ul.pits li b{color:var(--warn)}
 数据模型组成要素：数据结构、数据操作、数据的完整性约束三部分。
 数据模型与数据模式：模型是类型框架，模式是按模型对具体数据的描述（型）；对应数据结构中的“型”与“值”。</p>
 </div>
+<!-- 数据库复习精选题：按原题来源挑选，补充SQL题的解答；不修改其他章节。 -->
+<style>
+.dbpick{max-width:780px;margin:0 auto;padding:26px 18px 50px;color:var(--ink)}
+.dbpick h2{font-family:var(--serif);font-size:27px;line-height:1.5;margin:0 0 15px;padding-top:0;border-top:0}
+.dbpick .sub{line-height:1.95}
+.dbpick-nav{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 15px}
+.dbpick-nav a{text-decoration:none;border:1px solid var(--hair);background:var(--sheet);padding:6px 11px;font-size:13px;color:var(--ink-2)}
+.dbpick-nav a b{font:11px var(--mono);color:var(--brand);margin-left:9px}
+.dbpick-nav a:hover{border-color:var(--brand);color:var(--brand)}
+.dp-group{border-top:1px solid var(--ink);margin-top:28px;padding-top:15px}
+.dp-group h3{display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-size:22px;line-height:1.5;margin:0 0 15px;color:var(--ink)}
+.dp-num{font:600 12px/1.6 var(--mono);color:#fffaf3;background:var(--brand);padding:2px 6px;border-radius:1px}
+html[data-theme="dark"] .dp-num{color:#241914}
+.dp-q{position:relative;border:1px solid var(--hair);background:var(--sheet);padding:17px 19px 15px;margin:13px 0}
+.dp-q::before{counter-increment:dp;content:counter(dp,decimal-leading-zero);position:absolute;left:-1px;top:0;background:var(--paper-deep);color:var(--brand);font:600 11px/1.8 var(--mono);border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:0 6px}
+.dbpick{counter-reset:dp}
+.dp-meta{font-size:11.5px;line-height:1.7;color:var(--ink-3);margin:0 0 7px;padding-left:27px;letter-spacing:.02em}
+.dp-stem{font-size:15.5px;line-height:1.95;color:var(--ink);max-width:69ch}
+.dp-opts{display:grid;gap:6px;margin:12px 0 3px}
+.dp-opts button{text-align:left;width:100%;font:15px/1.8 var(--sans);padding:8px 11px;background:var(--paper);color:var(--ink);border:1px solid var(--hair);cursor:pointer;border-radius:0;transition:background .18s,transform .18s}
+.dp-opts button:hover{border-color:var(--brand)}
+.dp-opts button:active,.dp-in:active{transform:scale(.985)}
+.dp-opts button.ok{background:var(--green-soft);border-color:var(--green);color:var(--ink);font-weight:700}
+.dp-opts button.no{background:var(--red-soft);border-color:var(--red);color:var(--ink)}
+.dp-opts button:disabled{cursor:default}
+.dp-in{display:block;width:100%;box-sizing:border-box;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:15px/1.8 var(--sans);padding:10px 12px;margin:10px 0 4px}
+.dp-in:focus{outline:2px solid var(--brand);outline-offset:2px}
+.dp-in.ok{border-color:var(--green);background:var(--green-soft)}
+.dp-in.no{border-color:var(--red);background:var(--red-soft)}
+.dp-ans{margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+.dp-ans summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:700}
+.dp-ans[open] summary{border-bottom:1px solid var(--hair);padding-bottom:7px;color:var(--ink)}
+.dp-ans p{font-size:14.5px;line-height:1.95;margin:10px 0 0;color:var(--ink)}
+.dp-ans code{white-space:normal;overflow-wrap:anywhere}
+.dp-group .dp-note{color:var(--ink-3);font-size:12.5px;line-height:1.8}
+.dp-ans p:has(code[style]){line-height:2.4}
+.dp-ans code{font-size:.87em}
+@media(max-width:640px){
+ .dbpick{padding:16px 15px 34px}
+ .dbpick h2{font-size:22px}
+ .dbpick-nav{gap:6px}.dbpick-nav a{font-size:12px;padding:5px 8px}
+ .dp-q{padding:16px 14px 12px}
+ .dp-stem{font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+ .dp-opts button{font-size:14.5px;line-height:1.85}
+ .dp-in{font-size:14px}
+ .dp-ans p{font-size:14px;line-height:1.9}
+}
+</style>
+<div class="dbpick" id="p3-dbpick">
+<h2 id="p3-dbpick-title">0.2 数据库复习精选题 <span class="tag must">27 题</span></h2>
+<p class="sub">精选自四份课程资料：<b>《数据库原理复习题目（2015版）》</b>、<b>《单元测试 1》</b>、<b>《单元测试 2》</b>、<b>《各章习题与实验汇总文档》</b>。选基础易混、关系代数、SQL、约束、范式、事务和手写查询。先作答再展开解析；原资料没有附答案的手写题已标「补充解答」。</p>
+<nav class="dbpick-nav" aria-label="精选题分组"><a href="#p3-dp-1">01 基础与三级模式 <b>6</b></a><a href="#p3-dp-2">02 关系代数与 SQL <b>6</b></a><a href="#p3-dp-3">03 设计与范式 <b>6</b></a><a href="#p3-dp-4">04 事务与完整性 <b>3</b></a><a href="#p3-dp-5">05 手写 SQL 演练 <b>6</b></a></nav>
+<section class="dp-group" id="p3-dp-1"><h3><span class="dp-num">01</span> 基础与三级模式</h3>
+<article class="dp-q" data-kind="choice" data-a="C"><p class="dp-meta">原题 · 2015 版选择题 1</p><div class="dp-stem">下列四项中，<b>不属于</b>数据库特点的是（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　数据共享</button><button type="button" data-k="B">B　数据完整性</button><button type="button" data-k="C">C　数据冗余很高</button><button type="button" data-k="D">D　数据独立性高</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：C。</b>数据库减少数据冗余，而不是以“高冗余”为特点；共享、完整性、数据独立性都是数据库系统的重要目标。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="C"><p class="dp-meta">原题 · 2015 版选择题 4</p><div class="dp-stem">下列四项中说法<b>不正确</b>的是（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　数据库减少了数据冗余</button><button type="button" data-k="B">B　数据库中的数据可以共享</button><button type="button" data-k="C">C　数据库避免了一切数据的重复</button><button type="button" data-k="D">D　数据库具有较高的数据独立性</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：C。</b>“减少冗余”不等于“完全消除重复”；主键、外键及同名属性仍可能重复，这种重复有时用于建立关系。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="B"><p class="dp-meta">原题 · 2015 版选择题 2</p><div class="dp-stem">数据库管理系统是支持人们建立、使用和修改数据库的（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　硬件系统</button><button type="button" data-k="B">B　软件系统</button><button type="button" data-k="C">C　操作系统</button><button type="button" data-k="D">D　管理系统</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：B（软件系统）。</b>DBMS 是系统软件，不是数据库里的具体数据，也不是应用程序本身。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="内模式"><p class="dp-meta">原题 · 单元测试 1 第 13 题</p><div class="dp-stem">在数据库三级模式结构中，描述数据库中数据组织与存储的是 ______。</div><input class="dp-in" aria-label="输入答案" placeholder="输入后按回车检查"><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：内模式。</b>外模式面向用户及应用程序；模式描述全体数据的全局逻辑结构；内模式描述物理存储结构。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="A"><p class="dp-meta">原题 · 单元测试 1 第 21 题</p><div class="dp-stem">数据库三级模式体系结构的划分，有利于保持数据库的（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　数据独立性</button><button type="button" data-k="B">B　数据冗余</button><button type="button" data-k="C">C　数据完整性</button><button type="button" data-k="D">D　数据安全性</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：A（数据独立性）。</b>物理独立性依靠“模式 / 内模式”映射；逻辑独立性依靠“外模式 / 模式”映射。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="B"><p class="dp-meta">原题 · 单元测试 1 第 40 题</p><div class="dp-stem">在数据库系统中，通常用三级模式来描述数据库，其中 ______ 是用户与数据库的接口，是应用程序可见到的数据描述。</div><div class="dp-opts"><button type="button" data-k="A">A　内模式</button><button type="button" data-k="B">B　外模式</button><button type="button" data-k="C">C　模式</button><button type="button" data-k="D">D　存储模式</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：B（外模式）。</b>外模式又称子模式或用户模式，是某个用户看到的数据库视图；一个数据库可以有多个外模式。</p></details></article>
+</section>
+<section class="dp-group" id="p3-dp-2"><h3><span class="dp-num">02</span> 关系代数与 SQL 基础</h3>
+<article class="dp-q" data-kind="choice" data-a="B"><p class="dp-meta">原题 · 单元测试 2 第 13 题</p><div class="dp-stem">在关系代数中，对一个关系做投影操作后，新关系的元组个数（　）原来关系的元组个数。</div><div class="dp-opts"><button type="button" data-k="A">A　一定大于</button><button type="button" data-k="B">B　小于或等于</button><button type="button" data-k="C">C　一定等于</button><button type="button" data-k="D">D　一定小于</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：B。</b>投影保留指定列并自动去重。重复行被合并后元组数会减少；原关系本来无重复时，元组数不变。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="投影"><p class="dp-meta">原题 · 单元测试 2 第 44 题</p><div class="dp-stem">在关系代数的专门关系运算中，从表中取出满足条件的属性的操作称为 ______。</div><input class="dp-in" aria-label="输入答案" placeholder="输入后按回车检查"><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：投影（Π）。</b>投影按列选；选择 σ 按行选。这一题的“属性”就是列。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="B"><p class="dp-meta">原题 · 各章汇总第 2 章选择题 5</p><div class="dp-stem">关系数据库管理系统能实现的专门关系运算包括（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　排序、索引、统计</button><button type="button" data-k="B">B　选取、投影、连接</button><button type="button" data-k="C">C　关联、更新、排序</button><button type="button" data-k="D">D　显示、打印、制表</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：B。</b>专门关系运算有选择（选取）、投影、连接、除；排序、索引和打印是具体系统功能，不是这里列的三种专门运算。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="选择；投影；连接"><p class="dp-meta">原题 · 单元测试 2 第 31 题</p><div class="dp-stem">关系数据库任何检索操作的实现，都是由 ______ 三种基本操作组合而成的。</div><input class="dp-in" aria-label="输入三项答案" placeholder="用分号隔开三个词"><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：选择、投影和连接。</b>选择按行、投影按列、连接将按条件相关的两个关系合成新关系。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="属性"><p class="dp-meta">原题 · 单元测试 2 第 1 题</p><div class="dp-stem">自然连接是构成新关系的有效方法。一般情况下，对关系 R 和 S 做自然连接时，要求 R 和 S 含有一个或多个共有的 ______。</div><input class="dp-in" aria-label="输入答案" placeholder="输入后按回车检查"><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：属性。</b>自然连接按同名属性的取值相等连接，并在结果中合并重复的同名属性列。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="A"><p class="dp-meta">原题 · 各章汇总第 3 章选择题 3</p><div class="dp-stem">SQL 集数据查询、数据操纵、数据定义和数据控制功能于一体，语句 ALTER TABLE 实现哪类功能？</div><div class="dp-opts"><button type="button" data-k="A">A　数据定义</button><button type="button" data-k="B">B　数据查询</button><button type="button" data-k="C">C　数据操纵</button><button type="button" data-k="D">D　数据控制</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：A（数据定义 DDL）。</b>CREATE / ALTER / DROP 修改结构；INSERT / UPDATE / DELETE 修改行数据；GRANT / REVOKE 控制权限；SELECT 查询。</p></details></article>
+</section>
+<section class="dp-group" id="p3-dp-3"><h3><span class="dp-num">03</span> 设计与范式</h3>
+<article class="dp-q" data-kind="choice" data-a="B"><p class="dp-meta">原题 · 单元测试 1 第 10 题</p><div class="dp-stem">关系模式中各级范式之间的关系为（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　1NF ⊆ 2NF ⊆ 3NF</button><button type="button" data-k="B">B　3NF ⊆ 2NF ⊆ 1NF</button><button type="button" data-k="C">C　2NF ⊆ 3NF ⊆ 1NF</button><button type="button" data-k="D">D　3NF ⊆ 1NF ⊆ 2NF</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：B。</b>满足 3NF 的关系一定满足 2NF，满足 2NF 的关系一定满足 1NF；反过来不一定。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="C"><p class="dp-meta">原题 · 2015 版填空题 5</p><div class="dp-stem">设关系模式 R(X,Y,Z)，F={X→Y, Y→Z}，则 R 的候选键是（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　Y</button><button type="button" data-k="B">B　Z</button><button type="button" data-k="C">C　X</button><button type="button" data-k="D">D　Y、Z</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：C（X）。</b>X→Y、Y→Z，所以 X→Z；X 可决定全部属性，而 Y、Z 都不能决定 X。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="A"><p class="dp-meta">原题 · 单元测试 1 第 2 题</p><div class="dp-stem">关于 SQL Server 数据库文件组的用途，说法<b>不正确</b>的是（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　方便操作系统组织管理数据文件</button><button type="button" data-k="B">B　可将数据分配到不同磁盘改善 I/O</button><button type="button" data-k="C">C　可管理数据库数据的存储位置</button><button type="button" data-k="D">D　有利于数据读写管理</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：A。</b>文件组是 SQL Server 管理数据库文件的机制，不属于操作系统管理文件的职责。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="C"><p class="dp-meta">原题 · 单元测试 2 第 19 题</p><div class="dp-stem">在数据库设计中，用 E-R 图来描述信息结构但不涉及信息在计算机中的表示，它是数据库设计的（　）阶段。</div><div class="dp-opts"><button type="button" data-k="A">A　需求分析</button><button type="button" data-k="B">B　逻辑设计</button><button type="button" data-k="C">C　概念设计</button><button type="button" data-k="D">D　物理设计</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：C（概念设计）。</b>E-R 图是独立于具体 DBMS 的概念模型，之后在逻辑设计中才转换为关系模式。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="C"><p class="dp-meta">原题 · 单元测试 1 第 41 题</p><div class="dp-stem">在 SQL Server 中使用 DROP TABLE 删除数据表，正确的是（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　只删除表里的数据，保留列定义</button><button type="button" data-k="B">B　只删除一列</button><button type="button" data-k="C">C　删除整张表的结构、数据和约束等</button><button type="button" data-k="D">D　只删除索引</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：C。</b>DROP TABLE 删除整张表（也删除表中行和列定义）；DELETE 只删行，不删结构；如果要清空但保留结构，可以 DELETE 或按 DBMS 使用 TRUNCATE TABLE。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="B"><p class="dp-meta">原题 · 单元测试 1 第 47、48 题</p><div class="dp-stem">在数据库中存储的是（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　只有数据</button><button type="button" data-k="B">B　数据以及数据之间的联系</button><button type="button" data-k="C">C　只有数据模型</button><button type="button" data-k="D">D　只有应用程序</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：B。</b>数据库不仅存放数据，也通过关系模式、约束和存储方式表达数据之间的联系，并尽量控制冗余。</p></details></article>
+</section>
+<section class="dp-group" id="p3-dp-4"><h3><span class="dp-num">04</span> 事务与完整性</h3>
+<article class="dp-q" data-kind="fill" data-a="原子性；一致性；隔离性；持久性"><p class="dp-meta">原题 · 2015 版填空题 20</p><div class="dp-stem">事务的 ACID 特性：______、______、______、______。</div><input class="dp-in" aria-label="输入四个特性" placeholder="四个词用分号隔开"><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：原子性、一致性、隔离性、持久性。</b>要么全做要么全不做，是一致状态之间转换；并发互不干扰；提交后结果永久保存。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="C"><p class="dp-meta">原题 · 各章汇总第 5 章单选题 3</p><div class="dp-stem">安全性控制的主要防范对象是（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　合法用户</button><button type="button" data-k="B">B　不合语义的数据</button><button type="button" data-k="C">C　非法操作</button><button type="button" data-k="D">D　不正确的数据</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：C。</b>安全性主要防非法访问和非法操作；完整性主要防合法用户写入不合语义、错误或不一致的数据。</p></details></article>
+<article class="dp-q" data-kind="choice" data-a="D"><p class="dp-meta">原题 · 各章汇总第 5 章单选题 4</p><div class="dp-stem">事务在执行时“要么不做，要么全做”，体现的是事务的（　）。</div><div class="dp-opts"><button type="button" data-k="A">A　一致性</button><button type="button" data-k="B">B　隔离性</button><button type="button" data-k="C">C　持久性</button><button type="button" data-k="D">D　原子性</button></div><details class="dp-ans"><summary>看答案与解析</summary><p><b>答案：D（原子性）。</b>事务提交用 COMMIT，撤回已做的修改用 ROLLBACK。</p></details></article>
+</section>
+<section class="dp-group" id="p3-dp-5"><h3><span class="dp-num">05</span> 手写 SQL 演练 <span class="tag core">补充解答</span></h3>
+<p class="sub">取自《各章习题与实验汇总文档》的<b>学生作业管理</b>实验 3。原资料只给了题目和表格，<b>没有参考答案</b>，下面是依据题意补写的 SQL。下面按题意假设字段：student(sno, sname, sex, class, birthday, phone)；course(cno, cname, credit, hours, teacher)；homework(sno, cno, hw1, hw2, hw3)，其中 cno 是课程号、sno 是学号；如果实际建表用了别的列名，要相应替换。输入时忽略大小写。</p>
+<article class="dp-q" data-kind="fill" data-a="SELECT DISTINCT class FROM student;"><p class="dp-meta">实验 3 · 补充 SQL 解答</p><div class="dp-stem">查询数据库中有哪些专业班级。</div><input class="dp-in" aria-label="输入SQL" placeholder="输入 SQL 后回车"><details class="dp-ans"><summary>看答案与解析</summary><p><b>补充解答：</b><code>SELECT DISTINCT class FROM student;</code><br>“有哪些”通常要去重；保留班级列和必要的表名。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="SELECT * FROM course WHERE hours > 60;"><p class="dp-meta">实验 3 · 补充 SQL 解答</p><div class="dp-stem">查询学时数大于 60 的课程信息。</div><input class="dp-in" aria-label="输入SQL" placeholder="输入 SQL 后回车"><details class="dp-ans"><summary>看答案与解析</summary><p><b>补充解答：</b><code>SELECT * FROM course WHERE hours &gt; 60;</code><br>“课程信息”通常指整行，所以用 SELECT *；条件在 WHERE，大于 60 不含 60。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="SELECT sno, sname, class FROM student WHERE sname LIKE '张%';"><p class="dp-meta">实验 3 · 补充 SQL 解答</p><div class="dp-stem">查询姓张的学生的学号、姓名和专业班级。</div><input class="dp-in" aria-label="输入SQL" placeholder="输入 SQL 后回车"><details class="dp-ans"><summary>看答案与解析</summary><p><b>补充解答：</b><code>SELECT sno, sname, class FROM student WHERE sname LIKE '张%';</code><br>% 匹配零个或多个字符；只查三列，不用 SELECT *。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="SELECT sno, cno FROM homework WHERE hw1 IS NULL OR hw2 IS NULL OR hw3 IS NULL;"><p class="dp-meta">实验 3 · 补充 SQL 解答</p><div class="dp-stem">查询没有作业成绩的学号和课程号。</div><input class="dp-in" aria-label="输入SQL" placeholder="输入 SQL 后回车"><details class="dp-ans"><summary>看答案与解析</summary><p><b>补充解答：</b><code>SELECT sno, cno FROM homework WHERE hw1 IS NULL OR hw2 IS NULL OR hw3 IS NULL;</code><br>空值用 IS NULL，不用 = NULL；若题意是“任一作业成绩为空”，三列条件用 OR。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="SELECT c.sno,c.cname FROM student s JOIN homework h ON s.sno=h.sno JOIN course c ON h.cno=c.cno WHERE s.sname='于兰兰';"><p class="dp-meta">实验 3 · 补充 SQL 解答</p><div class="dp-stem">查询于兰兰的选课信息，列出学号、姓名和课程名（使用连接查询）。</div><input class="dp-in" aria-label="输入SQL" placeholder="输入 SQL 后回车"><details class="dp-ans"><summary>看答案与解析</summary><p><b>补充解答：</b><code>SELECT s.sno, s.sname, c.cname FROM student s JOIN homework h ON s.sno=h.sno JOIN course c ON h.cno=c.cno WHERE s.sname='于兰兰';</code><br>三表连接：student 与 homework 用 sno 关联，homework 与 course 用 cno 关联，最后按姓名筛选。</p></details></article>
+<article class="dp-q" data-kind="fill" data-a="SELECT cno, AVG(hw1), AVG(hw2), AVG(hw3) FROM homework GROUP BY cno HAVING COUNT(*) >= 3;"><p class="dp-meta">实验 3 · 补充 SQL 解答</p><div class="dp-stem">查询选修人数不少于 3 的每门课程，分别统计三次作业的平均分。</div><input class="dp-in" aria-label="输入SQL" placeholder="输入 SQL 后回车"><details class="dp-ans"><summary>看答案与解析</summary><p><b>补充解答：</b><code>SELECT cno, AVG(hw1), AVG(hw2), AVG(hw3) FROM homework GROUP BY cno HAVING COUNT(*) &gt;= 3;</code><br>GROUP BY 对每门课分组，AVG 聚合每组；HAVING 在分组后筛选可用聚合函数的条件。</p></details></article>
+</section>
+</div>
+
+
 <div class="fx-ch">
 <h3>第2章 概念模型（E-R模型）</h3>
 <p>图2  E-R 图基本图例</p>
@@ -6081,6 +6174,41 @@ ER 图：
   
 
   
+<script id="p3-db-bank-js-1">
+(function(){
+  function val(x){return String(x||'').replace(/\s+/g,'').toLowerCase();}
+  document.querySelectorAll('.dbpick .dp-q').forEach(function(q){
+    var kind=q.dataset.kind,ans=q.dataset.a,det=q.querySelector('.dp-ans');
+    if(kind==='choice'){
+      q.querySelectorAll('.dp-opts button').forEach(function(b){
+        b.addEventListener('click',function(){
+          q.querySelectorAll('.dp-opts button').forEach(function(x){x.disabled=true;x.classList.remove('ok','no');});
+          if(b.dataset.k===ans){b.classList.add('ok');b.textContent+='  ✓';}
+          else{
+            b.classList.add('no');b.textContent+='  ×';
+            q.querySelectorAll('.dp-opts button').forEach(function(x){
+              if(x.dataset.k===ans){x.classList.add('ok');x.textContent+='  ✓';}
+            });
+          }
+          det.open=true;
+        });
+      });
+    }
+    if(kind==='fill'){
+      var inp=q.querySelector('.dp-in'),check=function(){
+        var v=val(inp.value),r=val(ans);
+        if(!v)return;
+        var yes=v===r||(!r.includes('；')&&(v.indexOf(r)>=0||r.indexOf(v)>=0));
+        inp.classList.remove('ok','no'); inp.classList.add(yes?'ok':'no');
+        det.open=true;
+      };
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check();}});
+      inp.addEventListener('blur',check);
+    }
+  });
+})();
+
+</script>
 </section>
 
 <section class="page-part" data-part="4" id="part-4">

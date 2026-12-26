@@ -64,7 +64,11 @@ def extract(fn):
         end = t.rindex("</div>", 0, t.index('<div class="fab">'))
         return t[start:end]
     m = re.search(r"<main>(.*)</main>", t, re.S)
-    return m.group(1)
+    body = m.group(1)
+    # Preserve this quiz script inside the single-file bundle.
+    for extra in re.finditer(r'<script id="db-bank-js-1"[^>]*>[\s\S]*?</script>', t):
+        body += "\n" + extra.group(0)
+    return body
 
 
 def fix_links(html, i):
