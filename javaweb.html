@@ -1070,6 +1070,222 @@ details.qa .a b{color:var(--ok)}
 </div>
 </div>
 
+<style>
+
+/* ===== 重点练习 ===== */
+.zd{max-width:760px;margin:0 auto;padding:8px 18px 40px}
+.zd h2{font-size:21px;margin:0 0 8px}
+.zd .jsec-h{font-size:16px;font-weight:800;color:#2563eb;padding:6px 0;
+  border-bottom:2px solid #2563eb}
+.zd details.qa{background:#fff;border:1px solid #e5e8ef;border-radius:10px;
+  margin:0 0 9px;overflow:hidden}
+.zd details.qa>summary{cursor:pointer;padding:11px 14px;font-size:14px;
+  list-style:none;user-select:none}
+.zd details.qa>summary::-webkit-details-marker{display:none}
+.zd details.qa>summary::before{content:"▸ ";color:#2563eb;font-weight:700}
+.zd details.qa[open]>summary::before{content:"▾ "}
+.zd details.qa[open]>summary{border-bottom:1px solid #e5e8ef;background:#eff4ff}
+.zd details.qa .a{padding:11px 14px;font-size:13.8px;line-height:1.85;
+  color:#374151;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.zd details.qa .a b{color:#047857}
+.zd .jq-i input.jin{width:100%;font:inherit;font-size:14px;padding:9px 12px;
+  border:1px solid #e5e8ef;border-radius:8px;box-sizing:border-box}
+@media (max-width:640px){
+  .zd{padding:8px 14px 34px}
+  .zd h2{font-size:18.5px}
+  .zd details.qa>summary{font-size:13.5px;padding:10px 12px}
+  .zd details.qa .a{font-size:13px;padding:10px 12px}
+}
+
+</style>
+
+<div class="zd">
+<h2 id="zhongdian">0.2 期末重点练习（13 题 · 答案与解析）</h2>
+<p class="sub">来源：<b>《Web程序设计 期末重点练习（题目·答案·解析）》</b>（广东金融学院 2026—2027 学年第 1 学期）。共 <b>13</b> 题：填空 4 + 简答 6 + 应用设计 3。填空题输入后回车判对错；简答/应用题点开看答案。</p>
+<div class="jsec"><div class="jsec-h">一、填空题（4 题）</div>
+<div class="jq" id="zd1">
+<div class="jq-s"><span class="jq-n">9</span> JDBC 中用于建立数据库连接的接口对象是 ______。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>Connection（java.sql.Connection）。</div>
+<div class="a"><b>解析：</b>通过 DriverManager.getConnection(url, user, password) 获得 Connection 对象，它代表 Java 程序与数据库之间的一条连接；后续的 Statement、PreparedStatement、ResultSet 都建立在这条连接之上。注意 Statement/PreparedStatement 是在连接上执行 SQL 的对象，不是连接本身。</div>
+</details>
+</div>
+<div class="jq" id="zd2">
+<div class="jq-s"><span class="jq-n">10</span> MVC 中的 V 主要负责与用户进行 ______ 和展示数据。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>交互（界面交互 / 数据交互）。</div>
+<div class="a"><b>解析：</b>V 即 View（视图层），职责是把 Model 中的数据渲染成页面展示给用户，并接收用户的输入（点击、表单提交等），再把请求交给 Controller。</div>
+</details>
+</div>
+<div class="jq" id="zd3">
+<div class="jq-s"><span class="jq-n">11</span> Servlet 中获取 Session 对象，通常调用 request 的 ______ 方法。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>getSession()（完整写法为 getSession(boolean create)）。</div>
+<div class="a"><b>解析：</b>request.getSession() 获取当前用户对应的 HttpSession；getSession(true)（默认）在不存在时新建一个会话，getSession(false) 在不存在时返回 null，不会新建。Session 用于在多次请求之间保存同一用户的状态。</div>
+</details>
+</div>
+<div class="jq" id="zd4">
+<div class="jq-s"><span class="jq-n">12</span> Servlet 生命周期中，负责释放资源、只执行一次的方法是 ______。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>destroy()。</div>
+<div class="a"><b>解析：</b>Servlet 生命周期三个方法：init() 初始化时只执行一次；service()（含 doGet/doPost）每次请求都调用，可执行多次；destroy() 在容器卸载 Servlet 前执行一次，用于关闭连接、释放内存等资源。</div>
+</details>
+</div>
+</div>
+<div class="jsec"><div class="jsec-h">二、简答题（6 题）</div>
+<div class="jq" id="zd5">
+<div class="jq-s"><span class="jq-n">1</span> 简述在 JSP 页面中能够包含哪些内容和各自的作用。</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>JSP 页面主要包含以下内容：
+① 静态内容：HTML、CSS、JavaScript、普通文本，负责页面结构、样式与交互展示。
+② 指令：page、include、taglib，用于设置页面属性（编码、导入包等）、引入外部页面和标签库。
+③ 脚本元素：脚本片段 &lt;% %&gt;（写 Java 业务逻辑）、表达式 &lt;%= %&gt;（把结果直接输出到页面）、声明 &lt;%! %&gt;（定义成员变量和方法）。
+④ 动作标签：如 jsp:include、jsp:forward、jsp:useBean、jsp:setProperty、jsp:getProperty，用于页面包含、跳转和操作 JavaBean。
+⑤ 内置对象：request、response、session、application、out、pageContext 等，完成请求响应、会话管理、输出等功能。
+⑥ 注释：HTML 注释（会发送到客户端）和 JSP 注释 &lt;%-- --%&gt;（不发送到客户端），用于说明代码。</div>
+<div class="a"><b>解析：</b>JSP 本质是容器翻译后生成的 Servlet，静态内容负责显示，脚本元素和动作标签负责控制逻辑与业务处理，两者配合实现视图层功能。</div>
+</details>
+</div>
+<div class="jq" id="zd6">
+<div class="jq-s"><span class="jq-n">2</span> Servlet 使用注解部署时，name 属性和 value（urlPatterns）属性各自完成什么功能配置？可从两个属性的分工或对应 web.xml 配置的角度说明。</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>① name 属性：指定 Servlet 的名称，对应 web.xml 中的 &lt;servlet-name&gt;。
+作用是在容器中标识这个 Servlet 实例，便于在 Servlet 映射、过滤器或监听器中引用它。
+② value（即 urlPatterns）属性：配置访问该 Servlet 的 URL 映射路径（URL 模式），对应 web.xml 中的 &lt;url-pattern&gt;。
+作用是决定哪些请求地址交给这个 Servlet 处理。</div>
+<div class="a"><b>解析：</b>二者分工：name 解决“这个 Servlet 叫什么名字”，value/urlPatterns 解决“用什么地址访问它”。在 @WebServlet 注解中，value 是 urlPatterns 的别名，二者不能同时显式写；若只写一个字符串路径，默认就是给 urlPatterns 赋值。</div>
+</details>
+</div>
+<div class="jq" id="zd7">
+<div class="jq-s"><span class="jq-n">3</span> 简述请求转发与重定向的区别，至少写出三点。</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>主要区别如下（写出三点即可）：
+① 实现方式：转发用 request.getRequestDispatcher(path).forward(request, response)；
+重定向用 response.sendRedirect(path)。
+② 请求次数：转发是一次请求，服务器内部完成跳转；重定向是两次请求——浏览器收到 302 响应后再重新发起一次新请求。
+③ 地址栏：转发后浏览器地址栏仍显示原请求的 URL；重定向后地址栏变为新资源的 URL。
+④ 数据共享：转发过程中 request 域中的数据可以共享；重定向是两次独立请求，request 域数据不共享，需借助 Session 或 URL 参数传递。
+⑤ 跳转范围：转发只能跳转到当前 Web 应用内部的资源；重定向可以跳转到应用外部的其他网站。
+⑥ 跳转执行者：转发由服务器内部完成；重定向由浏览器完成。</div>
+<div class="a"><b>解析：</b>记忆要点：转发“一次请求、地址不变、数据共享、只能内部跳”；重定向“两次请求、地址改变、request 不共享、可跳外部”。需要保留表单数据、避免重复提交时常用转发；登录后跳转、跳转外部页面时常用重定向。</div>
+</details>
+</div>
+<div class="jq" id="zd8">
+<div class="jq-s"><span class="jq-n">4</span> 简述使用 JDBC 访问数据库的基本步骤。</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>基本步骤如下：
+① 加载并注册数据库驱动：Class.forName("驱动全限定类名");
+② 获取数据库连接：DriverManager.getConnection(url, 用户名, 密码)，得到 Connection 对象。
+③ 创建语句对象：由 Connection 创建 Statement 或 PreparedStatement，并编写 SQL 语句。
+④ 执行 SQL：查询用 executeQuery() 得到 ResultSet；增删改用 executeUpdate() 返回受影响行数。
+⑤ 处理结果：遍历 ResultSet，读取各字段值并进行业务处理。
+⑥ 释放资源：按 ResultSet → Statement → Connection 的顺序依次关闭（建议放在 finally 或 try-with-resources 中）。</div>
+<div class="a"><b>解析：</b>驱动加载负责让 DriverManager 识别数据库厂商；连接对象代表通道；语句对象负责发送 SQL；结果集负责承载查询返回的数据；最后必须关闭资源，避免连接泄漏。</div>
+</details>
+</div>
+<div class="jq" id="zd9">
+<div class="jq-s"><span class="jq-n">5</span> Servlet、JSP、JavaBean 分别对应 MVC 架构中 Controller、View、Model 哪一层职能？</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>① Servlet —— Controller（控制器）：接收浏览器请求，调用业务逻辑处理，再决定转发或跳转到哪个页面。
+② JSP —— View（视图）：负责页面展示、与用户交互，把模型中的数据渲染成 HTML 页面。
+③ JavaBean —— Model（模型）：封装数据（实体属性）和业务逻辑，是被 Servlet 调用、供 JSP 显示的数据载体。</div>
+<div class="a"><b>解析：</b>MVC 分层对应关系：Model（JavaBean）管数据与逻辑，View（JSP）管显示，Controller（Servlet）管调度。这样分层可以把显示、业务和控制分开，便于维护和复用。</div>
+</details>
+</div>
+<div class="jq" id="zd10">
+<div class="jq-s"><span class="jq-n">6</span> 简述 Servlet 生命周期的三个阶段，以及容器分别在什么时机调用它们。</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>① 初始化阶段：容器在 Servlet 第一次被请求（或按 load-on-startup 在应用启动时）创建实例后，
+调用一次 init() 方法，完成初始化工作，整个生命周期内只调用一次。
+② 运行（请求处理）阶段：每次有请求到达时，容器调用 service() 方法，
+service() 内部按请求方式分发到 doGet() 或 doPost()；该阶段可被多次调用。
+③ 销毁阶段：在 Servlet 被卸载或容器关闭之前，容器调用一次 destroy() 方法，释放占用的资源。</div>
+<div class="a"><b>解析：</b>init() 与 destroy() 都只执行一次，service()/doGet/doPost 可执行多次。面试和考试中常把“初始化—请求处理—销毁”三个阶段与对应方法、调用时机一一对应作答。</div>
+</details>
+</div>
+</div>
+<div class="jsec"><div class="jsec-h">三、应用设计题（3 题）</div>
+<div class="jq" id="zd11">
+<div class="jq-s"><span class="jq-n">1</span> （看程序写结果）阅读以下 JSP 代码，写出在浏览器中显示的结果。</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>浏览器页面显示为：
+做一个加法运算：
+加数1: x = 91
+加数2: y = 41
+两者相加结果: 50</div>
+<div class="a"><b>解析：</b>注意：标题写的是“加法运算”，但代码中实际写的是 sum = x - y（减法），应按代码实际运算符计算：91 - 41 = 50。&lt;%=x%&gt;、&lt;%=y%&gt;、&lt;%=sum%&gt; 是 JSP 表达式，直接把变量值输出到页面；&lt;br&gt; 负责换行。考试时若题干文字与代码不一致，以代码实际运算为准。</div>
+</details>
+</div>
+<div class="jq" id="zd12">
+<div class="jq-s"><span class="jq-n">2</span> （程序设计题）编写一个“订单”JavaBean（类名为 Order）。要求：</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>参考代码如下：
+import java.util.Date;
+public class Order {
+private String orderId;
+private String username;
+private double amount;
+private Date time;
+private String status;
+public Order() {
+}
+public String getOrderId() { return orderId; }
+public void setOrderId(String orderId) { this.orderId = orderId; }
+public String getUsername() { return username; }
+public void setUsername(String username) { this.username = username; }
+public double getAmount() { return amount; }
+public void setAmount(double amount) { this.amount = amount; }
+public Date getTime() { return time; }
+public void setTime(Date time) { this.time = time; }
+public String getStatus() { return status; }
+public void setStatus(String status) { this.status = status; }
+}</div>
+<div class="a"><b>解析：</b>JavaBean 规范要点：类声明为 public；提供 public 无参构造方法；属性全部 private 封装；每个属性配套 public 的 getter（getXxx）和 setter（setXxx），boolean 类型 getter 可写成 isXxx。题目中的 Amount、Time、Status 按 JavaBean 命名习惯首字母小写为 amount、time、status，对应 getter 为 getAmount、getTime、getStatus；Date 类型需 import java.util.Date。</div>
+</details>
+</div>
+<div class="jq" id="zd13">
+<div class="jq-s"><span class="jq-n">3</span> （程序设计题）编写一个 Servlet，用 Session 统计当前用户的访问次数：每次请求把计数加 1，输出“你是第 n 次访问本站”；首次访问输出“欢迎首次访问本站”。</div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b>参考代码如下：
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+public class VisitCountServlet extends HttpServlet {
+protected void doGet(HttpServletRequest request, HttpServletResponse response)
+throws ServletException, IOException {
+response.setContentType("text/html;charset=UTF-8");
+HttpSession session = request.getSession();
+Integer count = (Integer) session.getAttribute("count");
+PrintWriter out = response.getWriter();
+if (count == null) {
+count = 1;
+session.setAttribute("count", count);
+out.println("欢迎首次访问本站");
+} else {
+count++;
+session.setAttribute("count", count);
+out.println("你是第 " + count + " 次访问本站");
+}
+}
+protected void doPost(HttpServletRequest request, HttpServletResponse response)
+throws ServletException, IOException {
+doGet(request, response);
+}
+}</div>
+<div class="a"><b>解析：</b>执行流程：先通过 getSession() 拿到当前用户会话；getAttribute 取出计数，Object 需强转为 Integer；为 null 说明是第一次访问，置 1 并输出欢迎语；否则计数加 1 后写回 Session，输出第 n 次访问。response.setContentType 指定 UTF-8 编码，配合 PrintWriter 输出，可避免中文乱码。计数保存在 Session 中，因此是“同一浏览器同一用户”的访问次数，不同用户各自独立计数。</div>
+</details>
+</div>
+</div>
+</div>
+
 <h2>1. 从零学会 JavaWeb（12 章 · 含 Tomcat 配置）</h2>
 <div class="jw">
 <div class="navbox"><div class="nav-t">目录 · 点章节直达</div><div class="nav-l">
@@ -2258,6 +2474,37 @@ WebContent(或 webapp)/
   });
 })();
 
+</script>
+
+<script>
+/* zd-jin-check: 重点练习的填空题（details 结构） */
+(function(){
+  document.querySelectorAll('.zd .jq .jq-i input.jin').forEach(function(inp){
+    var q = inp.closest('.jq');
+    if (!q) return;
+    var det = q.querySelector('details.qa');
+    if (!det) return;
+    var firstA = det.querySelector('.a');
+    function realAns(){
+      if (!firstA) return '';
+      var t = (firstA.textContent || '').replace(/^\s*答案：\s*/, '');
+      return t.split(/[（(]/)[0].replace(/\s+/g,'').toLowerCase();
+    }
+    function check(){
+      var v = (inp.value || '').trim().replace(/\s+/g,'').toLowerCase();
+      if (!v) return;
+      var r = realAns();
+      var ok = v === r || r.indexOf(v) === 0 || v.indexOf(r) === 0;
+      inp.classList.remove('ok','no');
+      inp.classList.add(ok ? 'ok' : 'no');
+      det.open = true;
+    }
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') check();
+    });
+    inp.addEventListener('blur', check);
+  });
+})();
 </script>
 </body>
 </html>
