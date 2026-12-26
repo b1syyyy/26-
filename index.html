@@ -6,6 +6,7 @@
 <title>期末救急 · 五科复习总站</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 
@@ -31,7 +32,7 @@
 
 <div class="homewrap" style="max-width:1180px;margin:0 auto;padding:26px 22px 90px">
 
-  <div class="hero">
+  <div class="hero" data-page="home">
     <h1>一个学期没听课，怎么把五门课救回来</h1>
     <p>这套页面不是"资料汇总"，是<b>教材替代品</b>：每一科从零讲起，公式给推导思路，代码给能跑的模板，实验作业给能直接交的答案，最后给模拟卷。</p>
     <p class="sub" style="color:var(--ink-3)">年轻的朱自清893859442@qq.com</p>
@@ -44,56 +45,74 @@
   <div id="q-res" class="sub" style="margin:-10px 0 14px"></div>
 
   <h2>五科入口</h2>
-  <div class="cards">
-    <a class="subj" href="probability.html">
+  <div class="deck" aria-label="站点入口卡组">
+  <div class="deck-main">
+<div class="cards">
+    <a class="subj cover-card" data-card="01" data-index="01" href="probability.html">
       <div class="ico">🎲</div>
+      <div class="cover-kicker"><span>01</span><span>题型 → 方法 → 例题</span></div>
       <h3>概率论与数理统计</h3>
       <p><b>已收录 Kira《4 小时速通课》讲义</b>：98 页浓缩成"按题型"路线，20 张原讲义截图（韦恩图 / 思维导图 / 分布函数性质）已贴进对应章节<br>古典概型 → 全概率/贝叶斯 → 分布 → 期望方差 → 大数定律与中心极限 → 参数估计 → 假设检验</p>
       <div class="meta">公式最多、最容易靠刷题型拿分｜含 4 小时速通路线</div>
     </a>
-    <a class="subj" href="datastructure.html">
+    <a class="subj cover-card" data-card="02" data-index="02" href="datastructure.html">
       <div class="ico">🌳</div>
+      <div class="cover-kicker"><span>02</span><span>概念 · 算法 · 复杂度</span></div>
       <h3>数据结构（Java 描述）</h3>
       <p>线性表 / 栈队列 / 串 / 树与二叉树 / 哈夫曼 / 图 / 查找 / 排序 + 复杂度计算</p>
       <div class="meta">考试重计算与手写算法，作业原题已解</div>
     </a>
-    <a class="subj" href="database.html">
+    <a class="subj cover-card" data-card="03" data-index="03" href="database.html">
       <div class="ico">🗄️</div>
+      <div class="cover-kicker"><span>03</span><span>建表 → 查询 → 综合</span></div>
       <h3>数据库原理与应用</h3>
       <p>关系模型 / SQL 查询（重点）/ 连接与子查询 / 窗口函数 / 范式 / ER 图 / 事务与索引</p>
       <div class="meta">实验一二三 40 道 SQL 全部给了答案</div>
     </a>
-    <a class="subj" href="javaweb.html">
+    <a class="subj cover-card" data-card="04" data-index="04" href="javaweb.html">
       <div class="ico">☕</div>
+      <div class="cover-kicker"><span>04</span><span>生命周期 → 请求 → JDBC</span></div>
       <h3>JavaWeb 开发技术与实战</h3>
       <p><b>已收录老师发的《复习指引》</b>：单选 15 + 判断 15 + 填空 20 + 简答 35 + 应用 15，简答 11 题押题全给了要点答案</p>
       <div class="meta">官方不考清单也在里面（前端 / XML / HTTP / Filter链 / Listener / 连接池）</div>
     </a>
-        <a class="subj" href="labs.html">
+        <a class="subj cover-card" data-card="05" data-index="05" href="labs.html">
       <div class="ico">📝</div>
+      <div class="cover-kicker"><span>05</span><span>先交能交的</span></div>
       <h3>实验 / 作业答案库</h3>
       <p>JavaWeb 十个实验、数据库三个实验报告、数据结构作业 3/5/6/7</p>
       <div class="meta">按老师给的模板与评分点写</div>
     </a>
-    <a class="subj" href="cheatsheet.html">
+    <a class="subj cover-card" data-card="06" data-index="06" href="cheatsheet.html">
       <div class="ico">⚡</div>
+      <div class="cover-kicker"><span>06</span><span>考前两小时</span></div>
       <h3>考前 2 小时速查卡</h3>
       <p>公式卡、SQL 卡、Java 代码卡、易错点清单，一屏一条</p>
       <div class="meta">进考场前最后看的东西</div>
     </a>
-    <a class="subj" href="quiz.html">
+    <a class="subj cover-card" data-card="07" data-index="07" href="quiz.html">
       <div class="ico">🎯</div>
+      <div class="cover-kicker"><span>07</span><span>先答 · 再看解析</span></div>
       <h3>模拟卷（带解析）</h3>
       <p>五科各一套贴近期末考试结构的卷子，做完点开答案看评分点</p>
       <div class="meta">先做再对答案，别反过来</div>
     </a>
-    <a class="subj" href="mobile.html">
+    <a class="subj cover-card" data-card="08" data-index="08" href="mobile.html">
       <div class="ico">📱</div>
+      <div class="cover-kicker"><span>08</span><span>把整个站点装进一个页面</span></div>
       <h3>手机单文件版</h3>
       <p>一个文件装全部内容，切换只看顶部横条，<b>不需要任何页面跳转</b>。手机/微信里打开就用这个</p>
       <div class="meta">在手机上打不开别的页面 → 点这里</div>
     </a>
   </div>
+  </div>
+  <div class="deck-controls">
+    <button type="button" data-deck-step="-1" aria-label="上一张卡">←</button>
+    <div class="deck-position"><span class="deck-page">01 / 08</span><span class="deck-dots" aria-hidden="true"><i class="deck-dot on"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></span></div>
+    <button type="button" data-deck-step="1" aria-label="下一张卡">→</button>
+    <button type="button" data-deck-shuffle aria-label="随机抽一张卡">随机</button>
+  </div>
+</div>
 
   <h2>先搞清楚：你现在到底缺什么</h2>
 
@@ -203,5 +222,6 @@
 
 <footer>期末救急站 · 纯本地离线页面 · 内容按通用本科教学大纲 + 你提供的实验资料编写</footer>
 <script src="assets/app.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

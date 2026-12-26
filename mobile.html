@@ -815,6 +815,210 @@ html[data-theme="dark"] .hero .chips span{background:var(--paper-deep);color:var
   .zd .jq-s,.juan .jq-s{max-width:64ch}
 }
 
+/* 动效增强 */
+/* ==========================================================================
+   Motion edition · quiet interactive paper
+   Native CSS + JS, no external libraries. Motion is progressive enhancement.
+   - Scroll reveals follow visible cards (IntersectionObserver + stagger).
+   - Cover deck follows InfiniteCards: front / next / previous / shuffle.
+   - Quiz feedback, expansion, navigation and controls respond positively.
+   - Respects prefers-reduced-motion and keeps print clean.
+   ========================================================================== */
+:root{
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-in:cubic-bezier(0.4,0,1,1);
+  --ease-both:cubic-bezier(0.4,0,0.2,1);
+  --ease-spring:cubic-bezier(0.34,1.36,0.64,1);
+  --motion-fast:180ms;--motion-card:360ms;--motion-page:520ms;
+  --motion-step:60ms;
+}
+/* Editorial markers on chapter headings: a quiet numeral + vermilion marker */
+main>h2{position:relative;padding-left:30px}
+main>h2::before{position:absolute;left:0;top:calc(26px + .32em);width:19px;height:3px;transform:none;margin:0}
+main>h3{position:relative}
+main>h2,main>h3,.ch-t,.ls-t,.fx-ch h3,.zy-ch h3{text-wrap:balance}
+main p,main li,.jq-s,.pt-v{text-wrap:pretty}
+/* keyboard and touch feedback: subtle, always pressed state */
+button,.btn,.subj,.nav-l a,.zy-q a,.pager-btn,.toc a,.topbar nav a,.partabs a,.jopt,.trace-steps button,.deck-controls button{
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+button:active:not(:disabled),.btn:active,.subj:active,.nav-l a:active,.zy-q a:active,.pager-btn:active,.toc a:active,.jopt:active,.trace-steps button:active,.deck-controls button:active{transform:scale(.974)}
+.jopt{transition:border-color var(--motion-fast) var(--ease-out),background-color var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-spring)}
+.jopt.ok,.jopt.no{animation:answer-pop 320ms var(--ease-spring)}
+@keyframes answer-pop{0%{transform:scale(.985)}50%{transform:scale(1.014)}100%{transform:scale(1)}}
+.jopt.ok::after{content:"✓";float:right;color:var(--green);font-weight:800}
+.jopt.no::after{content:"×";float:right;color:var(--red);font-weight:800}
+.jin{transition:border-color var(--motion-fast) var(--ease-out),background-color var(--motion-fast) var(--ease-out)}
+.jin.ok,.jin.no{animation:answer-pop 320ms var(--ease-spring)}
+.btn,.subj,.pager-btn,.toc a{transition:transform var(--motion-fast) var(--ease-both),border-color var(--motion-fast) var(--ease-out),color var(--motion-fast) var(--ease-out),background-color var(--motion-fast) var(--ease-out)}
+.subj::before{content:attr(data-index);position:absolute;vertical-align:top;right:50px;top:16px;font:600 11px/1.8 var(--mono);color:var(--ink-3);letter-spacing:.09em}
+.subj:hover{transform:translateY(-2px)}
+.subj h3{max-width:calc(100% - 3em)}
+/* Scroll reveal: only below-fold cards, once, never on screen initially */
+.motion-reveal{opacity:0;transform:translate3d(0,16px,0)}
+.motion-reveal.motion-in{animation:motion-rise 460ms var(--ease-out) var(--reveal-delay,0ms) both}
+@keyframes motion-rise{0%{opacity:0;transform:translate3d(0,16px,0)}85%{opacity:1;transform:translate3d(0,-1px,0)}100%{opacity:1;transform:none}}
+/* Details native semantic, smooth chevron feedback and accented summary */
+details.qa>summary{position:relative}
+details.qa>summary::before{display:inline-block;transition:transform var(--motion-fast) var(--ease-both),color var(--motion-fast) var(--ease-out)}
+details.qa[open]>summary::before{transform:rotate(90deg)}
+details.qa:not([open])>.a{display:none}
+details.qa[open]>.a{animation:answer-reveal 260ms var(--ease-out) both}
+@keyframes answer-reveal{0%{opacity:.25;transform:translate3d(0,4px,0)}100%{opacity:1;transform:none}}
+details.qa>summary:hover{color:var(--brand)}
+/* The numbering of ideas on the knowledge pages: ink on paper, anchored left */
+.pts{counter-reset:point}
+.pt{counter-increment:point;position:relative;border-left:2px solid var(--hair)}
+.pt::before{content:counter(point,decimal-leading-zero);position:absolute;left:-2px;top:0;font:600 12px/1.7 var(--mono);background:var(--brand);color:#fffaf2;padding:2px 5px;letter-spacing:.02em}
+html[data-theme="dark"] .pt::before{color:#211815}
+.pt-k{font-family:var(--serif);padding-left:2px}
+.pt-v b{font-weight:700}
+.pt:has(.pt-v:empty){display:none}
+/* Study notebook markers added by the motion edition. No new raw material. */
+.study-index{position:relative;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);padding:12px 2px 10px;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+.study-index::before{content:"本章速记";font-family:var(--serif);color:var(--ink);font-weight:700;margin-right:6px;letter-spacing:.08em}
+.study-index a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink-2);padding:2px 0;border-bottom:1px solid transparent;font-size:12.5px}
+.study-index a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+.study-index a span{font:600 10.5px/1.4 var(--mono);color:var(--brand)}
+.pt-k{letter-spacing:.015em}
+/* On small screen, avoid losing any numbered item on a line break */
+@media (max-width:640px){
+  main>h2{padding-left:23px}
+  main>h2::before{width:14px;height:3px}
+  .pt{padding-left:15px}
+  .pt::before{font-size:11px;padding:2px 4px}
+  .study-index{gap:7px 12px;font-size:12px;padding-top:11px}
+  .study-index a{font-size:12px}
+  .subj::before{top:18px;right:48px}
+}
+/* Optional spotlight view: controlled only by button; does not open/close pasted content. */
+.rapid-window{width:min(680px, calc(100% - 26px));margin:0 auto 17px;border:1px solid var(--ink);background:var(--sheet);box-shadow:0 8px 0 -4px var(--paper-deep),0 8px 0 -3px var(--hair)}
+.rapid-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--hair);font-size:11.5px;color:var(--ink-3);letter-spacing:.11em}
+.rapid-head button{font:13px/1.7 var(--sans);padding:3px 10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer;border-radius:1px}
+.rapid-body{position:relative;overflow:hidden}
+.rapid-body>.rapid-page{display:none;min-height:1px}
+.rapid-body>.rapid-page.rapid-current{display:block;animation:rapid-enter 300ms var(--ease-out) both}
+.rapid-body>.rapid-page[aria-hidden="true"]{display:none}
+.rapid-foot{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--ink-3)}
+.rapid-foot .rapid-count{font-family:var(--mono);letter-spacing:.02em}
+.rapid-foot .rapid-progress{height:2px;background:var(--paper-deep);flex:1;max-width:180px;margin:0 14px}
+.rapid-foot .rapid-progress i{display:block;height:2px;width:0;background:var(--brand);transition:transform 320ms var(--ease-out);transform-origin:left}
+@keyframes rapid-enter{0%{opacity:0;transform:translate3d(10px,0,0)}100%{opacity:1;transform:none}}
+/* The home cover, borrowed from InfiniteCards' deck concept: top card is always a real link. */
+.deck{display:grid;gap:0;margin:6px 0 26px}
+.deck-main{position:relative;min-height:260px;margin:0 12px 14px}
+.cover-card{position:absolute;inset:6px 0 0;display:block;border:1px solid var(--hair);background:var(--sheet);color:var(--ink);padding:24px 24px 18px;text-decoration:none;box-shadow:3px 5px 0 -2px var(--paper-deep),5px 7px 0 -3px var(--hair);transition:opacity var(--motion-card) var(--ease-out),transform var(--motion-card) var(--ease-out),border-color var(--motion-fast) var(--ease-out),box-shadow var(--motion-both)}
+.cover-card:hover{border-color:var(--ink);box-shadow:4px 7px 0 -3px var(--paper-deep),7px 9px 0 -4px var(--rule)}
+.cover-card:active{transform:translate3d(0,1px,0) scale(.992)}
+.cover-card.deck-leaving{opacity:0;transform:translate3d(-28px,-12px,0) rotate(-3deg);pointer-events:none}
+.cover-card.deck-enter{opacity:0;transform:translate3d(0,20px,0) scale(.957);pointer-events:none}
+.cover-card[data-depth="1"]{pointer-events:none;opacity:.70;transform:translate3d(10px,10px,0) rotate(1.2deg);z-index:-1;box-shadow:none}
+.cover-card[data-depth="2"]{pointer-events:none;opacity:.44;transform:translate3d(20px,20px,0) rotate(2.4deg);z-index:-2;box-shadow:none}
+.cover-card[data-depth="3"]{pointer-events:none;opacity:.28;transform:translate3d(30px,30px,0) rotate(3.6deg);z-index:-3;box-shadow:none}
+.cover-card[data-depth="4"]{pointer-events:none;opacity:.22;transform:translate3d(36px,36px,0) rotate(4.8deg);z-index:-4;box-shadow:none}
+.deck-main::after{content:"";position:absolute;left:calc(50% - 12px);bottom:-8px;width:24px;height:3px;background:var(--hair);transition:background-color var(--motion-fast) var(--ease-out)}
+.deck-main:has(.cover-card:hover)::after{background:var(--brand)}
+.cover-card .cover-kicker{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 11px/1.8 var(--mono);letter-spacing:.09em;color:var(--brand);margin-bottom:14px}
+.cover-card .cover-kicker span:last-child{color:var(--ink-3);font-family:var(--sans);font-weight:400;letter-spacing:.06em}
+.cover-card h3{font-family:var(--serif);font-size:24px;line-height:1.4;margin:0 0 10px;color:var(--ink);letter-spacing:.025em}
+.cover-card p{font-size:14.5px;line-height:1.95;margin:0;color:var(--ink-2);max-width:39em}
+.cover-card .cover-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;border-top:1px solid var(--hair);padding-top:10px;font-size:12px;color:var(--ink-3)}
+.cover-card .cover-foot b{font:400 16px/1 var(--sans);color:var(--brand)}
+.deck-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--hair);background:var(--sheet)}
+.deck-controls button{min-width:36px;font:16px/1.5 var(--sans);border:0;background:transparent;color:var(--ink);padding:3px 6px;cursor:pointer;border-radius:1px;transition:color var(--motion-fast) var(--ease-out),background-color var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-spring)}
+.deck-controls button:hover{background:var(--brand-soft);color:var(--brand)}
+.deck-controls .deck-position{display:flex;align-items:center;gap:9px}
+.deck-controls .deck-page{font:600 11.5px/1.8 var(--mono);color:var(--ink);letter-spacing:.05em;min-width:4.2em;text-align:center}
+.deck-controls .deck-dots{display:flex;gap:5px}
+.deck-controls .deck-dot{display:block;width:16px;height:2px;background:var(--hair);transition:background-color var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-out);transform-origin:center}
+.deck-controls .deck-dot.on{background:var(--brand);transform:scaleX(1.2)}
+/* Decorative chapter header bars */
+body[data-subject="javaweb"] .hero,body[data-subject="probability"] .hero{position:relative}
+/* Reduced-motion preference respected: quiet state changes only */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+  .motion-reveal{opacity:1!important;transform:none!important}
+  .rapid-body>.rapid-page.rapid-current{animation:none!important}
+  .subj:hover,.hover .subj{transform:none}
+}
+@media print{
+  .deck-controls,.rapid-head,.rapid-foot,.study-index{display:none!important}
+  .cover-card{position:relative!important;display:block!important;opacity:1!important;transform:none!important;box-shadow:none;margin:0 0 10px}
+  .motion-reveal{opacity:1!important;transform:none!important}
+}
+
+/* Chapter markers: explicit number and title at the top of each lesson; zero impact on source text. */
+.ls-h,.ch-h{position:relative;flex-wrap:wrap;gap:10px}
+.ls-h::after,.ch-h::after{content:"LESSON";order:99;margin-left:auto;font:11px/1.6 var(--mono);letter-spacing:.18em;color:var(--ink-3);opacity:.85}
+.ls .ls-n,.ch .ch-n{display:inline-flex;align-items:center;justify-content:center;min-width:2.6em;padding:2px 8px;font-family:var(--serif);font-size:12px;font-weight:700;line-height:1.7;color:var(--ink)!important;background:var(--paper-deep)!important;border:1px solid var(--hair)!important;letter-spacing:.06em}
+/* On narrow slides, dots remain decorative; chapter index is the readable overview. */
+@media(max-width:640px){
+ .deck-main{margin-left:7px;margin-right:7px}
+ .cover-card{padding:22px 18px 17px}
+ .cover-card h3{font-size:22px;line-height:1.45}
+ .cover-card p{font-size:14.5px;line-height:1.9}
+ .deck-controls{padding:8px}
+ .ls-h::after,.ch-h::after{display:none}
+ .study-index{font-size:12.5px;line-height:1.8}
+ .study-index a{font-size:12.5px}
+}
+
+/* Contain the deck's intentionally larger back cards in their own stage, not page width. */
+.deck-main{overflow:hidden;overflow:clip;padding-bottom:2px}
+.deck{overflow:hidden;overflow:clip}
+@media(max-width:640px){
+ .deck-main{margin:0 0 10px;padding:2px 0}
+ .cover-card{padding:22px 18px 17px}
+ .cover-card[data-depth="1"]{transform:translate3d(4px,7px,0) rotate(.65deg);}
+ .cover-card[data-depth="2"]{transform:translate3d(7px,12px,0) rotate(1.1deg);}
+ .cover-card[data-depth="3"]{transform:translate3d(9px,15px,0) rotate(1.45deg);}
+ .cover-card[data-depth="4"]{transform:translate3d(11px,17px,0) rotate(1.7deg);}
+}
+
+/* Cards settle to zero extra-wide overflow; stacked rims live inside the stage. */
+@media(max-width:640px){
+ .cover-card[data-depth="1"]{transform:translate3d(2px,5px,0) rotate(.45deg)}
+ .cover-card[data-depth="2"]{transform:translate3d(3px,8px,0) rotate(.65deg)}
+ .cover-card[data-depth="3"]{transform:translate3d(4px,10px,0) rotate(.8deg)}
+ .cover-card[data-depth="4"]{transform:translate3d(5px,12px,0) rotate(.9deg)}
+ .cover-card p,.cover-card .cover-foot{overflow-wrap:anywhere}
+ .cover-card .cover-kicker{gap:5px;letterspacing:0}
+ .cover-card .cover-kicker span:last-child{white-space:normal;max-width:18em;text-align:right;line-height:1.45}
+}
+
+/* The legacy .cards width rule was intended for the grid. Cover cards use an explicit stage width. */
+.deck{width:100%;max-width:100%;min-width:0}
+.deck-main{width:100%;max-width:100%;min-width:0}
+.deck-main>.cover-card{inset:6px 0 0;width:auto;max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:640px){
+  .homewrap{width:100%;max-width:100%;box-sizing:border-box}
+  .deck-main>.cover-card{padding:21px 16px 17px}
+  .homewrap .deck{position:relative;z-index:1}
+}
+
+@media(max-width:640px){
+  /* Override the old global fixed 382px mobile grid ticket (was .cards{width:382px}). */
+  body .homewrap .cards,body .deck .cards{width:100%!important;max-width:100%!important;min-width:0!important}
+  body .homewrap>h2,body .homewrap>.box,body .homewrap>ol,body .homewrap>table{max-width:100%;box-sizing:border-box}
+  body:has(.deck) .homewrap{overflow-x:clip}
+  body .homewrap .deck{margin-left:0!important;width:100%!important;max-width:100%!important}
+  body .homewrap .deck-main{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+
+/* Mobile stack scales with the actual stage width, independent of old page shells. */
+@media(max-width:640px){
+ .deck-main .cover-card{left:0!important;right:0!important;min-width:0!important;max-width:100%!important;width:auto!important}
+ .deck-main .cover-card *{min-width:0;max-width:100%}
+ .deck-main .cover-card .cover-kicker{flex-wrap:wrap}
+ .deck-main .cover-card .cover-kicker span:first-child{flex:0 0 auto}
+ .deck-controls{gap:4px;flex-wrap:wrap}
+ .deck-controls button{min-width:31px;padding:4px 6px}
+ .deck-controls .deck-position{gap:6px;min-width:0;flex:1;justify-content:center}
+ .deck-controls .deck-dots{gap:3px}
+ .deck-controls .deck-dot{width:10px}
+ .deck-controls .deck-page{font-size:11px;min-width:3.6em}
+}
+
 </style>
 <style>
 /* ===== 单文件版专用 ===== */
@@ -889,7 +1093,7 @@ h1.part{scroll-margin-top:56px}
 <section class="page-part" data-part="0" id="part-0">
 
 
-  <div class="hero">
+  <div class="hero" data-page="home">
     <h1 class="part">一个学期没听课，怎么把五门课救回来</h1>
     <p>这套页面不是"资料汇总"，是<b>教材替代品</b>：每一科从零讲起，公式给推导思路，代码给能跑的模板，实验作业给能直接交的答案，最后给模拟卷。</p>
     <p class="sub" style="color:var(--ink-3)">年轻的朱自清893859442@qq.com</p>
@@ -902,51 +1106,74 @@ h1.part{scroll-margin-top:56px}
   <div id="p0-q-res" class="sub" style="margin:-10px 0 14px"></div>
 
   <h2>五科入口</h2>
-  <div class="cards">
-    <a class="subj" href="#part-1" data-goto="1">
+  <div class="deck" aria-label="站点入口卡组">
+  <div class="deck-main">
+<div class="cards">
+    <a class="subj cover-card" data-card="01" data-index="01" href="#part-1" data-goto="1">
       <div class="ico">🎲</div>
+      <div class="cover-kicker"><span>01</span><span>题型 → 方法 → 例题</span></div>
       <h3>概率论与数理统计</h3>
       <p><b>已收录 Kira《4 小时速通课》讲义</b>：98 页浓缩成"按题型"路线，20 张原讲义截图（韦恩图 / 思维导图 / 分布函数性质）已贴进对应章节<br>古典概型 → 全概率/贝叶斯 → 分布 → 期望方差 → 大数定律与中心极限 → 参数估计 → 假设检验</p>
       <div class="meta">公式最多、最容易靠刷题型拿分｜含 4 小时速通路线</div>
     </a>
-    <a class="subj" href="#part-2" data-goto="2">
+    <a class="subj cover-card" data-card="02" data-index="02" href="#part-2" data-goto="2">
       <div class="ico">🌳</div>
+      <div class="cover-kicker"><span>02</span><span>概念 · 算法 · 复杂度</span></div>
       <h3>数据结构（Java 描述）</h3>
       <p>线性表 / 栈队列 / 串 / 树与二叉树 / 哈夫曼 / 图 / 查找 / 排序 + 复杂度计算</p>
       <div class="meta">考试重计算与手写算法，作业原题已解</div>
     </a>
-    <a class="subj" href="#part-3" data-goto="3">
+    <a class="subj cover-card" data-card="03" data-index="03" href="#part-3" data-goto="3">
       <div class="ico">🗄️</div>
+      <div class="cover-kicker"><span>03</span><span>建表 → 查询 → 综合</span></div>
       <h3>数据库原理与应用</h3>
       <p>关系模型 / SQL 查询（重点）/ 连接与子查询 / 窗口函数 / 范式 / ER 图 / 事务与索引</p>
       <div class="meta">实验一二三 40 道 SQL 全部给了答案</div>
     </a>
-    <a class="subj" href="#part-4" data-goto="4">
+    <a class="subj cover-card" data-card="04" data-index="04" href="#part-4" data-goto="4">
       <div class="ico">☕</div>
+      <div class="cover-kicker"><span>04</span><span>生命周期 → 请求 → JDBC</span></div>
       <h3>JavaWeb 开发技术与实战</h3>
       <p><b>已收录老师发的《复习指引》</b>：单选 15 + 判断 15 + 填空 20 + 简答 35 + 应用 15，简答 11 题押题全给了要点答案</p>
       <div class="meta">官方不考清单也在里面（前端 / XML / HTTP / Filter链 / Listener / 连接池）</div>
     </a>
-        <a class="subj" href="#part-5" data-goto="5">
+        <a class="subj cover-card" data-card="05" data-index="05" href="#part-5" data-goto="5">
       <div class="ico">📝</div>
+      <div class="cover-kicker"><span>05</span><span>先交能交的</span></div>
       <h3>实验 / 作业答案库</h3>
       <p>JavaWeb 十个实验、数据库三个实验报告、数据结构作业 3/5/6/7</p>
       <div class="meta">按老师给的模板与评分点写</div>
     </a>
-    <a class="subj" href="#part-6" data-goto="6">
+    <a class="subj cover-card" data-card="06" data-index="06" href="#part-6" data-goto="6">
       <div class="ico">⚡</div>
+      <div class="cover-kicker"><span>06</span><span>考前两小时</span></div>
       <h3>考前 2 小时速查卡</h3>
       <p>公式卡、SQL 卡、Java 代码卡、易错点清单，一屏一条</p>
       <div class="meta">进考场前最后看的东西</div>
     </a>
-    <a class="subj" href="#part-7" data-goto="7">
+    <a class="subj cover-card" data-card="07" data-index="07" href="#part-7" data-goto="7">
       <div class="ico">🎯</div>
+      <div class="cover-kicker"><span>07</span><span>先答 · 再看解析</span></div>
       <h3>模拟卷（带解析）</h3>
       <p>五科各一套贴近期末考试结构的卷子，做完点开答案看评分点</p>
       <div class="meta">先做再对答案，别反过来</div>
     </a>
-    
+    <a class="subj cover-card" data-card="08" data-index="08" href="#p0-part-0" data-goto="0">
+      <div class="ico">📱</div>
+      <div class="cover-kicker"><span>08</span><span>把整个站点装进一个页面</span></div>
+      <h3>手机单文件版</h3>
+      <p>一个文件装全部内容，切换只看顶部横条，<b>不需要任何页面跳转</b>。手机/微信里打开就用这个</p>
+      <div class="meta">在手机上打不开别的页面 → 点这里</div>
+    </a>
   </div>
+  </div>
+  <div class="deck-controls">
+    <button type="button" data-deck-step="-1" aria-label="上一张卡">←</button>
+    <div class="deck-position"><span class="deck-page">01 / 08</span><span class="deck-dots" aria-hidden="true"><i class="deck-dot on"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></span></div>
+    <button type="button" data-deck-step="1" aria-label="下一张卡">→</button>
+    <button type="button" data-deck-shuffle aria-label="随机抽一张卡">随机</button>
+  </div>
+</div>
 
   <h2>先搞清楚：你现在到底缺什么</h2>
 
@@ -13402,6 +13629,164 @@ HAVING AVG(score) = (
     });
   });
 })();
+/* 动效增强 */
+/* 期末救急 · quiet motion edition. No network. Progressive enhancement. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+
+  // A. Chapter note index: existing points only, never inventing new knowledge.
+  function chapterMarker(section) {
+    if (section.querySelector(':scope > .study-index')) return;
+    var pts = Array.prototype.filter.call(section.querySelectorAll('.pt'), function (p) { return p.closest('.blk') && p.querySelector('.pt-k') && p.querySelector('.pt-v'); });
+    if (!pts.length) return;
+    var nav = document.createElement('div');
+    nav.className = 'study-index';
+    nav.setAttribute('aria-label', '本章速记，顺序与原内容一致');
+    pts.forEach(function (p, i) {
+      var code = ('0' + (i + 1)).slice(-2);
+      var label = p.querySelector('.pt-k').textContent.replace(/\s+/g,' ').trim();
+      var a = document.createElement('a');
+      a.href = '#' + (p.id || (p.id = 'point-' + (section.id || 'note') + '-' + code));
+      a.dataset.point = code;
+      var n = document.createElement('span'); n.textContent = code;
+      a.appendChild(n); a.appendChild(document.createTextNode(label));
+      nav.appendChild(a);
+    });
+    var first = section.children[0];
+    section.insertBefore(nav, first);
+  }
+  document.querySelectorAll('.ls, .ch, .fx-ch').forEach(chapterMarker);
+
+  // B. Light scroll appearance below the fold (no delay for first viewport).
+  if (!reduce && 'IntersectionObserver' in window) {
+    var reveal = document.querySelectorAll('main > h2, main > .cards, main > .card, main > .box, main > details.qa, .ch > .blk, .fx-ch');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('motion-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    reveal.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 80) return;
+      el.classList.add('motion-reveal');
+      io.observe(el);
+    });
+  }
+
+  // C. Page top subtle progress line; only transform updated at scroll, no rerun of layout.
+  var rail = document.createElement('div');
+  rail.setAttribute('aria-hidden','true');
+  rail.style.cssText = 'position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;background:linear-gradient(90deg,var(--brand),var(--brand));transform:scaleX(0);transform-origin:0 50%;opacity:.65;display:none';
+  document.body.appendChild(rail);
+  var ticking = false;
+  function railUpdate() {
+    ticking = false;
+    var max = root.scrollHeight - window.innerHeight;
+    if (max <= 0) { rail.style.display = 'none'; return; }
+    rail.style.display = 'block';
+    rail.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)) + ')';
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(railUpdate); } }, { passive: true });
+  window.addEventListener('resize', railUpdate, { passive: true });
+  railUpdate();
+
+  // D. Navigation feedback: return-to-top button compresses once and jumps; restore after 180ms.
+  var topBtn = document.querySelector('.fab button');
+  if (topBtn) topBtn.addEventListener('click', function () {
+    topBtn.style.transform = 'translateY(4px) scale(.92)';
+    window.setTimeout(function () { topBtn.style.transform = ''; }, 200);
+  });
+
+  // E. Answer feedback: mark only the clicked option, reveal details with instant feedback (100ms).
+  document.querySelectorAll('.jopt').forEach(function (b) {
+    b.addEventListener('pointerdown', function () { b.style.transform = 'scale(.985)'; }, { passive: true });
+    b.addEventListener('pointerup', function () { b.style.transform = ''; }, { passive: true });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; }, { passive: true });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') b.click(); });
+  });
+
+  // F. Native details: give a short opening motion via CSS only. Keep global / open all untouched.
+
+  // G. Cover deck (home only) : front/rotate deck, an accessible alternative to Android InfiniteCards.
+  var deck = document.querySelector('.deck');
+  if (deck) {
+    var cards = Array.prototype.slice.call(deck.querySelectorAll('.cover-card'));
+    var countEl = deck.querySelector('.deck-page');
+    var dots = Array.prototype.slice.call(deck.querySelectorAll('.deck-dot'));
+    var order = cards.slice();
+    var busy = false, index = 0;
+    function paint() {
+      order.forEach(function (c, i) {
+        var depth = (i - index + order.length) % order.length;
+        c.style.zIndex = String(30 - depth);
+        c.dataset.depth = String(depth);
+        c.style.transform = depth === 0 ? '' : null;
+        c.style.opacity = depth === 0 ? '' : null;
+        c.style.pointerEvents = depth === 0 ? '' : 'none';
+        c.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+        c.tabIndex = depth === 0 ? 0 : -1;
+      });
+      if (countEl) countEl.textContent = ('0' + (index+1)).slice(-2) + ' / ' + ('0' + order.length).slice(-2);
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === index); });
+      var main = deck.querySelector('.deck-main');
+      if (main && order[index]) main.style.minHeight = Math.max(232, order[index].scrollHeight + 22) + 'px';
+    }
+    function step(dir, shuffle) {
+      if (busy || order.length < 2) return;
+      busy = true;
+      var old = order[index];
+      index = shuffle ? Math.floor(Math.random() * order.length) : (index + dir + order.length) % order.length;
+      var next = order[index];
+      if (old === next) { busy = false; return; }
+      if (reduce) { paint(); busy = false; return; }
+      old.classList.add('deck-leaving');
+      next.classList.add('deck-enter');
+      window.setTimeout(function () {
+        order.splice(order.indexOf(next), 1);
+        if (dir < 0 || shuffle) order.splice(1, 0, next); else order.push(next);
+        // the clicked deck card becomes first in visual z-order
+        paint();
+        next.classList.remove('deck-enter');
+        old.classList.remove('deck-leaving');
+        window.setTimeout(function () { busy = false; }, 300);
+      }, 190);
+    }
+    deck.querySelectorAll('[data-deck-step]').forEach(function (b) {
+      b.addEventListener('click', function () { step(Number(b.dataset.deckStep || 1)); });
+    });
+    var sh = deck.querySelector('[data-deck-shuffle]');
+    if (sh) sh.addEventListener('click', function () { step(1, true); });
+    // Keyboard left / right on the current card.
+    deck.addEventListener('keydown', function (e) {
+      if (document.activeElement && document.activeElement.closest('.cover-card')) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      }
+    });
+    cards.forEach(function (c, i) {
+      // Avoid pointer activation of stacked hidden cards.
+      c.addEventListener('click', function (e) {
+        if (i !== index) e.preventDefault();
+      });
+      var r = c.getBoundingClientRect();
+      if (r.top < window.innerHeight + 80) c.classList.add('in-view');
+    });
+    window.addEventListener('resize', function () { if (!busy) paint(); }, { passive: true });
+    paint();
+  }
+
+  // H. Rapid review presentation: only for 概率论及数据库 quick-read of existing content.
+  // If the user asked to retain full text, this is a *reading window*. All blocks stay in source.
+  // Button in topbar is optional, no automatic hiding.
+
+})();
+
 </script>
 <script>
 /* ===== 单文件版：点击切科 ===== */
