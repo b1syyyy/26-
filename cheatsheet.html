@@ -16,7 +16,7 @@
     <a href="datastructure.html">数据结构</a>
     <a href="database.html">数据库</a>
     <a href="javaweb.html">JavaWeb</a>
-    <a href="vue.html">Vue3</a>
+    
     <a href="labs.html">实验作业</a>
     <a href="cheatsheet.html">速查卡</a>
     <a href="quiz.html">模拟卷</a>
@@ -269,63 +269,7 @@
       <div class="progress-line"><span id="pbar-text4"></span><span class="pbar"><i id="pbar-fill4"></i></span></div>
     </div>
 
-    <h2>五、Vue 3</h2>
-
-    <h3>指令总表</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:120px">指令</th><th>作用</th></tr></thead>
-      <tbody>
-        <tr><td>v-bind (:)</td><td>绑定属性</td></tr>
-        <tr><td>v-on (@)</td><td>绑定事件</td></tr>
-        <tr><td>v-model</td><td>双向绑定</td></tr>
-        <tr><td>v-if / v-show</td><td>销毁重建 / 只切 display</td></tr>
-        <tr><td>v-for</td><td>列表（必须 :key）</td></tr>
-        <tr><td>v-html / v-text</td><td>HTML / 纯文本</td></tr>
-        <tr><td>v-slot (#)</td><td>插槽</td></tr>
-        <tr><td>v-once / v-pre / v-cloak</td><td>只渲染一次 / 跳过编译 / 防闪烁</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h3>修饰符</h3>
-    <div class="fml sm">.prevent（阻止默认） .stop（阻止冒泡） .self（只认自己） .once（一次） .passive .capture</div>
-    <p class="sub">按键：<code>@keydown.enter</code>、<code>@keydown.esc</code>。Vue3 <b>移除</b>了 <code>.native</code>。</p>
-
-    <h3>通信四件套</h3>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:140px">关系</th><th>方式</th><th>关键 API</th></tr></thead>
-      <tbody>
-        <tr><td>父 → 子</td><td>props</td><td>defineProps，只读</td></tr>
-        <tr><td>子 → 父</td><td>自定义事件</td><td>defineEmits + emit('名', 载荷)</td></tr>
-        <tr><td>跨层级</td><td>provide / inject</td><td>provide('k', ref)，inject('k', 默认值)</td></tr>
-        <tr><td>父调子方法</td><td>模板 ref</td><td>defineExpose</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h3>最后 1 分钟清单</h3>
-    <div class="card">
-      <div class="check"><input type="checkbox" data-id="vum1"><label>ref 在脚本里必须 .value，模板里自动解包</label></div>
-      <div class="check"><input type="checkbox" data-id="vum2"><label>props 单向数据流，子组件不能改</label></div>
-      <div class="check"><input type="checkbox" data-id="vum3"><label>v-if 切换销毁重建；v-show 只切 display</label></div>
-      <div class="check"><input type="checkbox" data-id="vum4"><label>自定义指令钩子：mounted 绑事件、beforeUnmount 清理</label></div>
-      <div class="check"><input type="checkbox" data-id="vum5"><label>binding.value = 值；binding.arg = 参数；binding.modifiers = 修饰符</label></div>
-      <div class="check"><input type="checkbox" data-id="vum6"><label>computed 有缓存；watch 做副作用</label></div>
-      <div class="check"><input type="checkbox" data-id="vum7"><label>事件名用 kebab-case，defineEmits 与 emit 必须一致</label></div>
-      <div class="check"><input type="checkbox" data-id="vum8"><label>Vue3 移除了 $on/$off/$once、.native、过滤器、beforeDestroy（改 beforeUnmount）</label></div>
-      <div class="progress-line"><span id="pbar-text5"></span><span class="pbar"><i id="pbar-fill5"></i></span></div>
-    </div>
-
-    <div class="box exam">
-      <span class="t">🎯 进场前最后三句话</span>
-      ① 看到不会的题<b>先写公式/先画表</b>，过程分比答案分多；<br>
-      ② 每个大题<b>不要留空</b>，把相关概念写上去就有分；<br>
-      ③ 会做的先做完再回头，别在一道题上耗超过 10 分钟。
-    </div>
-
-  </main>
+    </main>
 </div>
 
 <div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>

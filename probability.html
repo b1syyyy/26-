@@ -16,7 +16,7 @@
     <a href="datastructure.html">数据结构</a>
     <a href="database.html">数据库</a>
     <a href="javaweb.html">JavaWeb</a>
-    <a href="vue.html">Vue3</a>
+    
     <a href="labs.html">实验作业</a>
     <a href="cheatsheet.html">速查卡</a>
     <a href="quiz.html">模拟卷</a>
@@ -1181,7 +1181,363 @@
       ① 常见分布表（期望方差）　② 六个模板的书写步骤　③ 三大抽样分布的构造结论。
     </div>
 
-  <h2 id="lianxi">L. 《概率论与数理统计B》练习卷 1~3（原卷 + 答案 + 解析）</h2>
+  <style>
+
+/* ===== 课后作业（7章） ===== */
+.zy{max-width:760px;margin:0 auto;padding:8px 18px 40px}
+.zy h2{font-size:21px;margin:0 0 8px}
+.zy-ch{margin:26px 0 0;padding:14px 16px;background:#fff;
+  border:1px solid var(--line,#e5e8ef);border-radius:11px}
+.zy-ch h3{font-size:17px;font-weight:800;margin:0 0 12px;line-height:1.4;
+  color:var(--fg,#1a1f2b)}
+.zy-q{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.zy-q a{font-size:12.5px;color:#374151;text-decoration:none;background:#f3f4f6;
+  border-radius:14px;padding:3px 10px;border:1px solid transparent}
+.zy-q a:hover{background:#eff4ff;color:#2563eb;border-color:#2563eb}
+.zy-f{margin:0 0 16px;border:1px solid var(--line,#e5e8ef);border-radius:9px;
+  overflow:hidden;background:#fff}
+.zy-f figcaption{font-size:12.5px;font-weight:700;color:#374151;
+  padding:7px 11px;background:#f6f8fc;border-bottom:1px solid var(--line,#e5e8ef)}
+.zy-f img{display:block;width:100%;height:auto}
+@media (max-width:640px){
+  .zy{padding:8px 14px 34px}
+  .zy h2{font-size:18.5px}
+  .zy-ch{padding:12px 13px}
+  .zy-ch h3{font-size:15.5px}
+}
+
+</style>
+
+<div class="zy">
+<h2 id="zuoye">M. 课后作业（7 章 · 原卷 + 答案图片）</h2>
+<p class="sub">来源：<b>《概率论》第 1~7 章课后作业 PPT</b>（老师发的 7 份 pptx）。<b>每页都是原题+解答的截图</b>，公式原样保留。每章开头有题号索引，点题号跳到对应页。</p>
+<div class="navbox"><div class="nav-t">7 章 · 点章节直达</div><div class="nav-l">
+<a href="#zy-ch1">第1章 随机事件及其概率</a>
+<a href="#zy-ch2">第2章 一维随机变量及其分布</a>
+<a href="#zy-ch3">第3章 二维随机变量（联合分</a>
+<a href="#zy-ch4">第4章 数字特征（期望·方差</a>
+<a href="#zy-ch5">第5章 大数定律与中心极限定</a>
+<a href="#zy-ch6">第6章 数理统计·抽样分布</a>
+<a href="#zy-ch7">第7章 参数估计（矩估计/极</a>
+</div></div>
+<section class="zy-ch" id="zy-ch1">
+<h3>第1章 随机事件及其概率</h3>
+<div class="zy-q">
+<a href="#zy-ch1-p03">第 10 题</a>
+<a href="#zy-ch1-p04">第 11 题</a>
+<a href="#zy-ch1-p06">第 14 题</a>
+<a href="#zy-ch1-p09">第 18 题</a>
+<a href="#zy-ch1-p10">第 26 题</a>
+<a href="#zy-ch1-p12">第 28 题</a>
+<a href="#zy-ch1-p13">第 34 题</a>
+<a href="#zy-ch1-p15">第 36 题</a>
+</div>
+<figure class="zy-f" id="zy-ch1-p03">
+<figcaption>第 10 题</figcaption>
+<img src="assets/zuoye/ch1_s03.jpg" alt="第1章 第 10 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p04">
+<figcaption>第 11 题</figcaption>
+<img src="assets/zuoye/ch1_s04.jpg" alt="第1章 第 11 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p06">
+<figcaption>第 14 题</figcaption>
+<img src="assets/zuoye/ch1_s06.jpg" alt="第1章 第 14 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p07">
+<figcaption>第 14 题</figcaption>
+<img src="assets/zuoye/ch1_s07.jpg" alt="第1章 第 14 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p09">
+<figcaption>第 18 题</figcaption>
+<img src="assets/zuoye/ch1_s09.jpg" alt="第1章 第 18 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p10">
+<figcaption>第 26 题</figcaption>
+<img src="assets/zuoye/ch1_s10.jpg" alt="第1章 第 26 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p11">
+<figcaption>第 26 题</figcaption>
+<img src="assets/zuoye/ch1_s11.jpg" alt="第1章 第 26 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p12">
+<figcaption>第 28 题</figcaption>
+<img src="assets/zuoye/ch1_s12.jpg" alt="第1章 第 28 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p13">
+<figcaption>第 34 题</figcaption>
+<img src="assets/zuoye/ch1_s13.jpg" alt="第1章 第 34 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p14">
+<figcaption>第 34 题</figcaption>
+<img src="assets/zuoye/ch1_s14.jpg" alt="第1章 第 34 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch1-p15">
+<figcaption>第 36 题</figcaption>
+<img src="assets/zuoye/ch1_s15.jpg" alt="第1章 第 36 题 解答" loading="lazy">
+</figure>
+</section>
+<section class="zy-ch" id="zy-ch2">
+<h3>第2章 一维随机变量及其分布</h3>
+<div class="zy-q">
+<a href="#zy-ch2-p02">第 2 题</a>
+<a href="#zy-ch2-p03">第 4 题</a>
+<a href="#zy-ch2-p04">第 7 题</a>
+<a href="#zy-ch2-p05">第 11 题</a>
+<a href="#zy-ch2-p07">第 15 题</a>
+<a href="#zy-ch2-p08">第 18 题</a>
+<a href="#zy-ch2-p10">第 21 题</a>
+</div>
+<figure class="zy-f" id="zy-ch2-p02">
+<figcaption>第 2 题</figcaption>
+<img src="assets/zuoye/ch2_s02.jpg" alt="第2章 第 2 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p03">
+<figcaption>第 4 题</figcaption>
+<img src="assets/zuoye/ch2_s03.jpg" alt="第2章 第 4 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p04">
+<figcaption>第 7 题</figcaption>
+<img src="assets/zuoye/ch2_s04.jpg" alt="第2章 第 7 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p05">
+<figcaption>第 11 题</figcaption>
+<img src="assets/zuoye/ch2_s05.jpg" alt="第2章 第 11 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p06">
+<figcaption>第 6 页</figcaption>
+<img src="assets/zuoye/ch2_s06.jpg" alt="第2章 第 6 页 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p07">
+<figcaption>第 15 题</figcaption>
+<img src="assets/zuoye/ch2_s07.jpg" alt="第2章 第 15 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p08">
+<figcaption>第 18 题</figcaption>
+<img src="assets/zuoye/ch2_s08.jpg" alt="第2章 第 18 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p09">
+<figcaption>第 9 页</figcaption>
+<img src="assets/zuoye/ch2_s09.jpg" alt="第2章 第 9 页 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch2-p10">
+<figcaption>第 21 题</figcaption>
+<img src="assets/zuoye/ch2_s10.jpg" alt="第2章 第 21 题 解答" loading="lazy">
+</figure>
+</section>
+<section class="zy-ch" id="zy-ch3">
+<h3>第3章 二维随机变量（联合分布）</h3>
+<div class="zy-q">
+<a href="#zy-ch3-p02">第 4 题</a>
+<a href="#zy-ch3-p04">第 5 题</a>
+<a href="#zy-ch3-p06">第 6 题</a>
+<a href="#zy-ch3-p08">第 8 题</a>
+<a href="#zy-ch3-p09">第 9 题</a>
+</div>
+<figure class="zy-f" id="zy-ch3-p02">
+<figcaption>第 4 题</figcaption>
+<img src="assets/zuoye/ch3_s02.jpg" alt="第3章 第 4 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p03">
+<figcaption>第 4 题</figcaption>
+<img src="assets/zuoye/ch3_s03.jpg" alt="第3章 第 4 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p04">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch3_s04.jpg" alt="第3章 第 5 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p05">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch3_s05.jpg" alt="第3章 第 5 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p06">
+<figcaption>第 6 题</figcaption>
+<img src="assets/zuoye/ch3_s06.jpg" alt="第3章 第 6 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p07">
+<figcaption>第 6 题</figcaption>
+<img src="assets/zuoye/ch3_s07.jpg" alt="第3章 第 6 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p08">
+<figcaption>第 8 题</figcaption>
+<img src="assets/zuoye/ch3_s08.jpg" alt="第3章 第 8 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p09">
+<figcaption>第 9 题</figcaption>
+<img src="assets/zuoye/ch3_s09.jpg" alt="第3章 第 9 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch3-p10">
+<figcaption>第 9 题</figcaption>
+<img src="assets/zuoye/ch3_s10.jpg" alt="第3章 第 9 题 解答" loading="lazy">
+</figure>
+</section>
+<section class="zy-ch" id="zy-ch4">
+<h3>第4章 数字特征（期望·方差·协方差）</h3>
+<div class="zy-q">
+<a href="#zy-ch4-p02">第 1 题</a>
+<a href="#zy-ch4-p03">第 5 题</a>
+<a href="#zy-ch4-p04">第 9 题</a>
+<a href="#zy-ch4-p06">第 10 题</a>
+<a href="#zy-ch4-p08">第 15 题</a>
+<a href="#zy-ch4-p09">第 17 题</a>
+<a href="#zy-ch4-p11">第 18 题</a>
+<a href="#zy-ch4-p13">第 21 题</a>
+</div>
+<figure class="zy-f" id="zy-ch4-p02">
+<figcaption>第 1 题</figcaption>
+<img src="assets/zuoye/ch4_s02.jpg" alt="第4章 第 1 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p03">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch4_s03.jpg" alt="第4章 第 5 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p04">
+<figcaption>第 9 题</figcaption>
+<img src="assets/zuoye/ch4_s04.jpg" alt="第4章 第 9 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p05">
+<figcaption>第 9 题</figcaption>
+<img src="assets/zuoye/ch4_s05.jpg" alt="第4章 第 9 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p06">
+<figcaption>第 10 题</figcaption>
+<img src="assets/zuoye/ch4_s06.jpg" alt="第4章 第 10 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p07">
+<figcaption>第 10 题</figcaption>
+<img src="assets/zuoye/ch4_s07.jpg" alt="第4章 第 10 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p08">
+<figcaption>第 15 题</figcaption>
+<img src="assets/zuoye/ch4_s08.jpg" alt="第4章 第 15 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p09">
+<figcaption>第 17 题</figcaption>
+<img src="assets/zuoye/ch4_s09.jpg" alt="第4章 第 17 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p10">
+<figcaption>第 17 题</figcaption>
+<img src="assets/zuoye/ch4_s10.jpg" alt="第4章 第 17 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p11">
+<figcaption>第 18 题</figcaption>
+<img src="assets/zuoye/ch4_s11.jpg" alt="第4章 第 18 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p12">
+<figcaption>第 18 题</figcaption>
+<img src="assets/zuoye/ch4_s12.jpg" alt="第4章 第 18 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p13">
+<figcaption>第 21 题</figcaption>
+<img src="assets/zuoye/ch4_s13.jpg" alt="第4章 第 21 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p14">
+<figcaption>第 21 题</figcaption>
+<img src="assets/zuoye/ch4_s14.jpg" alt="第4章 第 21 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch4-p15">
+<figcaption>第 21 题</figcaption>
+<img src="assets/zuoye/ch4_s15.jpg" alt="第4章 第 21 题 解答" loading="lazy">
+</figure>
+</section>
+<section class="zy-ch" id="zy-ch5">
+<h3>第5章 大数定律与中心极限定理</h3>
+<div class="zy-q">
+<a href="#zy-ch5-p02">第 3 题</a>
+<a href="#zy-ch5-p03">第 7 题</a>
+<a href="#zy-ch5-p05">第 11 题</a>
+</div>
+<figure class="zy-f" id="zy-ch5-p02">
+<figcaption>第 3 题</figcaption>
+<img src="assets/zuoye/ch5_s02.jpg" alt="第5章 第 3 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch5-p03">
+<figcaption>第 7 题</figcaption>
+<img src="assets/zuoye/ch5_s03.jpg" alt="第5章 第 7 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch5-p04">
+<figcaption>第 7 题</figcaption>
+<img src="assets/zuoye/ch5_s04.jpg" alt="第5章 第 7 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch5-p05">
+<figcaption>第 11 题</figcaption>
+<img src="assets/zuoye/ch5_s05.jpg" alt="第5章 第 11 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch5-p06">
+<figcaption>第 11 题</figcaption>
+<img src="assets/zuoye/ch5_s06.jpg" alt="第5章 第 11 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch5-p07">
+<figcaption>第 11 题</figcaption>
+<img src="assets/zuoye/ch5_s07.jpg" alt="第5章 第 11 题 解答" loading="lazy">
+</figure>
+</section>
+<section class="zy-ch" id="zy-ch6">
+<h3>第6章 数理统计·抽样分布</h3>
+<div class="zy-q">
+<a href="#zy-ch6-p02">第 5 题</a>
+<a href="#zy-ch6-p04">第 6 题</a>
+<a href="#zy-ch6-p05">第 9 题</a>
+</div>
+<figure class="zy-f" id="zy-ch6-p02">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch6_s02.jpg" alt="第6章 第 5 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch6-p03">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch6_s03.jpg" alt="第6章 第 5 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch6-p04">
+<figcaption>第 6 题</figcaption>
+<img src="assets/zuoye/ch6_s04.jpg" alt="第6章 第 6 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch6-p05">
+<figcaption>第 9 题</figcaption>
+<img src="assets/zuoye/ch6_s05.jpg" alt="第6章 第 9 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch6-p06">
+<figcaption>第 9 题</figcaption>
+<img src="assets/zuoye/ch6_s06.jpg" alt="第6章 第 9 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch6-p07">
+<figcaption>第 9 题</figcaption>
+<img src="assets/zuoye/ch6_s07.jpg" alt="第6章 第 9 题 解答" loading="lazy">
+</figure>
+</section>
+<section class="zy-ch" id="zy-ch7">
+<h3>第7章 参数估计（矩估计/极大似然）</h3>
+<div class="zy-q">
+<a href="#zy-ch7-p02">第 3 题</a>
+<a href="#zy-ch7-p05">第 5 题</a>
+</div>
+<figure class="zy-f" id="zy-ch7-p02">
+<figcaption>第 3 题</figcaption>
+<img src="assets/zuoye/ch7_s02.jpg" alt="第7章 第 3 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch7-p03">
+<figcaption>第 3 题</figcaption>
+<img src="assets/zuoye/ch7_s03.jpg" alt="第7章 第 3 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch7-p04">
+<figcaption>第 3 题</figcaption>
+<img src="assets/zuoye/ch7_s04.jpg" alt="第7章 第 3 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch7-p05">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch7_s05.jpg" alt="第7章 第 5 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch7-p06">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch7_s06.jpg" alt="第7章 第 5 题 解答" loading="lazy">
+</figure>
+<figure class="zy-f" id="zy-ch7-p07">
+<figcaption>第 5 题</figcaption>
+<img src="assets/zuoye/ch7_s07.jpg" alt="第7章 第 5 题 解答" loading="lazy">
+</figure>
+</section>
+</div>
+
+<h2 id="lianxi">L. 《概率论与数理统计B》练习卷 1~3（原卷 + 答案 + 解析）</h2>
 
     <p>这三套是老师给的练习卷，<b>结构完全一样，考点高度重复</b>。这页的用法：<b>先看原卷图自己做，做完点开下面折起来的答案对</b>。答案我全部重算过，步骤写在里面。</p>
 

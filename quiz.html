@@ -16,7 +16,7 @@
     <a href="datastructure.html">数据结构</a>
     <a href="database.html">数据库</a>
     <a href="javaweb.html">JavaWeb</a>
-    <a href="vue.html">Vue3</a>
+    
     <a href="labs.html">实验作业</a>
     <a href="cheatsheet.html">速查卡</a>
     <a href="quiz.html">模拟卷</a>
@@ -45,7 +45,7 @@
 
     <div class="box warn">
       <span class="t">⏱ 建议答法</span>
-      每套限时：概率论 60 分钟 / 数据结构 50 分钟 / 数据库 45 分钟 / JavaWeb 45 分钟 / Vue 30 分钟。<br>
+      每套限时：概率论 60 分钟 / 数据结构 50 分钟 / 数据库 45 分钟 / JavaWeb 45 分钟。<br>
       <b>先通读一遍，把会做的先写掉</b>，再回头攻难题。做完立刻对答案，错题回对应章节看。
     </div>
 
@@ -629,152 +629,7 @@ HAVING AVG(score) = (
       </div>
     </details>
 
-    <h2>模拟卷 E · Vue.js 3</h2>
-    <p class="sub">满分 100：选择 5×4 = 20，填空 5×4 = 20，简答 3×10 = 30，编程 1×30 = 30</p>
-
-    <div class="card">
-      <h4 style="margin-top:0">一、选择题（每题 4 分）</h4>
-      <p><b>1.</b> 关于 v-if 和 v-show，正确的是（　）<br>
-      A. v-show 会销毁元素　B. v-if 初始开销更小　C. 频繁切换用 v-if　D. 两者完全等价</p>
-      <p><b>2.</b> 在 <code>&lt;script setup&gt;</code> 中定义 <code>const n = ref(0)</code>，脚本里要让 n 加 1 应写（　）<br>
-      A. <code>n++</code>　B. <code>n.value++</code>　C. <code>this.n++</code>　D. <code>$n++</code></p>
-      <p><b>3.</b> 子组件向父组件传值应使用（　）<br>
-      A. props　B. provide　C. defineEmits　D. v-model 只能单向</p>
-      <p><b>4.</b> 自定义指令中，获取 <code>v-demo:500="fn"</code> 里的 <code>500</code> 应使用（　）<br>
-      A. binding.value　B. binding.arg　C. binding.modifiers　D. binding.name</p>
-      <p><b>5.</b> <code>@click.self</code> 的作用是（　）<br>
-      A. 只触发一次　B. 阻止冒泡　C. 仅在事件目标是元素自身时触发　D. 阻止默认行为</p>
-    </div>
-
-    <details class="qa">
-      <summary>选择题答案</summary>
-      <div class="a">
-        <p><b>1. B</b>。v-if 初始 false 时不渲染，初始开销小；v-show 始终渲染只切 display。频繁切换用 v-show。</p>
-        <p><b>2. B</b>。脚本中 ref 必须 <code>.value</code>。</p>
-        <p><b>3. C</b>。defineEmits 声明 + emit 触发。</p>
-        <p><b>4. B</b>。<code>binding.arg</code> 取参数，<code>binding.value</code> 取绑定值（fn）。</p>
-        <p><b>5. C</b>。</p>
-      </div>
-    </details>
-
-    <div class="card">
-      <h4 style="margin-top:0">二、填空题（每题 4 分）</h4>
-      <p><b>6.</b> Vue3 中给组件根元素绑原生事件<b>不再需要</b>的修饰符是 ________。</p>
-      <p><b>7.</b> 监听数据变化并执行副作用用 ________，由依赖计算出新值用 ________。</p>
-      <p><b>8.</b> 全局注册组件的方法是 <code>app.________('名', 组件)</code>。</p>
-      <p><b>9.</b> 自定义指令在元素挂载后执行 ________ 钩子，组件卸载前执行 ________ 钩子。</p>
-      <p><b>10.</b> <code>v-for</code> 必须配合 ________ 使用，其值应唯一。</p>
-    </div>
-
-    <details class="qa">
-      <summary>填空题答案</summary>
-      <div class="a">
-        <p><b>6.</b> <b>.native</b>（Vue3 已移除）。</p>
-        <p><b>7.</b> <b>watch（或 watchEffect）</b>；<b>computed</b>。</p>
-        <p><b>8.</b> <b>component</b>。</p>
-        <p><b>9.</b> <b>mounted</b>；<b>beforeUnmount</b>。</p>
-        <p><b>10.</b> <b>:key</b>。</p>
-      </div>
-    </details>
-
-    <div class="card">
-      <h4 style="margin-top:0">三、简答题（每题 10 分）</h4>
-      <p><b>11.</b> 说明 props 的单向数据流含义，以及子组件想改数据时该怎么做。</p>
-      <p><b>12.</b> computed 与 methods 的区别？computed 与 watch 各自适用什么场景？</p>
-      <p><b>13.</b> 全局注册组件与局部注册组件的区别，分别适用什么情况？</p>
-    </div>
-
-    <details class="qa">
-      <summary>简答题参考答案</summary>
-      <div class="a">
-        <p><b>11.</b> 单向数据流指数据只能从父组件通过 props 流向子组件，子组件不能直接修改 props（Vue 会警告）。这样做是为了让数据流向可追踪，避免多个子组件同时改同一份数据导致状态难以调试。子组件要改数据时应通过 <code>defineEmits</code> 声明事件、<code>emit('事件名', 新值)</code> 通知父组件，由父组件修改自己的状态后再通过 props 传下来。跨层级可用 provide/inject 下发的修改函数，或用 Pinia 这类状态管理。</p>
-        <p><b>12.</b> computed 有缓存，依赖不变不重新计算，适合"由已有数据算出新值"（如总价、过滤后的列表）；methods 每次调用都执行，适合"事件处理"这类每次都要执行的动作。<br>
-        computed 与 watch：需要产出一个新值用 computed；需要在数据变化后"做事"（发请求、写 localStorage、改另一个状态）用 watch。watchEffect 会自动收集依赖并立即执行一次。</p>
-        <p><b>13.</b> 全局注册在 main.js 里 <code>app.component()</code>，注册后任何组件都能直接使用、无需 import，适合高频复用的基础组件（按钮、图标、加载框）；缺点是即使没用到的组件也会被打进包，增加体积。局部注册在组件内 import，只在该组件可用，适合业务组件（统计卡、用户列表），利于按需加载与维护。一般原则是"默认局部，基础组件才全局"。</p>
-      </div>
-    </details>
-
-    <div class="card">
-      <h4 style="margin-top:0">四、编程题（30 分）</h4>
-      <p><b>14.</b> 写一个 <code>TodoList.vue</code>：（1）用 <code>v-model</code> 输入待办事项，按钮添加；（2）用 <code>v-for</code> 渲染列表，带 <code>:key</code>；（3）点击某一项可标记完成（加删除线）；（4）显示"已完成 x / 总数 y"，用 computed 实现；（5）空列表时显示"暂无待办"。</p>
-    </div>
-
-    <details class="qa">
-      <summary>编程题参考答案</summary>
-      <div class="a">
-<pre><code>&lt;script setup&gt;
-import { ref, computed } from 'vue'
-
-const input = ref('')
-const list = ref([
-  { id: 1, text: '复习概率论', done: false },
-  { id: 2, text: '写数据库实验', done: true }
-])
-let nextId = 3
-
-function addTodo() {
-  const text = input.value.trim()
-  if (!text) return
-  list.value.push({ id: nextId++, text, done: false })
-  input.value = ''
-}
-
-function toggle(item) { item.done = !item.done }
-
-function remove(id) { list.value = list.value.filter(t =&gt; t.id !== id) }
-
-const doneCount = computed(() =&gt; list.value.filter(t =&gt; t.done).length)
-const total = computed(() =&gt; list.value.length)
-const allDone = computed(() =&gt; total.value &gt; 0 &amp;&amp; doneCount.value === total.value)
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div class="todo"&gt;
-    &lt;h2&gt;待办清单&lt;/h2&gt;
-
-    &lt;div class="add"&gt;
-      &lt;input v-model="input" placeholder="输入待办事项" @keyup.enter="addTodo" /&gt;
-      &lt;button @click="addTodo"&gt;添加&lt;/button&gt;
-    &lt;/div&gt;
-
-    &lt;p class="stat"&gt;已完成 {{ doneCount }} / 总数 {{ total }}&lt;/p&gt;
-
-    &lt;p v-if="list.length === 0" class="empty"&gt;暂无待办&lt;/p&gt;
-
-    &lt;ul v-else&gt;
-      &lt;li v-for="item in list" :key="item.id" :class="{ done: item.done }"&gt;
-        &lt;span @click="toggle(item)"&gt;{{ item.text }}&lt;/span&gt;
-        &lt;button class="del" @click.stop="remove(item.id)"&gt;删除&lt;/button&gt;
-      &lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/div&gt;
-&lt;/template&gt;
-
-&lt;style scoped&gt;
-.todo { max-width: 460px; margin: 40px auto; font-family: system-ui, sans-serif; }
-.add { display: flex; gap: 8px; }
-input { flex: 1; padding: 8px 12px; border: 1px solid #d5dbe6; border-radius: 8px; }
-button { padding: 8px 16px; border: 0; border-radius: 8px; background: #2f6df6; color: #fff; cursor: pointer; }
-.stat { color: #4b5768; font-size: 14px; }
-.empty { padding: 20px; text-align: center; color: #98a2b3; background: #f6f8fb; border-radius: 8px; }
-ul { list-style: none; padding: 0; }
-li { display: flex; justify-content: space-between; align-items: center;
-     padding: 10px 12px; border-bottom: 1px solid #eef1f6; }
-li span { cursor: pointer; }
-li.done span { text-decoration: line-through; color: #98a2b3; }
-.del { background: #fdecec; color: #d9494a; font-size: 12px; padding: 4px 10px; }
-&lt;/style&gt;</code></pre>
-        <p class="sub">评分点：① v-model 双向绑定；② v-for + :key；③ 点击切换 done（用 <code>@click</code>）；④ computed 统计；⑤ v-if / v-else 处理空状态；⑥ 删除按钮用 <code>@click.stop</code> 防止冒泡触发 toggle（这是最容易漏的细节）。</p>
-      </div>
-    </details>
-
-    <div class="box exam">
-      <span class="t">🎯 做完五套之后</span>
-      把所有做错的题抄在一张纸上，只写"知识点名称"（如"贝叶斯公式""循环队列判满""转发vs重定向"），考前 30 分钟只看这张纸。<br>
-      <b>错题清单比任何资料都有用</b> —— 因为它只包含你真正不会的东西。
-    </div>
-
-  </main>
+    </main>
 </div>
 
 <div class="fab"><button onclick="scrollTop_()" title="回到顶部">↑</button></div>

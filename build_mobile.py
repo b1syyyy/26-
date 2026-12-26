@@ -17,7 +17,6 @@ PAGES = [
     ("datastructure", "数据结构",  "datastructure.html"),
     ("database",      "数据库",    "database.html"),
     ("javaweb",       "JavaWeb",   "javaweb.html"),
-    ("vue",           "Vue3",      "vue.html"),
     ("labs",          "实验答案",  "labs.html"),
     ("cheatsheet",    "速查卡",    "cheatsheet.html"),
     ("quiz",          "模拟卷",    "quiz.html"),
