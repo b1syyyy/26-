@@ -17,6 +17,7 @@ PAGES = [
     ("datastructure", "数据结构",  "datastructure.html"),
     ("database",      "数据库",    "database.html"),
     ("javaweb",       "JavaWeb",   "javaweb.html"),
+    ("mksy",          "马原",      "mksy.html"),
     ("labs",          "实验答案",  "labs.html"),
     ("cheatsheet",    "速查卡",    "cheatsheet.html"),
     ("quiz",          "模拟卷",    "quiz.html"),
@@ -315,7 +316,7 @@ nav_hidden = "\n".join(
 HTML = (HTML.replace("__TABS__", tabs_html)
             .replace("__NAV_HIDDEN__", nav_hidden)
             .replace("__PARTS__", "\n\n".join(parts))
-            .replace("__CSS__", read("assets/style.css") + "\n/* 日系编辑主题 */\n" + read("assets/editorial.css") + "\n/* 动效增强 */\n" + read("assets/motion.css"))
+            .replace("__CSS__", read("assets/style.css") + "\n/* 日系编辑主题 */\n" + read("assets/editorial.css") + "\n/* 动效增强 */\n" + read("assets/motion.css") + "\n/* 马原专题 */\n" + read("assets/mksy.css"))
             .replace("__JS__", read("assets/app.js") + "\n/* 动效增强 */\n" + read("assets/motion.js")))
 
 HTML = inline_images(HTML)

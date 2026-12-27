@@ -1,0 +1,46 @@
+/* 马原专题：沿用手记编辑风。 */
+.mk-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.mk-meta span{font:12px/1.8 var(--mono);color:var(--ink-2);border:1px solid var(--hair);padding:3px 10px;background:var(--sheet)}
+.mk-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 20px}
+.mk-split>div{border-top:2px solid var(--brand);padding:10px 12px 9px;background:var(--sheet);border-right:1px solid var(--hair)}
+.mk-split p{margin:4px 0 0;font-size:14.5px;line-height:1.9}
+.mk-qa>summary{display:flex;gap:10px;align-items:flex-start}
+.mk-no{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.2em;padding:0 5px;font:600 12px/1.75 var(--mono);color:#fffaf0;background:var(--brand);margin-right:2px;letter-spacing:.03em}
+html[data-theme="dark"] .mk-no{color:#211813}
+.mk-p{margin:5px 0;line-height:2}
+.mk-line{display:flex;gap:7px;align-items:baseline;margin:5px 0}
+.mk-line>span:last-child{flex:1;min-width:0}
+.mk-c{flex:0 0 auto;color:var(--brand);font-weight:700;font-size:14px}
+.mk-h4{font-family:var(--serif);font-size:17px;color:var(--ink);margin:18px 0 7px;padding-left:12px;border-left:2px solid var(--brand);line-height:1.7;letter-spacing:.01em}
+.mk-gang>summary{display:flex;gap:10px;align-items:center}
+.mk-gang>summary .mk-count{margin-left:auto;font:11px/1.5 var(--mono);color:var(--ink-3);white-space:nowrap}
+.mk-note{margin:7px 0;line-height:2;overflow-wrap:anywhere}
+.mk-intro{border:1px solid var(--hair);padding:13px 15px;margin:12px 0;background:var(--sheet)}
+.mk-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mk-pages figure{margin:0;border:1px solid var(--hair);background:var(--sheet);padding:4px}
+.mk-pages img{width:100%;height:auto;display:block}
+.mk-pages figcaption{font:11.5px/1.7 var(--mono);text-align:center;color:var(--ink-3)}
+.mk-paper-orig{margin:14px 0 24px}
+.mk-paper-orig h3{margin:8px 0 10px;font-size:16px;color:var(--ink-3)}
+.mk-trials{margin:12px 0 18px}
+.mk-trial{border-bottom:1px solid var(--hair);padding:11px 2px}
+.mk-trial>summary{cursor:pointer;font-size:15.5px;line-height:1.95;color:var(--ink);list-style-position:outside}
+.mk-trial>summary::marker{color:var(--brand)}
+.mk-trial[open]>summary{color:var(--brand)}
+.mk-tbody{padding:9px 0 5px 3px}
+.mk-tbody .a p{margin:5px 0;line-height:1.95}
+.mk-tbody p:first-child{color:var(--ink)}
+.mk-tip{margin:4px 0 8px}
+.mk-subj .mk-qa{background:var(--sheet)}
+.mk-trial p,.mk-trial summary{overflow-wrap:anywhere}
+.mk-gang details.a p{max-width:74ch}
+@media(max-width:640px){
+  .mk-split{grid-template-columns:1fr;gap:10px}
+  .mk-pages{grid-template-columns:repeat(2,1fr);gap:7px}
+  .mk-trials .mk-trial>summary{font-size:15px;line-height:1.9}
+  .mk-qa>summary{font-size:15.5px;line-height:1.9}
+  .mk-gang>summary{flex-wrap:wrap}
+  .mk-gang>summary .mk-count{display:none}
+  .mk-h4{font-size:16.5px}
+}
+@media print{.mk-pages{display:none}}
