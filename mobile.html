@@ -2826,10 +2826,10 @@ h1.part{scroll-margin-top:56px}
       <p class="sub"><b>"至少"两个字 = 用对立事件</b>。这是概率里最省时间的一个动作，务必练成本能。</p>
     </div></details>
 
-    <details class="qa"><summary>3、由分布函数求 P(X = −1)</summary><div class="a">
-      <p><b>答案：0.7</b></p>
-      <p>F(x) 在 x = −1 处从 0 跳到 0.7，所以这一点的概率等于<b>跳跃高度</b>：</p>
-      <div class="fml sm">P(X = −1) = F(−1) − F(−1⁻) = 0.7 − 0 = 0.7</div>
+    <details class="qa"><summary>3、由分布函数求 P(|X|=1)（原卷题面）</summary><div class="a">
+      <p><b>答案：0.8</b></p>
+      <p>F(x) 在 x = −1 处从 0 跳到 0.7，所以 P(X=−1)=0.7−0=0.7；同理 P(X=1)=1−0.9=0.1。</p>
+      <div class="fml sm">P(|X| = 1) = P(X = −1) + P(X = 1) = 0.7 + 0.1 = <b>0.8</b></div>
       <p class="sub"><b>规律</b>：分布函数是阶梯的，<b>每个跳跃点就是一个可能的取值，跳跃多高概率就多大</b>。同理 P(X=0)=0.9−0.7=0.2，P(X=1)=1−0.9=0.1。三者相加 = 1，正好验算。</p>
     </div></details>
 
@@ -3316,18 +3316,18 @@ h1.part{scroll-margin-top:56px}
       <p class="sub"><b>理由要写清</b>：联合密度能写成"只含 x 的函数 × 只含 y 的函数"，且定义域是矩形（x&gt;0, y&gt;0），所以独立。<b>如果定义域不是矩形（比如 0&lt;y&lt;x），就算能拆也不独立</b>——这是评分点。</p>
     </div></details>
 
-    <details class="qa"><summary>4、X~N(1,9)，Y~N(0,16)，求 Z 的期望方差与 ρ<sub>XZ</sub></summary><div class="a">
-      <p>已知 D(X) = 3² = 9，D(Y) = 4² = 16，σ<sub>X</sub>=3，σ<sub>Y</sub>=4。设 ρ<sub>XY</sub> = ρ（卷面给出）。</p>
-      <p><b>核心两个公式</b>（Z = aX + bY + c 型）：</p>
-      <div class="fml sm">E(Z) = a·E(X) + b·E(Y) + c</div>
-      <div class="fml sm">D(Z) = a²D(X) + b²D(Y) + 2ab·Cov(X,Y)</div>
-      <p>其中协方差要自己算：</p>
-      <div class="fml sm">Cov(X,Y) = ρ·σ<sub>X</sub>σ<sub>Y</sub> = ρ × 3 × 4 = <b>12ρ</b></div>
-      <p><b>（2）求 ρ<sub>XZ</sub></b>：先算 Cov(X,Z)</p>
-      <div class="fml sm">Cov(X,Z) = Cov(X, aX+bY+c) = a·D(X) + b·Cov(X,Y) = 9a + 12ρb</div>
-      <div class="fml sm">ρ<sub>XZ</sub> = (9a + 12ρb) / (3 · σ<sub>Z</sub>)</div>
-      <p>把卷面上 Z 的具体表达式里的 a、b、c 和 ρ 的值代进去即可。</p>
-      <p class="sub"><b>这题给的是模板不是死答案</b>——因为 Z 的表达式要照原卷（第 3 页第 4 题）抄下来。你只要记住两件事：<b>① 方差展开时交叉项是 2ab·Cov，别丢；② Cov(X, aX+bY) = aD(X) + bCov(X,Y)，把 Z 拆开逐项算。</b>会这两个公式，这类题就是套数字。</p>
+    <details class="qa"><summary>4、X~N(1,9)，Y~N(0,16)，ρ<sub>XY</sub>=-1/2，Z=X/3+Y/2，求 E(Z)、D(Z) 与 ρ<sub>XZ</sub></summary><div class="a" data-fix="pdf-1-3-2026">
+      <p><b>答案：E(Z)=1/3，D(Z)=3，ρ<sub>XZ</sub>=0。</b></p>
+      <p>已知 E(X)=1，D(X)=9，E(Y)=0，D(Y)=16，Cov(X,Y)=ρ<sub>XY</sub>σ<sub>X</sub>σ<sub>Y</sub>=(-1/2)×3×4=-6。</p>
+      <div class="fml sm">E(Z)=E(X/3+Y/2)=1/3+0=<b>1/3</b></div>
+      <div class="fml sm">D(Z)=D(X/3)+D(Y/2)+2Cov(X/3,Y/2)</div>
+      <div class="fml sm">=(1/9)×9+(1/4)×16+2×(1/3)×(1/2)×(-6)</div>
+      <div class="fml sm">=1+4-2=<b>3</b></div>
+      <p>再算 X 与 Z 的协方差：</p>
+      <div class="fml sm">Cov(X,Z)=Cov(X,X/3+Y/2)=D(X)/3+Cov(X,Y)/2</div>
+      <div class="fml sm">=9/3+(-6)/2=3-3=<b>0</b></div>
+      <div class="fml sm">ρ<sub>XZ</sub>=Cov(X,Z)/(σ<sub>X</sub>σ<sub>Z</sub>)=0</div>
+      <p class="sub"><b>结论：X 与 Z 不相关。</b>计算方差时，交叉项的系数是 2ab；本题 ab=1/6，所以 2abCov(X,Y)=(1/3)×(-6)=-2，不能漏。</p>
     </div></details>
 
     <details class="qa"><summary>5、100 次炮击命中 380~420 颗的概率（中心极限）</summary><div class="a">
@@ -3342,15 +3342,16 @@ h1.part{scroll-margin-top:56px}
       <p class="sub"><b>题目顶部专门给了 Φ(1.33)=0.9082，就是在提示你用 4/3≈1.33</b>。<b>对称性 2Φ(a)−1 是"区间型"概率的标准收尾</b>，比算两次查表快。看到"至多/至少"是单侧（用 1−Φ），看到"在……之间"是双侧（用 2Φ−1）。</p>
     </div></details>
 
-    <details class="qa"><summary>6、X~N(0,1)，构造 F 分布与 χ² 分布</summary><div class="a">
-      <p><b>（1）Y = [Σ<sub>i=1..5</sub>X<sub>i</sub>²/5] / [Σ<sub>i=6..n</sub>X<sub>i</sub>²/(n−5)] 服从 F(5, n−5)</b></p>
-      <p>理由：分子是 5 个标准正态平方和除以 5 ⇒ χ²(5)/5；分母是 (n−5) 个标准正态平方和除以 (n−5) ⇒ χ²(n−5)/(n−5)。两个独立的 χ² 各自除以自由度再相除，正是 F 分布的定义：</p>
-      <div class="fml sm">F = [χ²(m)/m] / [χ²(k)/k] ~ F(m, k)</div>
-      <p>所以 Y ~ <b>F(5, n−5)</b>。</p>
-      <p><b>（2）Y = (X₁+X₂+X₃)² + (X₄+X₅+X₆)²，求 C 使 CY ~ χ²(2)</b></p>
-      <p>X₁+X₂+X₃ ~ N(0,3) ⇒ (X₁+X₂+X₃)/√3 ~ N(0,1) ⇒ (X₁+X₂+X₃)²/3 ~ χ²(1)。同理第二项除以 3 也是 χ²(1)。两项独立相加 ⇒ χ²(2)。</p>
-      <div class="fml sm">Y/3 = (X₁+X₂+X₃)²/3 + (X₄+X₅+X₆)²/3 ~ χ²(2)　⇒　<b>C = 1/3</b></div>
-      <p class="sub"><b>这一族题的万能钥匙</b>：<b>不管题目怎么包装，都是"先标准化、再平方、再相加"</b>。和是 3 个标准正态 ⇒ 方差 3 ⇒ 除以 3 才变标准正态。<b>χ² 的自由度就是"加了几个平方项"。</b></p>
+    <details class="qa"><summary>6、X~N(0,1) 独立同分布，构造 F 分布与 χ² 分布</summary><div class="a" data-fix="pdf-1-3-2026">
+      <p><b>答案：(1) Y ~ F(n−5, 5)；(2) C = 1/3。</b></p>
+      <p><b>(1) 先分母、后分子来看 Y：</b></p>
+      <div class="fml sm">Y = [Σ<sub>i=1..5</sub>X<sub>i</sub>² / 5] ÷ [Σ<sub>i=6..n</sub>X<sub>i</sub>² / (n−5)]</div>
+      <p>分子为 χ²(5)/5，分母为 χ²(n−5)/(n−5)，两样本独立。按官方分母自由度在前、分子自由度在后的记法：</p>
+      <div class="fml sm">Y ~ F(n−5, 5)</div>
+      <p><b>(2) 标准化后再平方：</b>X₁+X₂+X₃ ~ N(0,3)，X₄+X₅+X₆ ~ N(0,3)，二者独立。</p>
+      <div class="fml sm">[(X₁+X₂+X₃)/√3]² + [(X₄+X₅+X₆)/√3]² ~ χ²(2)</div>
+      <p>也就是 Y/3 ~ χ²(2)，所以 <b>C = 1/3</b>。</p>
+      <p class="sub"><b>F 分布两个自由度别写反：</b>本题 Y 的分母自由度是 n−5，分子自由度是 5，所以官方结果为 F(n−5, 5)，不是 F(5, n−5)。</p>
     </div></details>
 
     <details class="qa"><summary>7、f(x)=θx<sup>θ−1</sup> (0&lt;x&lt;1)，求矩估计量与最大似然估计量</summary><div class="a">
