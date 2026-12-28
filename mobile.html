@@ -1019,6 +1019,48 @@ body[data-subject="javaweb"] .hero,body[data-subject="probability"] .hero{positi
  .deck-controls .deck-page{font-size:11px;min-width:3.6em}
 }
 
+/* quick-access subject hub: all destinations visible, not a one-card-at-a-time deck */
+.hub{margin:0 0 30px;padding-top:0}
+.hub .hub-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:14px}
+.hub .hub-head h2{font-family:var(--serif);font-size:23px;line-height:1.5;letter-spacing:.03em;margin:0;padding:0;border:0}
+.hub .hub-head h2::before{display:none}
+.hub .hub-head small{font:400 13px/1.7 var(--sans);color:var(--ink-3);letter-spacing:0;margin-left:10px}
+.hub .hub-head>a{font-size:12.5px;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px}
+.hub .hub-head>a b{color:var(--brand);font-weight:600;margin-left:3px}
+.hub .hub-head>a:hover{color:var(--brand);border-color:var(--brand)}
+.hub .hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.hub .hub-item{display:flex;position:relative;align-items:center;flex-wrap:wrap;text-decoration:none;border:1px solid var(--hair);border-left:3px solid var(--ink);background:var(--sheet);color:var(--ink);padding:17px 18px 15px;transition:transform 180ms var(--ease-out),border-color 180ms var(--ease-out),background-color 180ms var(--ease-out);min-width:0}
+.hub .hub-item:hover{border-color:var(--brand);background:var(--brand-soft);transform:translateY(-2px)}
+.hub .hub-item:active{transform:translateY(0) scale(.985)}
+.hub .hub-code{font:600 11.5px/1.7 var(--mono);letter-spacing:.06em;color:var(--brand);width:2.7em}
+.hub .hub-name{font:700 19px/1.45 var(--serif);letter-spacing:.02em;flex:1;min-width:0}
+.hub .hub-desc{flex:0 0 100%;padding-left:2.7em;margin-top:4px;font-size:12px;line-height:1.65;color:var(--ink-3)}
+.hub .hub-arrow{position:absolute;right:14px;top:15px;color:var(--rule);font-size:18px;line-height:1.4;transition:transform 180ms var(--ease-out),color 180ms var(--ease-out)}
+.hub .hub-item:hover .hub-arrow{color:var(--brand);transform:translateX(3px)}
+.hub .hub-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--hair);padding-top:11px}
+.hub .hub-tools a{display:flex;flex-wrap:wrap;align-items:baseline;text-decoration:none;min-width:0;padding:4px 2px;border-bottom:1px solid transparent}
+.hub .hub-tools a:hover{border-bottom-color:var(--brand)}
+.hub .hub-tools b{font:700 15px/1.6 var(--serif);color:var(--ink);margin-right:8px}
+.hub .hub-tools span{font-size:12px;line-height:1.65;color:var(--ink-3)}
+.hub .hub-tools a:hover b{color:var(--brand)}
+html[data-theme="dark"] .hub .hub-item{background:var(--sheet);color:var(--ink)}
+html[data-theme="dark"] .hub .hub-item:hover{background:var(--brand-soft)}
+@media(max-width:900px){
+ .hub .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .hub .hub-head{padding-top:12px;margin-bottom:10px}
+ .hub .hub-head h2{font-size:20px}
+ .hub .hub-head small{display:block;margin:1px 0 0;font-size:12px}
+ .hub .hub-grid{grid-template-columns:1fr;gap:8px}
+ .hub .hub-item{padding:12px 13px 11px;border-left-width:2px}
+ .hub .hub-name{font-size:18px}
+ .hub .hub-desc{font-size:12px;padding-left:2.7em}
+ .hub .hub-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-top:9px}
+ .hub .hub-tools b{font-size:14px;display:block;margin-right:0}
+ .hub .hub-tools span{display:block;font-size:11px}
+}
+
 /* 马原专题 */
 /* 马原专题：沿用手记编辑风。 */
 .mk-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
@@ -1156,82 +1198,21 @@ h1.part{scroll-margin-top:56px}
 
   <div id="p0-q-res" class="sub" style="margin:-10px 0 14px"></div>
 
-  <h2>七科入口</h2>
-  <div class="deck" aria-label="站点入口卡组">
-  <div class="deck-main">
-<div class="cards">
-    <a class="subj cover-card" data-card="01" data-index="01" href="#part-1" data-goto="1">
-      <div class="ico">🎲</div>
-      <div class="cover-kicker"><span>01</span><span>题型 → 方法 → 例题</span></div>
-      <h3>概率论与数理统计</h3>
-      <p><b>已收录 Kira《4 小时速通课》讲义</b>：98 页浓缩成"按题型"路线，20 张原讲义截图（韦恩图 / 思维导图 / 分布函数性质）已贴进对应章节<br>古典概型 → 全概率/贝叶斯 → 分布 → 期望方差 → 大数定律与中心极限 → 参数估计 → 假设检验</p>
-      <div class="meta">公式最多、最容易靠刷题型拿分｜含 4 小时速通路线</div>
-    </a>
-    <a class="subj cover-card" data-card="02" data-index="02" href="#part-2" data-goto="2">
-      <div class="ico">🌳</div>
-      <div class="cover-kicker"><span>02</span><span>概念 · 算法 · 复杂度</span></div>
-      <h3>数据结构（Java 描述）</h3>
-      <p>线性表 / 栈队列 / 串 / 树与二叉树 / 哈夫曼 / 图 / 查找 / 排序 + 复杂度计算</p>
-      <div class="meta">考试重计算与手写算法，作业原题已解</div>
-    </a>
-    <a class="subj cover-card" data-card="03" data-index="03" href="#part-3" data-goto="3">
-      <div class="ico">🗄️</div>
-      <div class="cover-kicker"><span>03</span><span>建表 → 查询 → 综合</span></div>
-      <h3>数据库原理与应用</h3>
-      <p>关系模型 / SQL 查询（重点）/ 连接与子查询 / 窗口函数 / 范式 / ER 图 / 事务与索引</p>
-      <div class="meta">实验一二三 40 道 SQL 全部给了答案</div>
-    </a>
-    <a class="subj cover-card" data-card="04" data-index="04" href="#part-4" data-goto="4">
-      <div class="ico">☕</div>
-      <div class="cover-kicker"><span>04</span><span>生命周期 → 请求 → JDBC</span></div>
-      <h3>JavaWeb 开发技术与实战</h3>
-      <p><b>已收录老师发的《复习指引》</b>：单选 15 + 判断 15 + 填空 20 + 简答 35 + 应用 15，简答 11 题押题全给了要点答案</p>
-      <div class="meta">官方不考清单也在里面（前端 / XML / HTTP / Filter链 / Listener / 连接池）</div>
-    </a>
-        <a class="subj cover-card" data-card="05" data-index="05" href="#part-6" data-goto="6">
-      <div class="ico">📝</div>
-      <div class="cover-kicker"><span>05</span><span>先交能交的</span></div>
-      <h3>实验 / 作业答案库</h3>
-      <p>JavaWeb 十个实验、数据库三个实验报告、数据结构作业 3/5/6/7</p>
-      <div class="meta">按老师给的模板与评分点写</div>
-    </a>
-    <a class="subj cover-card" data-card="06" data-index="06" href="#part-7" data-goto="7">
-      <div class="ico">⚡</div>
-      <div class="cover-kicker"><span>06</span><span>考前两小时</span></div>
-      <h3>考前 2 小时速查卡</h3>
-      <p>公式卡、SQL 卡、Java 代码卡、易错点清单，一屏一条</p>
-      <div class="meta">进考场前最后看的东西</div>
-    </a>
-    <a class="subj cover-card" data-card="07" data-index="07" href="#part-8" data-goto="8">
-      <div class="ico">🎯</div>
-      <div class="cover-kicker"><span>07</span><span>先答 · 再看解析</span></div>
-      <h3>模拟卷（带解析）</h3>
-      <p>五科各一套贴近期末考试结构的卷子，做完点开答案看评分点</p>
-      <div class="meta">先做再对答案，别反过来</div>
-    </a>
-    <a class="subj cover-card" data-card="08" data-index="08" href="#p0-part-0" data-goto="0">
-      <div class="ico">📱</div>
-      <div class="cover-kicker"><span>08</span><span>把整个站点装进一个页面</span></div>
-      <h3>手机单文件版</h3>
-      <p>一个文件装全部内容，切换只看顶部横条，<b>不需要任何页面跳转</b>。手机/微信里打开就用这个</p>
-      <div class="meta">在手机上打不开别的页面 → 点这里</div>
-    </a>
-
-  <a class="subj cover-card" data-card="09" data-index="09" href="#part-5" data-goto="5">
-      <div class="ico">📕</div>
-      <div class="cover-kicker"><span>09</span><span>重点问答 · 真题 · 速查</span></div>
-      <h3>马克思主义基本原理</h3>
-      <p><b>老师重点 39 问 + 7 章复习提纲 + 2022–2023 期末真题</b>：重点问答按编号折叠，真题 60 题带解析与 PDF 原卷对照。</p>
-      <div class="meta">先背关键词，再练真题｜含扫描原卷与真题参考答案</div>
-    </a>
-  </div>
-  <div class="deck-controls">
-    <button type="button" data-deck-step="-1" aria-label="上一张卡">←</button>
-    <div class="deck-position"><span class="deck-page">01 / 09</span><span class="deck-dots" aria-hidden="true"><i class="deck-dot on"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i><i class="deck-dot"></i></span></div>
-    <button type="button" data-deck-step="1" aria-label="下一张卡">→</button>
-    <button type="button" data-deck-shuffle aria-label="随机抽一张卡">随机</button>
-  </div>
-</div>
+  <section class="hub" id="p0-quick-subjects" aria-label="七科入口">
+    <div class="hub-head"><h2 id="p0-quick-title">科目入口 <small>五门笔试科目 · 点一下直达</small></h2><a href="#p0-part-0" data-goto="0">把全站装进一个页面 <b>手机版 →</b></a></div>
+    <div class="hub-grid">
+      <a class="hub-item" href="#part-1" data-goto="1" data-num="01"><span class="hub-code">01</span><span class="hub-name">概率论与数理统计</span><span class="hub-desc">古典概型 · 分布 · 估计</span><span class="hub-arrow" aria-hidden="true">→</span></a>
+      <a class="hub-item" href="#part-2" data-goto="2" data-num="02"><span class="hub-code">02</span><span class="hub-name">数据结构</span><span class="hub-desc">Java · 树图 · 查找排序</span><span class="hub-arrow" aria-hidden="true">→</span></a>
+      <a class="hub-item" href="#part-3" data-goto="3" data-num="03"><span class="hub-code">03</span><span class="hub-name">数据库原理与应用</span><span class="hub-desc">SQL · 关系模型 · 事务</span><span class="hub-arrow" aria-hidden="true">→</span></a>
+      <a class="hub-item" href="#part-4" data-goto="4" data-num="04"><span class="hub-code">04</span><span class="hub-name">JavaWeb</span><span class="hub-desc">Servlet · JSP · JDBC</span><span class="hub-arrow" aria-hidden="true">→</span></a>
+      <a class="hub-item" href="#part-5" data-goto="5" data-num="05"><span class="hub-code">05</span><span class="hub-name">马克思主义基本原理</span><span class="hub-desc">重点 39 问 · 提纲 · 真题</span><span class="hub-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="hub-tools" aria-label="训练与速查入口">
+      <a href="#part-7" data-goto="7"><b>速查卡</b><span>考前 1 小时扫重点</span></a>
+      <a href="#part-8" data-goto="8"><b>模拟卷</b><span>先做，再看解析</span></a>
+      <a href="#part-6" data-goto="6"><b>实验作业</b><span>答案与评分要点</span></a>
+    </div>
+  </section>
 
   <h2>先搞清楚：你现在到底缺什么</h2>
 
