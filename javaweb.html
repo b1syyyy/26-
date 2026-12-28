@@ -1247,7 +1247,7 @@ service() 内部按请求方式分发到 doGet() 或 doPost()；该阶段可被�
 </details>
 </div>
 <div class="jq" id="zd12">
-<div class="jq-s"><span class="jq-n">2</span> （程序设计题）编写一个“订单”JavaBean（类名为 Order）。要求：</div>
+<div class="jq-s"><span class="jq-n">2</span> （程序设计题）编写一个“订单”JavaBean（类名为 Order）。要求：（1）包含属性：订单编号 orderId（String）、用户 username（String）、订单金额 amount（double）、下单时间 time（Date）、订单状态 status（String）；（2）符合 JavaBean 规范：类用 public 修饰，属性用 private 修饰，提供所有属性的 public getter/setter 方法；（3）无需调用此 JavaBean。</div>
 <details class="qa"><summary>看答案与解析</summary>
 <div class="a"><b>答案：</b>参考代码如下：
 import java.util.Date;
@@ -1274,7 +1274,7 @@ public void setStatus(String status) { this.status = status; }
 </details>
 </div>
 <div class="jq" id="zd13">
-<div class="jq-s"><span class="jq-n">3</span> （程序设计题）编写一个 Servlet，用 Session 统计当前用户的访问次数：每次请求把计数加 1，输出“你是第 n 次访问本站”；首次访问输出“欢迎首次访问本站”。</div>
+<div class="jq-s"><span class="jq-n">3</span> （程序设计题）编写一个 Servlet，用 Session 统计当前用户的访问次数：每次请求把计数加 1，输出“你是第 n 次访问本站”；首次访问输出“欢迎首次访问本站”。要求：用 request.getSession() 获取 Session 对象；用 setAttribute / getAttribute 保存与读取计数；取到的值为空时按首次访问处理，注意类型转换；用 PrintWriter 输出 HTML 文本，设置中文编码。</div>
 <details class="qa"><summary>看答案与解析</summary>
 <div class="a"><b>答案：</b>参考代码如下：
 import java.io.IOException;
