@@ -153,4 +153,21 @@
   // If the user asked to retain full text, this is a *reading window*. All blocks stay in source.
   // Button in topbar is optional, no automatic hiding.
 
+
+  // JavaWeb judgment questions: bind when the bundle is mobile single-file (no inline page JS).
+  document.querySelectorAll('.jq-tf').forEach(function(group){
+    if(group.dataset.tfBound)return; group.dataset.tfBound='1';
+    var q=group.closest('.jq');
+    group.querySelectorAll('.jopt').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var ok=btn.getAttribute('data-ok')==='1';
+        group.querySelectorAll('.jopt').forEach(function(b){b.classList.remove('ok','no');});
+        btn.classList.add(ok?'ok':'no');
+        var right=group.querySelector('.jopt[data-ok="1"]');
+        if(!ok && right)right.classList.add('ok');
+        var ans=q&&q.querySelector('.jq-ans');if(ans)ans.hidden=false;
+      });
+    });
+  });
+
 })();

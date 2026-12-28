@@ -7176,11 +7176,14 @@ details.qa .a b{color:var(--ok)}
 </div>
 </div>
 </div>
-<div class="jsec"><div class="jsec-h">二、判断题（正确写 √，错误写 ×）</div>
+<div class="jsec"><div class="jsec-h">二、判断题（点选项选对错）</div>
 <div class="jsec-n">共 16 题</div>
 <div class="jq" id="p4-jq19">
 <div class="jq-s"><span class="jq-n">1</span> 在 web.xml 中配置了 url-pattern 之后，Servlet 类上就不必再写 @WebServlet 注解。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">web.xml 配置与 @WebServlet 注解是两种等价的 Servlet 映射方式，二者任选其一即可；在 web.xml 中配置了 url-pattern 后，Servlet 类上不必再加 @WebServlet 注解。 </div>
@@ -7188,7 +7191,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq20">
 <div class="jq-s"><span class="jq-n">2</span> Servlet 通常由 Web 容器创建和管理，不需要在每次请求时都重新创建实例。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">Servlet 默认由 Web 容器创建并管理，通常为单实例复用，不会在每次请求时都重新创建实例。 </div>
@@ -7196,7 +7202,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq21">
 <div class="jq-s"><span class="jq-n">3</span> Servlet 的 init() 方法一般在 Servlet 实例被容器销毁前调用。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="0"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="1"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>×</b></div>
 <div class="ja-e">init() 在 Servlet 实例被创建后、接收请求之前调用；destroy() 才在实例被容器销毁前调用。 </div>
@@ -7204,7 +7213,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq22">
 <div class="jq-s"><span class="jq-n">4</span> EL 表达式 ${empty user} 可判断 user 是否为 null 或空字符串。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">empty 运算符可判断对象是否为 null、空字符串或空集合（数组、Map 等），满足其一即返回 true。 </div>
@@ -7212,7 +7224,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq23">
 <div class="jq-s"><span class="jq-n">5</span> 请求转发是服务器内部跳转，因此可以访问 WEB-INF 目录下的资源。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">转发由服务器内部完成，可以访问 WEB-INF；重定向是客户端新请求，不能直接访问 WEB-INF。 </div>
@@ -7220,7 +7235,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq24">
 <div class="jq-s"><span class="jq-n">6</span> 重定向过程中，原来 request 对象中的属性不会被保留。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">重定向是浏览器发起的全新请求，原 request 对象销毁，其中保存的属性不保留。 </div>
@@ -7228,7 +7246,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq25">
 <div class="jq-s"><span class="jq-n">7</span> 404 状态码表示服务器内部错误，代表一切正常。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="0"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="1"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>×</b></div>
 <div class="ja-e">404 表示请求资源找不到；200 才代表请求成功、一切正常。 </div>
@@ -7236,7 +7257,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq26">
 <div class="jq-s"><span class="jq-n">8</span> 调用 session.invalidate() 可以使当前会话失效。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">invalidate() 会销毁当前 session，会话随即失效。 </div>
@@ -7244,7 +7268,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq27">
 <div class="jq-s"><span class="jq-n">9</span> JSTL 标签可以用来替代 JSP 中的 Java 脚本，使页面更加整洁。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">JSTL 标签库用于减少 JSP 页面中的 Java 脚本，提升页面可读性与可维护性。 </div>
@@ -7252,7 +7279,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq28">
 <div class="jq-s"><span class="jq-n">10</span> JSP 第一次被访问时，容器会将其编译转换成 Servlet 后再运行。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">JSP 首次访问时由容器翻译并编译为 Servlet，之后按 Servlet 方式运行。 </div>
@@ -7260,7 +7290,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq29">
 <div class="jq-s"><span class="jq-n">11</span> &lt;%= %&gt; 表达式可以在其中编写多条 Java 语句。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="0"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="1"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>×</b></div>
 <div class="ja-e">&lt;%= %&gt; 是表达式输出标签，只能放置一条表达式，不能编写多条 Java 语句。 </div>
@@ -7268,7 +7301,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq30">
 <div class="jq-s"><span class="jq-n">12</span> EL 表达式的作用之一是简化域对象中属性的取值。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">EL 表达式用于简化 request、session、application 等域对象属性的读取。 </div>
@@ -7276,7 +7312,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq31">
 <div class="jq-s"><span class="jq-n">13</span> JavaBean 要求必须带有多个参数的构造方法。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="0"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="1"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>×</b></div>
 <div class="ja-e">JavaBean 要求提供无参构造方法，并不强制要求带多个参数的构造方法。 </div>
@@ -7284,7 +7323,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq32">
 <div class="jq-s"><span class="jq-n">14</span> executeQuery() 专门用于执行查询 SQL，并返回 ResultSet 结果集。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">executeQuery() 用于 SELECT 查询，返回 ResultSet；executeUpdate() 用于增删改。 </div>
@@ -7292,7 +7334,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq33">
 <div class="jq-s"><span class="jq-n">15</span> 浏览器关闭后，服务端的 session 会立即被清除。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="0"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="1"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>×</b></div>
 <div class="ja-e">浏览器关闭只是客户端 Cookie 消失，服务端 session 不会立即清除，需等到超时或手动销毁。 </div>
@@ -7300,7 +7345,10 @@ details.qa .a b{color:var(--ok)}
 </div>
 <div class="jq" id="p4-jq34">
 <div class="jq-s"><span class="jq-n">16</span> 只重写 doGet() 方法而没有重写 doPost() 时，POST 请求会返回 405 状态码。（  ）</div>
-<div class="jq-i"><input class="jin" type="text" placeholder="在此输入你的答案，回车检查"></div>
+<div class="jq-o jq-tf" role="group" aria-label="判断对错">
+<button class="jopt" type="button" data-ok="1"><b>✓</b> 正确</button>
+<button class="jopt" type="button" data-ok="0"><b>✗</b> 错误</button>
+</div>
 <div class="jq-ans" hidden>
 <div class="ja-t">答案：<b>√</b></div>
 <div class="ja-e">未重写 doPost() 时，父类默认实现会返回 405（方法不允许），POST 请求即得到该状态码。 </div>
@@ -14196,6 +14244,23 @@ HAVING AVG(score) = (
   // H. Rapid review presentation: only for 概率论及数据库 quick-read of existing content.
   // If the user asked to retain full text, this is a *reading window*. All blocks stay in source.
   // Button in topbar is optional, no automatic hiding.
+
+
+  // JavaWeb judgment questions: bind when the bundle is mobile single-file (no inline page JS).
+  document.querySelectorAll('.jq-tf').forEach(function(group){
+    if(group.dataset.tfBound)return; group.dataset.tfBound='1';
+    var q=group.closest('.jq');
+    group.querySelectorAll('.jopt').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var ok=btn.getAttribute('data-ok')==='1';
+        group.querySelectorAll('.jopt').forEach(function(b){b.classList.remove('ok','no');});
+        btn.classList.add(ok?'ok':'no');
+        var right=group.querySelector('.jopt[data-ok="1"]');
+        if(!ok && right)right.classList.add('ok');
+        var ans=q&&q.querySelector('.jq-ans');if(ans)ans.hidden=false;
+      });
+    });
+  });
 
 })();
 
