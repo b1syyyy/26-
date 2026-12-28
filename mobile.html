@@ -1061,6 +1061,47 @@ html[data-theme="dark"] .hub .hub-item:hover{background:var(--brand-soft)}
  .hub .hub-tools span{display:block;font-size:11px}
 }
 
+/* subject card hub: each subject is a true overview card */
+#quick-subjects .hub-grid{align-items:stretch;gap:16px;margin-bottom:18px}
+#quick-subjects .hub-card{display:flex;flex-direction:column;align-items:stretch;min-height:178px;padding:19px 22px 0;border:1px solid var(--hair);border-top:2px solid var(--ink);border-left:1px solid var(--hair);background:var(--sheet);color:var(--ink);box-shadow:var(--shadow);position:relative;transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out),border-color 180ms var(--ease-out)}
+#quick-subjects .hub-card:hover{transform:translateY(-3px);border-color:var(--brand);border-top-color:var(--brand);box-shadow:0 14px 26px -20px rgba(50,35,20,.45)}
+#quick-subjects .hub-card:active{transform:translateY(0) scale(.987)}
+.hub .hub-card-top{display:flex;align-items:center;gap:10px;margin-bottom:9px;font:600 12px/1.6 var(--mono);letter-spacing:.08em;color:var(--brand)}
+.hub .hub-ico{font-size:22px;line-height:1.2;filter:grayscale(1) sepia(.25);opacity:.88}
+.hub .hub-arrow{margin-left:auto;color:var(--rule);font:19px/1.4 var(--sans);transition:transform 180ms var(--ease-out),color 180ms var(--ease-out)}
+.hub .hub-card:hover .hub-arrow{color:var(--brand);transform:translateX(4px)}
+.hub .hub-card .hub-name{display:block;font:700 21px/1.45 var(--serif);letter-spacing:.025em;margin:0 0 7px;padding:0;color:var(--ink);text-align:left}
+.hub .hub-card .hub-desc{display:block;flex:1;padding:0;margin:0 0 15px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.hub .hub-card-foot{display:flex;justify-content:space-between;align-items:center;gap:7px;border-top:1px solid var(--hair);padding:9px 0 10px;font-size:12px;line-height:1.65;color:var(--ink-3)}
+.hub .hub-card-foot span{font-size:11.5px;color:var(--brand);white-space:nowrap;letter-spacing:.03em}
+.hub .hub-card-foot span::after{content:" ▸";font-size:10px}
+html[data-theme="dark"] .hub-card{background:var(--sheet);color:var(--ink);box-shadow:var(--shadow)}
+html[data-theme="dark"] .hub-card .hub-name{color:var(--ink)}
+html[data-theme="dark"] .hub-card .hub-desc{color:var(--ink-2)}
+html[data-theme="dark"] .hub-card .hub-code{color:var(--brand)}
+@media(max-width:900px){
+ #quick-subjects .hub-grid{gap:12px}
+ #quick-subjects .hub-card{padding:16px 17px 0;min-height:170px}
+ .hub .hub-card .hub-name{font-size:19px}
+}
+@media(max-width:640px){
+ #quick-subjects .hub-grid{gap:10px}
+ #quick-subjects .hub-card{min-height:0;padding:15px 16px 0;border-top-width:2px}
+ .hub .hub-card-top{margin-bottom:7px}
+ .hub .hub-card .hub-name{font-size:19px;margin-bottom:5px}
+ .hub .hub-card .hub-desc{font-size:12.5px;line-height:1.78;margin-bottom:11px}
+ .hub .hub-card-foot{font-size:11.5px;padding:7px 0 8px}
+ .hub .hub-card-foot span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.hub .hub-card:hover,.hub .hub-card:active{transform:none}}
+
+/* In the all-sections-open diagnostic view the legacy sheet can outrank the nested dark rules. */
+html[data-theme="dark"] #quick-subjects a.hub-card,html[data-theme="dark"] .page-part a.hub-card{background:#252823!important;color:#eee8db!important;border-color:#44463d!important;border-top-color:#e6a995!important}
+html[data-theme="dark"] #quick-subjects a.hub-card h3,html[data-theme="dark"] .page-part a.hub-card h3{color:#eee8db!important}
+html[data-theme="dark"] #quick-subjects a.hub-card p,html[data-theme="dark"] .page-part a.hub-card p{color:#d0c9bb!important}
+html[data-theme="dark"] #quick-subjects a.hub-card span,html[data-theme="dark"] .page-part a.hub-card span{color:#e6a995!important}
+html[data-theme="dark"] #quick-subjects a.hub-card .hub-card-foot,html[data-theme="dark"] .page-part a.hub-card .hub-card-foot{color:#d0c9bb!important;border-color:#44463d!important}
+
 /* 马原专题 */
 /* 马原专题：沿用手记编辑风。 */
 .mk-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
@@ -1201,11 +1242,36 @@ h1.part{scroll-margin-top:56px}
   <section class="hub" id="p0-quick-subjects" aria-label="七科入口">
     <div class="hub-head"><h2 id="p0-quick-title">科目入口 <small>五门笔试科目 · 点一下直达</small></h2><a href="#p0-part-0" data-goto="0">把全站装进一个页面 <b>手机版 →</b></a></div>
     <div class="hub-grid">
-      <a class="hub-item" href="#part-1" data-goto="1" data-num="01"><span class="hub-code">01</span><span class="hub-name">概率论与数理统计</span><span class="hub-desc">古典概型 · 分布 · 估计</span><span class="hub-arrow" aria-hidden="true">→</span></a>
-      <a class="hub-item" href="#part-2" data-goto="2" data-num="02"><span class="hub-code">02</span><span class="hub-name">数据结构</span><span class="hub-desc">Java · 树图 · 查找排序</span><span class="hub-arrow" aria-hidden="true">→</span></a>
-      <a class="hub-item" href="#part-3" data-goto="3" data-num="03"><span class="hub-code">03</span><span class="hub-name">数据库原理与应用</span><span class="hub-desc">SQL · 关系模型 · 事务</span><span class="hub-arrow" aria-hidden="true">→</span></a>
-      <a class="hub-item" href="#part-4" data-goto="4" data-num="04"><span class="hub-code">04</span><span class="hub-name">JavaWeb</span><span class="hub-desc">Servlet · JSP · JDBC</span><span class="hub-arrow" aria-hidden="true">→</span></a>
-      <a class="hub-item" href="#part-5" data-goto="5" data-num="05"><span class="hub-code">05</span><span class="hub-name">马克思主义基本原理</span><span class="hub-desc">重点 39 问 · 提纲 · 真题</span><span class="hub-arrow" aria-hidden="true">→</span></a>
+      <a class="hub-item hub-card" href="#part-1" data-goto="1" data-num="01" aria-label="进入概率论与数理统计">
+        <div class="hub-card-top"><span class="hub-ico" aria-hidden="true">🎲</span><span class="hub-code">01</span><span class="hub-arrow" aria-hidden="true">→</span></div>
+        <h3 class="hub-name">概率论与数理统计</h3>
+        <p class="hub-desc">古典概型 · 全概率/贝叶斯<br>随机变量分布 · 期望方差 · 参数估计</p>
+        <div class="hub-card-foot">公式与题型精讲<span>进入科目</span></div>
+      </a>
+      <a class="hub-item hub-card" href="#part-2" data-goto="2" data-num="02" aria-label="进入数据结构">
+        <div class="hub-card-top"><span class="hub-ico" aria-hidden="true">🌳</span><span class="hub-code">02</span><span class="hub-arrow" aria-hidden="true">→</span></div>
+        <h3 class="hub-name">数据结构</h3>
+        <p class="hub-desc">线性表 · 栈与队列 · 树与图<br>查找排序 · 复杂度 · 手写算法</p>
+        <div class="hub-card-foot">Java 描述 · 含作业原题<span>进入科目</span></div>
+      </a>
+      <a class="hub-item hub-card" href="#part-3" data-goto="3" data-num="03" aria-label="进入数据库原理与应用">
+        <div class="hub-card-top"><span class="hub-ico" aria-hidden="true">🗄️</span><span class="hub-code">03</span><span class="hub-arrow" aria-hidden="true">→</span></div>
+        <h3 class="hub-name">数据库原理与应用</h3>
+        <p class="hub-desc">SQL 查询 · 连接与子查询 · 范式<br>E-R 图 · 事务 · 27 道复习精选题</p>
+        <div class="hub-card-foot">三级模式到综合查询<span>进入科目</span></div>
+      </a>
+      <a class="hub-item hub-card" href="#part-4" data-goto="4" data-num="04" aria-label="进入 JavaWeb">
+        <div class="hub-card-top"><span class="hub-ico" aria-hidden="true">☕</span><span class="hub-code">04</span><span class="hub-arrow" aria-hidden="true">→</span></div>
+        <h3 class="hub-name">JavaWeb</h3>
+        <p class="hub-desc">Servlet 生命周期 · JSP · JDBC<br>Filter · Session · 练习卷和重点题</p>
+        <div class="hub-card-foot">按官方复习指引整理<span>进入科目</span></div>
+      </a>
+      <a class="hub-item hub-card" href="#part-5" data-goto="5" data-num="05" aria-label="进入马克思主义基本原理">
+        <div class="hub-card-top"><span class="hub-ico" aria-hidden="true">📕</span><span class="hub-code">05</span><span class="hub-arrow" aria-hidden="true">→</span></div>
+        <h3 class="hub-name">马克思主义基本原理</h3>
+        <p class="hub-desc">重点 39 问 · 七章提纲 · 速记<br>期末真题 · 选择题与简答参考解析</p>
+        <div class="hub-card-foot">含 2022–2023 原卷<span>进入科目</span></div>
+      </a>
     </div>
     <div class="hub-tools" aria-label="训练与速查入口">
       <a href="#part-7" data-goto="7"><b>速查卡</b><span>考前 1 小时扫重点</span></a>

@@ -242,3 +242,44 @@ html[data-theme="dark"] .hub .hub-item:hover{background:var(--brand-soft)}
  .hub .hub-tools b{font-size:14px;display:block;margin-right:0}
  .hub .hub-tools span{display:block;font-size:11px}
 }
+
+/* subject card hub: each subject is a true overview card */
+#quick-subjects .hub-grid{align-items:stretch;gap:16px;margin-bottom:18px}
+#quick-subjects .hub-card{display:flex;flex-direction:column;align-items:stretch;min-height:178px;padding:19px 22px 0;border:1px solid var(--hair);border-top:2px solid var(--ink);border-left:1px solid var(--hair);background:var(--sheet);color:var(--ink);box-shadow:var(--shadow);position:relative;transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out),border-color 180ms var(--ease-out)}
+#quick-subjects .hub-card:hover{transform:translateY(-3px);border-color:var(--brand);border-top-color:var(--brand);box-shadow:0 14px 26px -20px rgba(50,35,20,.45)}
+#quick-subjects .hub-card:active{transform:translateY(0) scale(.987)}
+.hub .hub-card-top{display:flex;align-items:center;gap:10px;margin-bottom:9px;font:600 12px/1.6 var(--mono);letter-spacing:.08em;color:var(--brand)}
+.hub .hub-ico{font-size:22px;line-height:1.2;filter:grayscale(1) sepia(.25);opacity:.88}
+.hub .hub-arrow{margin-left:auto;color:var(--rule);font:19px/1.4 var(--sans);transition:transform 180ms var(--ease-out),color 180ms var(--ease-out)}
+.hub .hub-card:hover .hub-arrow{color:var(--brand);transform:translateX(4px)}
+.hub .hub-card .hub-name{display:block;font:700 21px/1.45 var(--serif);letter-spacing:.025em;margin:0 0 7px;padding:0;color:var(--ink);text-align:left}
+.hub .hub-card .hub-desc{display:block;flex:1;padding:0;margin:0 0 15px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.hub .hub-card-foot{display:flex;justify-content:space-between;align-items:center;gap:7px;border-top:1px solid var(--hair);padding:9px 0 10px;font-size:12px;line-height:1.65;color:var(--ink-3)}
+.hub .hub-card-foot span{font-size:11.5px;color:var(--brand);white-space:nowrap;letter-spacing:.03em}
+.hub .hub-card-foot span::after{content:" ▸";font-size:10px}
+html[data-theme="dark"] .hub-card{background:var(--sheet);color:var(--ink);box-shadow:var(--shadow)}
+html[data-theme="dark"] .hub-card .hub-name{color:var(--ink)}
+html[data-theme="dark"] .hub-card .hub-desc{color:var(--ink-2)}
+html[data-theme="dark"] .hub-card .hub-code{color:var(--brand)}
+@media(max-width:900px){
+ #quick-subjects .hub-grid{gap:12px}
+ #quick-subjects .hub-card{padding:16px 17px 0;min-height:170px}
+ .hub .hub-card .hub-name{font-size:19px}
+}
+@media(max-width:640px){
+ #quick-subjects .hub-grid{gap:10px}
+ #quick-subjects .hub-card{min-height:0;padding:15px 16px 0;border-top-width:2px}
+ .hub .hub-card-top{margin-bottom:7px}
+ .hub .hub-card .hub-name{font-size:19px;margin-bottom:5px}
+ .hub .hub-card .hub-desc{font-size:12.5px;line-height:1.78;margin-bottom:11px}
+ .hub .hub-card-foot{font-size:11.5px;padding:7px 0 8px}
+ .hub .hub-card-foot span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.hub .hub-card:hover,.hub .hub-card:active{transform:none}}
+
+/* In the all-sections-open diagnostic view the legacy sheet can outrank the nested dark rules. */
+html[data-theme="dark"] #quick-subjects a.hub-card,html[data-theme="dark"] .page-part a.hub-card{background:#252823!important;color:#eee8db!important;border-color:#44463d!important;border-top-color:#e6a995!important}
+html[data-theme="dark"] #quick-subjects a.hub-card h3,html[data-theme="dark"] .page-part a.hub-card h3{color:#eee8db!important}
+html[data-theme="dark"] #quick-subjects a.hub-card p,html[data-theme="dark"] .page-part a.hub-card p{color:#d0c9bb!important}
+html[data-theme="dark"] #quick-subjects a.hub-card span,html[data-theme="dark"] .page-part a.hub-card span{color:#e6a995!important}
+html[data-theme="dark"] #quick-subjects a.hub-card .hub-card-foot,html[data-theme="dark"] .page-part a.hub-card .hub-card-foot{color:#d0c9bb!important;border-color:#44463d!important}
