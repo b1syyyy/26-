@@ -69,6 +69,10 @@ def extract(fn):
     # Preserve this quiz script inside the single-file bundle.
     for extra in re.finditer(r'<script id="db-bank-js-1"[^>]*>[\s\S]*?</script>', t):
         body += "\n" + extra.group(0)
+    # Preserve code-answer checker and bind it to IDs prefixed in the single-file copy.
+    for extra in re.finditer(r'<script data-jw-link="1">[\s\S]*?</script>', t):
+        script = extra.group(0).replace("#jw-zd-wrap", "#p%d-jw-zd-wrap" % i)
+        body += "\n" + script
     return body
 
 

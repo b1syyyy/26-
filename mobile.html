@@ -6886,6 +6886,11 @@ details.qa .a b{color:var(--ok)}
 
 <div class="juan">
 <h2 id="p4-juan">0.1 期末练习试卷（38 题 · 含答案与解析）</h2>
+<div class="jw-bridge" role="note" data-jw-link="1">
+  <nav class="jw-route" aria-label="JavaWeb 练习路线"><a href="#p4-juan">0.1 期末练习试卷 · 38 题</a><span aria-hidden="true">→</span><a href="#p4-jw-zd">0.2 期末重点练习 · 17 题（已补 4 题）</a><b>先做 0.1 自测 → 再做 0.2 补漏，答案分别折叠</b></nav>
+  <p><b>两块已连在一起：</b>0.2「期末重点练习」现在嵌在 0.1「期末练习试卷」后面，可直接接着练。0.1 保持原补的练习卷 38 题；0.2 原 13 题 + 新补 4 道填空，共 17 题（4 道填空已扩容到 8 道）。</p>
+</div>
+
 <p class="sub">来源：<b>《Web 程序设计 期末练习试卷》</b>（含答案与解析）。一共 <b>38</b> 题：单选 18 + 判断 16 + 填空 4。<b>点选项就知道对错，先自己做完再对答案。</b></p>
 <div class="jsec"><div class="jsec-h">一、单项选择题</div>
 <div class="jsec-n">共 18 题</div>
@@ -7290,38 +7295,19 @@ details.qa .a b{color:var(--ok)}
 </div>
 </div>
 </div>
-</div>
-
-<style>
-
-/* ===== 重点练习 ===== */
-.zd{max-width:760px;margin:0 auto}
 
 
 
 
+<div class="zd" id="p4-jw-zd-wrap" data-jw-link="1">
 
-
-
-
-.zd details.qa .a{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
-
-.zd .jq-i input.jin{width:100%;font:inherit;box-sizing:border-box}
-@media (max-width:640px){
-  
-  
-  
-  
-}
-
-</style>
-
-<div class="zd">
-<h2 id="p4-zhongdian">0.2 期末重点练习（13 题 · 答案与解析）</h2>
-<p class="sub">来源：<b>《Web程序设计 期末重点练习（题目·答案·解析）》</b>（广东金融学院 2026—2027 学年第 1 学期）。共 <b>13</b> 题：填空 4 + 简答 6 + 应用设计 3。填空题输入后回车判对错；简答/应用题点开看答案。</p>
-<div class="jsec"><div class="jsec-h">一、填空题（4 题）</div>
+<span id="p4-jw-zd" aria-hidden="true"></span>
+<h2 id="p4-zhongdian" class="jw-zd-h">0.2 期末重点练习（13 题 · 答案与解析）</h2>
+<p class="jw-zd-more"><b>接续 0.1 ↓</b>　前面 0.1 的练习卷可点选对错；本区先补填空，再做后面的简答/应用。 <a class="jw-back" href="#p4-juan">↑ 回到 0.1 练习试卷开头</a></p>
+<p class="sub">来源：<b>《Web程序设计 期末重点练习（题目·答案·解析）》</b>（广东金融学院 2026—2027 学年第 1 学期）。共 <b>17</b> 题：填空 8 + 简答 6 + 应用设计 3。<b>原 13 题 + 新补 4 题。</b>填空题输入后回车判对错；简答/应用题点开看答案。</p>
+<div class="jsec"><div class="jsec-h">一、填空题（8 题）</div>
 <div class="jq" id="p4-zd1">
-<div class="jq-s"><span class="jq-n">9</span> JDBC 中用于建立数据库连接的接口对象是 ______。</div>
+<div class="jq-s"><span class="jq-n">1</span> JDBC 中用于建立数据库连接的接口对象是 ______。</div>
 <div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
 <details class="qa"><summary>看答案与解析</summary>
 <div class="a"><b>答案：</b>Connection（java.sql.Connection）。</div>
@@ -7329,7 +7315,7 @@ details.qa .a b{color:var(--ok)}
 </details>
 </div>
 <div class="jq" id="p4-zd2">
-<div class="jq-s"><span class="jq-n">10</span> MVC 中的 V 主要负责与用户进行 ______ 和展示数据。</div>
+<div class="jq-s"><span class="jq-n">2</span> MVC 中的 V 主要负责与用户进行 ______ 和展示数据。</div>
 <div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
 <details class="qa"><summary>看答案与解析</summary>
 <div class="a"><b>答案：</b>交互（界面交互 / 数据交互）。</div>
@@ -7337,7 +7323,7 @@ details.qa .a b{color:var(--ok)}
 </details>
 </div>
 <div class="jq" id="p4-zd3">
-<div class="jq-s"><span class="jq-n">11</span> Servlet 中获取 Session 对象，通常调用 request 的 ______ 方法。</div>
+<div class="jq-s"><span class="jq-n">3</span> Servlet 中获取 Session 对象，通常调用 request 的 ______ 方法。</div>
 <div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
 <details class="qa"><summary>看答案与解析</summary>
 <div class="a"><b>答案：</b>getSession()（完整写法为 getSession(boolean create)）。</div>
@@ -7345,13 +7331,50 @@ details.qa .a b{color:var(--ok)}
 </details>
 </div>
 <div class="jq" id="p4-zd4">
-<div class="jq-s"><span class="jq-n">12</span> Servlet 生命周期中，负责释放资源、只执行一次的方法是 ______。</div>
+<div class="jq-s"><span class="jq-n">4</span> Servlet 生命周期中，负责释放资源、只执行一次的方法是 ______。</div>
 <div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查"></div>
 <details class="qa"><summary>看答案与解析</summary>
 <div class="a"><b>答案：</b>destroy()。</div>
 <div class="a"><b>解析：</b>Servlet 生命周期三个方法：init() 初始化时只执行一次；service()（含 doGet/doPost）每次请求都调用，可执行多次；destroy() 在容器卸载 Servlet 前执行一次，用于关闭连接、释放内存等资源。</div>
 </details>
 </div>
+
+<div class="jq" id="p4-jw-new5" data-jw-new="1">
+<div class="jq-s"><span class="jq-n">5</span> Filter 的核心工作方法是 ____。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查" aria-label="填空第5题答案"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b><code>doFilter()</code>。</div>
+<div class="a"><b>解析：</b><code>doFilter()</code> 是过滤器的核心方法：先执行过滤逻辑（如统一编码、登录校验），再调用 <code>chain.doFilter(request, response)</code> 放行到下一个过滤器或目标资源。</div>
+</details>
+</div>
+
+<div class="jq" id="p4-jw-new6" data-jw-new="1">
+<div class="jq-s"><span class="jq-n">6</span> JSTL 核心标签库在 taglib 指令中的前缀通常写作 ____。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查" aria-label="填空第6题答案"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b><code>c</code>。</div>
+<div class="a"><b>解析：</b>使用核心库要写 <code>&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;</code>，<code>prefix</code> 一般取 <code>c</code>，之后才能使用 <code>&lt;c:if&gt;</code>、<code>&lt;c:forEach&gt;</code> 等标签。</div>
+</details>
+</div>
+
+<div class="jq" id="p4-jw-new7" data-jw-new="1">
+<div class="jq-s"><span class="jq-n">7</span> JSP 中用于声明成员变量和方法的标记是 ____。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查" aria-label="填空第7题答案"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b><code>&lt;%! %&gt;</code>。</div>
+<div class="a"><b>解析：</b><code>&lt;%! %&gt;</code> 是声明标记，里面的内容被翻译成 Servlet 的成员变量和方法；<code>&lt;% %&gt;</code> 是脚本段，翻译到 <code>service()</code> 方法内部，二者作用不同。</div>
+</details>
+</div>
+
+<div class="jq" id="p4-jw-new8" data-jw-new="1">
+<div class="jq-s"><span class="jq-n">8</span> 通过 request 获取转发器对象的方法是 ____。</div>
+<div class="jq-i"><input class="jin" type="text" placeholder="输入答案，回车检查" aria-label="填空第8题答案"></div>
+<details class="qa"><summary>看答案与解析</summary>
+<div class="a"><b>答案：</b><code>getRequestDispatcher()</code>。</div>
+<div class="a"><b>解析：</b><code>request.getRequestDispatcher(&quot;/a.jsp&quot;)</code> 返回 <code>RequestDispatcher</code> 转发器对象，再调用 <code>forward(request, response)</code> 完成转发。</div>
+</details>
+</div>
+
 </div>
 <div class="jsec"><div class="jsec-h">二、简答题（6 题）</div>
 <div class="jq" id="p4-zd5">
@@ -7499,6 +7522,7 @@ doGet(request, response);
 }</div>
 <div class="a"><b>解析：</b>执行流程：先通过 getSession() 拿到当前用户会话；getAttribute 取出计数，Object 需强转为 Integer；为 null 说明是第一次访问，置 1 并输出欢迎语；否则计数加 1 后写回 Session，输出第 n 次访问。response.setContentType 指定 UTF-8 编码，配合 PrintWriter 输出，可避免中文乱码。计数保存在 Session 中，因此是“同一浏览器同一用户”的访问次数，不同用户各自独立计数。</div>
 </details>
+</div>
 </div>
 </div>
 </div>
@@ -8643,6 +8667,35 @@ WebContent(或 webapp)/
 </div>
 
   
+<script data-jw-link="1">
+/* JavaWeb 新增填空语法判定；保留原整套交互，只补强代码类空白题 */
+(function(){
+  var codeKeys = ['doFilter()','c','<%! %>','getRequestDispatcher()'];
+  function norm(v, code){
+    v=String(v==null?'':v).trim().replace(/\s+/g,'');
+    if(code) v=v.replace(/；/g,';').replace(/，/g,',').replace(/。/g,'.').replace(/％/g,'%').replace(/！/g,'!').toLowerCase();
+    return v;
+  }
+  document.querySelectorAll('#p4-jw-zd-wrap .jq').forEach(function(q){
+    var b=q.querySelector('.jq-i input.jin'); var a=q.querySelector('.jq-ans'); var det=q.querySelector('details.qa');
+    if(!b||(!a&&!det))return;
+    var ansEl=det ? det.querySelector('.a b') : a.querySelector('.ja-t b');var raw=ansEl?(ansEl.nextElementSibling ? ansEl.nextElementSibling.textContent.trim() : ''):'';
+    if(codeKeys.indexOf(raw)<0)return;
+    b.dataset.jwBound='1';
+    function check(){
+      var v=norm(b.value,true), ok=false;
+      if(raw==='c') ok=(v==='c');
+      else if(raw==='<%! %>') ok=/^<(%|％)!%>$/i.test(v.replace(/[。；;]$/,''));
+      else ok=(v===norm(raw,true));
+      if(!v)return;
+      b.classList.remove('ok','no'); b.classList.add(ok?'ok':'no');
+      if(det)det.open=true; else { a.hidden=false; a.style.display='block'; }
+    }
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check();}});
+    b.addEventListener('blur',check);
+  });
+})();
+</script>
 </section>
 
 <section class="page-part" data-part="5" id="part-5">
