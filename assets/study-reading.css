@@ -154,3 +154,61 @@ main .fuxi .fx-ch .fx-term .fx-expl{color:var(--ink-2)}
 main .fuxi .fx-ch .fx-term::after{content:"";display:block;height:1px;background:color-mix(in srgb,var(--hair) 60%,transparent);margin-top:9px}
 main .fuxi .fx-ch p{font-size:16px;line-height:2.08;color:var(--ink);margin:10px 0 15px}
 @media(max-width:640px){main .fuxi .fx-ch h4{font-size:18px;margin:23px 0 9px}main .fuxi .fx-ch .fx-term .fx-key{font-size:16px}main .fuxi .fx-ch .fx-term{font-size:15px;line-height:1.95}}
+
+/* 新版数据库复习提纲：原文逐条独立排版 */
+.fx-doc{display:block;max-width:100%;counter-reset:fxchapter}
+.fx-doc .fx-chapter-title{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:26px;line-height:1.45;letter-spacing:.025em;margin:34px 0 12px;padding:13px 18px;background:var(--sheet);border:1px solid var(--hair);border-top:3px solid var(--ink);color:var(--ink);font-weight:700;scroll-margin-top:78px}
+.fx-doc .fx-chapter-title:first-child{margin-top:22px}
+.fx-doc .fx-chapter-num{font:600 12px/1.6 var(--mono);letter-spacing:.04em;color:#fffaf0;background:var(--brand);padding:2px 7px;border-radius:1px;white-space:nowrap}
+html[data-theme="dark"] .fx-doc .fx-chapter-num{color:#211813}
+.fx-doc .fx-section-title{display:block;font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.6;letter-spacing:.02em;color:var(--ink);margin:20px 0 8px;padding:0 0 7px 13px;border-left:3px solid var(--brand);border-bottom:1px solid var(--hair)}
+.fx-doc .fx-point{display:grid;grid-template-columns:minmax(9em,22%) minmax(0,1fr);column-gap:20px;align-items:start;padding:11px 12px 11px 3px;border-bottom:1px solid color-mix(in srgb,var(--hair) 68%,transparent);scroll-margin-top:88px}
+.fx-doc .fx-point:last-child{border-bottom:0}
+.fx-doc .fx-key{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.85;color:var(--ink);letter-spacing:.015em;min-width:0}
+.fx-doc .fx-desc{font-family:var(--sans);font-size:16px;line-height:1.92;color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+.fx-doc .fx-key:only-child,.fx-doc .fx-desc:only-child{grid-column:1/-1}
+.fx-doc .fx-code{max-width:100%;margin:8px 0 19px;padding:15px 18px;border:1px solid var(--hair);border-left:3px solid var(--ink);background:var(--paper-deep);color:var(--ink);font:14px/1.8 var(--mono);overflow-x:auto;white-space:pre;scrollbar-width:thin}
+.fx-doc .fx-code code{background:transparent;border:0;padding:0;color:inherit;font:inherit}
+.fx-doc .fx-example-title{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.65;color:var(--ink);padding:4px 0 0 11px;border-left:2px solid var(--brand);margin:23px 0 8px}
+.fx-doc .fx-explain{margin:8px 16px 18px;padding:12px 15px;border-left:3px solid var(--brand);background:var(--sheet);font-size:15.5px;line-height:1.98;color:var(--ink);overflow-wrap:anywhere}
+.fx-doc .fx-inline-key{font-weight:700;font-family:var(--serif);font-size:17px}
+.fx-doc .fx-warning{margin:10px 0 18px;padding:11px 14px;border:1px solid var(--hair);border-left:3px solid var(--brand);background:var(--brand-soft);font-size:15px;line-height:1.9;color:var(--ink)}
+.fx-doc .fx-figure{max-width:100%;margin:16px 0 20px;padding:12px;border:1px solid var(--hair);background:var(--sheet);text-align:center}
+.fx-doc .fx-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;object-fit:contain}
+.fx-doc .fx-figure figcaption{margin-top:8px;font-size:12.5px;line-height:1.75;color:var(--ink-3)}
+.fx-doc .fx-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.85;color:var(--ink)}
+.fx-doc .fx-table td{border:1px solid var(--hair);padding:7px 12px;text-align:left}
+.fx-doc .fx-table tr:first-child td{font-family:var(--serif);font-weight:700;background:var(--paper-deep)}
+@media(max-width:640px){
+ .fx-doc .fx-chapter-title{font-size:21px;padding:11px 13px;margin:27px 0 10px;gap:8px}
+ .fx-doc .fx-section-title{font-size:18.5px;margin:17px 0 6px}
+ .fx-doc .fx-point{display:block;padding:10px 2px 11px}
+ .fx-doc .fx-key{display:block;font-size:17px;margin-bottom:3px}
+ .fx-doc .fx-desc{display:block;font-size:15px;line-height:1.95}
+ .fx-doc .fx-code{font-size:12.5px;padding:12px 11px}
+ .fx-doc .fx-example-title{font-size:16px}
+ .fx-doc .fx-explain{font-size:15px;margin:8px 0 14px;padding:10px 12px}
+}
+
+/* 课后习题：选项可点击判对错，参考与解析分开展开 */
+.dbhw-opt{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;appearance:none;-webkit-appearance:none;padding:7px 10px;margin:0;border:1px solid var(--hair);border-radius:1px;background:var(--sheet);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;cursor:pointer;touch-action:manipulation}
+.dbhw-opt:hover{border-color:var(--brand);background:var(--paper-deep)}
+.dbhw-optk{display:inline-flex;align-items:center;justify-content:center;flex:0 0 1.45em;font:600 12px/1.6 var(--mono);border:1px solid var(--hair);align-self:flex-start;margin-top:2px;color:var(--brand);border-radius:1px}
+.dbhw-opt.ok{border-color:var(--green)!important;background:var(--green-soft)!important;color:var(--ink)!important}
+.dbhw-opt.no{border-color:var(--red)!important;background:var(--red-soft)!important;color:var(--ink)!important}
+.dbhw-opt.ok .dbhw-optk{color:var(--ink);border-color:var(--green);font-weight:700}
+.dbhw-opt.no .dbhw-optk{color:var(--ink);border-color:var(--red);font-weight:700}
+.dbhw-ans{margin:12px 0 3px;border:1px solid var(--hair);border-left:3px solid var(--ink);background:var(--sheet)}
+.dbhw-ans>summary{list-style-position:outside;cursor:pointer;padding:9px 12px;font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.7;color:var(--ink)}
+.dbhw-ans>summary:hover{color:var(--brand)}
+.dbhw-ans[open]>summary{padding-bottom:8px;border-bottom:1px solid var(--hair);color:var(--brand)}
+.dbhw-answer{padding:12px 14px 13px;color:var(--ink)}
+.dbhw-ref{font-size:15.5px;line-height:1.9;margin-bottom:8px;padding:9px 11px;border-left:3px solid var(--brand);background:var(--brand-soft);color:var(--ink)}
+.dbhw-ref>b{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap}
+.dbhw-ref>span{margin-left:5px;color:var(--ink)}
+.dbhw-exp{font-size:15px;line-height:2.0;color:var(--ink-2);overflow-wrap:anywhere}
+.dbhw-subj[open] .dbhw-ans{margin-top:12px}
+@media(max-width:640px){.dbhw-opt{font-size:14.5px;padding:8px 9px}.dbhw-ans>summary{font-size:13.5px;padding:8px 9px}.dbhw-answer{padding:10px 10px 11px}.dbhw-ref{font-size:14.5px;padding:8px 9px;line-height:1.85}.dbhw-ref>b{font-size:16px}.dbhw-exp{font-size:14.5px;line-height:1.95}}
+
+.dbhw-sql{margin:9px 0 11px;padding:10px 13px;border:1px solid var(--hair);border-left:3px solid var(--ink);background:var(--paper-deep);color:var(--ink);font:13px/1.85 var(--mono);overflow-x:auto;white-space:pre;max-width:100%}
+.dbhw-sql code{font:inherit;background:none;border:0;padding:0;color:inherit}

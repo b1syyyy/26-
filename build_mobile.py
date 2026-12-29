@@ -321,7 +321,7 @@ HTML = (HTML.replace("__TABS__", tabs_html)
             .replace("__NAV_HIDDEN__", nav_hidden)
             .replace("__PARTS__", "\n\n".join(parts))
             .replace("__CSS__", read("assets/style.css") + "\n/* 日系编辑主题 */\n" + read("assets/editorial.css") + "\n/* 动效增强 */\n" + read("assets/motion.css") + "\n/* 马原专题 */\n" + read("assets/mksy.css") + "\n/* 纸本阅读层级 */\n" + read("assets/study-reading.css"))
-            .replace("__JS__", read("assets/app.js") + "\n/* 动效增强 */\n" + read("assets/motion.js")))
+            .replace("__JS__", read("assets/app.js") + "\n/* 动效增强 */\n" + read("assets/motion.js") + "\n/* 数据库教材课后习题交互 */\n" + read("assets/study-reading.js")))
 
 HTML = inline_images(HTML)
 
