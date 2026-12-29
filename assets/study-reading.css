@@ -1,0 +1,156 @@
+/* 教材课后习题 + 全站阅读层级：纸本书页式排版。 */
+:root{--study-paper:#fffdf7;--study-ink:#242521;--study-ink-2:#48483f;--study-muted:#676358;--study-rule:#d5cdbd;--study-red:#994136;--study-red-soft:#f5ebe4;--study-soft:#f3eee3}
+html[data-theme="dark"]{--study-paper:#252823;--study-ink:#eee8db;--study-ink-2:#d0c9bb;--study-muted:#b5ae9f;--study-rule:#505143;--study-red:#e6a995;--study-red-soft:#3b2d26;--study-soft:#2c2f29}
+
+/* ---- 全站：章 → 节 → 正文三级阅读节奏 ---- */
+main{--study-reading-size:16.5px;font-size:var(--study-reading-size);line-height:1.95;color:var(--ink)}
+main h1{font-family:var(--serif);font-size:clamp(30px,3.3vw,46px);line-height:1.35;letter-spacing:.035em;font-weight:700;margin:0 0 14px;color:var(--ink)}
+main h2{font-family:var(--serif);font-size:clamp(25px,2.25vw,32px);line-height:1.42;letter-spacing:.022em;margin:54px 0 16px;padding:0 0 15px;color:var(--ink);border:0;border-top:1px solid var(--ink);font-weight:700}
+main h3{font-family:var(--serif);font-size:clamp(19px,1.6vw,23px);line-height:1.55;letter-spacing:.018em;margin:32px 0 12px;padding-top:4px;color:var(--ink);font-weight:700}
+main h4{font-family:var(--serif);font-size:18.5px;line-height:1.65;margin:24px 0 9px;color:var(--ink);font-weight:700}
+main p{font-size:var(--study-reading-size);line-height:1.95;margin:0 0 13px;color:var(--ink)}
+main main p,main .lecture p{font-size:var(--study-reading-size)}
+main li{font-size:inherit;line-height:1.9;margin-bottom:7px;color:var(--ink)}
+main p b,main li b,main .a b{font-weight:700;color:var(--ink)}
+main .sub,main .lead{color:var(--ink-2);font-size:15.5px;line-height:1.95}
+main p.sub{margin:4px 0 20px}
+main code{font-size:.89em;background:var(--paper-deep);border:1px solid var(--hair);padding:1px 4px;border-radius:1px}
+main pre{margin:13px 0 22px}
+main blockquote{margin:18px 0;padding:8px 16px;border-left:3px solid var(--brand);background:var(--sheet);font-size:inherit;color:var(--ink)}
+/* 标记重点：朱红左边线+加粗，与元信息/次要说明明显区分 */
+main .box,main .card,main .fml,main .fx-ch{font-size:15.5px;line-height:1.95}
+main .box{padding:16px 19px 14px;margin:18px 0 24px}
+main .box .t,main .card h4{font-family:var(--serif);font-size:18px;line-height:1.6;letter-spacing:.02em;margin-bottom:9px;font-weight:700;color:var(--ink)}
+main .box p{font-size:15.5px;line-height:1.95;margin-bottom:9px}
+main .fml{font-size:18px;line-height:1.85;letter-spacing:.015em;padding-top:13px;padding-bottom:13px;margin:13px 0 17px}
+main .fml.sm{font-size:16px}
+main .box.info,main .box.tip{background:#f3ede3;border:1px solid var(--hair);border-left:3px solid var(--brand);color:var(--ink)}
+html[data-theme="dark"] main .box.info,html[data-theme="dark"] main .box.tip{background:#2c2f29;color:var(--ink)}
+main .box.info .t,main .box.tip .t{color:var(--ink)}
+main .box.exam,main .box.warn,main .box.err{background:var(--brand-soft);color:var(--ink);border-left:4px solid var(--brand)}
+main .box.exam .t,main .box.warn .t,main .box.err .t{color:var(--brand)}
+/* 全站每章 h2 的朱红重点标签更清楚 */
+main h2 .tag,main h3 .tag{font-family:var(--sans);font-size:12px;line-height:1.7;letter-spacing:.06em;vertical-align:middle;margin-left:9px;padding:2px 7px;border-radius:1px}
+main h2 .tag.must,main h3 .tag.must{background:var(--brand);color:#fffaf0}
+html[data-theme="dark"] main h2 .tag.must,html[data-theme="dark"] main h3 .tag.must{color:#211813}
+/* 章节编号章头统一 */
+main .ch,main .ls,main .fx-ch{margin-top:32px;scroll-margin-top:80px}
+main .ch .ch-h,main .ls .ls-h{margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+main .fx-ch>h3:first-child{font-size:24px;color:var(--ink);padding-bottom:9px;border-bottom:1px solid var(--hair)}
+/* 知识卡点：既有编号重点和小标题、拆开阅读间距 */
+main .blk{margin:0 0 22px}
+main .blk-t{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.65;color:var(--ink);margin:18px 0 11px;padding-left:12px;border-left:3px solid var(--brand)}
+main .pt{padding:11px 14px 12px 15px;margin:0 0 10px;border-left:2px solid var(--hair);border-bottom:1px solid color-mix(in srgb,var(--hair) 65%,transparent);border-radius:0;background:transparent}
+main .pt-k{font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:4px}
+main .pt-v{font-size:15.5px;line-height:1.95;color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+main .pt-v b{color:var(--ink);font-weight:700}
+main .pt:has(.pt-k) .pt-k::before{content:"▍ ";color:var(--brand);font-family:var(--sans);font-size:.88em}
+/* 数据库复习提纲0.1：删掉原来把短标题与正文混为一谈的h4字号，恢复节/段层级 */
+main .fuxi .fx-ch{background:var(--sheet);border:1px solid var(--hair);border-top:3px solid var(--ink);padding:20px 23px 20px;margin-top:22px;box-shadow:none}
+main .fuxi .fx-ch h3{font-family:var(--serif);font-size:24px;line-height:1.5;margin:0 0 10px;color:var(--ink);padding:0 0 10px;border-bottom:1px solid var(--hair)}
+main .fuxi .fx-ch h4{font-family:var(--serif);font-size:17px;line-height:1.8;font-weight:700;margin:22px 0 6px;padding:0 0 0 12px;border-left:3px solid var(--brand);color:var(--ink)}
+main .fuxi .fx-ch h4:first-of-type{margin-top:12px}
+main .fuxi .fx-ch h4:has(+ p){padding-bottom:3px}
+main .fuxi .fx-ch h4:not(:has(+ p)){padding-bottom:0}
+main .fuxi .fx-ch p{font-size:15.5px;line-height:1.98;margin:9px 0 13px;color:var(--ink-2)}
+main .fuxi .fx-ch h4:has(+ p){font-size:16.8px}
+main .fuxi .fx-ch h4:not(:has(+ p)){font-size:16.8px;font-weight:400;line-height:2.0}
+main .fuxi .fx-ch h4:not(:has(+ p)):not(:empty){color:var(--ink-2)}
+/* 马原课：章主标题与七章卡片字号分层 */
+main .mk-gang{border:1px solid var(--hair);border-top:2px solid var(--ink);background:var(--sheet);margin:12px 0;padding:15px 19px 13px}
+main .mk-gang>summary{font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--ink);font-weight:700}
+main .mk-h4{font-family:var(--serif);font-size:18px;line-height:1.65;margin:24px 0 9px;padding:0 0 0 12px;border-left:3px solid var(--brand);color:var(--ink)}
+main .mk-note{font-size:16px;line-height:1.95;margin:0 0 11px;color:var(--ink)}
+main .mk-intro{border:1px solid var(--hair);border-top:3px solid var(--ink);padding:17px 20px;margin:16px 0;background:var(--sheet)}
+main .mk-intro b{font-family:var(--serif);font-size:20px;color:var(--ink)}
+/* 数据库精选题、普通题库 */
+main .dbpick{padding-top:40px;padding-bottom:28px}
+main .dbpick .dbpick h2{font-size:28px}
+main .dbpick .dp-stem{font-size:16px}
+main .dp-meta{font-size:12.5px}
+/* 目录阅读器：栏目也拉开距离 */
+.toc a{line-height:1.7;padding-top:6px;padding-bottom:6px}
+.toc a.lv3{padding-left:18px;font-size:12.5px;color:var(--ink-3)}
+
+/* ---- 数据库·教材课后习题（首位） ---- */
+.dbhw{border-top:1px solid var(--ink);margin:24px 0 32px;padding-top:14px}
+.dbhw-intro{margin:0 0 18px;padding:14px 17px;border:1px solid var(--hair);border-left:3px solid var(--brand);background:var(--sheet)}
+.dbhw-intro p{margin:0 0 8px}
+.dbhw-intro p:last-child{margin-bottom:0}
+.dbhw-jump{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 22px}
+.dbhw-jump a{min-width:68px;text-align:center;text-decoration:none;border:1px solid var(--hair);background:var(--sheet);padding:5px 11px;font:600 12.5px/1.7 var(--mono);color:var(--ink);letter-spacing:.03em}
+.dbhw-jump a:hover{border-color:var(--brand);color:var(--brand)}
+.dbhw-jump a span{font:400 12.5px/1.7 var(--sans);margin-left:5px;color:var(--ink-3)}
+.dbhw-ch{margin:0 0 36px;padding:18px 20px 20px;border:1px solid var(--hair);border-top:3px solid var(--ink);background:var(--sheet);box-shadow:var(--shadow)}
+.dbhw-cht{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px 13px;font-family:var(--serif);font-size:24px;line-height:1.45;letter-spacing:.025em;margin:0 0 6px;padding:0 0 11px;color:var(--ink);border-bottom:1px solid var(--hair)}
+.dbhw-chn{font:600 12.5px/1.6 var(--mono);letter-spacing:.06em;color:#fffaf0;background:var(--brand);padding:3px 8px;border-radius:1px;white-space:nowrap}
+html[data-theme="dark"] .dbhw-chn{color:#211813}
+.dbhw-cht small{margin-left:auto;font:400 12.5px/1.7 var(--mono);color:var(--ink-3);letter-spacing:.02em;white-space:nowrap}
+.dbhw-type{margin:22px 0 8px}
+.dbhw-typehead{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+.dbhw-typehead b{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.5;padding-left:11px;border-left:3px solid var(--brand)}
+.dbhw-typehead span{font:12px/1.6 var(--mono);color:var(--ink-3)}
+.dbhw-q{padding:12px 1px 13px;border-bottom:1px solid color-mix(in srgb,var(--hair) 72%,transparent);font-size:15.5px;line-height:1.95;color:var(--ink);scroll-margin-top:90px}
+.dbhw-q:last-child{border-bottom:0}
+.dbhw-stem{display:flex;gap:9px;align-items:flex-start}
+.dbhw-stem>span:last-child{flex:1;min-width:0}
+.dbhw-num{display:inline-block;flex:0 0 auto;min-width:1.6em;text-align:right;font:600 13px/1.95 var(--mono);color:var(--brand);letter-spacing:0}
+.dbhw-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 26px;margin:8px 0 0 2.6em}
+.dbhw-opt{font-size:15px;line-height:1.85;color:var(--ink-2);overflow-wrap:anywhere}
+.dbhw-opt-long{grid-template-columns:1fr;gap:5px}
+.dbhw-fillq .dbhw-stem{line-height:2.05}
+.hw-blank{display:inline-block;letter-spacing:.04em;color:var(--ink-3);border-bottom:1.5px solid var(--ink-3);min-width:3.5em;text-align:center;line-height:1.35;padding:0 3px;white-space:nowrap;vertical-align:baseline}
+.dbhw-subj{border-bottom:1px solid var(--hair)}
+.dbhw-subj>summary{display:flex;gap:9px;align-items:flex-start;cursor:pointer;color:var(--ink);font-weight:400;list-style-position:outside}
+.dbhw-subj[open]>summary{color:var(--brand)}
+.dbhw-subj>.dbhw-context{margin:10px 0 5px 2.6em;padding:11px 14px;border-left:3px solid var(--hair);background:var(--paper-deep);font-size:15px;line-height:1.95;color:var(--ink-2)}
+.dbhw-context p{margin:0 0 7px;font-size:15px;line-height:1.95;color:var(--ink-2)}
+.dbhw-context p:last-child{margin-bottom:0}
+.dbhw-context p:has(+p:nth-child(2)){}
+.dbhw-noans{font-size:12.5px;line-height:1.8;color:var(--ink-3);border-top:1px solid var(--hair);margin:11px 0 18px;padding-top:10px}
+.dbhw-next{margin:22px 0 28px;padding:12px 16px;border-left:3px solid var(--brand);background:var(--sheet);font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink)}
+.dbhw-next small{display:block;font-family:var(--sans);font-size:12.5px;line-height:1.8;color:var(--ink-3);margin-top:3px}
+/* 大屏保持阅读线宽，重点色和字号更大；移动端折叠留白但功能完全相同 */
+@media(max-width:900px){
+ .dbhw-ch{padding:15px 15px 16px;margin-bottom:27px}
+ .dbhw-cht{font-size:21px;gap:7px 10px}
+ .dbhw-typehead b{font-size:18px}
+ .dbhw-opts{gap:5px 15px;margin-left:2.15em}
+}
+@media(max-width:640px){
+ main h1{font-size:30px;line-height:1.38}
+ main h2{font-size:24px;margin:37px 0 13px;padding-bottom:11px;line-height:1.45}
+ main h3{font-size:20px;margin:25px 0 10px}
+ main h4{font-size:17px}
+ main .box{padding:14px 14px 12px}
+ main .box .t,main .card h4{font-size:17px}
+ main .box p{font-size:15px}
+ main .pt{padding:9px 10px 10px 11px}
+ main .pt-k{font-size:16px}
+ main .fuxi .fx-ch{padding:15px 14px 15px}
+ main .fuxi .fx-ch h3{font-size:21px}
+ main .fuxi .fx-ch h4,main .fuxi .fx-ch h4:has(+p),main .fuxi .fx-ch h4:not(:has(+p)){font-size:16px}
+ main .mk-gang{padding:13px 13px 11px}
+ main .mk-gang>summary{font-size:18px}
+ main .mk-h4{font-size:17px}
+ .dbhw-ch{padding:14px 13px 15px;margin-bottom:25px}
+ .dbhw-cht{font-size:20px;gap:7px 9px}
+ .dbhw-cht small{font-size:11.5px}
+ .dbhw-typehead b{font-size:17px}
+ .dbhw-q{font-size:15px;line-height:1.95;padding:11px 0 12px}
+ .dbhw-opts{grid-template-columns:1fr;gap:5px;margin-left:0;padding-left:1.6em}
+ .dbhw-opt{font-size:14.5px;line-height:1.85}
+ .dbhw-subj>.dbhw-context{margin-left:0;padding:10px 11px}
+ .dbhw-jump a{min-width:62px;padding:4px 8px}
+ .dbhw-jump a span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.dbhw-jump a{transition:none}}
+
+/* 复习提纲：短节名用衬线粗体；定义条目保留编号+粗体关键词，正文回普通字号，避免糊成一段 */
+main .fuxi .fx-ch h4{font-size:19px;line-height:1.6;margin:28px 0 11px;padding:3px 0 3px 13px;border-left:3px solid var(--brand);letter-spacing:.015em}
+main .fuxi .fx-ch .fx-term{display:block;font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.95;margin:10px 0 13px;padding:0 0 0 2px;border:0;color:var(--ink-2);letter-spacing:0}
+main .fuxi .fx-ch .fx-term .fx-key{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:.02em}
+main .fuxi .fx-ch .fx-term .fx-expl{color:var(--ink-2)}
+main .fuxi .fx-ch .fx-term::after{content:"";display:block;height:1px;background:color-mix(in srgb,var(--hair) 60%,transparent);margin-top:9px}
+main .fuxi .fx-ch p{font-size:16px;line-height:2.08;color:var(--ink);margin:10px 0 15px}
+@media(max-width:640px){main .fuxi .fx-ch h4{font-size:18px;margin:23px 0 9px}main .fuxi .fx-ch .fx-term .fx-key{font-size:16px}main .fuxi .fx-ch .fx-term{font-size:15px;line-height:1.95}}
